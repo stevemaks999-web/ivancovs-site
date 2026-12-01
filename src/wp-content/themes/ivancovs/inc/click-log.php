@@ -28,7 +28,8 @@ add_action( 'rest_api_init', function () {
 				'med'   => strtolower( ivs_click_clean( $p['med'] ?? '', 30, '/[^a-z0-9._\-]/i' ) ),
 				'cmp'   => sanitize_text_field( mb_substr( (string) ( $p['cmp'] ?? '' ), 0, 60 ) ),
 				'kw'    => sanitize_text_field( mb_substr( (string) ( $p['kw'] ?? '' ), 0, 60 ) ),
-				'gc'    => ! empty( $p['gc'] ) ? 1 : 0,
+				'gid'   => ivs_click_clean( $p['gid'] ?? '', 140, '/[^A-Za-z0-9_\-]/' ),
+				'gc'    => ( ! empty( $p['gc'] ) || ! empty( $p['gid'] ) ) ? 1 : 0,
 				'dv'    => in_array( $p['dv'] ?? '', array( 'mobile', 'tablet', 'desktop' ), true ) ? $p['dv'] : '',
 				'lg'    => strtolower( ivs_click_clean( $p['lg'] ?? '', 2, '/[^a-z]/i' ) ),
 			);
@@ -175,6 +176,9 @@ function ivs_lead_text( $l ) {
 	if ( ! empty( $l['kw'] ) ) {
 		$t .= '🔍 <b>Ключевое слово:</b> <code>' . $e( $l['kw'] ) . "</code>\n";
 	}
+	if ( ! empty( $l['gid'] ) ) {
+		$t .= '🏷 <b>GCLID:</b> <code>' . $e( substr( $l['gid'], 0, 16 ) ) . "...</code>\n";
+	}
 	$pg = ! empty( $l['title'] ) ? $l['title'] : ( '/' === $l['page'] ? 'Главная' : $l['page'] );
 	$t .= '📄 <b>Страница:</b> ' . $e( $pg ) . ( ! empty( $l['title'] ) && '/' !== $l['page'] && $l['page'] ? ' <code>' . $e( $l['page'] ) . '</code>' : '' ) . "\n";
 	if ( ! empty( $l['land'] ) && $l['land'] !== $l['page'] ) {
@@ -224,7 +228,7 @@ function ivs_click_notify( $type, $src, $page, $x = array() ) {
 	$all = ivs_leads_get();
 	$id  = (int) get_option( 'ivs_lead_seq', 0 ) + 1;
 	update_option( 'ivs_lead_seq', $id, false );
-	$l = array_merge( array( 'title' => '', 'land' => '', 'ref' => '', 'med' => '', 'cmp' => '', 'kw' => '', 'gc' => 0, 'dv' => '', 'lg' => '', 'phone' => '' ), $x, array( 'id' => $id, 'ts' => time(), 'type' => $type, 'src' => $src, 'page' => $page, 'status' => 'new', 'hist' => '', 'by' => '', 'row' => 0, 'mids' => array() ) );
+	$l = array_merge( array( 'title' => '', 'land' => '', 'ref' => '', 'med' => '', 'cmp' => '', 'kw' => '', 'gc' => 0, 'gid' => '', 'dv' => '', 'lg' => '', 'phone' => '' ), $x, array( 'id' => $id, 'ts' => time(), 'type' => $type, 'src' => $src, 'page' => $page, 'status' => 'new', 'hist' => '', 'by' => '', 'row' => 0, 'mids' => array() ) );
 	foreach ( $o['chats'] as $chat ) {
 		$r = ivs_tg_call( 'sendMessage', array(
 			'chat_id'      => $chat,
@@ -376,6 +380,7 @@ function ivs_lead_sheet_row( $l ) {
 		$l['ref'] ?? '',
 		( $l['dv'] ?? '' ) . ( ! empty( $l['lg'] ) ? ' ' . strtoupper( $l['lg'] ) : '' ),
 		$l['title'] ?? '',
+		$l['gid'] ?? '',
 	);
 }
 
@@ -451,9 +456,9 @@ add_action( 'wp_footer', function () {
     S={land:location.pathname,ref:'',src:'',med:'',cmp:'',kw:'',gc:0};
     try{if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname.replace(/^www\./,''))S.ref=h;}}catch(e){}
   }
-  var us=q.get('utm_source');
+  var gi=q.get('gclid')||q.get('gbraid')||q.get('wbraid')||'';if(gi&&!S.gid)S.gid=gi;var us=q.get('utm_source');
   if(us){S.src=us;S.med=q.get('utm_medium')||'';S.cmp=q.get('utm_campaign')||'';S.kw=q.get('utm_term')||'';}
-  if(q.get('gclid')||q.get('gbraid')||q.get('wbraid'))S.gc=1;
+  if(gi)S.gc=1;
   if(!S.src)S.src=S.ref||'direct';
   try{sessionStorage.setItem('ivs_s',JSON.stringify(S));}catch(e){}
   var ua=navigator.userAgent||'',dv=/iPad|Tablet/i.test(ua)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'mobile':'desktop';
@@ -463,7 +468,7 @@ add_action( 'wp_footer', function () {
     var h=a.getAttribute('href')||'';
     var t=h.indexOf('tel:')===0?'call':(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)?'wa':'';
     if(!t)return;
-    var b=JSON.stringify({t:t,s:S.src||'direct',p:location.pathname,ti:document.title,land:S.land,ref:S.ref,med:S.med,cmp:S.cmp,kw:S.kw,gc:S.gc,dv:dv,lg:(document.documentElement.lang||'').slice(0,2)});
+    var b=JSON.stringify({t:t,s:S.src||'direct',p:location.pathname,ti:document.title,land:S.land,ref:S.ref,med:S.med,cmp:S.cmp,kw:S.kw,gc:S.gc,gid:S.gid||'',dv:dv,lg:(document.documentElement.lang||'').slice(0,2)});
     try{if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'application/json'}));return;}}catch(x){}
     try{fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(x){}
   },true);
