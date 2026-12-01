@@ -35,11 +35,16 @@ function ivs_drive_send_invoice( $order ) {
 	$html = ob_get_clean();
 	unset( $GLOBALS['ivs_doc_pdf'] );
 	$when = $order->get_date_created() ? $order->get_date_created()->date_i18n( 'Y-m' ) : wp_date( 'Y-m' );
-	$res  = wp_remote_post( $conf['url'], array(
-		'timeout' => 45,
-		'headers' => array( 'Content-Type' => 'text/plain;charset=utf-8' ),
-		'body'    => wp_json_encode( array( 'token' => $conf['token'], 'month' => $when, 'name' => $no, 'html' => $html ) ),
+	// Скрипт Google отвечает редиректом на адрес с готовым ответом, его нужно открыть обычным GET (POST туда даёт ошибку 400).
+	$res = wp_remote_post( $conf['url'], array(
+		'timeout'     => 45,
+		'redirection' => 0,
+		'headers'     => array( 'Content-Type' => 'text/plain;charset=utf-8' ),
+		'body'        => wp_json_encode( array( 'token' => $conf['token'], 'month' => $when, 'name' => $no, 'html' => $html ) ),
 	) );
+	if ( ! is_wp_error( $res ) && in_array( (int) wp_remote_retrieve_response_code( $res ), array( 301, 302, 303, 307 ), true ) && wp_remote_retrieve_header( $res, 'location' ) ) {
+		$res = wp_remote_get( wp_remote_retrieve_header( $res, 'location' ), array( 'timeout' => 45 ) );
+	}
 	if ( is_wp_error( $res ) ) {
 		return $res->get_error_message();
 	}
