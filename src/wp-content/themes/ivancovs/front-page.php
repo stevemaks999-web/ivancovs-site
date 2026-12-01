@@ -112,7 +112,7 @@ $has_portrait = file_exists( get_theme_file_path( 'assets/dmitrijs.jpg' ) );
 	<h2><?php ivs_e( 'Kontakti', 'Контакты', 'Contacts' ); ?></h2>
 	<div class="card cat">
 		<b>SIA “Delumix”</b>
-		<span class="mut">Lastādijas iela 32, Rīga, LV-1050 · <a href="tel:+37125553244"><?php echo esc_html( IVS_PHONE ); ?></a> · <a href="mailto:<?php echo esc_attr( IVS_EMAIL ); ?>"><?php echo esc_html( IVS_EMAIL ); ?></a></span>
+		<span class="mut">Lastādijas iela 32, Rīga, LV-1050 · <a href="<?php echo ivs_wa_link(); ?>" rel="noopener">WhatsApp</a> · <a href="mailto:<?php echo esc_attr( IVS_EMAIL ); ?>"><?php echo esc_html( IVS_EMAIL ); ?></a></span>
 		<div class="soc" style="margin-top:10px">
 			<a href="https://www.facebook.com/d.ivancovs/" rel="noopener"><span>Facebook</span></a>
 			<a href="https://www.instagram.com/d.ivancovs/" rel="noopener"><span>Instagram</span></a>
