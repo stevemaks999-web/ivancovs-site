@@ -248,6 +248,14 @@ function ivs_tg_on_message( $m ) {
 	}
 	ivs_tg_del( $chat, $mid ); // в чате остаётся одно окно бота
 	ivs_tg_clear_pings( $chat );
+	$lead_id = (int) get_transient( 'ivs_lead_ph_' . $chat );
+	if ( $lead_id && '/' !== substr( $text, 0, 1 ) ) {
+		delete_transient( 'ivs_lead_ph_' . $chat );
+		if ( ! ivs_lead_set_phone( $lead_id, $text, ivs_tg_actor_name( $m['from'] ?? array() ) ) ) {
+			ivs_tg_ping( $chat, 'Не похоже на номер. Нажмите «✏️ Вписать номер» на карточке и пришлите номер ещё раз.' );
+		}
+		return;
+	}
 	$cmd = strtolower( strtok( $text, " \n@" ) );
 	$arg = trim( preg_replace( '/^@\S+\s*/', '', trim( (string) substr( $text, strlen( $cmd ) ) ) ) );
 	if ( '/orders' === $cmd || IVS_TG_BTN_ORDERS === $text ) {
@@ -999,6 +1007,11 @@ function ivs_tg_on_callback( $cb ) {
 		ivs_tg_go( $chat, $mid, 'blocks' );
 	} elseif ( 'ld' === $k && isset( $p[2] ) ) {
 		$ans = ivs_lead_set_status( absint( $p[1] ), $p[2], $GLOBALS['ivs_tg_actor'], $chat, $mid );
+	} elseif ( 'lp' === $k && isset( $p[1] ) ) {
+		ivs_lead_ask_phone( $chat, absint( $p[1] ) );
+		$ans = 'Пришлите номер сообщением';
+	} elseif ( 'lm' === $k && isset( $p[1] ) ) {
+		ivs_lead_menu( absint( $p[1] ) );
 	} elseif ( 'o' === $k && isset( $p[2] ) ) {
 		$order = wc_get_order( absint( $p[1] ) );
 		if ( ! $order ) {
