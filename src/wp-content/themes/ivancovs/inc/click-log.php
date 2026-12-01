@@ -20,6 +20,8 @@ add_action( 'rest_api_init', function () {
 			$s = strtolower( preg_replace( '/[^a-z0-9._\-]/i', '', substr( (string) ( $p['s'] ?? '' ), 0, 40 ) ) );
 			$s = $s ? $s : 'direct';
 			ivs_click_add( $t, $s );
+			$pg = isset( $p['p'] ) ? preg_replace( '/[^a-z0-9\/._\-]/i', '', substr( (string) $p['p'], 0, 80 ) ) : '';
+			ivs_click_notify( $t, $s, $pg );
 			return new WP_REST_Response( array( 'ok' => true ), 200 );
 		},
 	) );
@@ -44,6 +46,30 @@ function ivs_click_add( $type, $src ) {
 		}
 	}
 	update_option( IVS_CLICKS_OPT, $all, false );
+}
+
+/**
+ * Сигнал в Telegram о каждом нажатии «Позвонить» / WhatsApp.
+ * Не чаще одного сигнала на тип в минуту, чтобы пустые или автоматические запросы не засыпали чат.
+ * Сигнал короткий и удаляется ботом при следующем действии (как сигнал о заказе).
+ */
+function ivs_click_notify( $type, $src, $page ) {
+	if ( ! function_exists( 'ivs_tg_ping' ) || ! ivs_tg_token() ) {
+		return;
+	}
+	$o = ivs_tg_opts();
+	if ( empty( $o['chats'] ) ) {
+		return;
+	}
+	$key = 'ivs_clk_' . $type;
+	if ( get_transient( $key ) ) {
+		return;
+	}
+	set_transient( $key, 1, MINUTE_IN_SECONDS );
+	$text = ( 'wa' === $type ? '💬 Нажали WhatsApp' : '📞 Нажали «Позвонить»' ) . ' · ' . $src . ( $page ? ' · ' . $page : '' );
+	foreach ( $o['chats'] as $chat ) {
+		ivs_tg_ping( $chat, $text );
+	}
 }
 
 /** Сумма кликов за период: array( 'call' => n, 'wa' => n, 'src' => array( 'google' => n ) ) */
@@ -91,7 +117,7 @@ add_action( 'wp_footer', function () {
     var h=a.getAttribute('href')||'';
     var t=h.indexOf('tel:')===0?'call':(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)?'wa':'';
     if(!t)return;
-    var b=JSON.stringify({t:t,s:src()});
+    var b=JSON.stringify({t:t,s:src(),p:location.pathname});
     try{if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'application/json'}));return;}}catch(x){}
     try{fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(x){}
   },true);
