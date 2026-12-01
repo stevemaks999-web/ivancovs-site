@@ -160,7 +160,7 @@ table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border-bottom:1px 
 td.r,th.r{text-align:right}.tot td{border:0;padding:3px 6px}.tot .b td{font-weight:bold;font-size:16px;border-top:2px solid #111}
 .sign{display:flex;gap:40px;margin-top:48px}.sign div{flex:1;border-top:1px solid #111;padding-top:4px;font-size:12px}
 .bar{margin-bottom:16px}.bar button{padding:8px 14px}@media print{.bar{display:none}body{margin:0}}
-</style></head><body><div class="bar"><button onclick="window.print()">Drukāt / Saglabāt PDF</button></div>';
+</style></head><body>' . ( empty( $GLOBALS['ivs_doc_pdf'] ) ? '<div class="bar"><button onclick="window.print()">Drukāt / Saglabāt PDF</button></div>' : '' );
 }
 
 /** Строки аренды и залог заказа. */
@@ -216,11 +216,16 @@ function ivs_render_invoice( $order ) {
 
 	ivs_doc_head( 'Rēķins ' . $no );
 	echo '<h1>Rēķins Nr. ' . esc_html( $no ) . '</h1><div class="mut">Datums: ' . esc_html( $date ) . ' · Pasūtījums Nr. ' . (int) $order->get_id() . '</div>';
-	echo '<div class="two"><div><b>Pakalpojuma sniedzējs</b><br>' . esc_html( $s['name'] ) . '<br>Reģ. Nr. ' . esc_html( $s['reg'] ) . '<br>PVN Nr. ' . esc_html( $s['vat'] ) . '<br>' . esc_html( $s['address'] );
+	// В PDF вместо flex простая таблица: так колонки не слипаются в конвертере.
+	$pdf = ! empty( $GLOBALS['ivs_doc_pdf'] );
+	echo $pdf ? '<table style="width:100%;border:0;margin:18px 0"><tr><td style="border:0;width:50%">' : '<div class="two"><div>';
+	echo '<b>Pakalpojuma sniedzējs</b><br>' . esc_html( $s['name'] ) . '<br>Reģ. Nr. ' . esc_html( $s['reg'] ) . '<br>PVN Nr. ' . esc_html( $s['vat'] ) . '<br>' . esc_html( $s['address'] );
 	if ( $s['bank'] || $s['iban'] ) {
 		echo '<br>' . esc_html( trim( $s['bank'] . ' ' . $s['iban'] ) );
 	}
-	echo '</div><div><b>Pakalpojuma saņēmējs</b><br>' . esc_html( $buyer ) . $company_ids . '<br>' . esc_html( $addr ) . '<br>' . esc_html( $order->get_billing_email() ) . '</div></div>';
+	echo $pdf ? '</td><td style="border:0;width:50%">' : '</div><div>';
+	echo '<b>Pakalpojuma saņēmējs</b><br>' . esc_html( $buyer ) . $company_ids . '<br>' . esc_html( $addr ) . '<br>' . esc_html( $order->get_billing_email() );
+	echo $pdf ? '</td></tr></table>' : '</div></div>';
 	echo '<table><tr><th>Pakalpojums</th><th>Periods</th><th class="r">Skaits</th><th class="r">Bez PVN</th><th class="r">PVN ' . (int) IVS_VAT_RATE . '%</th><th class="r">Kopā</th></tr>';
 	foreach ( $rent as $r ) {
 		echo '<tr><td>Mērinstrumenta noma: ' . esc_html( $r['name'] ) . '</td><td>' . esc_html( $r['from'] . ' ' . $r['t_from'] . ' – ' . $r['to'] . ' ' . $r['t_to'] ) . ' (' . (int) $r['days'] . ' d.)</td><td class="r">' . (int) $r['qty'] . '</td><td class="r">' . esc_html( ivs_money( $r['net'] ) ) . '</td><td class="r">' . esc_html( ivs_money( $r['vat'] ) ) . '</td><td class="r">' . esc_html( ivs_money( $r['gross'] ) ) . '</td></tr>';
@@ -357,17 +362,13 @@ add_action( 'woocommerce_process_shop_order_meta', function ( $order_id ) {
 	$order->save();
 } );
 
-/** Выдача: нужны проверенный документ и серийные номера. Возвращает текст ошибки или ''. */
+/** Выдача одним нажатием: серийные номера и документ необязательны (их можно вписать в заказе для акта). Возвращает текст ошибки или ''. */
 function ivs_do_issue( $order, $who = 'в админке' ) {
 	if ( $order->get_meta( '_ivs_issued_at' ) ) {
 		return 'Уже выдано.';
 	}
-	$serials = array_filter( (array) $order->get_meta( '_ivs_serials' ) );
-	if ( ! $order->get_meta( '_ivs_doc_checked' ) || count( $serials ) < count( ivs_act_rows( $order ) ) ) {
-		return 'Сначала впишите все серийные номера, выберите документ, отметьте «документ проверен» и сохраните заказ.';
-	}
 	$order->update_meta_data( '_ivs_issued_at', wp_date( 'd.m.Y H:i' ) );
-	$order->add_order_note( 'Приборы выданы, документ проверен (' . $who . ').' );
+	$order->add_order_note( 'Приборы выданы (' . $who . ').' );
 	$order->save();
 	do_action( 'ivs_order_issued', $order );
 	return '';
