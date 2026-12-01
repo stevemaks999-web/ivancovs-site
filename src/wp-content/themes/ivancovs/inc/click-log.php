@@ -20,8 +20,19 @@ add_action( 'rest_api_init', function () {
 			$s = strtolower( preg_replace( '/[^a-z0-9._\-]/i', '', substr( (string) ( $p['s'] ?? '' ), 0, 40 ) ) );
 			$s = $s ? $s : 'direct';
 			ivs_click_add( $t, $s );
-			$pg = isset( $p['p'] ) ? preg_replace( '/[^a-z0-9\/._\-]/i', '', substr( (string) $p['p'], 0, 80 ) ) : '';
-			ivs_click_notify( $t, $s, $pg );
+			$pg = ivs_click_clean( $p['p'] ?? '', 80, '/[^a-z0-9\/._\-]/i' );
+			$x  = array(
+				'title' => trim( preg_replace( '/\s*[|\x{2013}\x{2014}\-]\s*IVANCOVS\s*$/iu', '', sanitize_text_field( mb_substr( (string) ( $p['ti'] ?? '' ), 0, 80 ) ) ) ),
+				'land'  => ivs_click_clean( $p['land'] ?? '', 80, '/[^a-z0-9\/._\-]/i' ),
+				'ref'   => strtolower( ivs_click_clean( $p['ref'] ?? '', 60, '/[^a-z0-9.\-]/i' ) ),
+				'med'   => strtolower( ivs_click_clean( $p['med'] ?? '', 30, '/[^a-z0-9._\-]/i' ) ),
+				'cmp'   => sanitize_text_field( mb_substr( (string) ( $p['cmp'] ?? '' ), 0, 60 ) ),
+				'kw'    => sanitize_text_field( mb_substr( (string) ( $p['kw'] ?? '' ), 0, 60 ) ),
+				'gc'    => ! empty( $p['gc'] ) ? 1 : 0,
+				'dv'    => in_array( $p['dv'] ?? '', array( 'mobile', 'tablet', 'desktop' ), true ) ? $p['dv'] : '',
+				'lg'    => strtolower( ivs_click_clean( $p['lg'] ?? '', 2, '/[^a-z]/i' ) ),
+			);
+			ivs_click_notify( $t, $s, $pg, $x );
 			return new WP_REST_Response( array( 'ok' => true ), 200 );
 		},
 	) );
@@ -83,10 +94,57 @@ function ivs_lead_keyboard( $id, $cur ) {
 	return array_chunk( $btns, 2 );
 }
 
+function ivs_click_clean( $v, $len, $re ) {
+	return preg_replace( $re, '', substr( (string) $v, 0, $len ) );
+}
+
+/** Откуда пришёл человек, по-человечески: реклама, поиск, ИИ-сервисы, соцсети, прямой заход. */
+function ivs_lead_source_label( $l ) {
+	$src = strtolower( (string) $l['src'] );
+	$med = strtolower( (string) ( $l['med'] ?? '' ) );
+	$ref = strtolower( (string) ( $l['ref'] ?? '' ) );
+	$h   = $src . ' ' . $ref;
+	if ( ! empty( $l['gc'] ) || in_array( $med, array( 'cpc', 'ppc', 'paid' ), true ) ) {
+		return '💰 Реклама Google';
+	}
+	$ai = array( 'chatgpt' => 'ChatGPT', 'openai' => 'ChatGPT', 'perplexity' => 'Perplexity', 'claude' => 'Claude', 'gemini' => 'Gemini', 'copilot' => 'Copilot', 'grok' => 'Grok' );
+	foreach ( $ai as $k => $name ) {
+		if ( false !== strpos( $h, $k ) ) {
+			return '🤖 ИИ: ' . $name;
+		}
+	}
+	$soc = array( 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'fb.' => 'Facebook', 'tiktok' => 'TikTok', 'youtube' => 'YouTube', 'linkedin' => 'LinkedIn', 'pinterest' => 'Pinterest', 't.me' => 'Telegram', 'telegram' => 'Telegram' );
+	foreach ( $soc as $k => $name ) {
+		if ( false !== strpos( $h, $k ) ) {
+			return '📣 ' . $name;
+		}
+	}
+	foreach ( array( 'google' => 'Google', 'bing' => 'Bing', 'duckduckgo' => 'DuckDuckGo', 'yandex' => 'Яндекс', 'yahoo' => 'Yahoo' ) as $k => $name ) {
+		if ( false !== strpos( $h, $k ) ) {
+			return '🔎 ' . $name . ' (поиск)';
+		}
+	}
+	if ( 'direct' === $src || '' === $src ) {
+		return '🚶 Прямой заход (адрес, закладка, письмо)';
+	}
+	return '🔗 ' . $l['src'];
+}
+
 function ivs_lead_text( $l ) {
-	return ( 'wa' === $l['type'] ? '💬 <b>Нажали WhatsApp</b>' : '📞 <b>Нажали «Позвонить»</b>' ) . ' · лид №' . (int) $l['id'] . "\n"
-		. 'Источник: ' . esc_html( $l['src'] ) . ( $l['page'] ? ' · ' . esc_html( $l['page'] ) : '' ) . "\n"
-		. wp_date( 'd.m H:i', $l['ts'] ) . "\n"
+	$line = function ( $ico, $label, $v ) {
+		return '' !== trim( (string) $v ) ? $ico . ' ' . $label . ': ' . esc_html( $v ) . "\n" : '';
+	};
+	$dev = array( 'mobile' => 'телефон', 'tablet' => 'планшет', 'desktop' => 'компьютер' );
+	$dv  = trim( ( isset( $dev[ $l['dv'] ?? '' ] ) ? $dev[ $l['dv'] ] : '' ) . ( ! empty( $l['lg'] ) ? ' · ' . strtoupper( $l['lg'] ) : '' ), ' ·' );
+	$seen = ! empty( $l['title'] ) ? '«' . $l['title'] . '»' . ( $l['page'] ? ' (' . $l['page'] . ')' : '' ) : ( '/' === $l['page'] ? '' : $l['page'] );
+	return ( 'wa' === $l['type'] ? '💬' : '📞' ) . ' <b>Лид №' . (int) $l['id'] . '</b> · ' . ( 'wa' === $l['type'] ? 'WhatsApp' : 'Звонок' ) . ' · ' . wp_date( 'd.m H:i', $l['ts'] ) . "\n"
+		. '📍 Источник: ' . esc_html( ivs_lead_source_label( $l ) ) . "\n"
+		. $line( '🎯', 'Кампания', $l['cmp'] ?? '' )
+		. $line( '🔑', 'Запрос', $l['kw'] ?? '' )
+		. $line( '🛒', 'Смотрел', $seen )
+		. ( ( $l['land'] ?? '' ) && ( $l['land'] ?? '' ) !== $l['page'] ? $line( '🚪', 'Зашёл на', $l['land'] ) : '' )
+		. ( 0 === strpos( ivs_lead_source_label( $l ), '🔗' ) ? $line( '↩️', 'Откуда', $l['ref'] ?? '' ) : '' )
+		. $line( '📱', 'Устройство', $dv )
 		. '<b>Статус:</b> ' . esc_html( ivs_lead_label( $l['status'] ) );
 }
 
@@ -101,7 +159,7 @@ function ivs_leads_save( $a ) {
 }
 
 /** Новый лид: запись, карточка в Telegram, строка в таблице. Не чаще одного лида на тип в минуту. */
-function ivs_click_notify( $type, $src, $page ) {
+function ivs_click_notify( $type, $src, $page, $x = array() ) {
 	if ( ! function_exists( 'ivs_tg_call' ) || ! ivs_tg_token() ) {
 		return;
 	}
@@ -117,7 +175,7 @@ function ivs_click_notify( $type, $src, $page ) {
 	$all = ivs_leads_get();
 	$id  = (int) get_option( 'ivs_lead_seq', 0 ) + 1;
 	update_option( 'ivs_lead_seq', $id, false );
-	$l = array( 'id' => $id, 'ts' => time(), 'type' => $type, 'src' => $src, 'page' => $page, 'status' => 'new', 'hist' => '', 'by' => '', 'row' => 0, 'mids' => array() );
+	$l = array_merge( array( 'title' => '', 'land' => '', 'ref' => '', 'med' => '', 'cmp' => '', 'kw' => '', 'gc' => 0, 'dv' => '', 'lg' => '' ), $x, array( 'id' => $id, 'ts' => time(), 'type' => $type, 'src' => $src, 'page' => $page, 'status' => 'new', 'hist' => '', 'by' => '', 'row' => 0, 'mids' => array() ) );
 	foreach ( $o['chats'] as $chat ) {
 		$r = ivs_tg_call( 'sendMessage', array(
 			'chat_id'      => $chat,
@@ -213,12 +271,20 @@ function ivs_lead_sheet_row( $l ) {
 		$l['id'],
 		wp_date( 'Y-m-d H:i', $l['ts'] ),
 		'wa' === $l['type'] ? 'WhatsApp' : 'Звонок',
-		$l['src'],
+		ivs_lead_source_label( $l ),
 		$l['page'],
 		ivs_lead_label( $l['status'] ),
 		isset( $l['chg'] ) ? $l['chg'] : '',
 		$l['hist'],
 		$l['by'],
+		'',
+		'',
+		$l['cmp'] ?? '',
+		$l['kw'] ?? '',
+		$l['land'] ?? '',
+		$l['ref'] ?? '',
+		( $l['dv'] ?? '' ) . ( ! empty( $l['lg'] ) ? ' ' . strtoupper( $l['lg'] ) : '' ),
+		$l['title'] ?? '',
 	);
 }
 
@@ -288,26 +354,25 @@ add_action( 'wp_footer', function () {
 	?>
 <script>
 (function(){
-  var u=<?php echo wp_json_encode( $url ); ?>;
-  function src(){
-    var s='';
-    try{
-      var q=new URLSearchParams(location.search).get('utm_source');
-      if(q){s=q;sessionStorage.setItem('ivs_src',s);}
-      else{
-        s=sessionStorage.getItem('ivs_src')||'';
-        if(!s&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname.replace(/^www\./,'')){s=h;sessionStorage.setItem('ivs_src',s);}}
-      }
-    }catch(e){}
-    return s||'direct';
+  var u=<?php echo wp_json_encode( $url ); ?>,S=null,q=new URLSearchParams(location.search);
+  try{S=JSON.parse(sessionStorage.getItem('ivs_s')||'null');}catch(e){}
+  if(!S){
+    S={land:location.pathname,ref:'',src:'',med:'',cmp:'',kw:'',gc:0};
+    try{if(document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname.replace(/^www\./,''))S.ref=h;}}catch(e){}
   }
+  var us=q.get('utm_source');
+  if(us){S.src=us;S.med=q.get('utm_medium')||'';S.cmp=q.get('utm_campaign')||'';S.kw=q.get('utm_term')||'';}
+  if(q.get('gclid')||q.get('gbraid')||q.get('wbraid'))S.gc=1;
+  if(!S.src)S.src=S.ref||'direct';
+  try{sessionStorage.setItem('ivs_s',JSON.stringify(S));}catch(e){}
+  var ua=navigator.userAgent||'',dv=/iPad|Tablet/i.test(ua)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'mobile':'desktop';
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a)return;
     var h=a.getAttribute('href')||'';
     var t=h.indexOf('tel:')===0?'call':(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)?'wa':'';
     if(!t)return;
-    var b=JSON.stringify({t:t,s:src(),p:location.pathname});
+    var b=JSON.stringify({t:t,s:S.src||'direct',p:location.pathname,ti:document.title,land:S.land,ref:S.ref,med:S.med,cmp:S.cmp,kw:S.kw,gc:S.gc,dv:dv,lg:(document.documentElement.lang||'').slice(0,2)});
     try{if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'application/json'}));return;}}catch(x){}
     try{fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(x){}
   },true);
