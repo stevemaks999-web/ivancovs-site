@@ -345,7 +345,6 @@ add_action( 'wp_head', function () {
 			'name'        => 'IVANCOVS',
 			'legalName'   => 'SIA Delumix',
 			'url'         => 'https://ivancovs.com/',
-			'telephone'   => '+37125553244',
 			'email'       => 'dmitrijs@ivancovs.com',
 			'image'       => content_url( '/themes/ivancovs/assets/dmitrijs.jpg' ),
 			'address'     => array(
