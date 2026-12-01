@@ -916,8 +916,16 @@ function ivs_tg_order_keyboard( $order ) {
 		array( 'text' => 'Открыть заказ', 'url' => $order->get_edit_order_url() ),
 		array( 'text' => 'Счёт', 'url' => ivs_doc_url( $order, 'invoice' ) ),
 	);
+	if ( ivs_tg_can_delete( $order ) ) {
+		$kb[] = array( array( 'text' => '🗑 Удалить заказ', 'callback_data' => 'o|' . $id . '|del' ) );
+	}
 	$kb[] = array( array( 'text' => '‹ Брони', 'callback_data' => 'ol' ), array( 'text' => '🏠 Меню', 'callback_data' => 'h' ) );
 	return $kb;
+}
+
+/** Удалять можно заказ, который не выдан на руки (или уже возвращён): даты брони освобождаются. */
+function ivs_tg_can_delete( $order ) {
+	return ! $order->get_meta( '_ivs_issued_at' ) || $order->get_meta( '_ivs_returned_at' );
 }
 
 /** Новый заказ: окно бота обновляется и приходит внизу чата (одно сообщение). */
@@ -989,6 +997,8 @@ function ivs_tg_on_callback( $cb ) {
 		ivs_tg_go( $chat, $mid, 'calls', $p[1] ?? 'w' );
 	} elseif ( 'ul' === $k ) {
 		ivs_tg_go( $chat, $mid, 'blocks' );
+	} elseif ( 'ld' === $k && isset( $p[2] ) ) {
+		$ans = ivs_lead_set_status( absint( $p[1] ), $p[2], $GLOBALS['ivs_tg_actor'], $chat, $mid );
 	} elseif ( 'o' === $k && isset( $p[2] ) ) {
 		$order = wc_get_order( absint( $p[1] ) );
 		if ( ! $order ) {
@@ -998,13 +1008,36 @@ function ivs_tg_on_callback( $cb ) {
 			if ( 'issue' === $act ) {
 				$err = ivs_do_issue( $order, 'в Telegram' );
 				$ans = $err ? $err : 'Выдача отмечена';
+			} elseif ( 'del' === $act ) {
+				if ( ! ivs_tg_can_delete( $order ) ) {
+					$ans = 'Прибор на руках, сначала отметьте возврат';
+					ivs_tg_go( $chat, $mid, 'order', $order->get_id() );
+				} else {
+					ivs_tg_show( $chat, '🗑 <b>Удалить заказ №' . (int) $order->get_id() . "?</b>\nЗаказ исчезнет совсем, даты брони освободятся. Отменить это нельзя.", array( array( array( 'text' => '🗑 Да, удалить', 'callback_data' => 'o|' . $order->get_id() . '|delok' ), array( 'text' => 'Нет', 'callback_data' => 'oc|' . $order->get_id() ) ) ), $mid );
+				}
+				$order = null;
+			} elseif ( 'delok' === $act ) {
+				if ( ! ivs_tg_can_delete( $order ) ) {
+					$ans = 'Прибор на руках, сначала отметьте возврат';
+					ivs_tg_go( $chat, $mid, 'order', $order->get_id() );
+				} else {
+					$oid = (int) $order->get_id();
+					$order->delete( true );
+					ivs_release_dates_of_order( $oid );
+					$ans = 'Заказ №' . $oid . ' удалён';
+					ivs_notify_tg_action( 'Заказ №' . $oid . ' удалён' );
+					ivs_tg_go( $chat, $mid, 'orders' );
+				}
+				$order = null;
 			} elseif ( 'return' === $act ) {
 				$err = ivs_do_return( $order, 'в Telegram' );
 				$ans = $err ? $err : 'Возврат отмечен, клиенту отправлено письмо';
 			} else {
 				$ans = 'Действие недоступно';
 			}
-			ivs_tg_go( $chat, $mid, 'order', $order->get_id() );
+			if ( $order ) {
+				ivs_tg_go( $chat, $mid, 'order', $order->get_id() );
+			}
 		}
 	} elseif ( 'u' === $k && isset( $p[1] ) ) {
 		global $wpdb;
