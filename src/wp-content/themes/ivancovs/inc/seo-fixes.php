@@ -62,6 +62,14 @@ add_filter( 'wpseo_sitemap_exclude_post_type', function ( $excluded, $type ) {
 add_filter( 'wpseo_sitemap_exclude_taxonomy', function ( $excluded, $tax ) {
 	return $excluded || in_array( $tax, ivs_seo_junk_taxonomies(), true );
 }, 20, 2 );
+add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
+	$ids  = is_array( $ids ) ? $ids : array();
+	$term = get_term_by( 'slug', 'uncategorized', 'category' );
+	if ( $term && ! is_wp_error( $term ) ) {
+		$ids[] = (int) $term->term_id;
+	}
+	return array_values( array_unique( $ids ) );
+}, 20 );
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array', 20 );
 
 // noindex для этих страниц (ссылки на них оставляем, вес по ним ходит).
@@ -70,7 +78,7 @@ add_filter( 'wpseo_robots', function ( $robots ) {
 		return $robots;
 	}
 	$junk = ( is_singular( ivs_seo_junk_post_types() ) || is_post_type_archive( ivs_seo_junk_post_types() )
-		|| is_tax( ivs_seo_junk_taxonomies() ) || is_tag() || is_author() );
+		|| is_tax( ivs_seo_junk_taxonomies() ) || is_tag() || is_author() || is_category( 'uncategorized' ) );
 	return $junk ? 'noindex, follow' : $robots;
 }, 40 );
 
@@ -81,12 +89,12 @@ function ivs_seo_ru_post( $slug ) {
 }
 
 function ivs_seo_ru_slugs() {
-	return array( 'izmereniya-po-iso-7730', 'izmerenie-metodom-k-faktor' );
+	return array( 'izmereniya-po-iso-7730', 'izmerenie-metodom-k-faktor', 'aeracija', 'nosuce-dzivokli' );
 }
 
 // После загрузки Polylang: язык ставим, флаг пишем только когда язык действительно стал RU.
 add_action( 'wp_loaded', function () {
-	if ( get_option( 'ivs_ru_pages_lang_v3' ) || ! function_exists( 'pll_set_post_language' ) || ! function_exists( 'pll_get_post_language' ) ) {
+	if ( get_option( 'ivs_ru_pages_lang_v4' ) || ! function_exists( 'pll_set_post_language' ) || ! function_exists( 'pll_get_post_language' ) ) {
 		return;
 	}
 	$ok = true;
@@ -103,7 +111,7 @@ add_action( 'wp_loaded', function () {
 		}
 	}
 	if ( $ok ) {
-		update_option( 'ivs_ru_pages_lang_v3', 1, false );
+		update_option( 'ivs_ru_pages_lang_v4', 1, false );
 		flush_rewrite_rules( false );
 	}
 } );

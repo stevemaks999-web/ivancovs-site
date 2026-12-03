@@ -19,6 +19,18 @@ def get(u):
             time.sleep(3 * (i + 1))
 
 rows = {r["Name"].strip().lower(): r for r in csv.DictReader(open(ROOT / "data/woocommerce-import-en.csv", encoding="utf-8"))}
+kit_php = (ROOT / "src/wp-content/themes/ivancovs/inc/kit-titles.php").read_text(encoding="utf-8")
+kit_titles_block = kit_php.split("function ivs_kit_device_titles()")[0]
+kit_en = {}
+for lv_title, en_title in re.findall(r"'([^']+)'\s*=>\s*array\(\s*'[^']+',\s*'([^']+)'\s*\)", kit_titles_block):
+    kit_en[lv_title.lower()] = en_title
+lv_to_en_dev = [
+    ("Anesok endoskops", "Anesok borescope"),
+    ("Termokamera Tooltop T3/T7", "Tooltop T3/T7 thermal imager"),
+    ("Dūmu ģenerators Telesin C40", "Telesin C40 smoke generator"),
+    ("Refraktometrs RHA-503ATC", "Refractometer RHA-503ATC"),
+    ("Gāzes analizators Bosean BH-4S", "Bosean BH-4S gas detector"),
+]
 urls = [u for u in re.findall(r"<loc>([^<]+)", get(BASE + "/product-sitemap.xml")) if "/product/" in u]
 
 cats = {}
@@ -28,13 +40,24 @@ for u in urls:
     en = re.search(r'hreflang="en" href="([^"]+)"', page)
     price = re.search(r'"price"\s*:\s*"([\d.]+)"', page)
     title = re.search(r"<title>([^<]+)", page)
-    name = html.unescape(title.group(1)).split(" noma")[0].split(" - ")[0].split(" | ")[0].strip() if title else ""
+    h1 = re.search(r"<h1[^>]*>([^<]+)", page)
+    raw_name = html.unescape(h1.group(1)).replace(" noma Rīgā", "").strip() if h1 else ""
+    name = raw_name or (html.unescape(title.group(1)).split(" noma")[0].split(" - ")[0].split(" | ")[0].strip() if title else "")
     if "product-category/komplekti/" in page:
-        kit_title = re.search(r"<h1[^>]*>([^<]+)", page)
-        t = html.unescape(kit_title.group(1)).replace(" noma Rīgā", "").strip() if kit_title else name
+        en_devs = name
+        for lv_d, en_d in lv_to_en_dev:
+            en_devs = en_devs.replace(lv_d, en_d)
+        t = en_devs
+        slug = u.rstrip("/").split("/")[-1]
+        for lv_k, en_t in kit_en.items():
+            norm = lv_k.replace("ā","a").replace("ē","e").replace("ī","i").replace("ū","u").replace("č","c").replace("ģ","g").replace("ķ","k").replace("ļ","l").replace("ņ","n").replace("š","s").replace("ž","z")
+            norm_slug = re.sub(r"[^a-z0-9]+", "-", norm).strip("-")
+            if norm_slug == slug:
+                t = f"{en_t} ({en_devs})"
+                break
         kits.append((t, price.group(1) if price else "", en.group(1) if en else u))
         continue
-    row = next((r for k, r in rows.items() if k and (k in name.lower() or name.lower() in k)), None)
+    row = rows.get(name.lower()) or next((r for k, r in sorted(rows.items(), key=lambda kv: -len(kv[0])) if k and (k in name.lower() or name.lower() in k)), None)
     if not (en and price and row):
         continue
     cat = row["Categories"].replace("\\,", ",")
