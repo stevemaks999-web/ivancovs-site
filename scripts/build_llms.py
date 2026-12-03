@@ -111,7 +111,7 @@ def parse_product_sections(page: str):
     m_tech = re.search(r'<h2[^>]*>Technical data</h2>\s*<div class="entry-body">(.*?)</div>', page, re.S | re.I)
     if m_tech:
         tech_data = strip_html(m_tech.group(1))
-    m_use = re.search(r"<h2[^>]*>Where it is used</h2>\s*<p[^>]*>(.*?)</p>", page, re.S | re.I)
+    m_use = re.search(r"<h2[^>]*>Where it is used</h2>(.*?)(?=<h2[^>]*>FAQ</h2>)", page, re.S | re.I)
     if m_use:
         where_used = strip_html(m_use.group(1))
     faqs = []
@@ -146,7 +146,11 @@ def pricing_line(day: str, week: str, month: str, deposit: str) -> str:
 
 
 def main():
-    rows = {r["Name"].strip().lower(): r for r in csv.DictReader(open(ROOT / "data/woocommerce-import-en.csv", encoding="utf-8"))}
+    raw_rows = list(csv.DictReader(open(ROOT / "data/woocommerce-import-en.csv", encoding="utf-8")))
+    rows = {}
+    for r in raw_rows:
+        s = "fluke922" if r.get("SKU") == "IVS-13" else norm_lv_slug(r["Name"])
+        rows[s] = r
     kit_en, kit_cap = parse_kit_maps()
     cat_usage = parse_category_usage()
     lv_to_en_dev = [
@@ -194,10 +198,7 @@ def main():
             })
             continue
 
-        row = rows.get(h1_txt.lower()) or next(
-            (r for k, r in sorted(rows.items(), key=lambda kv: -len(kv[0])) if k and (k in h1_txt.lower() or h1_txt.lower() in k)),
-            None,
-        )
+        row = rows.get(slug)
         if not row:
             continue
         cat = row["Categories"].replace("\\,", ",")
@@ -360,7 +361,9 @@ def main():
                 for line in it["tech_data"].splitlines():
                     F.append(f"  - {line}")
             if it["where_used"]:
-                F.append(f"- **Where It Is Used:** {it['where_used']}")
+                F.append("- **Where It Is Used & Field Notes:**")
+                for line in it["where_used"].splitlines():
+                    F.append(f"  - {line}")
             if it["faqs"]:
                 F.append("- **FAQ:**")
                 for q, a in it["faqs"]:
@@ -377,6 +380,10 @@ def main():
         if k["tech_data"]:
             F.append("- **Set Details:**")
             for line in k["tech_data"].splitlines():
+                F.append(f"  - {line}")
+        if k["where_used"]:
+            F.append("- **Where It Is Used & Field Notes:**")
+            for line in k["where_used"].splitlines():
                 F.append(f"  - {line}")
         if k["faqs"]:
             F.append("- **FAQ:**")

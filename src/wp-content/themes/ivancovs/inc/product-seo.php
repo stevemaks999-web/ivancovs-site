@@ -7,6 +7,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Загружает и кэширует обогащённые SEO-тексты приборов и комплектов из data/product-seo-rich.json. */
+function ivs_product_rich_all() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$cache = array();
+	$file  = get_theme_file_path( 'data/product-seo-rich.json' );
+	if ( file_exists( $file ) ) {
+		$raw = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		if ( is_array( $raw ) ) {
+			$cache = $raw;
+		}
+	}
+	return $cache;
+}
+
+/** Возвращает локализованный блок SEO-данных по слагу или ID товара (пустой массив, если записи нет). */
+function ivs_product_rich( $slug_or_id, $lang = null ) {
+	$all  = ivs_product_rich_all();
+	$slug = is_numeric( $slug_or_id ) ? (string) get_post_field( 'post_name', (int) $slug_or_id ) : (string) $slug_or_id;
+	$lang = $lang ? $lang : ivs_lang();
+	if ( '' === $slug || empty( $all[ $slug ][ $lang ] ) || ! is_array( $all[ $slug ][ $lang ] ) ) {
+		return array();
+	}
+	return $all[ $slug ][ $lang ];
+}
+
 /** Общий текст категории: где применяют такие приборы. Ключ: слаг категории (для комплектов 'komplekti'). */
 function ivs_category_usage() {
 	return array(
@@ -87,16 +115,31 @@ function ivs_plain_price( $v ) {
 /** Вопросы и ответы по прибору: [ [вопрос, ответ], ... ]. Только факты со страницы. */
 function ivs_product_faq( $product ) {
 	$id      = $product->get_id();
-	$name    = ivs_seo_name( get_the_title( $id ) );
+	$slug    = (string) get_post_field( 'post_name', $id );
+	$raw_nm  = ivs_seo_name( get_the_title( $id ) );
+	$name    = function_exists( 'ivs_seo_product_label' ) ? ivs_seo_product_label( $slug, $raw_nm ) : $raw_nm;
 	$day     = ivs_plain_price( $product->get_price() );
 	$week    = (float) get_post_meta( $id, '_ivs_price_week', true );
 	$month   = (float) get_post_meta( $id, '_ivs_price_month', true );
 	$dep     = (float) get_post_meta( $id, '_ivs_deposit', true );
 	$kit     = trim( (string) get_post_meta( $id, '_ivs_kit_items', true ) );
+	if ( $kit && function_exists( 'ivs_kit_device_title' ) && function_exists( 'ivs_kit_key' ) ) {
+		$loc_kit = ivs_kit_device_title( ivs_kit_key( get_post_field( 'post_title', $id ) ) );
+		if ( '' !== $loc_kit ) {
+			$kit = str_replace( ' + ', ', ', $loc_kit );
+		}
+	}
+	$rich    = ivs_product_rich( $id );
 	$excerpt = trim( wp_strip_all_tags( get_the_excerpt( $id ) ) );
 	$faq     = array();
 
-	if ( $excerpt ) {
+	if ( ! empty( $rich['faqs'] ) && is_array( $rich['faqs'] ) ) {
+		foreach ( $rich['faqs'] as $pair ) {
+			if ( is_array( $pair ) && count( $pair ) >= 2 && '' !== trim( (string) $pair[0] ) && '' !== trim( (string) $pair[1] ) ) {
+				$faq[] = array( (string) $pair[0], (string) $pair[1] );
+			}
+		}
+	} elseif ( $excerpt ) {
 		$faq[] = array( ivs_t( "Kam paredzēts $name?", "Для чего нужен $name?", "What is $name used for?" ), $excerpt );
 	}
 
@@ -115,7 +158,7 @@ function ivs_product_faq( $product ) {
 	$faq[] = array(
 		ivs_t( 'Vai nepieciešama drošības nauda?', 'Нужен ли залог?', 'Is a deposit required?' ),
 		$dep > 0
-			? ivs_t( 'Jā, drošības nauda ir ' . ivs_plain_price( $dep ) . '. To iemaksā rezervējot un atgriež pēc instrumenta atdošanas un apskates.', 'Да, залог составляет ' . ivs_plain_price( $dep ) . '. Его вносят при бронировании и возвращают после возврата и осмотра прибора.', 'Yes, the deposit is ' . ivs_plain_price( $dep ) . '. It is paid when booking and returned after the instrument is returned and inspected.' )
+			? ivs_t( 'Jā, drošības nauda ir ' . ivs_plain_price( $dep ) . '. To iemaksā skaidrā naudā saņemot instrumentu un atgriež skaidrā naudā pēc atdošanas un apskates.', 'Да, залог составляет ' . ivs_plain_price( $dep ) . '. Его вносят наличными при получении прибора и возвращают наличными после возврата и осмотра.', 'Yes, the deposit is ' . ivs_plain_price( $dep ) . '. It is paid in cash at pick-up and returned in cash after return and inspection.' )
 			: ivs_t( 'Šim instrumentam drošības nauda nav nepieciešama.', 'Для этого прибора залог не нужен.', 'No deposit is required for this instrument.' ),
 	);
 
@@ -148,9 +191,27 @@ function ivs_product_faq( $product ) {
 
 /** Блоки под техническими данными: где применяют, вопросы и ответы, похожие приборы. */
 add_action( 'ivs_after_content', function ( $product ) {
-	$usage = ivs_product_usage_text( $product->get_id() );
-	if ( $usage ) {
-		echo '<h2 style="margin-top:24px">' . esc_html( ivs_t( 'Kur izmanto', 'Где применяют', 'Where it is used' ) ) . '</h2><p class="mut">' . esc_html( $usage ) . '</p>';
+	$rich = ivs_product_rich( $product->get_id() );
+	if ( ! empty( $rich['usage_intro'] ) || ! empty( $rich['usage_points'] ) ) {
+		echo '<h2 style="margin-top:24px">' . esc_html( ivs_t( 'Kur izmanto', 'Где применяют', 'Where it is used' ) ) . '</h2>';
+		if ( ! empty( $rich['usage_intro'] ) ) {
+			echo '<p class="mut">' . esc_html( $rich['usage_intro'] ) . '</p>';
+		}
+		if ( ! empty( $rich['usage_points'] ) && is_array( $rich['usage_points'] ) ) {
+			echo '<ul class="use-list">';
+			foreach ( $rich['usage_points'] as $pt ) {
+				echo '<li>' . esc_html( $pt ) . '</li>';
+			}
+			echo '</ul>';
+		}
+		if ( ! empty( $rich['field_notes'] ) ) {
+			echo '<p class="mut field-note"><strong>' . esc_html( ivs_t( 'Darba nianses:', 'Практика на объекте:', 'Field notes:' ) ) . '</strong> ' . esc_html( $rich['field_notes'] ) . '</p>';
+		}
+	} else {
+		$usage = ivs_product_usage_text( $product->get_id() );
+		if ( $usage ) {
+			echo '<h2 style="margin-top:24px">' . esc_html( ivs_t( 'Kur izmanto', 'Где применяют', 'Where it is used' ) ) . '</h2><p class="mut">' . esc_html( $usage ) . '</p>';
+		}
 	}
 	$faq = ivs_product_faq( $product );
 	if ( $faq ) {

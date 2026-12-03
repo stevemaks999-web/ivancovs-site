@@ -72,6 +72,22 @@ add_filter( 'get_the_excerpt', function ( $excerpt, $post ) {
 add_filter( 'the_content', function ( $content ) {
 	$post = get_post();
 	if ( $post && 'product' === $post->post_type && in_the_loop() ) {
+		$lang = ivs_lang();
+		if ( 'lv' !== $lang && function_exists( 'ivs_product_rich' ) ) {
+			$rich = ivs_product_rich( $post->post_name, $lang );
+			if ( ! empty( $rich['specs'] ) && is_array( $rich['specs'] ) ) {
+				$html = '<ul>';
+				foreach ( $rich['specs'] as $s ) {
+					$html .= '<li>' . esc_html( $s ) . '</li>';
+				}
+				$html .= '</ul>';
+				if ( ! empty( $rich['kit'] ) ) {
+					$lbl   = ( 'ru' === $lang ) ? 'Комплектация:' : 'Included:';
+					$html .= '<p><strong>' . esc_html( $lbl ) . '</strong> ' . esc_html( rtrim( $rich['kit'], '.' ) ) . '.</p>';
+				}
+				return $html;
+			}
+		}
 		$t = ivs_product_meta_text( $post->ID, 'desc' );
 		if ( '' !== $t ) {
 			return $t;
