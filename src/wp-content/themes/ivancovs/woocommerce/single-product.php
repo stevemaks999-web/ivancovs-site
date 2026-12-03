@@ -18,12 +18,16 @@ while ( have_posts() ) :
 	$cats = get_the_terms( get_the_ID(), 'product_cat' );
 	$cat  = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
 	$wa_text = sprintf( ivs_t( 'Sveiki! Interesē noma: %s', 'Здравствуйте! Интересует аренда: %s', 'Hello! I am interested in renting: %s' ), get_the_title() );
+	$slug     = get_post_field( 'post_name', get_the_ID() );
+	$rich     = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
+	$h1_name  = function_exists( 'ivs_seo_product_label' ) ? ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) ) : get_the_title();
+	$overview = ! empty( $rich['overview'] ) ? $rich['overview'] : ( has_excerpt() ? get_the_excerpt() : '' );
 	?>
 <div class="wrap">
 	<div class="crumbs"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php ivs_e( 'Sākums', 'Главная', 'Home' ); ?></a> › <a href="<?php echo esc_url( ivs_lang_url( $shop ) ); ?>"><?php ivs_e( 'Noma', 'Аренда', 'Rental' ); ?></a><?php if ( $cat ) : ?> › <a href="<?php echo esc_url( ivs_lang_url( get_term_link( $cat ) ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?> › <?php the_title(); ?></div>
 	<div class="prod">
 		<div class="ptitle">
-			<h1 style="margin:0"><?php the_title(); ?> <?php ivs_e( 'noma Rīgā', 'аренда в Риге', 'rental in Riga' ); ?></h1>
+			<h1 style="margin:0"><?php echo esc_html( $h1_name ); ?> <?php ivs_e( 'noma Rīgā', 'аренда в Риге', 'rental in Riga' ); ?></h1>
 		</div>
 		<div class="gal">
 			<div class="ph" style="aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line)"><?php echo $ids ? wp_get_attachment_image( $ids[0], 'large' ) : esc_html( ivs_t( 'foto', 'фото', 'photo' ) ); // phpcs:ignore ?></div>
@@ -68,9 +72,9 @@ while ( have_posts() ) :
 		<div class="info">
 			<?php do_action( 'ivs_after_booking', $product ); ?>
 
-			<?php if ( has_excerpt() ) : ?>
+			<?php if ( $overview ) : ?>
 				<h2 style="margin-top:0"><?php ivs_e( 'Kam nepieciešams', 'Для чего нужен', 'What it is for' ); ?></h2>
-				<p class="mut"><?php echo wp_kses_post( get_the_excerpt() ); ?></p>
+				<p class="mut"><?php echo wp_kses_post( $overview ); ?></p>
 			<?php endif; ?>
 			<?php if ( get_the_content() ) : ?>
 				<h2 style="margin-top:20px"><?php ivs_e( 'Tehniskie dati', 'Технические данные', 'Technical data' ); ?></h2>

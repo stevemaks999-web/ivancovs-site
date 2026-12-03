@@ -1,48 +1,511 @@
 {
-"1":{"purpose":"Flow hood 610×610 mm with a detachable meter: air velocity and volume flow at grilles and diffusers, absolute pressure, temperature and humidity. Without the hood it works in a duct with a Pitot tube.","specs":["Differential pressure: −120…+120 Pa, ±(2 % + 0.5 Pa)","Temperature: −20…+60 °C, ±0.5 °C (0…+60 °C)","Humidity: 0…100 %RH","Smartphone connection (Bluetooth), on-site reports"],"kit":"Meter, 610×610 mm hood, 5 tension rods, USB cable, batteries, trolley, calibration certificate"},
-"2":{"purpose":"100 mm vane anemometer: air velocity, volume flow and temperature at supply and extract grilles. Calculates time and multi-point averages itself.","specs":["Velocity: 0.3…20 m/s, ±(0.1 m/s + 1.5 %)","Flow: up to 99,999 m³/h (up to 440 m³/h with funnels)","Temperature: 0…+50 °C, ±0.5 °C","Smartphone app"],"kit":"Anemometer, case, certificate, 3 AA batteries"},
-"3":{"purpose":"Carbon dioxide meter for indoor air: checking ventilation and air quality. Infrared sensor, time and multi-point averaging, audible alarm.","specs":["CO₂: 0…10,000 ppm, ±(100 ppm + 5 %), resolution 1 ppm","Weight 229 g, size 229×60×28 mm","Up to 30 h operation (3×AA)"],"kit":"Meter, case, certificate, 3 AA batteries"},
-"4":{"purpose":"Universal air velocity and air quality meter with a built-in differential pressure sensor. Probes connect to it: vane, turbulence, CO₂, light level, temperature and humidity.","specs":["Differential pressure: 0…+150 hPa, ±0.05 hPa (0…1 hPa)","NTC temperature: −40…+150 °C","K-type thermocouple: −200…+1370 °C","Draught risk calculation per EN ISO 7730"],"kit":"Meter, connecting hose, 3 AA batteries, USB cable, certificate"},
-"5":{"purpose":"Compact vane anemometer (30 mm shaft) for air velocity and temperature. Readings on your smartphone via Bluetooth.","specs":["Velocity: 0.4…30 m/s, ±(0.2 m/s + 2 %)","Temperature: −20…+60 °C, ±0.5 °C","Weight 117.8 g, batteries last up to 130 h"],"kit":"Anemometer, protective cap, batteries, certificate"},
-"6":{"purpose":"Differential manometer for checking pressure drops across filters, fans and ducts. Readings on your smartphone.","specs":["Range: −150…+150 hPa","Accuracy: ±0.05 hPa (0…1 hPa), then ±(0.2 hPa + 1.5 %)","Weight 92 g, up to 150 h operation"],"kit":"Meter, Ø4 and 6 mm hose set with adapter, batteries, certificate"},
-"7":{"purpose":"Thermo-hygrometer: air temperature and humidity. Readings on your smartphone.","specs":["Temperature: −20…+60 °C, ±0.5 °C (0…+60 °C)","Humidity: 0…100 %RH, ±2 %RH (35…65 %RH)","Weight 86.4 g"],"kit":"Thermo-hygrometer, batteries, certificate"},
-"8":{"purpose":"Thermal anemometer with a telescopic rod: low air velocities and temperature, especially in ducts and hard-to-reach places.","specs":["Velocity: 0…30 m/s, ±(0.1 m/s + 5 %) (0…2 m/s)","Temperature: −20…+60 °C, ±0.5 °C","400 mm telescope, up to 15 h operation"],"kit":"Anemometer, 400 mm telescopic rod, batteries, certificate"},
-"9":{"purpose":"Thermometer with a flexible probe (K-type thermocouple) for pipe and surface temperatures. Readings on your smartphone.","specs":["Range: −50…+400 °C","Accuracy: ±1.0 °C (−30…+80 °C)","Response time t90 — 3 s, IP40 protection"],"kit":"Bluetooth handle, flexible probe (800 mm), batteries, certificate"},
-"10":{"purpose":"High-pressure gauge for refrigeration and air-conditioning systems. Readings on your smartphone.","specs":["Range: −1…+60 bar, ±0.5 % of full scale","Resolution 0.01 bar, overload up to 65 bar","7/16\" UNF connection, 100 m Bluetooth range"],"kit":"Gauge, batteries, certificate"},
-"11":{"purpose":"Clamp thermometer: pipe temperature (including refrigeration circuits) without opening the circuit. Readings on your smartphone.","specs":["Range: −40…+150 °C","Accuracy: ±1.3 °C (−20…+85 °C)","Compatible with A2L and A3 refrigerants"],"kit":"Thermometer, batteries, certificate"},
-"12":{"purpose":"Absolute pressure meter (barometer): atmospheric pressure and absolute pressure in a system.","specs":["Range: 300…1200 hPa, ±3 hPa ±1 digit","Resolution 0.1 hPa","Units: hPa, mbar, Pa, mmH₂O, inHg, mmHg, psi, IP40 protection"],"kit":"Meter, protective cap, case, batteries, certificate"},
-"13":{"purpose":"Micromanometer: differential and static pressure, air velocity and flow in ducts. Colour-coded hoses, memory for 99 points.","specs":["Pressure: ±4000 Pa, ±(1 % + 1 Pa)","Velocity: 1…80 m/s, ±2.5 % of reading (at 10 m/s)","Flow: up to 99,999 m³/h"],"kit":"See the manufacturer's page"},
-"14":{"purpose":"Sound level meter and data logger: sound levels in rooms and at workplaces. Class 2 per IEC 651.","specs":["Range: 26…130 dB, ±1.5 dB (94 dB at 1 kHz)","Frequencies: 31.5 Hz…8 kHz, A and C weighting","Memory for up to 99 values, analogue output, weight about 260 g"],"kit":"PCE-318 sound level meter, windscreen, calibration screwdriver, 9 V battery, 3.5 mm connector, case, manual"},
-"15":{"purpose":"Smoke generator (DMX unit) for visualising airflow and leak testing: smoke is clearly visible in ducts and rooms.","specs":["Power 1600 W, 230 V supply","Throw distance 10 m, warm-up 7 min","Fluid consumption 100 ml/min, 2.5 l tank, weight 7.5 kg"],"kit":"See the seller's page"},
-"16":{"purpose":"Stroboscopic tachometer: measures the speed of rotating parts without contact and \"freezes\" the rotation for inspection.","specs":["Range: 60…99,999 RPM (1…1666 Hz)","Lighting: 16 LEDs, about 1500 lux at 30 cm","Power: 7.4 V / 2200 mAh battery, up to 8 hours of operation"],"kit":""},
-"17":{"purpose":"Non-destructive thickness testing of paint and protective coatings on steel (Fe) and aluminium (NFe) substrates.","specs":["Measuring range: 0…2000 µm (0…78.7 mils)","Principle: magnetic induction (Fe) and eddy currents (NFe)","Error: ±(3 % + 2 µm), resolution: 0.1 µm / 1 µm","Colour display, built-in battery with USB Type-C charging"],"kit":"NK-200 thickness gauge, Fe/NFe calibration plates, reference foils, USB Type-C cable, case"},
-"18":{"purpose":"Eight-channel thermocouple temperature logger: thermal profiles of ovens, pipes and boilers.","specs":["8 isolated channels, thermocouples K, J, T, E, R, S, B, N","K range: −200…+1370 °C, resolution 0.1 °C","2.8″ screen with graphs, USB download"],"kit":""},
-"19":{"purpose":"Mechanical push-pull force gauge: checking the force of springs, locks and buttons.","specs":["Maximum 200 N (about 20 kgf)","Graduation 1 N, accuracy ±1 % of scale","10 mm travel, measure and peak-hold modes, no power needed"],"kit":""},
-"20":{"purpose":"Laser rangefinder with 6× optics and a touchscreen: distances and heights outdoors and on site.","specs":["Distance: 0.2…600 / 800 m, accuracy ±0.5 m","6× optics, functions: horizontal distance, height difference, speed","Power: rechargeable battery, USB charging"],"kit":""},
-"21":{"purpose":"Airborne particle counter: room cleanliness and HEPA filter efficiency.","specs":["6 particle channels: 0.3 / 0.5 / 1.0 / 2.5 / 5.0 / 10.0 µm","Flow 2.83 l/min, sampling time 1…999 s","Temperature and humidity, memory for 1000–2000 measurements"],"kit":""},
-"22":{"purpose":"Four-channel thermometer for K and J thermocouples: temperature at several points with logging.","specs":["4 channels, K and J thermocouples","K: −200…+1372 °C, J: −200…+1200 °C, resolution 0.1 °C","5000-point memory, USB, T1−T2 and T3−T4 differences"],"kit":""},
-"23":{"purpose":"Cup anemometer with Bluetooth: wind speed, temperature, pressure, altitude.","specs":["Velocity: 0.3…42 m/s, accuracy ±5 %","Temperature −10…+45 °C","Barometer, altitude, humidity, dew point; smartphone connection"],"kit":""},
-"24":{"purpose":"Digital low-pressure differential gauge: filters, clean rooms, fans.","specs":["Ranges from ±30 Pa to ±5 kPa (depending on version)","Accuracy about 1–2 % of scale","Units: Pa, kPa, mmH₂O, mbar; battery powered"],"kit":""},
-"25":{"purpose":"Clamp meter with an oscilloscope: current and voltage waveforms, electrical diagnostics.","specs":["Oscilloscope: 1 MHz for voltage, 1 kHz for current, 5 MS/s","Current up to 600 A (True RMS), voltage up to 600 V","2.8″ screen, Bluetooth, built-in battery"],"kit":""},
-"26":{"purpose":"Electromagnetic radiation detector: electric and magnetic fields, radio frequencies.","specs":["Electric field: 1…1999 V/m","Magnetic field: 0.01…99.99 µT","Radio frequency: 0.01…99.99 mW/m², range 50 Hz…3.5 GHz"],"kit":""},
-"27":{"purpose":"Air quality monitor with ozone: ozone, PM2.5 and PM10 dust, temperature and humidity.","specs":["Ozone: 0…5 ppm, resolution 0.001 ppm","PM2.5 / PM10: 0…999 µg/m³","Temperature −10…+50 °C, humidity 20–85 %"],"kit":""},
-"28":{"purpose":"Digital manifold gauge for air-conditioning and refrigeration systems.","specs":["Pressure 0…6000 kPa (0…60 bar), overload up to 100 bar","Accuracy ±0.5 % of scale","Refrigerant database: about 90 (R32, R410A, R134a, R22, R404A)"],"kit":""},
-"29":{"purpose":"Temperature and humidity sensor with Bluetooth: indoor climate monitoring, Xiaomi Home app.","specs":["Temperature 0…60 °C, resolution 0.1 °C","Humidity 0…99 %, resolution 1 %","Bluetooth 4.2, CR2032 battery, up to 1 year"],"kit":""},
-"30":{"purpose":"Non-contact moisture meter for wood, plaster, concrete and brick without damaging the surface.","specs":["Measuring depth 20–40 mm","Materials: wood, plaster, concrete, brick, rendering, floors","Indication: dry / risk / wet, USB-C power"],"kit":""},
-"31":{"purpose":"Bluetooth temperature and humidity logger: warehouses, refrigerators, transport.","specs":["Temperature −30…+70 °C, accuracy ±0.5 °C","Humidity 0…100 %, accuracy ±3 %","Memory for up to 65,000 records, interval 1–99 minutes, PDF and CSV reports"],"kit":""},
-"32":{"purpose":"CO₂, temperature and humidity monitor with Wi-Fi and Bluetooth: checking room ventilation.","specs":["CO₂: 400…9999 ppm, NDIR sensor","Temperature −20…+50 °C, humidity 0…99.9 %","2.4 GHz Wi-Fi and Bluetooth, Qingping app"],"kit":""},
-"33":{"purpose":"Portable 40 W smoke generator: shows airflow direction and finds leaks.","specs":["Power 40 W, remote control","Size 61×59×166 mm, weight about 276 g","USB-C charging, plant-glycerine fluid"],"kit":""},
-"34":{"purpose":"Light meter with colour temperature and colour rendering index: workplace illuminance.","specs":["Illuminance 0.5…300,000 lux","Colour temperature 2500…8000 K","Colour rendering index 20…100 Ra, weight 70 g"],"kit":""},
-"35":{"purpose":"Thermal imager for Android smartphones: heat leaks, overheating electrics, floor checks.","specs":["Resolution 256×192 (T7) or 96×96 (T3)","Range −20…+550 °C, sensitivity < 50 mK","25 Hz, USB Type-C connection"],"kit":""},
-"36":{"purpose":"Endoscope with an articulating camera: inspecting engines, pipes and hard-to-reach places.","specs":["1080P camera, 180° head articulation","Probe diameter 6.0 / 8.5 mm, IP67 protection","Probe length 1–2 m, LED lighting"],"kit":""},
-"37":{"purpose":"Clamp meter with a flexible Rogowski coil for large currents in switchboards.","specs":["AC current: 30 / 300 / 3000 A","Flexible coil, 75 mm diameter","CAT III 600 V, 6000-count display"],"kit":""},
-"38":{"purpose":"Omnidirectional low air velocity (draught) sensor with USB: comfort assessment per ISO 7726 / ISO 7730.","specs":["Velocity: 0.05…3 m/s (15…30 °C), ±0.03 m/s (0.05…1.0 m/s)","Temperature: 10…40 °C, ±0.1 °C","Response time 0.2 s (90 %), up to 100 Hz"],"kit":"Sensor with calibration certificate"},
-"39":{"purpose":"Refractometer for antifreeze and electrolyte: checking coolant concentration.","specs":["Freezing point of ethylene and propylene glycol: −50…0 °C","Washer fluid: −40…0 °C, electrolyte 1.100…1.400 kg/l","Automatic temperature compensation 10…30 °C"],"kit":""},
-"40":{"purpose":"Laser particle counter with a printer: cleanliness classes per ISO 14644 and GMP.","specs":["6 channels: 0.3 / 0.5 / 1.0 / 3.0 / 5.0 / 10 µm","Flow 2.83 l/min, memory for 1000 measurements","Built-in thermal printer, mains and battery power"],"kit":""},
-"41":{"purpose":"Four-gas detector: oxygen, carbon monoxide, hydrogen sulphide, combustible gases. For wells and tanks.","specs":["Combustible gases 0–100 % LEL","O₂ 0–30 %, CO 0–1000 ppm, H₂S 0–100 ppm","Alarm: 85 dB sound, light, vibration"],"kit":""},
-"42":{"purpose":"Micromanometer: pressure difference up to ±500 Pa for ducts and filters.","specs":["Range ±500 Pa, resolution 0.1 Pa","Accuracy ±1 % of scale, 11 units of measurement","Hold, min/max/average, 3×AAA power"],"kit":""},
-"43":{"purpose":"Portable ultrasonic flowmeter: water flow in a pipe without cutting in.","specs":["Pipes DN15…DN6000 (depending on sensors)","Velocity up to ±32 m/s, accuracy better than ±1 %","Water, glycol, oils, diesel"],"kit":""},
-"44":{"purpose":"Ultrasonic flowmeter and heat meter: flow and thermal energy on a pipeline.","specs":["Pipes DN15…DN6000","2 PT100 sensors for supply and return","RS485 Modbus, 4–20 mA output, heat calculation per EN 1434"],"kit":""},
-"45":{"purpose":"Ultrasonic thickness gauge: pipe walls, metal, tanks from one side.","specs":["Range in steel 1.2…225 mm","Accuracy ±(1 % + 0.1 mm), resolution 0.1 mm","Sound velocity 1000…9999 m/s, 12 materials"],"kit":""},
-"46":{"purpose":"Vibration meter: acceleration, velocity and displacement of vibration of motors, pumps and fans.","specs":["Acceleration 0.1…400 m/s², 10 Hz…10 kHz","Velocity 0.01…400 mm/s, displacement 0.001…4 mm","Accuracy ±5 % + 2 digits, ISO 2954"],"kit":""}
+ "1": {
+  "purpose": "Flow hood 610×610 mm with a detachable meter: air velocity and volume flow at grilles and diffusers, absolute pressure, temperature and humidity. Without the hood it works in a duct with a Pitot tube.",
+  "specs": [
+   "Volume flow: 40 to 4,000 m³/h, accuracy ±(3% of reading + 12 m³/h)",
+   "Differential pressure: −120 to +120 Pa, accuracy ±(2% of reading + 0.5 Pa)",
+   "Absolute pressure: 700 to 1,100 hPa, accuracy ±3 hPa",
+   "Temperature: −20 to +60 °C (±0.5 °C), relative humidity: 0 to 100 %RH",
+   "Integrated flow straightener to eliminate swirl errors on ceiling diffusers",
+   "Bluetooth connection to Testo Smart App for on-site reporting"
+  ],
+  "kit": "Testo 420 meter, 610×610 mm flow hood, 5 tension rods, USB cable, batteries, transport trolley, calibration certificate"
+ },
+ "2": {
+  "purpose": "100 mm vane anemometer: air velocity, volume flow and temperature at supply and extract grilles. Calculates time and multi-point averages itself.",
+  "specs": [
+   "Air velocity: 0.3 to 20 m/s, resolution 0.01 m/s, accuracy ±(0.1 m/s + 1.5% of reading)",
+   "Volume flow: 0 to 99,999 m³/h (compatible with testovent 417 funnels)",
+   "Temperature: −20 to +50 °C, accuracy ±0.5 °C",
+   "Integrated 100 mm vane probe with flow direction detection",
+   "Timed and multi-point mean calculation, Min/Max, Bluetooth Testo Smart App"
+  ],
+  "kit": "Testo 417 anemometer with 100 mm vane, 3× AA batteries, transport bag, calibration certificate"
+ },
+ "3": {
+  "purpose": "Carbon dioxide meter for indoor air: checking ventilation and air quality. Infrared sensor, time and multi-point averaging, audible alarm.",
+  "specs": [
+   "CO₂ measuring range: 0 to 10,000 ppm, resolution 1 ppm",
+   "Accuracy: ±(50 ppm + 3% of reading)",
+   "Sensor type: high-precision 2-channel NDIR infrared sensor",
+   "Audible alarm when user-defined CO₂ thresholds are exceeded",
+   "Bluetooth connection to Testo Smart App for logging and timed averages",
+   "Weight 229 g, up to 30 h battery life (3× AA)"
+  ],
+  "kit": "Testo 535 CO₂ meter with fixed probe, transport bag, 3× AA batteries, calibration certificate"
+ },
+ "4": {
+  "purpose": "Universal air velocity and air quality meter with a built-in differential pressure sensor. Probes connect to it: vane, turbulence, CO₂, light level, temperature and humidity.",
+  "specs": [
+   "Differential pressure (built-in): −150 to +150 hPa (−15,000 to +15,000 Pa)",
+   "Pressure accuracy: ±0.05 hPa (0 to 1 hPa), ±(0.2 hPa + 1.5% of reading) above",
+   "Probe inputs: K-type thermocouple (−200 to +1,370 °C), NTC, wired digital & Bluetooth probes",
+   "Memory: up to 7,500 measurement protocols, direct USB export to CSV/PDF",
+   "Guided menus: duct cross-sections, volume flow, K-factor, HVAC comfort"
+  ],
+  "kit": "Testo 440 dP meter with built-in differential pressure sensor, connecting hoses, 3× AA batteries, USB cable, calibration certificate"
+ },
+ "5": {
+  "purpose": "Compact vane anemometer (30 mm shaft) for air velocity and temperature. Readings on your smartphone via Bluetooth.",
+  "specs": [
+   "Air velocity: 0.4 to 30 m/s, resolution 0.1 m/s, accuracy ±(0.2 m/s + 2% of reading)",
+   "Temperature: −20 to +60 °C, accuracy ±0.5 °C",
+   "Compact 40 mm vane rotor with protective cap",
+   "Bluetooth range up to 150 m in open air (iOS and Android)",
+   "Up to 130 hours battery life on 3× AAA batteries"
+  ],
+  "kit": "testo 410i smart probe, protective cap, 3× AAA batteries, calibration certificate"
+ },
+ "6": {
+  "purpose": "Differential manometer for checking pressure drops across filters, fans and ducts. Readings on your smartphone.",
+  "specs": [
+   "Differential pressure: −150 to +150 hPa (−15,000 to +15,000 Pa)",
+   "Accuracy: ±0.05 hPa (0 to 1 hPa), ±(0.2 hPa + 1.5% of reading) (1 to 150 hPa)",
+   "Resolution: 0.01 hPa (1 Pa)",
+   "Magnetic backing for mounting on metal HVAC casings and ducts",
+   "Compatible with Pitot tubes and Testo Smart App (pressure-drop test mode)"
+  ],
+  "kit": "testo 510i smart probe, hose kit (Ø 4 mm and 5 mm) with adapter, 3× AAA batteries, calibration certificate"
+ },
+ "7": {
+  "purpose": "Thermo-hygrometer: air temperature and humidity. Readings on your smartphone.",
+  "specs": [
+   "Temperature: −20 to +60 °C, accuracy ±0.5 °C (0 to +60 °C)",
+   "Relative humidity: 0 to 100 %RH, accuracy ±(1.8 %RH + 3% of reading) at +25 °C",
+   "Automatic calculation of dew point and wet-bulb temperature",
+   "90° rotatable probe head for tight ducts and hard-to-reach spots",
+   "Bluetooth connection to Testo Smart App, powered by 3× AAA batteries"
+  ],
+  "kit": "testo 605i smart thermo-hygrometer probe, 3× AAA batteries, calibration certificate"
+ },
+ "8": {
+  "purpose": "Thermal anemometer with a telescopic rod: low air velocities and temperature, especially in ducts and hard-to-reach places.",
+  "specs": [
+   "Air velocity: 0 to 30 m/s, accuracy ±(0.1 m/s + 5% of reading) from 0 to 2 m/s",
+   "Temperature: −20 to +60 °C, accuracy ±0.5 °C",
+   "Sensor type: heated wire (hot-wire thermal sensor)",
+   "Extendable 400 mm telescopic shaft with insertion depth markings",
+   "Bluetooth to Testo Smart App, up to 15 h operation on 3× AAA"
+  ],
+  "kit": "testo 405i thermal anemometer with 400 mm telescopic probe, duct mounting bracket, 3× AAA batteries, calibration certificate"
+ },
+ "9": {
+  "purpose": "Thermometer with a flexible probe (K-type thermocouple) for pipe and surface temperatures. Readings on your smartphone.",
+  "specs": [
+   "Measuring range (K-type thermocouple): −50 to +400 °C",
+   "Accuracy: ±1.0 °C (−50 to +100 °C), ±1% of reading elsewhere",
+   "Fast response time: t99 = 3 seconds",
+   "Locking mechanism compatible with standard K-type thermocouple probes",
+   "Automatic Bluetooth connection up to 100 m via Testo Smart App"
+  ],
+  "kit": "Testo 915i wireless handle with immersion/penetration probe (K-type, Class 1), 3× AAA batteries, calibration certificate"
+ },
+ "10": {
+  "purpose": "High-pressure gauge for refrigeration and air-conditioning systems. Readings on your smartphone.",
+  "specs": [
+   "Measuring range: −1 to +60 bar (−100 to 6,000 kPa / −14.5 to 870 psi)",
+   "Overload pressure: 65 bar, accuracy ±0.5% of full scale",
+   "Connection: standard 7/16\" UNF (1/4\" SAE) directly on service valve",
+   "Automatic evaporation and condensation temperature calculation in app",
+   "Bluetooth range up to 100 m, 3× AAA batteries"
+  ],
+  "kit": "testo 549i high-pressure smart probe, 3× AAA batteries, calibration certificate"
+ },
+ "11": {
+  "purpose": "Clamp thermometer: pipe temperature (including refrigeration circuits) without opening the circuit. Readings on your smartphone.",
+  "specs": [
+   "Temperature range: −40 to +150 °C",
+   "Accuracy: ±1.3 °C (−20 to +85 °C)",
+   "Pipe diameter: 6 to 35 mm (1/4\" to 1 3/8\")",
+   "NTC sensor with strong ergonomic spring clamp for stable contact",
+   "Compatible with A2L/A3 refrigerants; automatic superheat/subcooling with testo 549i"
+  ],
+  "kit": "testo 115i smart clamp thermometer, 3× AAA batteries, calibration certificate"
+ },
+ "12": {
+  "purpose": "Absolute pressure meter (barometer): atmospheric pressure and absolute pressure in a system.",
+  "specs": [
+   "Measuring range: 300 to 1,200 hPa (mbar), resolution 0.1 hPa",
+   "Accuracy: ±3.0 hPa",
+   "Units: hPa, mbar, Pa, mmH₂O, inH₂O, mmHg, psi",
+   "Calculates barometric sea-level pressure and barometric altitude",
+   "IP40 pocket housing with protective cap, 2× AAA batteries"
+  ],
+  "kit": "testo 511 meter, protective cap, belt pouch, wrist strap, 2× AAA batteries, calibration certificate"
+ },
+ "13": {
+  "purpose": "Micromanometer: differential and static pressure, air velocity and flow in ducts. Colour-coded hoses, memory for 99 points.",
+  "specs": [
+   "Differential & static pressure: ±4,000 Pa (±40 mbar), accuracy ±(1% + 1 Pa)",
+   "Air velocity: 1 to 80 m/s (250 to 16,000 fpm), accuracy ±2.5% at 10 m/s",
+   "Volume flow: up to 99,999 m³/h with rectangular or circular duct geometry entry",
+   "Temperature: 0 to +50 °C, 99-reading memory, Min/Max/Avg/Hold",
+   "Rugged housing with colour-coded hoses and ToolPak magnetic hanger"
+  ],
+  "kit": "Fluke 922 micromanometer, 30.5 cm (12\") Pitot tube, 2 rubber hoses, ToolPak magnetic strap, 4× AA batteries, hard carrying case"
+ },
+ "14": {
+  "purpose": "Sound level meter and data logger: sound levels in rooms and at workplaces. Class 2 per IEC 651.",
+  "specs": [
+   "Measuring range: 26 to 130 dB across 6 sub-ranges, accuracy ±1.4 dB (Class 2)",
+   "Frequency weighting: A and C filters",
+   "Time weighting: Fast (125 ms) and Slow (1 s)",
+   "Built-in data logging memory with USB port and PC software",
+   "3.5 mm analogue output, 9 V battery power"
+  ],
+  "kit": "PCE-318 sound level meter, microphone windscreen, USB cable, software, 3.5 mm audio plug, 9 V battery, carrying case"
+ },
+ "15": {
+  "purpose": "Smoke generator (DMX unit) for visualising airflow and leak testing: smoke is clearly visible in ducts and rooms.",
+  "specs": [
+   "Heater power: 1,500 W (230 V mains), warm-up time 3–4 minutes",
+   "Throw distance: up to 4–5 m; tank capacity: 2.5 litres",
+   "Fluid consumption: approx. 100–150 ml/min at continuous output",
+   "Control: wireless remote, wired timer remote, and 1-channel DMX512",
+   "Built-in RGB LED illumination for high visual contrast"
+  ],
+  "kit": "NSF-150A DMX smoke generator, wireless remote & receiver, wired remote, mains power cable"
+ },
+ "16": {
+  "purpose": "Stroboscopic tachometer: measures the speed of rotating parts without contact and \"freezes\" the rotation for inspection.",
+  "specs": [
+   "Measuring range: 60 to 99,999 RPM (1 to 1,666 Hz), 0.001% quartz accuracy",
+   "Light source: 16 high-power LEDs, 1,500 lux at 30 cm",
+   "Backlit LCD display for dark plant rooms",
+   "Built-in 7.4 V / 2,200 mAh rechargeable battery (up to 8 hours runtime)",
+   "Operating temperature: −10 to +55 °C"
+  ],
+  "kit": "HoldPeak HP-DT-10S stroboscope, USB charging cable, wrist strap, user manual, protective pouch"
+ },
+ "17": {
+  "purpose": "Non-destructive thickness testing of paint and protective coatings on steel (Fe) and aluminium (NFe) substrates.",
+  "specs": [
+   "Measuring range: 0 to 2,000 µm (0 to 78.7 mils)",
+   "Sensor principle: automatic magnetic induction (Fe) & eddy current (NFe)",
+   "Resolution: 0.1 µm (<100 µm) / 1 µm (>100 µm); accuracy ±(3% + 2 µm)",
+   "Colour HD screen with auto-rotation and live measurement statistics",
+   "Rechargeable lithium battery with USB Type-C port"
+  ],
+  "kit": "NK-200 thickness gauge, Fe and NFe zeroing plates, reference calibration foils, USB Type-C cable, carrying case"
+ },
+ "18": {
+  "purpose": "Eight-channel thermocouple temperature logger: thermal profiles of ovens, pipes and boilers.",
+  "specs": [
+   "Channels: 8 isolated universal thermocouple inputs (K, J, T, E, R, S, B, N)",
+   "K-type range: −200 to +1,370 °C, resolution 0.1 °C, basic accuracy 0.2% + 1 °C",
+   "Display: 2.8\" colour TFT LCD with live 8-channel trend curves",
+   "Data logging: internal memory with direct USB export to PC software",
+   "Power: built-in rechargeable lithium battery with USB charging"
+  ],
+  "kit": "HTM208B 8-channel logger, 8× K-type thermocouple probes, USB cable, software, charger, carrying case"
+ },
+ "19": {
+  "purpose": "Mechanical push-pull force gauge: checking the force of springs, locks and buttons.",
+  "specs": [
+   "Maximum load: 200 N (20 kgf / 45 lbf)",
+   "Graduation: 1.0 N (100 g), accuracy ±1% of full scale",
+   "Stroke travel: 10 mm",
+   "Modes: real-time Track and Peak Hold maximum capture",
+   "All-metal mechanical design, no battery required"
+  ],
+  "kit": "NK-200 force gauge, 5 interchangeable tips (flat, cone, V-groove, hook, extension rod), mounting screws, plastic case"
+ },
+ "20": {
+  "purpose": "Laser rangefinder with 6× optics and a touchscreen: distances and heights outdoors and on site.",
+  "specs": [
+   "Measuring range: 0.2 to 600 / 800 m, accuracy ±0.5 m",
+   "Optics: 6× magnification with adjustable dioptre eyepiece",
+   "Displays: internal LCD in viewfinder plus side colour touchscreen",
+   "Functions: horizontal distance, height difference, angle compensation, speed",
+   "Power: built-in rechargeable lithium battery with USB charging"
+  ],
+  "kit": "Nohawk NP rangefinder, USB charging cable, wrist strap, lens cleaning cloth, protective pouch"
+ },
+ "21": {
+  "purpose": "Airborne particle counter: room cleanliness and HEPA filter efficiency.",
+  "specs": [
+   "6 particle size channels: 0.3 / 0.5 / 1.0 / 2.5 / 5.0 / 10.0 µm",
+   "Sample flow rate: 2.83 L/min (0.1 cfm) via internal pump",
+   "Sampling time: 1 to 999 s; memory for 1,000–2,000 measurement sets",
+   "Additional sensors: temperature (0 to 50 °C) and relative humidity (0 to 100 %RH)",
+   "3.2\" colour LCD screen, rechargeable battery (up to 4 hours)"
+  ],
+  "kit": "NK800 particle counter, isokinetic sampling probe, zero-count purge filter, tripod, charger, carrying case"
+ },
+ "22": {
+  "purpose": "Four-channel thermometer for K and J thermocouples: temperature at several points with logging.",
+  "specs": [
+   "Channels: 4 independent K and J thermocouple inputs",
+   "Range: K-type −200 to +1,372 °C; J-type −200 to +1,200 °C",
+   "Resolution: 0.1 °C (<1,000 °C), accuracy ±(0.2% + 0.7 °C)",
+   "Memory: up to 5,000 data points with USB connection to PC",
+   "Functions: T1−T2 and T3−T4 differential, Min/Max/Avg, hi/lo alarms, 3× AA"
+  ],
+  "kit": "TA612 thermometer, 4× K-type wire probes, USB cable, software CD, 3× AA batteries, soft bag"
+ },
+ "23": {
+  "purpose": "Cup anemometer with Bluetooth: wind speed, temperature, pressure, altitude.",
+  "specs": [
+   "Wind speed: 0.3 to 42 m/s (1.0 to 150 km/h), accuracy ±5%",
+   "Sensor: 360° omnidirectional cup rotor",
+   "Temperature: −10 to +45 °C (±2 °C), relative humidity, dew point",
+   "Built-in barometer and altimeter (hPa, inHg, m, ft)",
+   "Bluetooth smartphone app with live graph & export, 1/4\" tripod thread"
+  ],
+  "kit": "BT-8806WM-APP anemometer, storage pouch, batteries, user manual"
+ },
+ "24": {
+  "purpose": "Digital low-pressure differential gauge: filters, clean rooms, fans.",
+  "specs": [
+   "Pressure ranges: ±100 Pa, ±500 Pa, ±1 kPa, 0–2 kPa (calibration-dependent)",
+   "Accuracy: ±0.5% FS or ±1.0% FS, overload withstand up to 300% FS",
+   "Units: Pa, kPa, mmH₂O, mbar on a clear 4-digit LCD screen",
+   "Housing: IP65 dust/water protection, standard Ø 100 mm panel format",
+   "Battery-powered operation with mounting bracket included"
+  ],
+  "kit": "MD-S220 digital manometer, mounting bracket, pressure tube fittings, manual"
+ },
+ "25": {
+  "purpose": "Clamp meter with an oscilloscope: current and voltage waveforms, electrical diagnostics.",
+  "specs": [
+   "Oscilloscope bandwidth: 1 MHz (voltage), 1 kHz (current), 5 MSa/s sampling",
+   "Clamp current (True RMS): AC/DC up to 600 A; AC/DC voltage up to 600 V",
+   "Resistance up to 40 MΩ, capacitance up to 100 mF, frequency up to 10 MHz",
+   "2.8\" colour LCD waveform display with Bluetooth logging to smartphone",
+   "Built-in battery with USB Type-C charging, weight under 300 g"
+  ],
+  "kit": "CO601 clamp oscilloscope, test leads, K-type thermocouple, USB Type-C cable, protective bag"
+ },
+ "26": {
+  "purpose": "Electromagnetic radiation detector: electric and magnetic fields, radio frequencies.",
+  "specs": [
+   "Electric field (EF): 1 to 1,999 V/m (alarm threshold >40 V/m)",
+   "Magnetic field (MF): 0.01 to 99.99 µT / 0.1 to 999.9 mG (threshold >0.4 µT)",
+   "RF power density: 0.01 to 99.99 mW/m² (threshold >10 mW/m²)",
+   "Frequency band: 50 Hz to 3,500 MHz (mains, transformers, Wi-Fi, 4G/5G)",
+   "Colour TFT display with real-time bar graph, 1,000 mAh rechargeable battery"
+  ],
+  "kit": "FNIRSI ERD-10 detector, USB Type-C charging cable, user manual, retail box"
+ },
+ "27": {
+  "purpose": "Air quality monitor with ozone: ozone, PM2.5 and PM10 dust, temperature and humidity.",
+  "specs": [
+   "Ozone (O₃): 0.000 to 5.000 ppm, 0.001 ppm resolution (electrochemical sensor)",
+   "Particulate matter PM2.5 / PM10: 0 to 999 µg/m³ (laser scattering)",
+   "Temperature: −10 to +50 °C; relative humidity: 20 to 85 %RH",
+   "Automatic Air Quality Index (AQI) colour-bar indicator",
+   "2.8\" colour LCD screen, 2,000 mAh rechargeable battery (micro-USB)"
+  ],
+  "kit": "DM502-O3 air analyser, USB cable, user manual"
+ },
+ "28": {
+  "purpose": "Digital manifold gauge for air-conditioning and refrigeration systems.",
+  "specs": [
+   "Pressure range: 0 to 6,000 kPa (0 to 60 bar / 0 to 870 psi), 100 bar overload",
+   "Accuracy: ±0.5% of full scale",
+   "Built-in database: 90 refrigerants (R32, R410A, R134a, R1234yf, R22, R404A, etc.)",
+   "3 operating modes: pressure/temperature, vacuum percentage, pressure-leak test",
+   "Aluminium alloy body with ball valve and rubber boot, 9 V battery"
+  ],
+  "kit": "ST-B168DL digital gauge with ball valve, 9 V battery, packaging"
+ },
+ "29": {
+  "purpose": "Temperature and humidity sensor with Bluetooth: indoor climate monitoring, Xiaomi Home app.",
+  "specs": [
+   "Temperature: 0 to 60 °C (0.1 °C resolution); humidity: 0 to 99 %RH (1 % resolution)",
+   "Sensor: high-sensitivity Swiss Sensirion digital sensor",
+   "Display: 1.5\" LCD with comfort indicator",
+   "Connectivity: Bluetooth Low Energy 4.2 to Mi Home / Xiaomi Home app",
+   "Dimensions: 43 × 43 × 12.5 mm, weight 18 g, CR2032 battery (up to 1 year)"
+  ],
+  "kit": "LYWSD03MMC sensor, adhesive wall mount pad, user manual"
+ },
+ "30": {
+  "purpose": "Non-contact moisture meter for wood, plaster, concrete and brick without damaging the surface.",
+  "specs": [
+   "Sensor type: spherical high-frequency electromagnetic field probe (pinless)",
+   "Scanning depth: 20 to 40 mm without surface damage",
+   "Material presets: wood, gypsum, concrete, brick masonry, plaster, screeds",
+   "Colour LCD with analogue bar graph and DRY / RISK / WET status",
+   "Configurable audio/visual alarms, USB Type-C rechargeable lithium battery"
+  ],
+  "kit": "HP-5000T moisture meter, USB Type-C cable, protective bag, user manual"
+ },
+ "31": {
+  "purpose": "Bluetooth temperature and humidity logger: warehouses, refrigerators, transport.",
+  "specs": [
+   "Temperature: −30 to +70 °C, accuracy ±0.5 °C (−20 to +40 °C)",
+   "Humidity: 0 to 100 %RH, accuracy ±3 %RH",
+   "Memory: up to 65,000 readings, logging interval 1 to 99 minutes",
+   "Wireless readout: Bluetooth 5.2 up to 50 m in open space",
+   "Automated encrypted PDF and CSV reports via T-keeper app; CR2032 battery (up to 200 days)"
+  ],
+  "kit": "BlueTag TH20 data logger, CR2032 battery, double-sided adhesive pad, calibration certificate"
+ },
+ "32": {
+  "purpose": "CO₂, temperature and humidity monitor with Wi-Fi and Bluetooth: checking room ventilation.",
+  "specs": [
+   "CO₂ range: 400 to 9,999 ppm (Sensirion optical NDIR sensor)",
+   "Temperature: −20 to +50 °C; relative humidity: 0 to 99.9 %RH",
+   "Display: large 61×49 mm high-contrast LCD with colour CO₂ indicator bar",
+   "Connectivity: Wi-Fi 2.4 GHz & Bluetooth BLE 5.0 (Qingping IoT app + export)",
+   "Power: 2,600 mAh rechargeable battery with USB Type-C charging"
+  ],
+  "kit": "CGP22C air quality monitor, USB Type-C cable, wall-mount plate, manual"
+ },
+ "33": {
+  "purpose": "Portable 40 W smoke generator: shows airflow direction and finds leaks.",
+  "specs": [
+   "Output power: 40 W, battery-powered with USB Type-C fast charging",
+   "Tank: >10 ml (>10 min continuous output at full power; up to 30 min runtime)",
+   "Remote control: 2.4 GHz wireless remote up to 20 m",
+   "Nozzles: straight tube, bent nozzle, flexible silicone hose, diffuser sponge",
+   "Fluid: certified vegetable glycerine and propylene glycol blend"
+  ],
+  "kit": "C40 smoke generator, 2.4G remote, 4 nozzles & hoses, refill bottle, Type-C cable, carrying case"
+ },
+ "34": {
+  "purpose": "Light meter with colour temperature and colour rendering index: workplace illuminance.",
+  "specs": [
+   "Illuminance: 0.5 to 300,000 lux (0.1 lux resolution), accuracy ±(4% + 10)",
+   "Colour temperature (CCT): 2,500 K to 8,000 K, accuracy ±5%",
+   "Colour Rendering Index (CRI / Ra): 20 to 100 Ra, accuracy ±2",
+   "Spectral optical sensor with cosine angular correction",
+   "Pocket size 100 × 55 × 26 mm, weight 70 g, 2× AAA batteries"
+  ],
+  "kit": "SK-8202 meter, 2× AAA batteries, protective bag, user manual"
+ },
+ "35": {
+  "purpose": "Thermal imager for Android smartphones: heat leaks, overheating electrics, floor checks.",
+  "specs": [
+   "IR sensor resolution: 256×192 (T7) or 96×96 (T3)",
+   "Temperature range: −20 to +550 °C / +600 °C, accuracy ±2 °C or ±2%",
+   "Thermal sensitivity (NETD): <50 mK @ 25 °C",
+   "Frame rate: 25 Hz smooth live thermal video",
+   "Connection: USB Type-C direct to Android smartphone/tablet (OTG)",
+   "Tools: spot/line/area analysis, isotherms, 15 colour palettes, photo & video"
+  ],
+  "kit": "TOOLTOP thermal imager with USB Type-C plug, macro lens (optional), hard protective case, user manual"
+ },
+ "36": {
+  "purpose": "Endoscope with an articulating camera: inspecting engines, pipes and hard-to-reach places.",
+  "specs": [
+   "Camera head: 2-way 180° mechanical articulation with rotation lock",
+   "Probe diameter: 6.0 mm / 8.5 mm, IP67 water and oil resistant",
+   "Cable length: 1–2 m semi-rigid flexible gooseneck",
+   "Resolution: 1080P Full HD with dimmable LED ring light",
+   "Over-temperature shutoff above 70–80 °C; hook & magnet accessories"
+  ],
+  "kit": "Articulating borescope, USB connection cable, hook & magnet tips, alcohol wipes, hard carrying case"
+ },
+ "37": {
+  "purpose": "Clamp meter with a flexible Rogowski coil for large currents in switchboards.",
+  "specs": [
+   "AC current: 30 A / 300 A / 3,000 A (resolution down to 0.01 A), accuracy ±(3.0% + 5)",
+   "Sensor: flexible Rogowski coil, Ø 75 mm (~250 mm loop length)",
+   "Frequency range: 40 Hz to 1 kHz",
+   "Display: 6,000-count backlit LCD with built-in worklight",
+   "Safety rating: CAT III 600 V / CAT IV 300 V, 3× AAA batteries"
+  ],
+  "kit": "PM2019A flexible ammeter, 3× AAA batteries, soft carry bag, manual"
+ },
+ "38": {
+  "purpose": "Omnidirectional low air velocity (draught) sensor with USB: comfort assessment per ISO 7726 / ISO 7730.",
+  "specs": [
+   "Velocity range: 0.05 to 3.00 m/s (10 to 40 °C)",
+   "Velocity accuracy: ±0.03 m/s (0.05–1.00 m/s), ±3% of reading (1.00–3.00 m/s)",
+   "Sensor: isotropic spherical heated element (direction-independent)",
+   "Temperature: 10 to 40 °C, accuracy ±0.1 °C (15–30 °C) / ±0.3 °C",
+   "Response time: 0.2 s (90%), up to 100 Hz; meets EN ISO 7730 & EN 13182"
+  ],
+  "kit": "Swema 03+ omnidirectional probe, protective cap, connecting cable, Swema factory calibration certificate"
+ },
+ "39": {
+  "purpose": "Refractometer for antifreeze and electrolyte: checking coolant concentration.",
+  "specs": [
+   "Ethylene glycol freezing point: −50 to 0 °C (±5 °C)",
+   "Propylene glycol freezing point: −50 to 0 °C (±5 °C)",
+   "Windshield washer fluid: −40 to 0 °C; battery acid SG: 1.100–1.400 kg/L",
+   "Automatic Temperature Compensation (ATC): 10 to 30 °C",
+   "Lightweight aluminium body with rubber grip, no batteries required"
+  ],
+  "kit": "RHA-503ATC refractometer, sampling pipette, mini calibration screwdriver, cleaning cloth, plastic case"
+ },
+ "40": {
+  "purpose": "Laser particle counter with a printer: cleanliness classes per ISO 14644 and GMP.",
+  "specs": [
+   "6 particle size channels: 0.3 / 0.5 / 1.0 / 3.0 / 5.0 / 10.0 µm",
+   "Sample flow rate: 2.83 L/min (0.1 cfm), long-life laser diode (>30,000 h)",
+   "Automatic ISO 14644 and GMP cleanroom class calculation",
+   "Built-in thermal printer for instant hard-copy measurement tickets",
+   "Memory for 1,000 sample groups, AC 220 V and rechargeable battery power"
+  ],
+  "kit": "PC-HZ011C particle counter, isokinetic probe, zero-count filter, thermal paper roll, power cord, manual"
+ },
+ "41": {
+  "purpose": "Four-gas detector: oxygen, carbon monoxide, hydrogen sulphide, combustible gases. For wells and tanks.",
+  "specs": [
+   "Combustible gases (EX/LEL): 0 to 100% LEL (catalytic sensor)",
+   "Oxygen (O₂): 0 to 30% VOL; carbon monoxide (CO): 0 to 1,000 ppm",
+   "Hydrogen sulphide (H₂S): 0 to 100 ppm; response time < 30 seconds",
+   "Triple alarm: 85 dB buzzer, high-visibility LEDs, strong vibration",
+   "Explosion-proof Ex ib IIB T3 Gb, IP65 rating, 8 h runtime (1,800 mAh)"
+  ],
+  "kit": "BH-4S 4-gas detector, calibration cap & hose, USB charger, belt clip, aluminium carrying case"
+ },
+ "42": {
+  "purpose": "Micromanometer: pressure difference up to ±500 Pa for ducts and filters.",
+  "specs": [
+   "Measuring range: ±500 Pa (±5 hPa / ±5 mbar / ±2.007 inH₂O)",
+   "Resolution: 0.1 Pa, accuracy ±1% of full scale at 25 °C",
+   "Overpressure limit: 10 kPa; 11 units (Pa, hPa, mbar, mmH₂O, inH₂O, psi, bar, etc.)",
+   "Functions: Data Hold, Max/Min/Average, Zero button, backlit LCD",
+   "Power: 3× 1.5 V AAA batteries"
+  ],
+  "kit": "GT5101 manometer, 4 flexible silicone tubes, 3× AAA batteries, fabric pouch, manual"
+ },
+ "43": {
+  "purpose": "Portable ultrasonic flowmeter: water flow in a pipe without cutting in.",
+  "specs": [
+   "Pipe diameters: DN15 to DN6000 mm (TS-2 sensors DN15–100 mm; TM-1 DN50–700 mm)",
+   "Flow velocity: 0 to ±32 m/s (bidirectional), accuracy better than ±1% (>0.2 m/s)",
+   "Fluids: water, seawater, glycol mixes, oils, diesel, homogeneous liquids",
+   "Pipe materials: carbon/stainless steel, cast iron, copper, PVC, aluminium, FRP",
+   "Non-invasive clamp-on installation, built-in logger, 24 h battery operation"
+  ],
+  "kit": "TUF-2000H handheld unit, pair of clamp-on ultrasonic transducers, mounting chains/clamps, coupling gel, tape measure, charger, case"
+ },
+ "44": {
+  "purpose": "Ultrasonic flowmeter and heat meter: flow and thermal energy on a pipeline.",
+  "specs": [
+   "Application: volumetric flowmeter + heating/cooling BTU/MWh energy meter",
+   "Pipe diameters: DN15 to DN6000 mm with external clamp-on transducers",
+   "Temperature inputs: 2× 3-wire PT100 sensors for supply and return lines",
+   "Accuracy: ±1% flow; thermal energy calculation compliant with EN 1434",
+   "Interfaces: RS485 Modbus RTU, 4–20 mA, pulse (OCT), relay; IP67 housing (24 V DC / 220 V AC)"
+  ],
+  "kit": "TUF-2000B wall-mount control unit, pair of clamp-on ultrasonic transducers, 2× PT100 sensors, cables, mounting clamps"
+ },
+ "45": {
+  "purpose": "Ultrasonic thickness gauge: pipe walls, metal, tanks from one side.",
+  "specs": [
+   "Measuring range (steel): 1.2 to 225.0 mm; min. steel pipe Ø 20 × 3.0 mm",
+   "Resolution: 0.1 mm, accuracy ±(1% H + 0.1 mm)",
+   "Sound velocity: 1,000 to 9,999 m/s (12 material presets incl. steel, copper, aluminium, PVC)",
+   "Probe: 5 MHz ultrasonic transducer with built-in 4.0 mm calibration block",
+   "Power: 3× 1.5 V AAA batteries"
+  ],
+  "kit": "GM100 thickness gauge, 5 MHz probe, built-in 4 mm reference block, coupling gel tube, 3× AAA batteries, plastic case"
+ },
+ "46": {
+  "purpose": "Vibration meter: acceleration, velocity and displacement of vibration of motors, pumps and fans.",
+  "specs": [
+   "Simultaneous readout: Acceleration, Velocity (True RMS), and Displacement",
+   "Acceleration: 0.1 to 400.0 m/s² peak (10 Hz to 10 kHz)",
+   "Velocity: 0.01 to 400.0 mm/s True RMS (10 Hz to 1 kHz)",
+   "Displacement: 0.001 to 4.000 mm peak-to-peak (10 Hz to 1 kHz), ISO 2954 compliant",
+   "Piezoelectric accelerometer with rare-earth magnetic base and stinger probes"
+  ],
+  "kit": "VM-6370 vibration meter, wired piezoelectric sensor, magnetic base, cone & sphere probes, 2× AA batteries, case"
+ }
 }

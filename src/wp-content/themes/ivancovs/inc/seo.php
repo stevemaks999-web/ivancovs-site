@@ -164,8 +164,14 @@ function ivs_seo_price( $product ) {
 	return '' === $p ? '' : rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' );
 }
 
-/** Для моделей без родового слова в названии добавляем тип прибора в <title> и JSON-LD Product. */
+/** Для моделей без родового слова в названии добавляем тип прибора в <title>, <h1> и JSON-LD Product. */
 function ivs_seo_product_label( $slug, $name ) {
+	if ( function_exists( 'ivs_product_rich' ) ) {
+		$rich = ivs_product_rich( $slug );
+		if ( ! empty( $rich['label'] ) ) {
+			return $rich['label'];
+		}
+	}
 	$map = array(
 		'tooltop'            => array( 'Termokamera TOOLTOP', 'Тепловизор TOOLTOP', 'Thermal camera TOOLTOP' ),
 		'holdpeak'           => array( 'Tahometrs HoldPeak', 'Тахометр HoldPeak', 'Strobe tachometer HoldPeak' ),
@@ -277,8 +283,15 @@ add_filter( 'wpseo_metadesc', function ( $desc ) {
 		return ivs_home_desc();
 	}
 	if ( is_singular( 'product' ) ) {
+		$post = get_post( get_the_ID() );
+		$slug = $post ? $post->post_name : '';
 		$name = ivs_seo_name( get_the_title() );
 		$p    = ivs_seo_price( wc_get_product( get_the_ID() ) );
+		$rich = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
+		if ( ! empty( $rich['meta_desc'] ) ) {
+			$d = str_replace( '{price}', $p ? $p : '—', $rich['meta_desc'] );
+			return ivs_seo_cut( $d, 158 );
+		}
 		if ( 'ru' === ivs_lang() ) {
 			$d = $name . ' — аренда в Риге' . ( $p ? ' от ' . $p . ' € в сутки' : '' ) . '. Выберите даты на сайте и забронируйте онлайн, прибор выдаём в Риге. Залог и условия указаны на странице.';
 		} elseif ( 'en' === ivs_lang() ) {
@@ -414,11 +427,13 @@ add_action( 'wp_head', function () {
 		$url   = ivs_seo_fix_host( ivs_catalog_lang_url( ivs_lang() ) ? ivs_catalog_lang_url( ivs_lang() ) : get_permalink() );
 		$img   = get_the_post_thumbnail_url( get_the_ID(), 'large' );
 		$name  = ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) );
+		$rich  = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
+		$pdesc = ! empty( $rich['overview'] ) ? $rich['overview'] : ( get_the_excerpt() ? get_the_excerpt() : $name );
 		$data  = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'Product',
 			'name'        => $name,
-			'description' => ivs_seo_cut( get_the_excerpt() ? get_the_excerpt() : $name, 300 ),
+			'description' => ivs_seo_cut( $pdesc, 300 ),
 			'url'         => $url,
 			'inLanguage'  => ivs_lang(),
 			'brand'       => array( '@type' => 'Brand', 'name' => 'IVANCOVS' ),
