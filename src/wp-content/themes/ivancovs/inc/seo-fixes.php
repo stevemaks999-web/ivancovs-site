@@ -272,7 +272,15 @@ add_filter( 'robots_txt', function ( $out ) {
 
 add_action( 'parse_request', function () {
 	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
-	if ( '/llms.txt' !== $path ) {
+	$map  = array(
+		'/llms.txt'      => '/assets/llms.txt',
+		'/llms-full.txt' => '/assets/llms-full.txt',
+	);
+	if ( ! isset( $map[ $path ] ) ) {
+		return;
+	}
+	$file = get_template_directory() . $map[ $path ];
+	if ( ! file_exists( $file ) ) {
 		return;
 	}
 	status_header( 200 );
@@ -281,6 +289,6 @@ add_action( 'parse_request', function () {
 	if ( function_exists( 'ivs_is_dev_install' ) && ivs_is_dev_install() ) {
 		header( 'X-Robots-Tag: noindex, nofollow', true );
 	}
-	readfile( get_template_directory() . '/assets/llms.txt' ); // собирается scripts/build_llms.py
+	readfile( $file ); // собирается scripts/build_llms.py
 	exit;
 }, 0 );
