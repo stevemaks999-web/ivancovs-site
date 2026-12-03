@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T14:52:08Z",
+ "generated_at": "2026-12-03T15:02:58Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
@@ -259,7 +259,11 @@
     },
     {
      "done": true,
-     "text": "SEO: файл llms.txt для ИИ-поиска и один блок правил в robots.txt (выложено на тестовый сайт, на основной после проверки)"
+     "text": "SEO: файл llms.txt для ИИ-поиска на английском: условия аренды, контакты, все приборы и комплекты с ценами (собирается скриптом, выложено на основной сайт)"
+    },
+    {
+     "done": false,
+     "text": "SEO: на основном сайте в robots.txt два блока правил вместо одного, разобраться"
     },
     {
      "done": false,
@@ -283,7 +287,7 @@
     }
    ],
    "done": 28,
-   "total": 33
+   "total": 34
   },
   {
    "title": "Фаза 4. Структура сайта и дизайн",
@@ -935,10 +939,24 @@
  ],
  "pulls": [
   {
+   "number": 155,
+   "title": "Правило: GitHub-задачи без запросов подтверждения",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/155",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 154,
+   "title": "SEO: llms.txt и один блок User-agent в robots.txt",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/154",
+   "state": "closed",
+   "checks": "success"
+  },
+  {
    "number": 153,
    "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/153",
-   "state": "open",
+   "state": "merged",
    "checks": "success"
   },
   {
@@ -1129,20 +1147,6 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/125",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 124,
-   "title": "Убрать одноразовую отмену тестового заказа",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/124",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 123,
-   "title": "Отменить тестовый заказ 3167 (одноразово)",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/123",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
@@ -1172,6 +1176,27 @@
   }
  ],
  "commits": [
+  {
+   "sha": "271eb82",
+   "message": "Правило: задачи с GitHub делаются без запросов подтверждения",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T14:56:13Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/271eb825908736333d10d1002b025a133ed6e839"
+  },
+  {
+   "sha": "576b346",
+   "message": "Merge pull request #153 from stevemaks999-web/staging",
+   "author": "stevemaks999-web",
+   "date": "2026-12-03T14:55:14Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/576b34666bc068d4ad14e71bdc21e1ad97ac56ab"
+  },
+  {
+   "sha": "2edd804",
+   "message": "SEO: llms.txt и один блок User-agent в robots.txt",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T14:52:10Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/2edd8046247d64f4a2537746e214f2fd2feba997"
+  },
   {
    "sha": "cf17510",
    "message": "Merge main into staging",
@@ -1255,30 +1280,119 @@
    "author": "Никита Максименко",
    "date": "2026-12-01T13:15:18Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ba7a96f91e5ab7cbd340e16136931ba601afd749"
-  },
-  {
-   "sha": "973f9e5",
-   "message": "Merge pull request #151 from stevemaks999-web/staging",
-   "author": "stevemaks999-web",
-   "date": "2026-12-01T13:06:49Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/973f9e546caf916f999f0c78df4d28ef31da39e8"
-  },
-  {
-   "sha": "27e06e9",
-   "message": "Merge pull request #150 from stevemaks999-web/fix/drive-redirect",
-   "author": "stevemaks999-web",
-   "date": "2026-12-01T13:06:06Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/27e06e9765756203b681458ae13fc3d8c4b79d31"
-  },
-  {
-   "sha": "4d35024",
-   "message": "Слияние main в staging",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T13:06:04Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4d3502470c6bd4aa1c53418c8f6ca8abd06c0f35"
   }
  ],
  "runs": [
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "in_progress",
+   "conclusion": null,
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T14:59:03Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47133033993"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #155 from stevemaks999-web/staging",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:56:48Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132594373"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T14:56:40Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132568073"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Правило: GitHub-задачи без запросов подтверждения",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-03T14:56:23Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132511039"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Правило: задачи с GitHub делаются без запросов подтверждения",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:56:17Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132492559"
+  },
+  {
+   "name": "Deploy",
+   "title": "Правило: задачи с GitHub делаются без запросов подтверждения",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:56:17Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132492364"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "SEO: llms.txt и один блок User-agent в robots.txt",
+   "branch": "seo/llms-robots",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-03T14:55:37Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132362959"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #153 from stevemaks999-web/staging",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:55:18Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47132300590"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-03T14:52:21Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131712484"
+  },
+  {
+   "name": "Deploy",
+   "title": "SEO: llms.txt и один блок User-agent в robots.txt",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:52:16Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131698200"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "SEO: llms.txt и один блок User-agent в robots.txt",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:52:16Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131698168"
+  },
   {
    "name": "Gatekeeper",
    "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
@@ -1288,116 +1402,6 @@
    "event": "pull_request",
    "date": "2026-12-03T14:51:04Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131460518"
-  },
-  {
-   "name": "Deploy",
-   "title": "Merge main into staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:51:00Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131447834"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge main into staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:51:00Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131447833"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-12-03T14:50:23Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131321424"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Лиды: повторное обращение того же посетителя (id в браузере только с …",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:46:03Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47130466492"
-  },
-  {
-   "name": "Deploy",
-   "title": "Лиды: повторное обращение того же посетителя (id в браузере только с …",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:46:03Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47130466314"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "in_progress",
-   "conclusion": null,
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T14:33:51Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47128100356"
-  },
-  {
-   "name": "Deploy",
-   "title": "Карточка лида: отметка «Уже обращался» по номеру клиента (#147)",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:32:06Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47127764145"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Карточка лида: отметка «Уже обращался» по номеру клиента (#147)",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:32:06Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47127764139"
-  },
-  {
-   "name": "Deploy",
-   "title": "Кнопка «Тест карточки лида» в настройках Telegram (#147)",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:27:04Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47126800569"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Кнопка «Тест карточки лида» в настройках Telegram (#147)",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-03T14:27:04Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47126800554"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T14:08:49Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47123358456"
   }
  ]
 }
