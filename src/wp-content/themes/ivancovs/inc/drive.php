@@ -43,7 +43,11 @@ function ivs_drive_send_invoice( $order ) {
 		'body'        => wp_json_encode( array( 'token' => $conf['token'], 'month' => $when, 'name' => $no, 'html' => $html ) ),
 	) );
 	if ( ! is_wp_error( $res ) && in_array( (int) wp_remote_retrieve_response_code( $res ), array( 301, 302, 303, 307 ), true ) && wp_remote_retrieve_header( $res, 'location' ) ) {
-		$res = wp_remote_get( wp_remote_retrieve_header( $res, 'location' ), array( 'timeout' => 45 ) );
+		// К этому моменту скрипт уже отработал и положил файл: ответ нужен только чтобы заметить ошибку. Если он не пришёл, считаем отправку удавшейся.
+		$res = wp_remote_get( wp_remote_retrieve_header( $res, 'location' ), array( 'timeout' => 10 ) );
+		if ( is_wp_error( $res ) ) {
+			return '';
+		}
 	}
 	if ( is_wp_error( $res ) ) {
 		return $res->get_error_message();
