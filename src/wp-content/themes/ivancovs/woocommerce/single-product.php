@@ -74,7 +74,7 @@ while ( have_posts() ) :
 
 			<?php if ( $overview ) : ?>
 				<h2 style="margin-top:0"><?php ivs_e( 'Kam nepieciešams', 'Для чего нужен', 'What it is for' ); ?></h2>
-				<p class="mut"><?php echo wp_kses_post( $overview ); ?></p>
+				<p class="mut"><?php echo ! empty( $rich['overview'] ) ? esc_html( $overview ) : wp_kses_post( $overview ); ?></p>
 			<?php endif; ?>
 			<?php if ( get_the_content() ) : ?>
 				<h2 style="margin-top:20px"><?php ivs_e( 'Tehniskie dati', 'Технические данные', 'Technical data' ); ?></h2>
