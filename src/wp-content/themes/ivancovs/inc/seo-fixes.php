@@ -260,7 +260,7 @@ add_action( 'template_redirect', function () {
 add_filter( 'robots_txt', function ( $out ) {
 	// Yoast добавляет второй блок «User-agent: * / Disallow:» (пустой): убираем, правила WooCommerce остаются.
 	return preg_replace( '/(# START YOAST BLOCK\R# -+\R)User-agent:\s*\*\R+Disallow:\s*\R+/i', '$1', (string) $out );
-}, 1000 );
+}, 100000 ); // Yoast дописывает свой блок на приоритете 99999, поэтому чистим после него
 
 add_action( 'parse_request', function () {
 	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
