@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-11-26T20:52:46Z",
+ "generated_at": "2026-12-03T10:15:35Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
   "period_days": 28,
-  "clicks": 57,
-  "impressions": 1003,
-  "users": 13,
-  "sessions": 21,
+  "clicks": 83,
+  "impressions": 1554,
+  "users": 21,
+  "sessions": 40,
   "events": {
-   "view_item": 9,
-   "add_to_cart": 2,
+   "view_item": 19,
+   "add_to_cart": 4,
    "click_call": 1,
    "purchase": 1
   }
@@ -456,12 +456,16 @@
      "text": "Решить с Дмитрием цену комплекта «Склады» (сейчас 70 € за неделю на 26 регистраторов, это дешевле их суточной аренды)"
     },
     {
-     "done": false,
-     "text": "Загрузить обновлённые файлы комплектов на сайт, чтобы новые цены и плашки скидки появились на сайте"
+     "done": true,
+     "text": "Новые цены и размер скидки 20 комплектов загружены на основной сайт"
+    },
+    {
+     "done": true,
+     "text": "Плашка «Скидка за комплект» выложена на основной сайт и видна на странице прибора"
     }
    ],
-   "done": 12,
-   "total": 14
+   "done": 14,
+   "total": 15
   },
   {
    "title": "Фаза 6. Бронирование и оплата онлайн",
@@ -520,6 +524,18 @@
     },
     {
      "done": true,
+     "text": "Банк просит (27.11): бронь не дальше чем на 2 месяца вперёд; в календаре теперь 60 дней вместо года (выложено на ivancovs.com 27.11 и проверено: даты после 26.01.2027 недоступны)"
+    },
+    {
+     "done": true,
+     "text": "Банк просит (27.11): ссылка на договор прямо под галочкой согласия (выложено на ivancovs.com 27.11 и проверено на оформлении заказа)"
+    },
+    {
+     "done": true,
+     "text": "Банк просит (27.11): счета поставщиков приборов и договор аренды помещения отправлены в Citadele (договор 27.11, счета 28.11); ждём ответ банка"
+    },
+    {
+     "done": true,
      "text": "Залог 15% рыночной цены, если стоимость закупки прибора от 500 €, но не больше 200 € (отдельной строкой в заказе)"
     },
     {
@@ -533,6 +549,18 @@
     {
      "done": true,
      "text": "Письма клиенту: у приборов с залогом строка «залог вносится только наличными при получении» (и при оплате картой)"
+    },
+    {
+     "done": true,
+     "text": "Найти другие банки, где можно блокировать залог на карте: Revolut Merchant, Luminor, Stripe, SEB (разбор 02.12.2026, письма подготовлены в docs/letter-revolut-luminor.md)"
+    },
+    {
+     "done": true,
+     "text": "Письма про блокировку залога на карте отправлены 03.12.2026: в Luminor и в MakeCommerce (через них работает e-commerce Luminor); Revolut не пишем"
+    },
+    {
+     "done": false,
+     "text": "Дождаться ответов Luminor и MakeCommerce (срок блока, частичное списание, комиссии)"
     },
     {
      "done": false,
@@ -575,8 +603,8 @@
      "text": "Письма клиенту в новом оформлении: логотип, карточка со временем и оплатой, кнопки «Открыть счёт», WhatsApp и «Позвонить», адрес выдачи со ссылкой на Google Maps, футер с реквизитами"
     }
    ],
-   "done": 23,
-   "total": 27
+   "done": 28,
+   "total": 33
   },
   {
    "title": "Фаза 7. Telegram и звонки",
@@ -619,11 +647,47 @@
     },
     {
      "done": true,
+     "text": "Счета автоматически уходят в Google Drive владельца: PDF, папка на месяц («2026-11»), имя файла = номер счёта (проверено на основном сайте)"
+    },
+    {
+     "done": false,
+     "text": "Выдача прибора одним нажатием, без обязательных серийных номеров и проверки документа (код готов, на staging не выкачен и не проверен)"
+    },
+    {
+     "done": false,
+     "text": "Telegram: кнопка «Удалить заказ» с подтверждением (для тестовых и ошибочных заказов; даты брони освобождаются; код готов, на staging не выкачен и не проверен)"
+    },
+    {
+     "done": true,
      "text": "Отчёт по звонкам и заказам в Telegram: экран «Звонки» (сегодня, 7 и 30 дней; проверено)"
+    },
+    {
+     "done": true,
+     "text": "Номер телефона остаётся на сайте (подвал, контакты, разметка Google), решение Никиты: звонки и WhatsApp считаются оба, клики приходят в Telegram"
+    },
+    {
+     "done": true,
+     "text": "Учёт звонков: карточка в Telegram на каждое нажатие «Позвонить» и WhatsApp (не чаще раза в минуту на тип), в ней кнопки статусов (выложено на ivancovs.com 1.12; живой клик по телефону дошёл в Telegram и в таблицу, проверено; кнопки статусов ждут нажатия)"
+    },
+    {
+     "done": true,
+     "text": "Карточка лида в Telegram по образцу CRM BlueChip: заголовок, время, источник (реклама, поиск, ИИ, соцсети, прямой), кампания, запрос, страница, устройство; кнопки статусов (Новый, Не позвонил/не написал, Забрал прибор, Забронировал, Консультация, Думает, Дорого, Не поможем, Не целевой), кнопка «Вписать номер» и история смены статусов"
+    },
+    {
+     "done": true,
+     "text": "Под рекламу Google Ads: метка клика GCLID сохраняется при заходе, видна в карточке (первые символы) и в таблице (полностью); нужна, чтобы потом загружать в Google Ads конверсии «Забронировал» и «Забрал прибор»"
+    },
+    {
+     "done": true,
+     "text": "Google Таблица «Ivancovs — Звонки и лиды»: сайт пишет в неё каждый лид и обновляет статус (проверено на тестовом сайте, строка появилась)"
+    },
+    {
+     "done": false,
+     "text": "Карточка компании в Google: указать WhatsApp вместо телефона, чтобы обращения шли в тот же учёт"
     }
    ],
-   "done": 9,
-   "total": 10
+   "done": 15,
+   "total": 19
   },
   {
    "title": "Фаза 8. Страница статуса проекта",
@@ -851,6 +915,55 @@
  ],
  "pulls": [
   {
+   "number": 152,
+   "title": "Счета в Drive: не ждать ответ скрипта дольше 10 секунд",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/152",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 151,
+   "title": "Телефон возвращён в подвал и контакты",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/151",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 150,
+   "title": "Счета в Drive: исправлена ошибка 400 при отправке",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/150",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 149,
+   "title": "Номер телефона не публикуем: WhatsApp вместо номера",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/149",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 148,
+   "title": "Статусы звонящего, сигнал в Telegram и Google Таблица лидов",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/148",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 146,
+   "title": "Требования Citadele: бронь не дальше 60 дней, ссылка на договор у галочки",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/146",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 145,
+   "title": "Комплекты: скидка 10 %, плашка скидки, комплект №7",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/145",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
    "number": 144,
    "title": "Часто берут вместе: карточка на всю ширину, описание, фото комплекта",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/144",
@@ -1010,58 +1123,15 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/122",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 121,
-   "title": "План: выбор состава комплекта проверен до корзины",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/121",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 120,
-   "title": "Комплекты: число по умолчанию не больше наличия",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/120",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 119,
-   "title": "Комплекты: фото со всеми приборами и выбор количества штук",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/119",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 117,
-   "title": "План: адреса приборов выложены, фото комплектов",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/117",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 116,
-   "title": "Красивые адреса приборов и категорий на RU и EN",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/116",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 115,
-   "title": "План: красивые адреса аренды выложены",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/115",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 114,
-   "title": "Исправить карту сайта RU/EN и ссылки на каталог",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/114",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
+  {
+   "number": 147,
+   "title": "Мгновенный сигнал в Telegram о нажатии «Позвонить» и WhatsApp",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/issues/147",
+   "state": "open"
+  },
   {
    "number": 118,
    "title": "Фото комплектов со всеми приборами и выбор количества в карточке",
@@ -1083,109 +1153,109 @@
  ],
  "commits": [
   {
-   "sha": "87b7858",
-   "message": "Часто берут вместе: карточка на всю ширину, описание прибора, фото комплекта",
+   "sha": "bc1443a",
+   "message": "GCLID сохраняется и показывается в карточке и таблице (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-26T20:07:51Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/87b78585df5e96e0f4d573a7a3b864693e473097"
+   "date": "2026-12-01T13:47:45Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/bc1443aead6608556478bd9b55c1f132f38f0720"
   },
   {
-   "sha": "3cd9cad",
-   "message": "Календарь брони: месяцы на языке страницы",
+   "sha": "0430f54",
+   "message": "Карточка лида как в CRM BlueChip: заголовок, источник, ввод номера, кнопки по статусу (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-26T19:41:14Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/3cd9cad8254053da9b10daf3dce3262d0c639509"
+   "date": "2026-12-01T13:30:22Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/0430f5414ee34a1400a2757991c122d4c85862ea"
   },
   {
-   "sha": "a213ecb",
-   "message": "Страница прибора: описание и связанные блоки под фото, карточки похожих приборов, выравнивание брони по фото",
+   "sha": "60ae695",
+   "message": "План: счета в Google Drive работают и проверены",
    "author": "Никита Максименко",
-   "date": "2026-11-26T19:39:53Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a213ecb9f414f88ecaceff328f167ba17bd5b7ff"
+   "date": "2026-12-01T13:25:33Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/60ae6959be3eb6a953401822f4c8361576ca291f"
   },
   {
-   "sha": "47d12cc",
-   "message": "PLAN: залог только наличными выложен на основной сайт",
+   "sha": "2b8a798",
+   "message": "Карточка лида подробнее, как в CRM BlueChip: источник, запрос, что смотрел, устройство (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-26T13:52:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/47d12cc4f541139c57281b8e40d21de0298f1f0d"
+   "date": "2026-12-01T13:18:11Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/2b8a798768deb4498963d67b9fda53bb2792d642"
   },
   {
-   "sha": "ac1c0c9",
-   "message": "Залог только наличными: убран с карты, строка в письмах, тексты правил",
+   "sha": "c5056cc",
+   "message": "План: клик по телефону дошёл в Telegram и таблицу, проверено (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-26T13:45:17Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ac1c0c9ec6c46d56a249e5b0592dd1870f53be69"
+   "date": "2026-12-01T13:16:48Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c5056cc657d7ca1d16242aafdacce9abff7c010b"
   },
   {
-   "sha": "f1a0dc4",
-   "message": "План: SEO-правки по аудиту выложены на основной сайт и проверены",
+   "sha": "4d35024",
+   "message": "Слияние main в staging",
    "author": "Никита Максименко",
-   "date": "2026-11-25T22:15:01Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/f1a0dc4be6909dd69961242fd56e736bc6b282fd"
+   "date": "2026-12-01T13:06:04Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4d3502470c6bd4aa1c53418c8f6ca8abd06c0f35"
   },
   {
-   "sha": "b730afb",
-   "message": "SEO: русские статьи ищем среди записей, служебные записи брони как таксономии",
+   "sha": "00b00ac",
+   "message": "Телефон возвращён в подвал и контакты на главной (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-25T22:11:27Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b730afb0f616f92d37c446b443a0832d8f070542"
+   "date": "2026-12-01T13:06:02Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/00b00acda035df102e051fdaa39ea8882bfd00a3"
   },
   {
-   "sha": "9b0c1b0",
-   "message": "Merge pull request #140 from stevemaks999-web/staging",
+   "sha": "4adea47",
+   "message": "Счета в Drive: ответ скрипта Google забираем отдельным GET после редиректа (ошибка 400)",
+   "author": "Никита Максименко",
+   "date": "2026-12-01T13:04:57Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4adea4777e42b2fd8bf98c08b0c1e7e4142fecfe"
+  },
+  {
+   "sha": "e4fac3e",
+   "message": "Merge pull request #149 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-11-25T22:09:17Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/9b0c1b0381e2d4f49580360952f77f097178fde0"
+   "date": "2026-12-01T12:59:44Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/e4fac3e7509ebe60b123c4e56c40c0c9212757c1"
   },
   {
-   "sha": "1eb2f80",
-   "message": "SEO: запасной alt главной, план: статус правок по аудиту",
+   "sha": "bb71a59",
+   "message": "Разметка Google: телефон оставлен как был (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-25T22:05:36Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/1eb2f80209fd798592ab884d790713a793220c6a"
+   "date": "2026-12-01T12:58:55Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/bb71a5942074a570c1eaba3f4fe9ed14151f99be"
   },
   {
-   "sha": "fff287c",
-   "message": "SEO: язык RU у двух страниц без петли редиректа, alt для картинок с data-src и title",
+   "sha": "aa23d67",
+   "message": "Слияние main в staging",
    "author": "Никита Максименко",
-   "date": "2026-11-25T22:04:13Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/fff287c33586aa7bf2db4d7cf2cc90152b7c04da"
+   "date": "2026-12-01T12:58:25Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/aa23d6788bdc23d267d09b00f85e8eb2538f505b"
   },
   {
-   "sha": "5fcf4d6",
-   "message": "SEO: dev закрыт от индексации, редирект бренда, чистка карты сайта, язык RU у 2 страниц, H1 главной, alt, og:image, длинные title",
+   "sha": "1e8ccd3",
+   "message": "Номер телефона не публикуем: в подвале, контактах и разметке WhatsApp вместо номера (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-25T22:03:03Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/5fcf4d6f11c158cb76f6ae0c23a6c2d0b73c596c"
+   "date": "2026-12-01T12:57:41Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/1e8ccd33ed825cf711c53c2e8064dd567e52b45f"
   },
   {
-   "sha": "fccd555",
-   "message": "SEO-аудит 25.11: отчёт и новые задачи в плане",
+   "sha": "6586203",
+   "message": "План: статусы звонящего и таблица лидов выложены на основной сайт (#147)",
    "author": "Никита Максименко",
-   "date": "2026-11-25T21:58:20Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/fccd555022c3b8182d52b0d38093f54f776b3915"
+   "date": "2026-12-01T12:54:40Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/65862036a182c385ed007d7da950dd36631c17db"
   },
   {
-   "sha": "c0d24a9",
-   "message": "Merge pull request #139 from stevemaks999-web/staging",
+   "sha": "e340405",
+   "message": "Merge pull request #148 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-11-25T12:35:43Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c0d24a981cf8bdc664b2f4c6dd709d608b53376d"
+   "date": "2026-12-01T12:50:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/e340405b1aefa7e54d03ae8980083235d0d05023"
   },
   {
-   "sha": "4a09396",
-   "message": "Автообновление дашборда: пульс каждые ~25 минут вместо ненадёжного расписания GitHub",
+   "sha": "9ec5e65",
+   "message": "Выдача без обязательных серийных номеров; счета в PDF уходят в Google Drive владельца",
    "author": "Никита Максименко",
-   "date": "2026-11-25T12:34:42Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4a09396dd956347ec46f0097c067fd2225d2a54f"
-  },
-  {
-   "sha": "81b63fb",
-   "message": "План и генератор: слайдер главных RU и EN с переведёнными надписями",
-   "author": "Никита Максименко",
-   "date": "2026-11-25T12:14:55Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/81b63fb10ab72a0ae20b0c01a6c3b5c590caf15d"
+   "date": "2026-12-01T12:48:57Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/9ec5e65d4026b9a8efe44d2d926083123ef5906f"
   }
  ],
  "runs": [
@@ -1196,8 +1266,8 @@
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-11-26T20:37:35Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45892402554"
+   "date": "2026-12-03T09:56:54Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47081109090"
   },
   {
    "name": "Status heartbeat",
@@ -1206,28 +1276,18 @@
    "status": "in_progress",
    "conclusion": null,
    "event": "workflow_dispatch",
-   "date": "2026-11-26T20:37:26Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45892386455"
+   "date": "2026-12-03T09:56:44Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47081083526"
   },
   {
    "name": "Deploy",
    "title": "Deploy",
-   "branch": "main",
+   "branch": "staging",
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-11-26T20:17:30Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45889965730"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #144 from stevemaks999-web/staging",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-11-26T20:17:30Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45889965194"
+   "date": "2026-12-03T09:31:43Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47076912266"
   },
   {
    "name": "Status heartbeat",
@@ -1236,68 +1296,18 @@
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-11-26T20:12:18Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45889306476"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Часто берут вместе: карточка на всю ширину, описание, фото комплекта",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-11-26T20:07:59Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45888767657"
-  },
-  {
-   "name": "Deploy",
-   "title": "Часто берут вместе: карточка на всю ширину, описание прибора, фото ко…",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-11-26T20:07:55Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45888759690"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Часто берут вместе: карточка на всю ширину, описание прибора, фото ко…",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-11-26T20:07:55Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45888759625"
+   "date": "2026-12-03T09:31:35Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47076889866"
   },
   {
    "name": "Deploy",
    "title": "Deploy",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-11-26T20:03:24Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45888199015"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #143 from stevemaks999-web/staging",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-11-26T19:53:10Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45886947214"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Страница прибора: вёрстка под фото, карточки похожих приборов, месяцы календаря",
    "branch": "staging",
    "status": "completed",
    "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-11-26T19:49:39Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45886513095"
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T09:06:33Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47072755138"
   },
   {
    "name": "Status heartbeat",
@@ -1306,8 +1316,68 @@
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-11-26T19:47:10Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/45886211914"
+   "date": "2026-12-03T09:06:25Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47072734756"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T08:41:24Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47068791485"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T08:41:15Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47068769425"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T08:16:13Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47065017036"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T08:16:02Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47064990203"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T07:51:00Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47061340174"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-03T07:50:52Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47061319705"
   }
  ]
 }
