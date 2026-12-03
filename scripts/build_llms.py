@@ -48,7 +48,7 @@ L.append("## Key facts\n")
 L += [
  "- Pick-up and return: Lastādijas iela 32, Rīga, LV-1050, daily 9:00-18:00; weekends by arrangement.",
  "- Phone / WhatsApp / Telegram: +371 25553244. E-mail: dmitrijs@ivancovs.com.",
- "- Booking: choose dates on the instrument page and send a booking request; the rental is confirmed by the owner, Dmitrijs.",
+ "- Booking: choose dates on the instrument page.",
  "- Deposit: for instruments with a purchase value from 500 EUR it is 15 % of the market price, at most 200 EUR; cheaper instruments need no deposit. The deposit is paid in cash at pick-up and returned in cash after the instrument is checked.",
  "- At pick-up show one ID document (passport, driving licence or ID card).",
  f"- Catalog: {n} instruments in {len(cats)} categories, plus ready-made kits for typical jobs (ventilation and air, heating and cooling, electrical certification and warehouses, car and plumbing diagnostics).",
