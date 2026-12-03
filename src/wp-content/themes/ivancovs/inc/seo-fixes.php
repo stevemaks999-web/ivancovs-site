@@ -238,6 +238,14 @@ function ivs_seo_filter_html( $html ) {
 				|| preg_match( '#<link\b[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\']canonical["\']#i', $head, $cm ) ) {
 				$canon = html_entity_decode( $cm[1], ENT_QUOTES, 'UTF-8' );
 			}
+			if ( ! $canon ) {
+				if ( is_singular() ) {
+					$canon = (string) get_permalink( get_queried_object_id() );
+				} elseif ( is_category() || is_tax() ) {
+					$tl    = get_term_link( get_queried_object() );
+					$canon = is_wp_error( $tl ) ? '' : (string) $tl;
+				}
+			}
 			if ( $canon ) {
 				$hl_lang = function_exists( 'ivs_lang' ) ? ivs_lang() : 'lv';
 				if ( preg_match( '#<html\b[^>]+lang=["\']([a-z]{2})#i', $head, $lm ) ) {
