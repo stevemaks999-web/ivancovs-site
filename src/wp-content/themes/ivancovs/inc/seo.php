@@ -46,7 +46,7 @@ function ivs_is_any_home() {
 }
 
 function ivs_home_title() {
-	return ivs_t( 'Ventilācijas regulēšana, mērinstrumentu noma Rīgā', 'Регулировка вентиляции и аренда приборов в Риге', 'Ventilation balancing and instrument rental in Riga' ) . ' | IVANCOVS';
+	return ivs_t( 'Ventilācijas regulēšana, mērinstrumentu noma Rīgā', 'Регулировка вентиляции и аренда приборов в Риге', 'Ventilation balancing & instrument rental in Riga' ) . ' | IVANCOVS';
 }
 
 function ivs_home_desc() {
@@ -94,13 +94,35 @@ add_filter( 'wpseo_canonical', function ( $canonical ) {
 	return $canonical;
 }, 98 );
 
-/** hreflang: добавляем x-default (латышский) к парам Polylang. */
+/** hreflang: добавляем x-default (латышский) и правим ссылки языковых главных (/ru/, /en/ вместо /ru/glavnaya/, /en/home-en/). */
 add_filter( 'pll_rel_hreflang_attributes', function ( $urls ) {
-	if ( is_array( $urls ) && ! isset( $urls['x-default'] ) && isset( $urls['lv'] ) ) {
+	if ( ! is_array( $urls ) ) {
+		return $urls;
+	}
+	$fix = array(
+		'ru' => '/ru/glavnaya/',
+		'en' => '/en/home-en/',
+	);
+	foreach ( $fix as $code => $suffix ) {
+		if ( ! empty( $urls[ $code ] ) && substr( rtrim( $urls[ $code ], '/' ) . '/', -strlen( $suffix ) ) === $suffix ) {
+			$urls[ $code ] = home_url( '/' . $code . '/' );
+		}
+	}
+	if ( is_front_page() ) {
+		$urls['lv'] = home_url( '/' );
+		$urls['ru'] = home_url( '/ru/' );
+		$urls['en'] = home_url( '/en/' );
+	}
+	if ( ! isset( $urls['x-default'] ) && isset( $urls['lv'] ) ) {
 		$urls['x-default'] = $urls['lv'];
 	}
 	return $urls;
 }, 98 );
+
+/** Ссылка на машиночитаемый контекст /llms.txt для ИИ-поисковиков (llmstxt.org). */
+add_action( 'wp_head', function () {
+	echo '<link rel="alternate" type="text/markdown" href="' . esc_url( ivs_seo_fix_host( home_url( '/llms.txt' ) ) ) . '" title="LLM Context" />' . "\n";
+}, 4 );
 
 /** hreflang для каталога: Polylang его не знает, версии лежат на адресах /ru/... и /en/.... */
 add_action( 'wp_head', function () {
@@ -142,15 +164,45 @@ function ivs_seo_price( $product ) {
 	return '' === $p ? '' : rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' );
 }
 
+/** Для моделей без родового слова в названии добавляем тип прибора в <title> и JSON-LD Product. */
+function ivs_seo_product_label( $slug, $name ) {
+	$map = array(
+		'tooltop'            => array( 'Termokamera TOOLTOP', 'Тепловизор TOOLTOP', 'Thermal camera TOOLTOP' ),
+		'holdpeak'           => array( 'Tahometrs HoldPeak', 'Тахометр HoldPeak', 'Strobe tachometer HoldPeak' ),
+		'holdpeak-hp-5000t'  => array( 'Mitruma mērītājs HP-5000T', 'Влагомер HP-5000T', 'Moisture meter HP-5000T' ),
+		'nk-200'             => array( 'Krāsas biezuma mērītājs NK-200', 'Толщиномер краски NK-200', 'Paint thickness gauge NK-200' ),
+		'al-nk-200'          => array( 'Spēka mērītājs AL-NK-200', 'Динамометр AL-NK-200', 'Force gauge AL-NK-200' ),
+		'cgp22c'             => array( 'CO₂ monitors CGP22C', 'Монитор CO₂ CGP22C', 'CO₂ monitor CGP22C' ),
+		'dm502'              => array( 'Gaisa monitors DM502', 'Монитор воздуха DM502', 'Air quality monitor DM502' ),
+		'sk8202'             => array( 'Luksmērs SK8202', 'Люксметр SK8202', 'Lux meter SK8202' ),
+		'pce-318'            => array( 'Trokšņu mērītājs PCE 318', 'Шумомер PCE 318', 'Sound level meter PCE 318' ),
+		'telesin'            => array( 'Dūmu ģenerators TELESIN', 'Дым-генератор TELESIN', 'Smoke machine TELESIN' ),
+		'freshliance'        => array( 'Temperatūras reģistrators Freshliance', 'Логгер Freshliance', 'Temp logger Freshliance' ),
+	);
+	if ( isset( $map[ $slug ] ) ) {
+		$idx = array( 'lv' => 0, 'ru' => 1, 'en' => 2 );
+		return $map[ $slug ][ $idx[ ivs_lang() ] ?? 0 ];
+	}
+	return $name;
+}
+
 /**
- * Title до 60 знаков: название + хвост + цена + бренд. Если длинно, сначала убираем цену и бренд,
- * потом сокращаем перечень приборов комплекта («A + B + …»), в конце режем по слову.
+ * Title до 60 знаков: название + хвост + цена + бренд. Если у комплекта перечень приборов длинный,
+ * берём переведённое название комплекта по задаче (без многоточия и дублей), иначе режем по слову.
  */
-function ivs_seo_fit_title( $name, $tail, $price, $brand ) {
+function ivs_seo_fit_title( $name, $tail, $price, $brand, $alt_name = '' ) {
 	foreach ( array( $name . $tail . $price . $brand, $name . $tail . $brand, $name . $tail ) as $t ) {
 		if ( mb_strlen( $t ) <= 60 ) {
 			return $t;
 		}
+	}
+	if ( '' !== $alt_name && $alt_name !== $name ) {
+		foreach ( array( $alt_name . $tail . $price . $brand, $alt_name . $tail . $brand, $alt_name . $tail ) as $t ) {
+			if ( mb_strlen( $t ) <= 60 ) {
+				return $t;
+			}
+		}
+		return ivs_seo_cut( $alt_name, 60 - mb_strlen( $tail ) ) . $tail;
 	}
 	$parts = explode( ' + ', $name );
 	for ( $n = count( $parts ) - 1; $n >= 1; $n-- ) {
@@ -172,11 +224,21 @@ add_filter( 'wpseo_title', function ( $title ) {
 		return ivs_home_title();
 	}
 	if ( is_singular( 'product' ) ) {
-		$name = ivs_seo_name( get_the_title() );
-		$p    = ivs_seo_price( wc_get_product( get_the_ID() ) );
-		$tail = ivs_t( ' noma Rīgā', ' аренда в Риге', ' rental in Riga' );
+		$post  = get_post( get_the_ID() );
+		$slug  = $post ? $post->post_name : '';
+		$name  = ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) );
+		$alt   = '';
+		if ( $post && function_exists( 'ivs_kit_titles' ) && function_exists( 'ivs_kit_key' ) ) {
+			$kmap = ivs_kit_titles();
+			$kkey = ivs_kit_key( $post->post_title );
+			if ( isset( $kmap[ $kkey ] ) ) {
+				$alt = ( 'lv' === $l ) ? $kkey : $kmap[ $kkey ][ 'en' === $l ? 1 : 0 ];
+			}
+		}
+		$p     = ivs_seo_price( wc_get_product( get_the_ID() ) );
+		$tail  = ivs_t( ' noma Rīgā', ' аренда в Риге', ' rental in Riga' );
 		$price = $p ? ivs_t( ' no ' . $p . ' €/dienā', ' от ' . $p . ' €/сутки', ' from €' . $p . '/day' ) : '';
-		return ivs_seo_fit_title( $name, $tail, $price, $brand );
+		return ivs_seo_fit_title( $name, $tail, $price, $brand, $alt );
 	}
 	if ( is_post_type_archive( 'product' ) && ! is_tax() ) {
 		return ivs_t( 'Mērinstrumentu noma Rīgā: 46 instrumenti', 'Аренда измерительных приборов в Риге: 46 приборов', 'Measuring instrument rental in Riga: 46 tools' ) . $brand;
@@ -185,10 +247,14 @@ add_filter( 'wpseo_title', function ( $title ) {
 		$cat = ivs_seo_name( single_term_title( '', false ) );
 		return ivs_seo_fit_title( $cat, ivs_t( ' noma Rīgā', ': аренда в Риге', ' rental in Riga' ), '', $brand );
 	}
-	// Страницы, записи и рубрики: короткие названия дополняем, длинные сокращаем (30–60 знаков).
+	// Страницы, записи и рубрики: короткие названия дополняем, длинные сокращаем (30–60 знаков), убираем ALL CAPS.
 	if ( is_singular() || is_category() || ( is_home() && ! ivs_is_lang_home() ) ) {
 		$base = is_singular() ? get_the_title( get_queried_object_id() ) : single_cat_title( '', false );
 		$base = ivs_seo_name( $base );
+		if ( mb_strlen( $base ) > 12 && mb_strtoupper( $base, 'UTF-8' ) === $base ) {
+			$base = mb_strtoupper( mb_substr( $base, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_strtolower( mb_substr( $base, 1, null, 'UTF-8' ), 'UTF-8' );
+			$base = preg_replace( '/\bhvac\b/iu', 'HVAC', $base );
+		}
 		if ( is_category() ) {
 			$base .= ivs_t( ' – raksti par ventilāciju', ' – статьи о вентиляции', ' – ventilation articles' );
 		}
@@ -276,7 +342,7 @@ add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $attachment 
 	return $attr;
 }, 20, 2 );
 
-/** Корзина, оформление, кабинет и условия покупки не нужны в карте сайта. */
+/** Корзина, оформление, кабинет, условия покупки и редиректные языковые главные (/ru/glavnaya/, /en/home-en/) не нужны в карте сайта. */
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 	$ids  = is_array( $ids ) ? $ids : array();
 	$base = array();
@@ -297,8 +363,43 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 			}
 		}
 	}
+	$fid = (int) get_option( 'page_on_front' );
+	if ( $fid && function_exists( 'pll_get_post_translations' ) ) {
+		foreach ( (array) pll_get_post_translations( $fid ) as $lang => $tid ) {
+			if ( 'lv' !== $lang ) {
+				$ids[] = (int) $tid;
+			}
+		}
+	}
 	return array_values( array_unique( $ids ) );
 } );
+
+/** Убираем русское «Архивы …» из JSON-LD Yoast на категориях и ставим нормальное фото главной в графе. */
+add_filter( 'wpseo_schema_graph', function ( $graph ) {
+	if ( ! is_array( $graph ) ) {
+		return $graph;
+	}
+	$home_img = content_url( '/themes/ivancovs/assets/dmitrijs.jpg' );
+	foreach ( $graph as &$piece ) {
+		if ( ! is_array( $piece ) ) {
+			continue;
+		}
+		if ( isset( $piece['name'] ) && is_string( $piece['name'] ) ) {
+			$piece['name'] = preg_replace( '/^(Архивы|Archives)\s+/iu', '', $piece['name'] );
+		}
+		if ( is_front_page() ) {
+			if ( isset( $piece['thumbnailUrl'] ) && false !== strpos( (string) $piece['thumbnailUrl'], 'CT-300x131' ) ) {
+				$piece['thumbnailUrl'] = $home_img;
+			}
+			if ( isset( $piece['@type'] ) && 'ImageObject' === $piece['@type'] && isset( $piece['url'] ) && false !== strpos( (string) $piece['url'], 'CT-300x131' ) ) {
+				$piece['url']        = $home_img;
+				$piece['contentUrl'] = $home_img;
+			}
+		}
+	}
+	unset( $piece );
+	return $graph;
+}, 99 );
 
 /** Разметка Product + Offer (цена за сутки) на странице прибора и LocalBusiness на главной. */
 add_action( 'wp_head', function () {
@@ -308,21 +409,27 @@ add_action( 'wp_head', function () {
 		if ( ! $product || '' === $product->get_price() ) {
 			return;
 		}
+		$post  = get_post( get_the_ID() );
+		$slug  = $post ? $post->post_name : '';
 		$url   = ivs_seo_fix_host( ivs_catalog_lang_url( ivs_lang() ) ? ivs_catalog_lang_url( ivs_lang() ) : get_permalink() );
 		$img   = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		$name  = ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) );
 		$data  = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'Product',
-			'name'        => ivs_seo_name( get_the_title() ),
-			'description' => ivs_seo_cut( get_the_excerpt() ? get_the_excerpt() : get_the_title(), 300 ),
+			'name'        => $name,
+			'description' => ivs_seo_cut( get_the_excerpt() ? get_the_excerpt() : $name, 300 ),
 			'url'         => $url,
 			'inLanguage'  => ivs_lang(),
+			'brand'       => array( '@type' => 'Brand', 'name' => 'IVANCOVS' ),
 			'offers'      => array(
 				'@type'              => 'Offer',
 				'url'                => $url,
 				'priceCurrency'      => 'EUR',
 				'price'              => (string) $product->get_price(),
+				'priceValidUntil'    => ( (int) gmdate( 'Y' ) + 1 ) . '-12-31',
 				'availability'       => $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+				'seller'             => array( '@type' => 'Organization', 'name' => 'SIA "Delumix" (IVANCOVS)', 'url' => 'https://ivancovs.com/' ),
 				'priceSpecification' => array(
 					'@type'         => 'UnitPriceSpecification',
 					'price'         => (string) $product->get_price(),
@@ -339,23 +446,36 @@ add_action( 'wp_head', function () {
 		}
 	} elseif ( ivs_is_any_home() ) {
 		$data = array(
-			'@context'    => 'https://schema.org',
-			'@type'       => 'LocalBusiness',
-			'@id'         => 'https://ivancovs.com/#business',
-			'name'        => 'IVANCOVS',
-			'legalName'   => 'SIA Delumix',
-			'url'         => 'https://ivancovs.com/',
-			'telephone'   => '+37125553244',
-			'email'       => 'dmitrijs@ivancovs.com',
-			'image'       => content_url( '/themes/ivancovs/assets/dmitrijs.jpg' ),
-			'address'     => array(
+			'@context'                  => 'https://schema.org',
+			'@type'                     => 'LocalBusiness',
+			'@id'                       => 'https://ivancovs.com/#business',
+			'name'                      => 'IVANCOVS',
+			'legalName'                 => 'SIA Delumix',
+			'url'                       => 'https://ivancovs.com/',
+			'telephone'                 => '+37125553244',
+			'email'                     => 'dmitrijs@ivancovs.com',
+			'priceRange'                => '€€',
+			'image'                     => content_url( '/themes/ivancovs/assets/dmitrijs.jpg' ),
+			'address'                   => array(
 				'@type'           => 'PostalAddress',
 				'streetAddress'   => 'Lastādijas iela 32',
 				'addressLocality' => 'Rīga',
 				'postalCode'      => 'LV-1050',
 				'addressCountry'  => 'LV',
 			),
-			'areaServed'  => 'Rīga',
+			'openingHoursSpecification' => array(
+				'@type'     => 'OpeningHoursSpecification',
+				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+				'opens'     => '09:00',
+				'closes'    => '18:00',
+			),
+			'sameAs'                    => array(
+				'https://www.facebook.com/d.ivancovs/',
+				'https://www.instagram.com/d.ivancovs/',
+				'https://www.linkedin.com/in/dmitrijs-ivancovs-099863181/',
+				'https://www.youtube.com/@dmitrijsivancovs7397',
+			),
+			'areaServed'                => 'Rīga',
 		);
 	}
 	if ( $data ) {
@@ -387,7 +507,10 @@ add_action( 'template_redirect', function () {
  * Версии приборов и категорий переведены, у каждой свой canonical и hreflang, поэтому Google их показываем явно.
  */
 function ivs_ivl_sitemap_urls() {
-	$urls = array();
+	$urls = array(
+		array( home_url( '/ru/' ), '' ),
+		array( home_url( '/en/' ), '' ),
+	);
 	$add  = function ( $base, $mod ) use ( &$urls ) {
 		if ( ! $base || is_wp_error( $base ) ) {
 			return;
@@ -416,7 +539,8 @@ add_action( 'init', function () {
 		return;
 	}
 	$wpseo_sitemaps->register_sitemap( 'ivl', function () use ( $wpseo_sitemaps ) {
-		$xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+		// Yoast set_sitemap() сам добавляет <?xml ...> и xml-stylesheet; вторая декларация ломает XML-парсеры.
+		$xml = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 		foreach ( ivs_ivl_sitemap_urls() as $u ) {
 			$xml .= '<url><loc>' . esc_url( ivs_seo_fix_host( $u[0] ) ) . '</loc>' . ( $u[1] ? '<lastmod>' . esc_html( $u[1] ) . '</lastmod>' : '' ) . '</url>';
 		}
