@@ -143,9 +143,11 @@ add_action( 'wp_head', function () {
 	}
 }, 3 );
 
-/** Обрезка по слову. */
+/** Обрезка по слову (числовые сравнения вроде «<50» не удаляются как HTML-теги). */
 function ivs_seo_cut( $s, $max ) {
-	$s = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $s ) ) );
+	$s = preg_replace( '/<(?=\s*\d)/', '&lt;', (string) $s );
+	$s = html_entity_decode( wp_strip_all_tags( $s ), ENT_QUOTES, 'UTF-8' );
+	$s = trim( preg_replace( '/\s+/u', ' ', $s ) );
 	if ( mb_strlen( $s ) <= $max ) {
 		return $s;
 	}
