@@ -255,3 +255,36 @@ add_action( 'template_redirect', function () {
 	}
 	ob_start( 'ivs_seo_filter_html' );
 }, 0 );
+
+/* ---------- 10. robots.txt: один блок User-agent и файл llms.txt для ИИ-поиска ---------- */
+add_filter( 'robots_txt', function ( $out ) {
+	// Yoast добавляет второй блок «User-agent: * / Disallow:» (пустой): убираем, правила WooCommerce остаются.
+	return preg_replace( '/(# START YOAST BLOCK\R# -+\R)User-agent:\s*\*\R+Disallow:\s*\R+/i', '$1', (string) $out );
+}, 1000 );
+
+add_action( 'parse_request', function () {
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
+	if ( '/llms.txt' !== $path ) {
+		return;
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=3600' );
+	if ( function_exists( 'ivs_is_dev_install' ) && ivs_is_dev_install() ) {
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+	echo "# IVANCOVS\n\n";
+	echo "> Аренда измерительных приборов для вентиляции, климата и контроля воздуха в Риге (Латвия): анемометры, манометры, тепловизоры, газоанализаторы, CO₂-метры, логгеры, толщиномеры. Цена за сутки, бронь на сайте. Оператор: SIA Delumix. Консультации и обучение по измерениям. Сайт на латышском, русском и английском.\n\n";
+	echo "## Каталог аренды\n";
+	echo "- [Каталог приборов (LV)](https://ivancovs.com/noma/): все приборы и цены за сутки\n";
+	echo "- [Katalogs (RU)](https://ivancovs.com/ru/): каталог на русском\n";
+	echo "- [Catalog (EN)](https://ivancovs.com/en/): catalog in English\n";
+	echo "- [Карта сайта](https://ivancovs.com/sitemap_index.xml)\n\n";
+	echo "## Контакты\n";
+	echo "- Адрес: Lastādijas iela 32, Rīga, LV-1050\n";
+	echo "- Телефон: +371 25553244\n";
+	echo "- E-mail: dmitrijs@ivancovs.com\n\n";
+	echo "## Условия\n";
+	echo "- Цены на странице каждого прибора, в евро за сутки. Условия аренды и политика конфиденциальности опубликованы на сайте.\n";
+	exit;
+}, 0 );
