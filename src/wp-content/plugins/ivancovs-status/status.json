@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T10:15:35Z",
+ "generated_at": "2026-12-03T14:52:08Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
@@ -258,8 +258,12 @@
      "text": "SEO: описания картинок (alt) на всех страницах и картинка для соцсетей у категорий и /noma/ (выложено на основной сайт, проверено)"
     },
     {
+     "done": true,
+     "text": "SEO: файл llms.txt для ИИ-поиска и один блок правил в robots.txt (выложено на тестовый сайт, на основной после проверки)"
+    },
+    {
      "done": false,
-     "text": "SEO: включить HSTS и заголовки безопасности в Cloudflare, добавить файл llms.txt для ИИ-поиска"
+     "text": "SEO: включить HSTS и заголовки безопасности в Cloudflare"
     },
     {
      "done": false,
@@ -278,8 +282,8 @@
      "text": "SEO: старые адреса /en/blog-3/ и /en/blog/ ведут редиректом на /en/the-blog/ (проверено)"
     }
    ],
-   "done": 27,
-   "total": 32
+   "done": 28,
+   "total": 33
   },
   {
    "title": "Фаза 4. Структура сайта и дизайн",
@@ -678,6 +682,22 @@
      "text": "Под рекламу Google Ads: метка клика GCLID сохраняется при заходе, видна в карточке (первые символы) и в таблице (полностью); нужна, чтобы потом загружать в Google Ads конверсии «Забронировал» и «Забрал прибор»"
     },
     {
+     "done": false,
+     "text": "Кнопка «Тест карточки лида» в WooCommerce → Telegram: присылает пробную карточку в новом виде, не создавая лид (код готов, на staging выкачен, нажатие и просмотр в Telegram ждут проверки)"
+    },
+    {
+     "done": false,
+     "text": "Повторное обращение: когда в карточку вписан номер клиента, и он уже есть в прошлых лидах, карточка пишет «Уже обращался: лид №N (дата, статус)» (код готов, на staging выкачен, в Telegram не проверено)"
+    },
+    {
+     "done": false,
+     "text": "Тот же посетитель за сутки не плодит лиды: повторное нажатие приходит ответом на первую карточку, а в ней счётчик «Нажимал снова»; при более позднем возвращении карточка пишет «Уже обращался». Работает только если посетитель разрешил аналитику в cookie-баннере (код готов, на staging выкачен, живой клик не проверен)"
+    },
+    {
+     "done": false,
+     "text": "Политика конфиденциальности: добавить, что при согласии на аналитику в браузере хранится случайный номер посетителя для учёта повторных обращений"
+    },
+    {
      "done": true,
      "text": "Google Таблица «Ivancovs — Звонки и лиды»: сайт пишет в неё каждый лид и обновляет статус (проверено на тестовом сайте, строка появилась)"
     },
@@ -687,7 +707,7 @@
     }
    ],
    "done": 15,
-   "total": 19
+   "total": 23
   },
   {
    "title": "Фаза 8. Страница статуса проекта",
@@ -915,6 +935,13 @@
  ],
  "pulls": [
   {
+   "number": 153,
+   "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/153",
+   "state": "open",
+   "checks": "success"
+  },
+  {
    "number": 152,
    "title": "Счета в Drive: не ждать ответ скрипта дольше 10 секунд",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/152",
@@ -1116,13 +1143,6 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/123",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 122,
-   "title": "Комплекты берутся только целиком",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/122",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
@@ -1152,6 +1172,41 @@
   }
  ],
  "commits": [
+  {
+   "sha": "cf17510",
+   "message": "Merge main into staging",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T14:50:53Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/cf175100f8ab7a28e2a61fafd71aa3058e950bb9"
+  },
+  {
+   "sha": "e9358d8",
+   "message": "Лиды: повторное обращение того же посетителя (id в браузере только с согласием на аналитику) (#147)",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T14:45:59Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/e9358d899dca6b1910bf1c915ab05b5aca194aa8"
+  },
+  {
+   "sha": "c8e8360",
+   "message": "Карточка лида: отметка «Уже обращался» по номеру клиента (#147)",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T14:32:01Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c8e83603151488fdd30774b3881148d5d02255ad"
+  },
+  {
+   "sha": "5e60424",
+   "message": "Кнопка «Тест карточки лида» в настройках Telegram (#147)",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T14:26:58Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/5e604245f60b7d00ad7b7bddcf320850c4e00aad"
+  },
+  {
+   "sha": "5e35172",
+   "message": "План: письма в Luminor и MakeCommerce про залог на карте, письма в docs",
+   "author": "Никита Максименко",
+   "date": "2026-12-03T10:16:47Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/5e35172896b9e782bf1b9c9ae55629b758878123"
+  },
   {
    "sha": "bc1443a",
    "message": "GCLID сохраняется и показывается в карточке и таблице (#147)",
@@ -1188,86 +1243,101 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c5056cc657d7ca1d16242aafdacce9abff7c010b"
   },
   {
+   "sha": "5dcc8ed",
+   "message": "Merge pull request #152 from stevemaks999-web/fix/drive-response",
+   "author": "stevemaks999-web",
+   "date": "2026-12-01T13:15:48Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/5dcc8edc4b3b15cd3f9e4a839a906fcd6079cd79"
+  },
+  {
+   "sha": "ba7a96f",
+   "message": "Счета в Drive: не ждём ответ скрипта дольше 10 секунд, файл уже сохранён",
+   "author": "Никита Максименко",
+   "date": "2026-12-01T13:15:18Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ba7a96f91e5ab7cbd340e16136931ba601afd749"
+  },
+  {
+   "sha": "973f9e5",
+   "message": "Merge pull request #151 from stevemaks999-web/staging",
+   "author": "stevemaks999-web",
+   "date": "2026-12-01T13:06:49Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/973f9e546caf916f999f0c78df4d28ef31da39e8"
+  },
+  {
+   "sha": "27e06e9",
+   "message": "Merge pull request #150 from stevemaks999-web/fix/drive-redirect",
+   "author": "stevemaks999-web",
+   "date": "2026-12-01T13:06:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/27e06e9765756203b681458ae13fc3d8c4b79d31"
+  },
+  {
    "sha": "4d35024",
    "message": "Слияние main в staging",
    "author": "Никита Максименко",
    "date": "2026-12-01T13:06:04Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4d3502470c6bd4aa1c53418c8f6ca8abd06c0f35"
-  },
-  {
-   "sha": "00b00ac",
-   "message": "Телефон возвращён в подвал и контакты на главной (#147)",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T13:06:02Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/00b00acda035df102e051fdaa39ea8882bfd00a3"
-  },
-  {
-   "sha": "4adea47",
-   "message": "Счета в Drive: ответ скрипта Google забираем отдельным GET после редиректа (ошибка 400)",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T13:04:57Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4adea4777e42b2fd8bf98c08b0c1e7e4142fecfe"
-  },
-  {
-   "sha": "e4fac3e",
-   "message": "Merge pull request #149 from stevemaks999-web/staging",
-   "author": "stevemaks999-web",
-   "date": "2026-12-01T12:59:44Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/e4fac3e7509ebe60b123c4e56c40c0c9212757c1"
-  },
-  {
-   "sha": "bb71a59",
-   "message": "Разметка Google: телефон оставлен как был (#147)",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T12:58:55Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/bb71a5942074a570c1eaba3f4fe9ed14151f99be"
-  },
-  {
-   "sha": "aa23d67",
-   "message": "Слияние main в staging",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T12:58:25Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/aa23d6788bdc23d267d09b00f85e8eb2538f505b"
-  },
-  {
-   "sha": "1e8ccd3",
-   "message": "Номер телефона не публикуем: в подвале, контактах и разметке WhatsApp вместо номера (#147)",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T12:57:41Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/1e8ccd33ed825cf711c53c2e8064dd567e52b45f"
-  },
-  {
-   "sha": "6586203",
-   "message": "План: статусы звонящего и таблица лидов выложены на основной сайт (#147)",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T12:54:40Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/65862036a182c385ed007d7da950dd36631c17db"
-  },
-  {
-   "sha": "e340405",
-   "message": "Merge pull request #148 from stevemaks999-web/staging",
-   "author": "stevemaks999-web",
-   "date": "2026-12-01T12:50:06Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/e340405b1aefa7e54d03ae8980083235d0d05023"
-  },
-  {
-   "sha": "9ec5e65",
-   "message": "Выдача без обязательных серийных номеров; счета в PDF уходят в Google Drive владельца",
-   "author": "Никита Максименко",
-   "date": "2026-12-01T12:48:57Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/9ec5e65d4026b9a8efe44d2d926083123ef5906f"
   }
  ],
  "runs": [
   {
-   "name": "Deploy",
-   "title": "Deploy",
+   "name": "Gatekeeper",
+   "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
    "branch": "staging",
    "status": "completed",
    "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T09:56:54Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47081109090"
+   "event": "pull_request",
+   "date": "2026-12-03T14:51:04Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131460518"
+  },
+  {
+   "name": "Deploy",
+   "title": "Merge main into staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:51:00Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131447834"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge main into staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:51:00Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131447833"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Карточка лида: тест, «Уже обращался», повторные нажатия (#147)",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-03T14:50:23Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47131321424"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Лиды: повторное обращение того же посетителя (id в браузере только с …",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:46:03Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47130466492"
+  },
+  {
+   "name": "Deploy",
+   "title": "Лиды: повторное обращение того же посетителя (id в браузере только с …",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:46:03Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47130466314"
   },
   {
    "name": "Status heartbeat",
@@ -1276,8 +1346,48 @@
    "status": "in_progress",
    "conclusion": null,
    "event": "workflow_dispatch",
-   "date": "2026-12-03T09:56:44Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47081083526"
+   "date": "2026-12-03T14:33:51Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47128100356"
+  },
+  {
+   "name": "Deploy",
+   "title": "Карточка лида: отметка «Уже обращался» по номеру клиента (#147)",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:32:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47127764145"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Карточка лида: отметка «Уже обращался» по номеру клиента (#147)",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:32:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47127764139"
+  },
+  {
+   "name": "Deploy",
+   "title": "Кнопка «Тест карточки лида» в настройках Telegram (#147)",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:27:04Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47126800569"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Кнопка «Тест карточки лида» в настройках Telegram (#147)",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-03T14:27:04Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47126800554"
   },
   {
    "name": "Deploy",
@@ -1286,98 +1396,8 @@
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-12-03T09:31:43Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47076912266"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T09:31:35Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47076889866"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T09:06:33Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47072755138"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T09:06:25Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47072734756"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T08:41:24Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47068791485"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T08:41:15Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47068769425"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T08:16:13Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47065017036"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T08:16:02Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47064990203"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T07:51:00Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47061340174"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-03T07:50:52Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47061319705"
+   "date": "2026-12-03T14:08:49Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/47123358456"
   }
  ]
 }
