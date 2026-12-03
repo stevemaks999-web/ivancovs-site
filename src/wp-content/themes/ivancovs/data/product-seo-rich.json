@@ -3022,7 +3022,7 @@
     },
     "ru": {
       "label": "Тепловизор TOOLTOP",
-      "meta_desc": "Аренда тепловизора TOOLTOP в Риге от {price} €/сутки. Мобильный тепловизор Type-C для Android (−20…+550 °C, <50 мК): утечки тепла, полы и электрика.",
+      "meta_desc": "Аренда тепловизора TOOLTOP в Риге от {price} €/сутки. Мобильный тепловизор Type-C для Android (−20…+550 °C, 50 мК): утечки тепла, полы и электрика.",
       "overview": "TOOLTOP — мобильный тепловизор с разъёмом USB Type-C для Android-смартфона или планшета (−20…+550 °C, частота 25 Гц). Высокая тепловая чувствительность (<50 мК) позволяет сразу увидеть на экране мостики холода, трассу труб тёплого пола, сырые участки и перегрев контактов в электрощитах.",
       "specs": [
         "ИК-разрешение матрицы: 256×192 (T7) или 96×96 (T3)",
@@ -3054,7 +3054,7 @@
     },
     "en": {
       "label": "Thermal camera TOOLTOP",
-      "meta_desc": "TOOLTOP thermal camera rental in Riga from €{price}/day. Android USB-C thermal imager (−20 to +550 °C, <50 mK) for heat loss, floors and electrics.",
+      "meta_desc": "TOOLTOP thermal camera rental in Riga from €{price}/day. Android USB-C thermal imager (−20 to +550 °C, 50 mK) for heat loss, floors and electrics.",
       "overview": "The TOOLTOP is a compact USB Type-C thermal camera for Android smartphones and tablets covering −20 to +550 °C at a smooth 25 Hz frame rate. With <50 mK thermal sensitivity, it clearly highlights insulation voids, draughty window seals, underfloor heating loops, and overheated electrical breakers.",
       "specs": [
         "IR sensor resolution: 256×192 (T7) or 96×96 (T3)",
