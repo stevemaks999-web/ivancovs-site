@@ -157,6 +157,24 @@ function ivs_lead_source_label( $l ) {
 	return '🔗 ' . $l['src'];
 }
 
+/** Прошлые лиды с тем же номером клиента (до двух последних). Работает только после того, как номер вписан в карточку. */
+function ivs_lead_repeats( $l ) {
+	$d = preg_replace( '/\D+/', '', (string) ( $l['phone'] ?? '' ) );
+	if ( strlen( $d ) < 7 ) {
+		return array();
+	}
+	$out = array();
+	foreach ( array_reverse( ivs_leads_get(), true ) as $o ) {
+		if ( (int) $o['id'] !== (int) ( $l['id'] ?? 0 ) && preg_replace( '/\D+/', '', (string) ( $o['phone'] ?? '' ) ) === $d ) {
+			$out[] = $o;
+			if ( count( $out ) >= 2 ) {
+				break;
+			}
+		}
+	}
+	return $out;
+}
+
 function ivs_lead_text( $l ) {
 	$e   = function ( $v ) {
 		return esc_html( (string) $v );
@@ -169,6 +187,9 @@ function ivs_lead_text( $l ) {
 	$t  .= '🌐 <b>Источник:</b> <b>' . $e( ivs_lead_source_label( $l ) ) . "</b>\n";
 	if ( ! empty( $l['phone'] ) ) {
 		$t .= '📞 <b>Телефон:</b> <code>' . $e( $l['phone'] ) . "</code> ✅\n";
+	}
+	foreach ( ivs_lead_repeats( $l ) as $r ) {
+		$t .= '🔁 <b>Уже обращался:</b> лид №' . (int) $r['id'] . ' (' . wp_date( 'd.m', $r['ts'] ) . ', ' . $e( ivs_lead_label( $r['status'] ) ) . ")\n";
 	}
 	if ( ! empty( $l['cmp'] ) ) {
 		$t .= '🎯 <b>Кампания:</b> <code>' . $e( $l['cmp'] ) . "</code>\n";
