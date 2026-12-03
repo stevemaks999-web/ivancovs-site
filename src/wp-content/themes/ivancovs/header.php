@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <header class="site"><div class="wrap">
-	<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">IVAN<i>COVS</i></a>
+	<a class="logo" href="<?php echo esc_url( home_url( 'lv' === ivs_lang() ? '/' : '/' . ivs_lang() . '/' ) ); ?>">IVAN<i>COVS</i></a>
 	<nav><?php ivs_primary_nav(); ?></nav>
 	<span class="sp"></span>
 	<?php ivs_lang_switch(); ?>

@@ -224,6 +224,43 @@ function ivs_seo_filter_html( $html ) {
 		}
 		$html = preg_replace( '#</head>#i', $meta . '</head>', $html, 1 );
 	}
+	// hreflang + x-default для одноязычных индексируемых страниц, записей и рубрик (если Polylang не вывел пары).
+	$head_end = stripos( $html, '</head>' );
+	if ( false !== $head_end ) {
+		$head = substr( $html, 0, $head_end );
+		$skip = is_admin() || is_404() || is_search() || is_paged() || is_tag() || is_author()
+			|| is_category( 'uncategorized' )
+			|| is_singular( ivs_seo_junk_post_types() ) || is_tax( ivs_seo_junk_taxonomies() )
+			|| ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) );
+		if ( ! $skip && ( is_singular() || is_category() || is_tax() ) && ! preg_match( '#<link\b[^>]+hreflang=#i', $head ) ) {
+			$canon = '';
+			if ( preg_match( '#<link\b[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']#i', $head, $cm )
+				|| preg_match( '#<link\b[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\']canonical["\']#i', $head, $cm ) ) {
+				$canon = html_entity_decode( $cm[1], ENT_QUOTES, 'UTF-8' );
+			}
+			if ( ! $canon ) {
+				if ( is_singular() ) {
+					$canon = (string) get_permalink( get_queried_object_id() );
+				} elseif ( is_category() || is_tax() ) {
+					$tl    = get_term_link( get_queried_object() );
+					$canon = is_wp_error( $tl ) ? '' : (string) $tl;
+				}
+			}
+			if ( $canon ) {
+				$hl_lang = function_exists( 'ivs_lang' ) ? ivs_lang() : 'lv';
+				if ( preg_match( '#<html\b[^>]+lang=["\']([a-z]{2})#i', $head, $lm ) ) {
+					$hl_lang = strtolower( $lm[1] );
+				}
+				if ( ! in_array( $hl_lang, array( 'lv', 'ru', 'en' ), true ) ) {
+					$hl_lang = 'lv';
+				}
+				$canon = function_exists( 'ivs_seo_fix_host' ) ? ivs_seo_fix_host( $canon ) : $canon;
+				$hl    = '<link rel="alternate" hreflang="' . esc_attr( $hl_lang ) . '" href="' . esc_url( $canon ) . '" />' . "\n";
+				$hl   .= '<link rel="alternate" hreflang="x-default" href="' . esc_url( $canon ) . '" />' . "\n";
+				$html  = substr( $html, 0, $head_end ) . $hl . substr( $html, $head_end );
+			}
+		}
+	}
 	// alt у картинок без описания.
 	if ( false !== stripos( $html, '<img' ) ) {
 		$fallback = ivs_seo_name( wp_strip_all_tags( is_singular() ? get_the_title( get_queried_object_id() ) : wp_get_document_title() ) );
