@@ -27,7 +27,7 @@ function ivs_seo_fix_host( $v ) {
 	}
 	return $v;
 }
-foreach ( array( 'wpseo_canonical', 'wpseo_opengraph_url', 'wpseo_schema_graph', 'pll_rel_hreflang_attributes', 'redirect_canonical', 'wp_redirect', 'wpseo_sitemap_url', 'oembed_discovery_links' ) as $ivs_hook ) {
+foreach ( array( 'home_url', 'site_url', 'wpseo_canonical', 'wpseo_opengraph_url', 'wpseo_schema_graph', 'pll_rel_hreflang_attributes', 'redirect_canonical', 'wp_redirect', 'wpseo_sitemap_url', 'oembed_discovery_links' ) as $ivs_hook ) {
 	add_filter( $ivs_hook, 'ivs_seo_fix_host', 99 );
 }
 

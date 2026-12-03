@@ -24,7 +24,7 @@ $cat_terms = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide
 $cat_terms = is_wp_error( $cat_terms ) ? array() : $cat_terms;
 ?>
 <div class="wrap">
-	<div class="crumbs"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php ivs_e( 'Sākums', 'Главная', 'Home' ); ?></a> › <?php ivs_e( 'Noma', 'Аренда', 'Rental' ); ?></div>
+	<div class="crumbs"><a href="<?php echo esc_url( home_url( 'lv' === ivs_lang() ? '/' : '/' . ivs_lang() . '/' ) ); ?>"><?php ivs_e( 'Sākums', 'Главная', 'Home' ); ?></a> › <?php ivs_e( 'Noma', 'Аренда', 'Rental' ); ?></div>
 	<h1 style="margin:0 0 16px;font-size:32px"><?php
 	if ( $current instanceof WP_Term ) {
 		echo esc_html( $current->name ) . ' ';
@@ -76,7 +76,18 @@ $cat_terms = is_wp_error( $cat_terms ) ? array() : $cat_terms;
 		}
 		?>
 		</div>
-		<div class="pager"><?php echo wp_kses_post( paginate_links() ); ?></div>
+		<div class="pager"><?php
+		$ivs_pager = paginate_links( array(
+			'prev_text' => ivs_t( '« Iepriekšējā lapa', '« Предыдущая', '« Previous' ),
+			'next_text' => ivs_t( 'Nākamā lapa »', 'Следующая »', 'Next »' ),
+		) );
+		if ( $ivs_pager && 'lv' !== ivs_lang() ) {
+			$ivs_pager = preg_replace_callback( '#href=(["\'])([^"\']+)\1#', function ( $m ) {
+				return 'href=' . $m[1] . esc_url( ivs_lang_url( html_entity_decode( $m[2], ENT_QUOTES, 'UTF-8' ) ) ) . $m[1];
+			}, $ivs_pager );
+		}
+		echo wp_kses_post( $ivs_pager );
+		?></div>
 	<?php else : ?>
 		<p class="mut"><?php ivs_e( 'Nekas netika atrasts.', 'Ничего не найдено.', 'Nothing found.' ); ?></p>
 	<?php endif; ?>
