@@ -201,6 +201,27 @@ function ivs_lead_text( $l ) {
 	return $t;
 }
 
+/** Тестовая карточка: те же текст и кнопки, что у настоящего лида, но без записи в базу и таблицу (id 0, кнопки не действуют). */
+function ivs_lead_send_test() {
+	if ( ! function_exists( 'ivs_tg_call' ) || ! ivs_tg_token() ) {
+		return false;
+	}
+	$o = ivs_tg_opts();
+	if ( empty( $o['chats'] ) ) {
+		return false;
+	}
+	$l = array( 'id' => 0, 'ts' => time(), 'type' => 'call', 'src' => 'google', 'page' => '/product/fluke922/', 'title' => 'ТЕСТ: карточка лида', 'status' => 'new', 'land' => '/', 'cmp' => 'тест', 'kw' => 'аренда fluke 922', 'gc' => 1, 'gid' => 'TESTTESTTESTTEST', 'dv' => 'mobile', 'lg' => 'ru', 'phone' => '', 'hist' => '', 'by' => '', 'ref' => '', 'med' => '' );
+	foreach ( $o['chats'] as $chat ) {
+		ivs_tg_call( 'sendMessage', array(
+			'chat_id'      => $chat,
+			'text'         => ivs_lead_text( $l ),
+			'parse_mode'   => 'HTML',
+			'reply_markup' => array( 'inline_keyboard' => ivs_lead_keyboard( $l ) ),
+		) );
+	}
+	return true;
+}
+
 function ivs_leads_get() {
 	$a = get_option( IVS_LEADS_OPT, array() );
 	return is_array( $a ) ? $a : array();

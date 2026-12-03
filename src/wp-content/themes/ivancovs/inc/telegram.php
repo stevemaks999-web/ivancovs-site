@@ -132,6 +132,8 @@ function ivs_tg_page() {
 		} elseif ( 'test' === $do ) {
 			ivs_tg_send_all( '✅ Проверка связи с сайтом ivancovs.com', null, true );
 			$msg = 'Тест отправлен всем подключённым чатам.';
+		} elseif ( 'leadtest' === $do ) {
+			$msg = ivs_lead_send_test() ? 'Тестовая карточка лида отправлена (в базу и таблицу не попадает).' : 'Не отправлено: нет токена или подключённых чатов.';
 		} elseif ( 'unlink' === $do ) {
 			$o['chats'] = array();
 			ivs_tg_save( $o );
@@ -166,6 +168,7 @@ function ivs_tg_page() {
 	echo '</td></tr><tr><th>Подключённые чаты</th><td>' . ( $o['chats'] ? count( $o['chats'] ) . ' шт.' : 'нет' ) . '</td></tr></table>';
 	echo '<p><button class="button button-primary" name="ivs_tg_do" value="save">Сохранить и подключить</button> ';
 	echo '<button class="button" name="ivs_tg_do" value="test">Отправить проверку</button> ';
+	echo '<button class="button" name="ivs_tg_do" value="leadtest">Тест карточки лида</button> ';
 	echo '<button class="button" name="ivs_tg_do" value="unlink" onclick="return confirm(\'Отвязать все чаты?\')">Отвязать чаты</button></p>';
 	echo '<h2>Подключить чат</h2><p>Дмитрий открывает бота в Telegram и отправляет ему сообщение <code>/start КОД</code>.</p>';
 	if ( $o['code'] ) {
