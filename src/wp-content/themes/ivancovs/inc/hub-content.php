@@ -71,8 +71,9 @@ add_action( 'wp_head', function () {
 .ivs-hub-card a.ivs-card-title{color:#111827;text-decoration:none;font-weight:700}
 .ivs-hub-card a.ivs-card-title:hover{color:#1d4ed8}
 .ivs-hub-meta{font-size:12px;font-weight:600;color:#1d4ed8;text-transform:uppercase;letter-spacing:.03em}
-.ivs-hub-list{list-style:none;margin:12px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.ivs-hub-list li{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:15px 18px}
+.ivs-hub-list{list-style:none !important;list-style-type:none !important;margin:12px 0 24px;padding:0 !important;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.ivs-hub-list li{list-style:none !important;list-style-type:none !important;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:15px 18px}
+.ivs-hub-list li::before{content:none !important;display:none !important}
 .ivs-hub-list a{font-weight:700;color:#111827;text-decoration:none}
 .ivs-hub-list a:hover{color:#1d4ed8;text-decoration:underline}
 .ivs-hub-list p{margin:6px 0 0;font-size:14px;color:#4b5563}
@@ -84,13 +85,13 @@ add_action( 'wp_head', function () {
 .ivs-btn-primary:hover{background:#1e40af}
 .ivs-btn-ghost{display:inline-block;padding:10px 16px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;color:#111827 !important;font-weight:600;text-decoration:none !important;font-size:14px}
 .ivs-btn-ghost:hover{border-color:#1d4ed8;color:#1d4ed8 !important}
-.ivs-mer-head{max-width:900px;margin:26px auto 4px;padding:22px 24px;text-align:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px}
-.ivs-mer-head h1{margin:0 0 10px;font-size:30px;line-height:1.25;font-weight:700;color:#111827}
+.ivs-mer-head{max-width:900px;margin:26px auto 4px;padding:22px 24px;text-align:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;box-sizing:border-box}
+.ivs-mer-head h1{margin:0 0 10px !important;font-size:30px !important;line-height:1.25 !important;font-weight:700 !important;letter-spacing:normal !important;text-transform:none !important;color:#111827 !important;overflow-wrap:anywhere}
 .ivs-mer-head p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151}
 @media(max-width:600px){
 .ivs-hub{padding:18px 0 28px}
 .ivs-hub-lead,.ivs-hub-cta,.ivs-mer-head{padding:16px}
-.ivs-mer-head h1{font-size:24px}
+.ivs-mer-head h1{font-size:22px !important;line-height:1.3 !important}
 }
 </style>
 	<?php
