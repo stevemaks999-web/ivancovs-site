@@ -494,30 +494,53 @@ function ivs_hub_training_html() {
 	return $out;
 }
 
-add_filter( 'the_content', function ( $content ) {
-	static $done = array();
-	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! did_action( 'wp_head' ) ) {
-		return $content;
+/** Подставляет контент хабов и H1 для /merinstrumenti/ прямо в контейнер страницы (устойчиво к особенностям шаблона Hazel). */
+function ivs_hub_filter_html( $html ) {
+	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return $html;
 	}
 	$kind = ivs_hub_kind();
 	if ( '' === $kind ) {
-		return $content;
+		return $html;
+	}
+	if ( false !== strpos( $html, 'class="ivs-hub"' ) || false !== strpos( $html, 'class="ivs-mer-head"' ) ) {
+		return $html;
 	}
 	$qid = (int) get_queried_object_id();
-	$cur = get_post();
-	if ( ! $qid || ( $cur && (int) $cur->ID !== $qid ) || ! empty( $done[ $qid ] ) ) {
-		return $content;
+	if ( ! $qid ) {
+		return $html;
 	}
-	$done[ $qid ] = true;
+	$open_pat = '/(<section\b[^>]*\bid=["\']section-' . $qid . '["\'][^>]*>\s*<div\b[^>]*\bclass=["\'][^"\']*\bcontainer\b[^"\']*["\'][^>]*>)/is';
 
 	if ( 'merinstrumenti' === $kind ) {
-		return ivs_hub_merinstrumenti_html() . $content;
+		$ins = "\n" . ivs_hub_merinstrumenti_html();
+		return (string) preg_replace_callback( $open_pat, static function ( $m ) use ( $ins ) {
+			return $m[1] . $ins;
+		}, $html, 1 );
 	}
 	if ( 'blog' === $kind ) {
-		return ivs_hub_blog_html();
+		$ins = "\n" . ivs_hub_blog_html();
+		return (string) preg_replace_callback( $open_pat, static function ( $m ) use ( $ins ) {
+			return $m[1] . $ins;
+		}, $html, 1 );
 	}
 	if ( 'training' === $kind ) {
-		return ivs_hub_training_html();
+		$hub = ivs_hub_training_html();
+		$out = preg_replace_callback(
+			'/(<section\b[^>]*\bid=["\']section-' . $qid . '["\'][^>]*>\s*<div\b[^>]*\bclass=["\'][^"\']*\bcontainer\b[^"\']*["\'][^>]*>\s*)<section\b[^>]*\bclass=["\'][^"\']*\bwpb-content-wrapper\b[^"\']*["\'][^>]*>.*?<\/section>/is',
+			static function ( $m ) use ( $hub ) {
+				return $m[1] . $hub;
+			},
+			$html,
+			1,
+			$cnt
+		);
+		if ( $cnt > 0 && is_string( $out ) ) {
+			return $out;
+		}
+		return (string) preg_replace_callback( $open_pat, static function ( $m ) use ( $hub ) {
+			return $m[1] . "\n" . $hub;
+		}, $html, 1 );
 	}
-	return $content;
-}, 20 );
+	return $html;
+}

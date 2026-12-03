@@ -204,6 +204,9 @@ function ivs_seo_filter_html( $html ) {
 	if ( ! is_string( $html ) || false === stripos( $html, '</head>' ) ) {
 		return $html;
 	}
+	if ( function_exists( 'ivs_hub_filter_html' ) ) {
+		$html = ivs_hub_filter_html( $html );
+	}
 	// Одна главная H1: заголовок баннера заменяем на запрос, остальные H1 понижаем до H2.
 	if ( function_exists( 'ivs_is_any_home' ) && ivs_is_any_home() ) {
 		$first = true;
