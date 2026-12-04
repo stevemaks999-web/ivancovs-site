@@ -358,13 +358,14 @@ function ivs_book_valid_time( $t ) {
 	return $mins >= IVS_BOOK_TIME_FROM * 60 && $mins <= IVS_BOOK_TIME_TO * 60;
 }
 
-/** Цена одной штуки за n дней: самое дешёвое сочетание суток, недель и месяцев. */
+/**
+ * Цена одной штуки за n дней: первый день по своей цене, каждый следующий по цене следующего дня,
+ * при этом берётся самое дешёвое сочетание с неделями и месяцами.
+ */
 function ivs_book_price( $product_id, $days ) {
-	$day = (float) get_post_meta( $product_id, '_regular_price', true );
-	if ( $day <= 0 ) {
-		$day = (float) get_post_meta( $product_id, '_price', true );
-	}
-	$units = array( array( 1, $day ) );
+	$first = ivs_book_day_price( $product_id );
+	$next  = function_exists( 'ivs_price_next' ) ? ivs_price_next( $product_id ) : $first;
+	$units = array();
 	$w     = (float) get_post_meta( $product_id, '_ivs_price_week', true );
 	$m     = (float) get_post_meta( $product_id, '_ivs_price_month', true );
 	if ( $w > 0 ) {
@@ -373,9 +374,9 @@ function ivs_book_price( $product_id, $days ) {
 	if ( $m > 0 ) {
 		$units[] = array( 30, $m );
 	}
-	$dp    = array( 0.0 );
+	$dp = array( 0.0 );
 	for ( $i = 1; $i <= $days; $i++ ) {
-		$best = INF;
+		$best = $dp[ $i - 1 ] + ( 1 === $i ? $first : $next );
 		foreach ( $units as $u ) {
 			$best = min( $best, $dp[ max( 0, $i - $u[0] ) ] + $u[1] );
 		}
@@ -468,6 +469,7 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 		'comps'   => ivs_book_kit_comps( $id ),
 		'rest'    => esc_url_raw( rest_url( 'ivs/v1/availability/' . $id ) ),
 		'day'     => (float) $product->get_price(),
+		'next'    => function_exists( 'ivs_price_next' ) ? ivs_price_next( $id ) : (float) $product->get_price(),
 		'week'    => (float) get_post_meta( $id, '_ivs_price_week', true ),
 		'month'   => (float) get_post_meta( $id, '_ivs_price_month', true ),
 		'deposit' => ivs_book_deposit( $id ),
@@ -485,6 +487,7 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 			'ret'      => ivs_t( 'Tagad izvēlieties atgriešanas datumu', 'Теперь выберите дату возврата', 'Now choose the return date' ),
 			'days'     => ivs_t( 'dienas', 'суток', 'days' ),
 			'rent'     => ivs_t( 'Noma', 'Аренда', 'Rental' ),
+			'vat'      => ivs_t( 'Cenas bez PVN. PVN 21% tiks pievienots rēķinam.', 'Цены без PVN. PVN 21% добавится к счёту.', 'Prices exclude VAT. 21% VAT is added to the invoice.' ),
 			'dep'      => ivs_t( 'Drošības nauda (skaidrā naudā, saņemot)', 'Залог (наличными при получении)', 'Deposit (cash on pickup)' ),
 			'qty'      => ivs_t( 'Skaits', 'Количество', 'Quantity' ),
 			'time_in'  => ivs_t( 'Saņemšanas laiks', 'Время выдачи', 'Pickup time' ),
