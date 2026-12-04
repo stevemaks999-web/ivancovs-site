@@ -164,3 +164,8 @@ body.pp main{padding-bottom:70px}
 .kitdisc{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#e6f4ea;color:#1e7a3c;font-size:13px;font-weight:600}.prod .info,.prod .info p,.prod .info li,.entry-body{text-align:justify;hyphens:auto}.prod .info h2,.prod .info h3,.prod .cross{text-align:left}
 .use-list{margin:8px 0 12px;padding-left:20px;color:var(--mut);font-size:14px}.use-list li{margin:4px 0}.field-note{margin-top:10px}
 .ivs-terms-near { margin: 4px 0 12px 32px; font-size: .9em; }
+
+.vatnote{font-size:12px;font-weight:400;color:var(--mut);margin-top:2px}
+.vatnote.strong{font-size:13px;font-weight:600;color:var(--ink,#1a1a1a);margin:4px 0 8px}
+.price-line.next{font-size:18px;margin-top:2px}
+.ivs-sum .vatnote{margin-top:8px}

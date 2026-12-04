@@ -210,6 +210,7 @@ require_once get_template_directory() . '/inc/content.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
 require_once get_template_directory() . '/inc/booking.php';
+require_once get_template_directory() . '/inc/prices.php';
 require_once get_template_directory() . '/inc/booking-docs.php';
 require_once get_template_directory() . '/inc/emails.php';
 require_once get_template_directory() . '/inc/terms.php';

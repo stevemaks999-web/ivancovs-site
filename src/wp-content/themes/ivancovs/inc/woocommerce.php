@@ -18,13 +18,18 @@ add_filter( 'loop_shop_per_page', function () {
 	return 24;
 } );
 
-/** Цена за сутки в карточке. */
+/** Цена в карточке: первый день и каждый следующий, всегда с пометкой «без PVN». */
 function ivs_price_html( $product ) {
 	$price = $product->get_price();
 	if ( '' === $price ) {
 		return '';
 	}
-	return '<div class="price">' . wp_kses_post( wc_price( $price ) ) . ' <small>/ ' . esc_html( ivs_t( 'diena', 'сутки', 'day' ) ) . '</small></div>';
+	$next = function_exists( 'ivs_price_next' ) ? ivs_price_next( $product->get_id() ) : (float) $price;
+	$out  = '<div class="price">' . wp_kses_post( wc_price( $price ) ) . ' <small>/ ' . esc_html( ivs_t( 'pirmā diena', 'первые сутки', '1st day' ) ) . '</small>';
+	if ( abs( $next - (float) $price ) > 0.001 ) {
+		$out .= '<br>' . wp_kses_post( wc_price( $next ) ) . ' <small>/ ' . esc_html( ivs_t( 'katra nākamā', 'каждые следующие', 'each next day' ) ) . '</small>';
+	}
+	return $out . '<div class="vatnote">' . esc_html( ivs_t( 'cena bez PVN, PVN 21% tiek pievienots', 'цена без PVN, PVN 21% добавляется', 'excl. VAT, 21% VAT added' ) ) . '</div></div>';
 }
 
 /** Скидка за комплект в евро (мета _ivs_kit_discount), 0 если не задана. */
