@@ -1,0 +1,462 @@
+{
+ "vat": "excl",
+ "version": 2,
+ "prices": {
+  "IVS-01": {
+   "active": true,
+   "first": 70,
+   "next": 40,
+   "week": 160,
+   "month": 480
+  },
+  "IVS-02": {
+   "active": true,
+   "first": 40,
+   "next": 25,
+   "week": 100,
+   "month": 300
+  },
+  "IVS-03": {
+   "active": true,
+   "first": 50,
+   "next": 25,
+   "week": 100,
+   "month": 300
+  },
+  "IVS-04": {
+   "active": true,
+   "first": 30,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-05": {
+   "active": true,
+   "first": 15,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-06": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-07": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-08": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-09": {
+   "active": true,
+   "first": 10,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-10": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-11": {
+   "active": true,
+   "first": 10,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-12": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-13": {
+   "active": true,
+   "first": 40,
+   "next": 25,
+   "week": 100,
+   "month": 300
+  },
+  "IVS-14": {
+   "active": true,
+   "first": 30,
+   "next": 20,
+   "week": 80,
+   "month": 240
+  },
+  "IVS-15": {
+   "active": true,
+   "first": 30,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-16": {
+   "active": true,
+   "first": 25,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-17": {
+   "active": true,
+   "first": 20,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-18": {
+   "active": true,
+   "first": 30,
+   "next": 20,
+   "week": 80,
+   "month": 240
+  },
+  "IVS-19": {
+   "active": true,
+   "first": 25,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-20": {
+   "active": true,
+   "first": 10,
+   "next": 5,
+   "week": 20,
+   "month": 60
+  },
+  "IVS-21": {
+   "active": true,
+   "first": 20,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-22": {
+   "active": true,
+   "first": 30,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-23": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-24": {
+   "active": true,
+   "first": 15,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-25": {
+   "active": true,
+   "first": 15,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-26": {
+   "active": true,
+   "first": 15,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-27": {
+   "active": false
+  },
+  "IVS-28": {
+   "active": false
+  },
+  "IVS-29": {
+   "active": false
+  },
+  "IVS-30": {
+   "active": true,
+   "first": 15,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-31": {
+   "active": true,
+   "first": 7,
+   "next": 5,
+   "week": 20,
+   "month": 60
+  },
+  "IVS-32": {
+   "active": false
+  },
+  "IVS-33": {
+   "active": true,
+   "first": 15,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-34": {
+   "active": true,
+   "first": 10,
+   "next": 5,
+   "week": 20,
+   "month": 60
+  },
+  "IVS-35": {
+   "active": true,
+   "first": 30,
+   "next": 15,
+   "week": 60,
+   "month": 180
+  },
+  "IVS-36": {
+   "active": true,
+   "first": 10,
+   "next": 5,
+   "week": 20,
+   "month": 60
+  },
+  "IVS-37": {
+   "active": true,
+   "first": 10,
+   "next": 5,
+   "week": 20,
+   "month": 60
+  },
+  "IVS-38": {
+   "active": true,
+   "first": 80,
+   "next": 50,
+   "week": 200,
+   "month": 600
+  },
+  "IVS-39": {
+   "active": true,
+   "first": 10,
+   "next": 5,
+   "week": 20,
+   "month": 60
+  },
+  "IVS-40": {
+   "active": true,
+   "first": 40,
+   "next": 25,
+   "week": 100,
+   "month": 300
+  },
+  "IVS-41": {
+   "active": true,
+   "first": 15,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-42": {
+   "active": true,
+   "first": 25,
+   "next": 18,
+   "week": 72,
+   "month": 216
+  },
+  "IVS-43": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-44": {
+   "active": true,
+   "first": 20,
+   "next": 10,
+   "week": 40,
+   "month": 120
+  },
+  "IVS-45": {
+   "active": true,
+   "first": 15,
+   "next": 7,
+   "week": 28,
+   "month": 84
+  },
+  "IVS-46": {
+   "active": true,
+   "first": 30,
+   "next": 20,
+   "week": 80,
+   "month": 240
+  },
+  "KIT-01": {
+   "active": true,
+   "first": 112.5,
+   "next": 65,
+   "week": 260,
+   "month": 780,
+   "discount": 12.5
+  },
+  "KIT-02": {
+   "active": true,
+   "first": 81,
+   "next": 45,
+   "week": 180,
+   "month": 540,
+   "discount": 9
+  },
+  "KIT-03": {
+   "active": true,
+   "first": 135,
+   "next": 76.5,
+   "week": 306,
+   "month": 918,
+   "discount": 15
+  },
+  "KIT-04": {
+   "active": true,
+   "first": 31.5,
+   "next": 18,
+   "week": 72,
+   "month": 216,
+   "discount": 3.5
+  },
+  "KIT-05": {
+   "active": true,
+   "first": 72,
+   "next": 39.5,
+   "week": 158,
+   "month": 474,
+   "discount": 8
+  },
+  "KIT-06": {
+   "active": false
+  },
+  "KIT-07": {
+   "active": true,
+   "first": 49.5,
+   "next": 24.5,
+   "week": 98,
+   "month": 294,
+   "discount": 5.5
+  },
+  "KIT-08": {
+   "active": true,
+   "first": 49.5,
+   "next": 29,
+   "week": 116,
+   "month": 348,
+   "discount": 5.5
+  },
+  "KIT-09": {
+   "active": true,
+   "first": 58.5,
+   "next": 31.5,
+   "week": 126,
+   "month": 378,
+   "discount": 6.5
+  },
+  "KIT-10": {
+   "active": true,
+   "first": 36,
+   "next": 22.5,
+   "week": 90,
+   "month": 270,
+   "discount": 4
+  },
+  "KIT-11": {
+   "active": true,
+   "first": 36,
+   "next": 22.5,
+   "week": 90,
+   "month": 270,
+   "discount": 4
+  },
+  "KIT-12": {
+   "active": true,
+   "first": 45,
+   "next": 22.5,
+   "week": 90,
+   "month": 270,
+   "discount": 5
+  },
+  "KIT-13": {
+   "active": true,
+   "first": 99,
+   "next": 54,
+   "week": 216,
+   "month": 648,
+   "discount": 11
+  },
+  "KIT-14": {
+   "active": true,
+   "first": 27,
+   "next": 15.5,
+   "week": 62,
+   "month": 186,
+   "discount": 3
+  },
+  "KIT-15": {
+   "active": true,
+   "first": 31.5,
+   "next": 18,
+   "week": 72,
+   "month": 216,
+   "discount": 3.5
+  },
+  "KIT-16": {
+   "active": true,
+   "first": 135,
+   "next": 81,
+   "week": 324,
+   "month": 972,
+   "discount": 15
+  },
+  "KIT-17": {
+   "active": true,
+   "first": 36,
+   "next": 18,
+   "week": 72,
+   "month": 216,
+   "discount": 4
+  },
+  "KIT-18": {
+   "active": true,
+   "first": 76.5,
+   "next": 45,
+   "week": 180,
+   "month": 540,
+   "discount": 8.5
+  },
+  "KIT-19": {
+   "active": true,
+   "first": 40.5,
+   "next": 20,
+   "week": 80,
+   "month": 240,
+   "discount": 4.5
+  },
+  "KIT-20": {
+   "active": false
+  }
+ }
+}

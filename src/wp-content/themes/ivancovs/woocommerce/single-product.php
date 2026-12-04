@@ -47,7 +47,12 @@ while ( have_posts() ) :
 			$ivs_deposit = (float) get_post_meta( get_the_ID(), '_ivs_deposit', true );
 			?>
 			<div class="card book" id="booking">
-				<div class="price-line"><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small>/ <?php ivs_e( 'diena', 'сутки', 'day' ); ?></small></div>
+				<div class="price-line"><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small>/ <?php ivs_e( 'pirmā diena', 'первые сутки', '1st day' ); ?></small></div>
+				<?php $ivs_next = ivs_price_next( get_the_ID() ); ?>
+				<?php if ( abs( $ivs_next - (float) $product->get_price() ) > 0.001 ) : ?>
+					<div class="price-line next"><?php echo wp_kses_post( wc_price( $ivs_next ) ); ?> <small>/ <?php ivs_e( 'katra nākamā diena', 'каждые следующие сутки', 'each next day' ); ?></small></div>
+				<?php endif; ?>
+				<div class="vatnote strong"><?php echo esc_html( ivs_vat_note( true ) ); ?></div>
 				<?php echo ivs_kit_discount_html( get_the_ID() ); // phpcs:ignore ?>
 				<?php if ( $ivs_week > 0 ) : ?>
 					<div class="row"><span><?php ivs_e( 'Nedēļā (7 dienas)', 'Неделя (7 суток)', 'Week (7 days)' ); ?></span><span><?php echo wp_kses_post( wc_price( $ivs_week ) ); ?></span></div>
@@ -64,7 +69,7 @@ while ( have_posts() ) :
 				<ul class="rules">
 					<li><?php ivs_e( 'Jāuzrāda dokuments (pase, tiesības vai ID)', 'Нужен документ (паспорт, права или ID)', 'An ID is required (passport, licence or ID card)' ); ?></li>
 					<li><?php ivs_e( 'Brīvdienas: pēc vienošanās', 'Выходные: по договорённости', 'Weekends: by arrangement' ); ?></li>
-					<li><?php ivs_e( 'Rēķins ar PVN 21%', 'Счёт с PVN 21%', 'Invoice with 21% VAT' ); ?></li>
+					<li><?php ivs_e( 'Cenas bez PVN; rēķinā pieskaita PVN 21%', 'Цены без PVN; в счёте добавляется PVN 21%', 'Prices exclude VAT; 21% VAT is added on the invoice' ); ?></li>
 				</ul>
 				<a class="btn wa block" href="<?php echo ivs_wa_link( $wa_text ); // phpcs:ignore ?>"><?php ivs_e( 'Jautāt WhatsApp', 'Спросить в WhatsApp', 'Ask on WhatsApp' ); ?></a>
 			</div>

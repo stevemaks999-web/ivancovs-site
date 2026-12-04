@@ -33,14 +33,15 @@
   function freeOn(s) { return Object.prototype.hasOwnProperty.call(free, s) ? free[s] : max; }
   var last = addDays(today, cfg.horizon);
 
-  // Цена: самое дешёвое сочетание суток, недель и месяцев (как на сервере).
+  // Цена: первый день и каждый следующий, плюс самое дешёвое сочетание с неделями и месяцами (как на сервере).
   function price(n) {
-    var units = [[1, cfg.day]];
+    var next = cfg.next > 0 ? cfg.next : cfg.day;
+    var units = [];
     if (cfg.week > 0) units.push([7, cfg.week]);
     if (cfg.month > 0) units.push([30, cfg.month]);
     var dp = [0];
     for (var i = 1; i <= n; i++) {
-      var best = Infinity;
+      var best = dp[i - 1] + (i === 1 ? cfg.day : next);
       for (var u = 0; u < units.length; u++) best = Math.min(best, dp[Math.max(0, i - units[u][0])] + units[u][1]);
       dp[i] = best;
     }
@@ -132,6 +133,7 @@
     var dep = cfg.deposit * r * q;
     var h = '<div class="row"><span>' + T.rent + ': ' + n + ' ' + T.days + '</span><span>' + money(rent) + '</span></div>';
     if (dep > 0) h += '<div class="row"><span>' + T.dep + '</span><span>' + money(dep) + '</span></div>';
+    if (T.vat) h += '<div class="vatnote">' + T.vat + '</div>';
     sum.innerHTML = h;
   }
 

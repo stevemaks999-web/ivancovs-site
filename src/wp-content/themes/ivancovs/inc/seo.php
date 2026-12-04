@@ -160,10 +160,13 @@ function ivs_seo_name( $name ) {
 	return trim( str_replace( array( '«', '»', '"', '“', '”' ), '', html_entity_decode( (string) $name ) ) );
 }
 
-/** Цена за сутки для заголовков (целая, если без копеек). */
+/** Цена «от» для заголовков и описаний: стоимость каждого следующего дня (целая, если без копеек), без PVN. */
 function ivs_seo_price( $product ) {
-	$p = $product ? $product->get_price() : '';
-	return '' === $p ? '' : rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' );
+	if ( ! $product ) {
+		return '';
+	}
+	$p = function_exists( 'ivs_price_next' ) ? ivs_price_next( $product->get_id() ) : $product->get_price();
+	return ( '' === $p || (float) $p <= 0 ) ? '' : rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' );
 }
 
 /** Для моделей без родового слова в названии добавляем тип прибора в <title>, <h1> и JSON-LD Product. */
@@ -292,14 +295,15 @@ add_filter( 'wpseo_metadesc', function ( $desc ) {
 		$rich = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
 		if ( ! empty( $rich['meta_desc'] ) ) {
 			$d = str_replace( '{price}', $p ? $p : '—', $rich['meta_desc'] );
+			$d = str_replace( array( '€/dienā', '€/сутки', '/day.' ), array( '€ bez PVN dienā', '€ без PVN в сутки', '/day excl. VAT.' ), $d );
 			return ivs_seo_cut( $d, 158 );
 		}
 		if ( 'ru' === ivs_lang() ) {
-			$d = $name . ' — аренда в Риге' . ( $p ? ' от ' . $p . ' € в сутки' : '' ) . '. Выберите даты на сайте и забронируйте онлайн, прибор выдаём в Риге. Залог и условия указаны на странице.';
+			$d = $name . ' — аренда в Риге' . ( $p ? ' от ' . $p . ' € без PVN в сутки' : '' ) . '. Выберите даты на сайте и забронируйте онлайн, прибор выдаём в Риге. Залог и условия указаны на странице.';
 		} elseif ( 'en' === ivs_lang() ) {
-			$d = $name . ' rental in Riga' . ( $p ? ' from €' . $p . ' per day' : '' ) . '. Pick your dates and book online, pick up the instrument in Riga. Deposit and terms are shown on the page.';
+			$d = $name . ' rental in Riga' . ( $p ? ' from €' . $p . ' per day excl. VAT' : '' ) . '. Pick your dates and book online, pick up the instrument in Riga. Deposit and terms are shown on the page.';
 		} else {
-			$d = $name . ' noma Rīgā' . ( $p ? ' no ' . $p . ' € dienā' : '' ) . '. Izvēlieties datumus un rezervējiet tiešsaistē, instrumentu saņemsiet Rīgā. Depozīts un nosacījumi norādīti lapā.';
+			$d = $name . ' noma Rīgā' . ( $p ? ' no ' . $p . ' € bez PVN dienā' : '' ) . '. Izvēlieties datumus un rezervējiet tiešsaistē, instrumentu saņemsiet Rīgā. Depozīts un nosacījumi norādīti lapā.';
 		}
 		return ivs_seo_cut( $d, 158 );
 	}
@@ -444,6 +448,7 @@ add_action( 'wp_head', function () {
 				'url'                => $url,
 				'priceCurrency'      => 'EUR',
 				'price'              => (string) $product->get_price(),
+				'valueAddedTaxIncluded' => false,
 				'priceValidUntil'    => ( (int) gmdate( 'Y' ) + 1 ) . '-12-31',
 				'availability'       => $product->is_in_stock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
 				'seller'             => array( '@type' => 'Organization', 'name' => 'SIA "Delumix" (IVANCOVS)', 'url' => 'https://ivancovs.com/' ),
@@ -452,6 +457,8 @@ add_action( 'wp_head', function () {
 					'price'         => (string) $product->get_price(),
 					'priceCurrency' => 'EUR',
 					'unitCode'      => 'DAY',
+					'valueAddedTaxIncluded' => false,
+					'description'   => 'First day; each next day from EUR ' . ( function_exists( 'ivs_price_next' ) ? ivs_price_next( $product->get_id() ) : $product->get_price() ) . '. Prices exclude VAT (21% VAT added on invoice).',
 				),
 			),
 		);
