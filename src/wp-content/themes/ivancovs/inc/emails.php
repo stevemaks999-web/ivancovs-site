@@ -248,6 +248,12 @@ function ivs_em_order_notes( $order, $kind ) {
 		'Что взять с собой: оригинал документа (паспорт, ID-карту или права). Выдаём оборудование лично в руки человеку, указанному в заказе.',
 		'What to bring: an original ID (passport, ID card or driving licence). We release equipment only to the person named in the order.'
 	) ) . '</li>';
+	echo '<li style="margin:0 0 10px">' . ivs_em_lead( ivs_em(
+		$order,
+		'Atgriešana: instruments jāatgriež līdz plkst. 12:00 atgriešanas dienā, jo to var izsniegt nākamajam klientam jau no 13:00.',
+		'Возврат: прибор нужно вернуть до 12:00 в день возврата, после обеда его уже выдают следующему клиенту.',
+		'Return: please bring the equipment back by 12:00 on the return day, as it goes to the next customer from 13:00.'
+	) ) . '</li>';
 
 	if ( 'cod' === $d['kind'] ) {
 		$pay = $d['deposit'] > 0
