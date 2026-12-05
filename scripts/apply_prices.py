@@ -6,7 +6,7 @@
      применяет к товарам на сайте, см. inc/prices.php);
   2. обновляет файлы импорта data/woocommerce-import-*.csv (цена, неделя, месяц, новое поле _ivs_price_next, снятые приборы в черновик).
 
-Правила: неделя = 4 × цена следующего дня, месяц = 12 × цена следующего дня (как было раньше).
+Правила: неделя = 4 × цена следующего дня, месяц = 16 × цена следующего дня (как было раньше).
 Комплект = сумма цен приборов − 10 %, с округлением до 0,5 €. Комплект, где выбыл прибор, снимается.
 """
 import csv, json
@@ -56,7 +56,7 @@ def main():
             table[sku] = {"active": False}
         else:
             first, nxt = p
-            table[sku] = {"active": True, "first": num(first), "next": num(nxt), "week": num(4 * nxt), "month": num(12 * nxt)}
+            table[sku] = {"active": True, "first": num(first), "next": num(nxt), "week": num(4 * nxt), "month": num(16 * nxt)}
 
     _, kits = read(DATA / "woocommerce-import-kits-lv.csv")
     for k in kits:
@@ -79,7 +79,7 @@ def main():
             continue
         first, nxt = half(total_f * 0.9), half(total_n * 0.9)
         table[k["SKU"]] = {"active": True, "first": num(first), "next": num(nxt), "week": num(4 * nxt),
-                           "month": num(12 * nxt), "discount": num(round(total_f - first, 2))}
+                           "month": num(16 * nxt), "discount": num(round(total_f - first, 2))}
 
     OUT.write_text(json.dumps({"vat": "excl", "version": 2, "prices": table}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
