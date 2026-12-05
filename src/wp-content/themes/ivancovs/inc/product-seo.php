@@ -172,9 +172,9 @@ function ivs_product_faq( $product ) {
 	$faq[] = array(
 		ivs_t( 'Kā saņemt un atdot instrumentu?', 'Как получить и вернуть прибор?', 'How do I pick up and return the instrument?' ),
 		ivs_t(
-			'Instruments tiek izsniegts un pieņemts Rīgā darba dienās no 9:00 līdz 18:00. Brīvdienās pēc vienošanās. Jāuzrāda dokuments (pase, tiesības vai ID).',
-			'Прибор выдаётся и принимается в Риге в рабочие дни с 9:00 до 18:00. В выходные по договорённости. Нужен документ (паспорт, права или ID).',
-			'The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).'
+			'Instruments tiek izsniegts Rīgā darba dienās no 9:00 līdz 18:00, atgriešana līdz 12:00 (tad to var izsniegt nākamajam klientam tajā pašā dienā). Brīvdienās pēc vienošanās. Jāuzrāda dokuments (pase, tiesības vai ID).',
+			'Прибор выдаётся в Риге в рабочие дни с 9:00 до 18:00, возврат до 12:00 (после этого его можно выдать следующему клиенту в тот же день). В выходные по договорённости. Нужен документ (паспорт, права или ID).',
+			'The instrument is handed over in Riga on working days from 9:00 to 18:00 and taken back by 12:00 (so it can go to the next customer the same day). Weekends by arrangement. An ID is required (passport, licence or ID card).'
 		),
 	);
 

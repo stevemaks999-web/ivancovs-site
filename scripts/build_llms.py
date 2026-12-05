@@ -284,7 +284,7 @@ def main():
         "- **Client Endorsements:** Recommended by Riga City Council Provision Department (G. Kukuts), SIA BIANT (Technical Director Ē. Ģelzis), and SIA AUKSTUMA SERVISS (Board Member E. Bricis).",
         "",
         "## Rental Terms & Contacts\n",
-        "- **Pick-up & Return:** Lastādijas iela 32, Rīga, LV-1050; working days 09:00–18:00 (weekends by arrangement).",
+        "- **Pick-up & Return:** Lastādijas iela 32, Rīga, LV-1050; pick-up 09:00–18:00, return by 12:00, working days (weekends by arrangement).",
         "- **Contact:** Phone / WhatsApp / Telegram: +371 25553244 | E-mail: dmitrijs@ivancovs.com.",
         "- **Booking & Invoicing:** Online date/time reservation per unit without double bookings; invoices issued with 21% VAT (company details autofill via Latvian Enterprise Register).",
         "- **Deposit Policy:** Instruments with a purchase value from 500 EUR require a 15% deposit (capped at 200 EUR); lower-value instruments require no deposit. Deposit is paid and returned in cash at pick-up/return after inspection.",

@@ -767,7 +767,7 @@ function ivs_tg_add_block( $pid, $from, $to, $tf = '', $tt = '', $qty = 0 ) {
 	}
 	if ( $qty > 0 ) {
 		$qty  = min( (int) $qty, ivs_book_units( $pid ) );
-		$free = ivs_book_free_for_range( $pid, $from, $to );
+		$free = ivs_book_free_for_range( $pid, $from, $to, 0, null, true );
 		if ( $free < $qty ) {
 			return 'На эти даты свободно только ' . max( 0, $free ) . ' шт.';
 		}
