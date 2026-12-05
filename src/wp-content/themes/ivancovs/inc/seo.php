@@ -252,7 +252,7 @@ add_filter( 'wpseo_title', function ( $title ) {
 		return ivs_seo_fit_title( $name, $tail, $price, $brand, $alt );
 	}
 	if ( is_post_type_archive( 'product' ) && ! is_tax() ) {
-		return ivs_t( 'Mērinstrumentu noma Rīgā: 46 instrumenti', 'Аренда измерительных приборов в Риге: 46 приборов', 'Measuring instrument rental in Riga: 46 tools' ) . $brand;
+		return ivs_t( 'Mērinstrumentu noma Rīgā: 42 instrumenti', 'Аренда измерительных приборов в Риге: 42 прибора', 'Measuring instrument rental in Riga: 42 tools' ) . $brand;
 	}
 	if ( is_tax( 'product_cat' ) ) {
 		$cat = ivs_seo_name( single_term_title( '', false ) );
