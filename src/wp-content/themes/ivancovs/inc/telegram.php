@@ -233,7 +233,7 @@ function ivs_tg_on_message( $m ) {
 		$o    = ivs_tg_opts();
 		if ( ivs_tg_is_paired( $chat ) ) {
 			ivs_tg_del( $chat, $mid );
-			ivs_tg_open( $chat );
+			ivs_tg_open( $chat, '', true ); // /start всегда присылает окно заново: старое могло уйти высоко вверх по чату
 		} elseif ( $code && $o['code'] && hash_equals( $o['code'], strtoupper( $code ) ) ) {
 			$o['chats'][] = (string) $chat;
 			$o['chats']   = array_values( array_unique( $o['chats'] ) );
@@ -361,14 +361,14 @@ function ivs_tg_ping( $chat, $text ) {
 }
 
 /** Открыть главный экран в постоянном окне. */
-function ivs_tg_open( $chat, $note = '' ) {
+function ivs_tg_open( $chat, $note = '', $fresh = false ) {
 	// Убираем старые кнопки внизу экрана, если они остались.
 	$r = ivs_tg_call( 'sendMessage', array( 'chat_id' => $chat, 'text' => '…', 'reply_markup' => array( 'remove_keyboard' => true ) ) );
 	if ( ! is_wp_error( $r ) && ! empty( $r['result']['message_id'] ) ) {
 		ivs_tg_del( $chat, $r['result']['message_id'] );
 	}
 	list( $t, $kb ) = ivs_tg_screen_home( $note );
-	ivs_tg_show( $chat, $t, $kb );
+	ivs_tg_show( $chat, $t, $kb, 0, $fresh );
 }
 
 /** Перейти на экран: правим сообщение $mid (или окно бота). */
