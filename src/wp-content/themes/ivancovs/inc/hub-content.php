@@ -103,7 +103,7 @@ function ivs_hub_merinstrumenti_html() {
 	$kits = ivs_hub_cat_url( 'komplekti', 'lv' );
 	return '<div class="ivs-mer-head">'
 		. '<h1>Mērinstrumenti — profesionālais darba aprīkojums</h1>'
-		. '<p>Šeit apkopoti profesionālie mērinstrumenti (Testo, Fluke, Swema, PCE, Tooltop u.c.), ko ikdienā izmantojam ventilācijas regulēšanā, energoauditos un ēku diagnostikā. Tagad visi 46 instrumenti un 20 gatavi komplekti uzdevumiem ir pieejami tiešsaistes rezervācijai Rīgā ar dienas, nedēļas un mēneša tarifiem.</p>'
+		. '<p>Šeit apkopoti profesionālie mērinstrumenti (Testo, Fluke, Swema, PCE, Tooltop u.c.), ko ikdienā izmantojam ventilācijas regulēšanā, energoauditos un ēku diagnostikā. Tagad visi 42 instrumenti un 18 gatavi komplekti uzdevumiem ir pieejami tiešsaistes rezervācijai Rīgā ar dienas, nedēļas un mēneša tarifiem.</p>'
 		. '<div class="ivs-hub-actions" style="justify-content:center">'
 		. '<a class="ivs-btn-primary" href="' . esc_url( $shop ) . '">Atvērt nomas katalogu un rezervēt →</a>'
 		. '<a class="ivs-btn-ghost" href="' . esc_url( $kits ) . '">Gatavi komplekti uzdevumiem</a>'
@@ -237,7 +237,7 @@ function ivs_hub_blog_html() {
 			'count_s'  => 'raksti',
 			'read'     => 'Lasīt rakstu →',
 			'cta_h'    => 'Saistītie instrumenti un mācību materiāli',
-			'cta_p'    => 'Rakstos aprakstītajiem mērījumiem Rīgā pieejami 46 profesionāli mērinstrumenti un 20 gatavi komplekti (anemometri, diferenciālie manometri, CO₂ analizatori, termokameras), kā arī sistemātiski mācību moduļi un normatīvo aktu pārskats.',
+			'cta_p'    => 'Rakstos aprakstītajiem mērījumiem Rīgā pieejami 42 profesionāli mērinstrumenti un 18 gatavi komplekti (anemometri, diferenciālie manometri, CO₂ analizatori, termokameras), kā arī sistemātiski mācību moduļi un normatīvo aktu pārskats.',
 			'btn_rent' => 'Mērinstrumentu noma',
 			'btn_trn'  => 'Apmācību moduļi',
 			'btn_use'  => 'Normatīvi un standarti',
@@ -253,7 +253,7 @@ function ivs_hub_blog_html() {
 			'count_s'  => 'материалов',
 			'read'     => 'Читать статью →',
 			'cta_h'    => 'Приборы для замеров и база знаний',
-			'cta_p'    => 'Для всех описанных в блоге измерений в Риге доступна аренда 46 профессиональных приборов и 20 готовых комплектов (анемометры, дифманометры, измерители CO₂, тепловизоры), а также раздел обучения и свод строительных нормативов.',
+			'cta_p'    => 'Для всех описанных в блоге измерений в Риге доступна аренда 42 профессиональных приборов и 18 готовых комплектов (анемометры, дифманометры, измерители CO₂, тепловизоры), а также раздел обучения и свод строительных нормативов.',
 			'btn_rent' => 'Аренда приборов',
 			'btn_trn'  => 'Раздел «Обучение»',
 			'btn_use'  => 'Нормы и стандарты',
@@ -269,7 +269,7 @@ function ivs_hub_blog_html() {
 			'count_s'  => 'articles',
 			'read'     => 'Open article →',
 			'cta_h'    => 'Rent the Instruments & Explore Training',
-			'cta_p'    => 'Every measurement workflow covered in the blog is backed by our Riga rental fleet of 46 instruments and 20 task-specific kits (anemometers, manometers, CO₂ monitors, thermal cameras), alongside structured HVAC training modules and standards.',
+			'cta_p'    => 'Every measurement workflow covered in the blog is backed by our Riga rental fleet of 42 instruments and 18 task-specific kits (anemometers, manometers, CO₂ monitors, thermal cameras), alongside structured HVAC training modules and standards.',
 			'btn_rent' => 'Instrument Rental Catalog',
 			'btn_trn'  => 'HVAC Training Modules',
 			'btn_use'  => 'Standards & Useful Info',
@@ -428,7 +428,7 @@ function ivs_hub_training_html() {
 			'open'     => 'Atvērt moduli →',
 			'cta_h'    => 'No teorijas pie praktiskiem mērījumiem',
 			'cta_p'    => 'Visiem apmācībās aplūkotajiem pārbaudes darbiem Rīgā varat iznomāt kalibrētus anemometrus, spiediena mērītājus, CO₂ analizatorus un termokameras, kā arī izmantot normatīvu sarakstu un tehnisko blogu.',
-			'btn_rent' => 'Mērinstrumentu noma (46 ierīces)',
+			'btn_rent' => 'Mērinstrumentu noma (42 ierīces)',
 			'btn_af'   => 'Gaisa plūsmas mērītāji',
 			'btn_pr'   => 'Spiediena un difmanometri',
 			'btn_use'  => 'Noderīgi standarti',
@@ -441,7 +441,7 @@ function ivs_hub_training_html() {
 			'mods_h'   => '8 учебных тем',
 			'open'     => 'Открыть тему →',
 			'cta_h'    => 'От теории к практическим измерениям',
-			'cta_p'    => 'Для всех проверок, описанных в учебных темах, в Риге доступна аренда 46 профессиональных приборов и 20 комплектов (анемометры, дифманометры, анализаторы CO₂, тепловизоры), а также свод стандартов и технический блог.',
+			'cta_p'    => 'Для всех проверок, описанных в учебных темах, в Риге доступна аренда 42 профессиональных приборов и 18 комплектов (анемометры, дифманометры, анализаторы CO₂, тепловизоры), а также свод стандартов и технический блог.',
 			'btn_rent' => 'Каталог аренды приборов',
 			'btn_af'   => 'Анемометры и поток воздуха',
 			'btn_pr'   => 'Манометры и давление',
