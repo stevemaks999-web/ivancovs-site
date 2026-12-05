@@ -1,6 +1,6 @@
 # IVANCOVS: measuring instrument rental in Riga, Latvia
 
-> IVANCOVS (SIA "Delumix") rents 46 professional measuring instruments and 20 task-specific kits by the day, week, or month in Riga, Latvia, alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).
+> IVANCOVS (SIA "Delumix") rents professional measuring instruments and task-specific kits in Riga, Latvia (1st day plus each next day, with cheaper week and month rates; all prices exclude VAT), alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).
 
 ## About & Trust Credentials
 
@@ -20,7 +20,7 @@
 
 ## Main Catalog & Knowledge Base
 
-- [Catalog, English](https://ivancovs.com/en/rent/): All 46 instruments and 20 kits with daily, weekly, and monthly rates.
+- [Catalog, English](https://ivancovs.com/en/rent/): All 42 instruments and 18 kits with first-day, next-day, weekly, and monthly rates (excl. VAT).
 - [Katalogs, latviešu](https://ivancovs.com/noma/): Visi mērinstrumenti un komplekti ar cenām Rīgā.
 - [Каталог, русский](https://ivancovs.com/ru/arenda/): Аренда измерительных приборов и комплектов в Риге.
 - [Full Technical Specs & FAQ (llms-full.txt)](https://ivancovs.com/llms-full.txt): Complete technical data, rental set contents, usage scenarios, and FAQs.
@@ -41,13 +41,13 @@
 - **Temperature and humidity** (https://ivancovs.com/en/category/temperatura-un-mitrums/): Temperature and humidity measurements help control indoor climate, check a base before flooring and finishing, trace moisture sources in structures and timber and monitor warehouses and living spaces.
 - **Thermal cameras and endoscopes** (https://ivancovs.com/en/category/termokameras-un-endoskopi/): A thermal camera reveals heat loss, moisture and insulation defects and overheated electrical connections. An endoscope lets you inspect places you cannot otherwise reach: pipes, engines, partitions and shafts.
 
-## Complete Technical Specifications & FAQ — 46 Instruments
+## Complete Technical Specifications & FAQ — 42 Instruments
 
 ### Category: Airflow and ventilation
 
 #### BTMETER BT-8806-WM-APP (IVS-23)
 - **URL:** https://ivancovs.com/en/instrument/btmeter-bt-8806-wm-app/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The BTMETER BT-8806-WM-APP is a 360° omnidirectional cup anemometer with Bluetooth smartphone connectivity, built-in barometer, humidity, and dew-point readout. Its rotating cup sensor measures wind speed accurately regardless of changing wind direction.
 - **Technical Data & Included Items:**
   - Wind speed: 0.3 to 42 m/s (1.0 to 150 km/h), accuracy ±5%
@@ -66,14 +66,14 @@
 - **FAQ:**
   - **Q:** Why use a cup anemometer instead of a vane outdoors? **A:** A cup rotor captures airflow equally from any 360° direction without having to point it into shifting gusts.
   - **Q:** Can I export wind logs from the app? **A:** Yes, the Bluetooth app plots real-time graphs and lets you export the recorded data.
-  - **Q:** How much does Cup anemometer BTMETER BT-8806 rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Cup anemometer BTMETER BT-8806 rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Fluke 922 (IVS-13)
 - **URL:** https://ivancovs.com/en/instrument/fluke922/
-- **Rates:** From 22 EUR/day (88 EUR/week, 264 EUR/month), deposit 165 EUR.
+- **Rates:** 40 EUR for the 1st day, then 25 EUR for each next day (100 EUR/week, 400 EUR/month), deposit 165 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Fluke 922 is a rugged industrial micromanometer and Pitot airflow meter built for high-velocity ducts (1 to 80 m/s) and harsh plant-room environments. Colour-coded hoses prevent hookup errors, while built-in duct shape entry and 99-point memory speed up multi-point traverses.
 - **Technical Data & Included Items:**
   - Differential & static pressure: ±4,000 Pa (±40 mbar), accuracy ±(1% + 1 Pa)
@@ -92,14 +92,14 @@
 - **FAQ:**
   - **Q:** Is the Pitot tube included with the Fluke 922? **A:** Yes, the hard case includes the 30.5 cm (12") Pitot tube, colour-coded hoses, and the ToolPak magnetic strap.
   - **Q:** Why choose Fluke 922 for main trunk ducts? **A:** Its metal Pitot probe handles air speeds up to 80 m/s and dusty airstreams safely without sensor damage.
-  - **Q:** How much does Micromanometer Fluke 922 rental in Riga cost? **A:** 22,00 € per day, 88,00 € per week (7 days), 264,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Micromanometer Fluke 922 rental in Riga cost? **A:** 40,00 € per day, 100,00 € per week (7 days), 400,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 165,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Swema 03+ (IVS-38)
 - **URL:** https://ivancovs.com/en/instrument/swema-03/
-- **Rates:** From 20 EUR/day (80 EUR/week, 240 EUR/month), deposit 120 EUR.
+- **Rates:** 80 EUR for the 1st day, then 50 EUR for each next day (200 EUR/week, 800 EUR/month), deposit 120 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Swedish-made Swema 03+ is a laboratory-grade omnidirectional spherical thermal probe built for low air velocities (0.05 to 3.00 m/s) and Draught Rate (DR) comfort audits. Compliant with EN ISO 7730 and EN 13182, it captures turbulent room airflow accurately regardless of direction.
 - **Technical Data & Included Items:**
   - Velocity range: 0.05 to 3.00 m/s (10 to 40 °C)
@@ -118,14 +118,14 @@
 - **FAQ:**
   - **Q:** Why use Swema 03+ instead of a regular vane or directional probe? **A:** Occupied-zone air moves slowly from shifting directions; Swema 03+ reads down to 0.05 m/s omnidirectionally per ISO 7730.
   - **Q:** Does it come with a calibration certificate? **A:** Yes, the Swema factory calibration certificate is included.
-  - **Q:** How much does Omnidirectional draught probe Swema 03+ rental in Riga cost? **A:** 20,00 € per day, 80,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Omnidirectional draught probe Swema 03+ rental in Riga cost? **A:** 80,00 € per day, 200,00 € per week (7 days), 800,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 120,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 405i (IVS-08)
 - **URL:** https://ivancovs.com/en/instrument/testo-405i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 405i is a Bluetooth hot-wire thermal anemometer with a 400 mm telescopic shaft and engraved depth scale. It excels at measuring very low air velocities (0 to 2 m/s) and profiling airflow inside ducts through a small inspection hole.
 - **Technical Data & Included Items:**
   - Air velocity: 0 to 30 m/s, accuracy ±(0.1 m/s + 5% of reading) from 0 to 2 m/s
@@ -144,14 +144,14 @@
 - **FAQ:**
   - **Q:** When should I choose testo 405i over a vane anemometer? **A:** Choose testo 405i when measuring inside a duct through a drilled test hole or checking very low air speeds below 0.5 m/s.
   - **Q:** How long does the telescopic probe extend? **A:** It extends up to 400 mm and has markings so you can position it accurately across the duct diameter.
-  - **Q:** How much does Thermal anemometer smart probe testo 405i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Thermal anemometer smart probe testo 405i rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 410i (IVS-05)
 - **URL:** https://ivancovs.com/en/instrument/testo-410i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 410i is a compact wireless vane anemometer (40 mm rotor) that streams air velocity, temperature, and calculated volume flow directly to your smartphone via Bluetooth. It fits easily in a pocket and excels at quick spot checks on grilles and air-conditioning outlets.
 - **Technical Data & Included Items:**
   - Air velocity: 0.4 to 30 m/s, resolution 0.1 m/s, accuracy ±(0.2 m/s + 2% of reading)
@@ -170,14 +170,14 @@
 - **FAQ:**
   - **Q:** Does testo 410i have a built-in screen? **A:** No, it streams all measurements live via Bluetooth to the free Testo Smart App on iOS or Android.
   - **Q:** Can it compute volume flow in m³/h? **A:** Yes, enter the duct or grille geometry inside the Testo Smart App for automatic flow calculation.
-  - **Q:** How much does Smart vane anemometer testo 410i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Smart vane anemometer testo 410i rental in Riga cost? **A:** 15,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Testo 417 (IVS-02)
 - **URL:** https://ivancovs.com/en/instrument/testo-417/
-- **Rates:** From 11 EUR/day (44 EUR/week, 132 EUR/month), no deposit.
+- **Rates:** 40 EUR for the 1st day, then 25 EUR for each next day (100 EUR/week, 400 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Testo 417 is a 100 mm vane anemometer engineered for fast, accurate air velocity, volume flow, and temperature checks at supply and extract grilles. Its wide 100 mm impeller averages out turbulence across outlets and automatically computes timed and multi-point means.
 - **Technical Data & Included Items:**
   - Air velocity: 0.3 to 20 m/s, resolution 0.01 m/s, accuracy ±(0.1 m/s + 1.5% of reading)
@@ -196,14 +196,14 @@
 - **FAQ:**
   - **Q:** Why use a 100 mm vane instead of a pocket anemometer? **A:** The 100 mm rotor averages airflow across a wide area of a grille or diffuser, giving far steadier volume flow readings.
   - **Q:** Does Testo 417 calculate m³/h directly? **A:** Yes, enter the outlet area on the meter or via Testo Smart App to read volume flow in m³/h directly.
-  - **Q:** How much does Vane anemometer Testo 417 rental in Riga cost? **A:** 11,00 € per day, 44,00 € per week (7 days), 132,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Vane anemometer Testo 417 rental in Riga cost? **A:** 40,00 € per day, 100,00 € per week (7 days), 400,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Testo 420 (IVS-01)
 - **URL:** https://ivancovs.com/en/instrument/testo-420/
-- **Rates:** From 60 EUR/day (240 EUR/week, 720 EUR/month), deposit 200 EUR.
+- **Rates:** 70 EUR for the 1st day, then 40 EUR for each next day (160 EUR/week, 640 EUR/month), deposit 200 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Testo 420 is a professional capture hood (balometer) with a 610×610 mm hood for fast, direct air volume measurements at supply and extract grilles. Its integrated flow straightener prevents swirl-induced errors on ceiling diffusers, making it ideal for HVAC balancing and building commissioning.
 - **Technical Data & Included Items:**
   - Volume flow: 40 to 4,000 m³/h, accuracy ±(3% of reading + 12 m³/h)
@@ -223,68 +223,16 @@
 - **FAQ:**
   - **Q:** Does Testo 420 handle swirl diffusers accurately? **A:** Yes, the built-in flow straightener calms turbulent swirl flow so readings on ceiling swirl diffusers stay reliable.
   - **Q:** Can the meter be used without the hood? **A:** Yes, the measuring unit detaches and works as a standalone differential pressure micromanometer with a Pitot tube.
-  - **Q:** How much does Flow hood Testo 420 rental in Riga cost? **A:** 60,00 € per day, 240,00 € per week (7 days), 720,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Flow hood Testo 420 rental in Riga cost? **A:** 70,00 € per day, 160,00 € per week (7 days), 640,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 200,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 ### Category: CO₂ and air quality
 
-#### CGP22C (IVS-32)
-- **URL:** https://ivancovs.com/en/instrument/cgp22c/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
-- **Summary:** The Qingping CGP22C is a smart indoor air quality monitor built around a Sensirion NDIR CO₂ sensor (400–9,999 ppm) with temperature and humidity tracking. With built-in 2.4 GHz Wi-Fi and Bluetooth, it logs continuous multi-day trends to the Qingping IoT app for remote review and export.
-- **Technical Data & Included Items:**
-  - CO₂ range: 400 to 9,999 ppm (Sensirion optical NDIR sensor)
-  - Temperature: −20 to +50 °C; relative humidity: 0 to 99.9 %RH
-  - Display: large 61×49 mm high-contrast LCD with colour CO₂ indicator bar
-  - Connectivity: Wi-Fi 2.4 GHz & Bluetooth BLE 5.0 (Qingping IoT app + export)
-  - Power: 2,600 mAh rechargeable battery with USB Type-C charging
-  - Included: CGP22C air quality monitor, USB Type-C cable, wall-mount plate, manual.
-- **Where It Is Used & Field Notes:**
-  - Ideal for multi-day indoor air quality logging in homes, classrooms, and offices:
-  - Continuous CO₂, temperature, and humidity tracking via 2.4 GHz Wi-Fi
-  - Reviewing overnight bedroom or workday meeting-room CO₂ curves
-  - Comparing ventilation performance across up to 3 rooms (3 units stocked)
-  - Clear wall or desk display with instant colour-coded air quality feedback
-  - Field notes: Three units are available in stock. Runs on a 2,600 mAh USB-C battery or continuous USB power with zero deposit required.
-- **FAQ:**
-  - **Q:** Does CGP22C store historical CO₂ data? **A:** Yes, when connected to 2.4 GHz Wi-Fi or Bluetooth, it logs history in the Qingping IoT app with export support.
-  - **Q:** How does it differ from Testo 535? **A:** Testo 535 is a handheld HVAC survey meter, while CGP22C shines as a stationary room monitor with a large screen and Wi-Fi cloud history.
-  - **Q:** How much does Wi-Fi CO₂ monitor CGP22C rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
-  - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
-  - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
-  - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
-
-#### DM502 (IVS-27)
-- **URL:** https://ivancovs.com/en/instrument/dm502/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
-- **Summary:** The Langder DM502-O3 is a handheld air quality monitor combining an electrochemical ozone (O₃) sensor (0.000–5.000 ppm) with a laser PM2.5/PM10 particle detector. It lets you verify safe re-entry after ozone disinfection, check electrostatic air cleaners, and track fine dust indoors.
-- **Technical Data & Included Items:**
-  - Ozone (O₃): 0.000 to 5.000 ppm, 0.001 ppm resolution (electrochemical sensor)
-  - Particulate matter PM2.5 / PM10: 0 to 999 µg/m³ (laser scattering)
-  - Temperature: −10 to +50 °C; relative humidity: 20 to 85 %RH
-  - Automatic Air Quality Index (AQI) colour-bar indicator
-  - 2.8" colour LCD screen, 2,000 mAh rechargeable battery (micro-USB)
-  - Included: DM502-O3 air analyser, USB cable, user manual.
-- **Where It Is Used & Field Notes:**
-  - Valuable after ozone treatments, around industrial air cleaners, and for dust checks:
-  - Verifying residual ozone clearance after room, warehouse, or vehicle ozone treatment
-  - Checking ozone leakage near UV lamps, ionisers, and electrostatic precipitators
-  - Monitoring PM2.5 and PM10 dust levels in offices, apartments, and workshops
-  - Tracking overall AQI, temperature, and humidity on one colour screen
-  - Field notes: With 0.001 ppm resolution, it detects trace residual ozone reliably. Powered by a 2,000 mAh rechargeable battery with no deposit required.
-- **FAQ:**
-  - **Q:** Why measure ozone levels after an ozone generator treatment? **A:** High ozone concentrations irritate lungs; a 0.001 ppm sensor confirms ventilation has cleared residual O₃ safely.
-  - **Q:** Does DM502 also measure fine dust? **A:** Yes, it reads both PM2.5 and PM10 particulate concentrations simultaneously.
-  - **Q:** How much does Ozone & air quality monitor DM502 rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
-  - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
-  - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
-  - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
-
 #### Nohawk NK800 (IVS-21)
 - **URL:** https://ivancovs.com/en/instrument/nohawk-nk800/
-- **Rates:** From 20 EUR/day (80 EUR/week, 240 EUR/month), deposit 150 EUR.
+- **Rates:** 20 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), deposit 150 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Nohawk NK800 is a 6-channel laser airborne particle counter (0.3 to 10.0 µm) with a regulated 2.83 L/min (0.1 cfm) pump. It is designed to verify HEPA filter efficiency, monitor cleanrooms, and measure fine dust alongside ambient temperature and humidity.
 - **Technical Data & Included Items:**
   - 6 particle size channels: 0.3 / 0.5 / 1.0 / 2.5 / 5.0 / 10.0 µm
@@ -303,14 +251,14 @@
 - **FAQ:**
   - **Q:** What is the zero-count filter used for? **A:** Fitting the purge filter confirms the optical chamber reads zero before taking cleanroom or HEPA measurements.
   - **Q:** Is a tripod included for hands-free sampling? **A:** Yes, a tripod, isokinetic probe, and charger are included in the carrying case.
-  - **Q:** How much does Particle counter Nohawk NK800 rental in Riga cost? **A:** 20,00 € per day, 80,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Particle counter Nohawk NK800 rental in Riga cost? **A:** 20,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 150,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Quality Monitor HZ-011-C (IVS-40)
 - **URL:** https://ivancovs.com/en/instrument/quality-monitor-hz-011-c/
-- **Rates:** From 26 EUR/day (104 EUR/week, 312 EUR/month), deposit 195 EUR.
+- **Rates:** 40 EUR for the 1st day, then 25 EUR for each next day (100 EUR/week, 400 EUR/month), deposit 195 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Quality Monitor HZ-011-C (SISCO PC-HZ011C) is a 6-channel laser particle counter (0.3 to 10.0 µm) featuring an integrated thermal printer and automatic ISO 14644 and GMP cleanliness class calculation. With both mains and battery power, it prints hard-copy audit slips on site.
 - **Technical Data & Included Items:**
   - 6 particle size channels: 0.3 / 0.5 / 1.0 / 3.0 / 5.0 / 10.0 µm
@@ -329,14 +277,14 @@
 - **FAQ:**
   - **Q:** How does HZ-011-C compare to Nohawk NK800? **A:** HZ-011-C adds a built-in thermal printer for instant paper records and automated ISO 14644 / GMP classification.
   - **Q:** Can it run on battery away from wall sockets? **A:** Yes, it operates on either AC 220 V mains or its internal rechargeable battery.
-  - **Q:** How much does Particle counter with printer HZ-011-C rental in Riga cost? **A:** 26,00 € per day, 104,00 € per week (7 days), 312,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Particle counter with printer HZ-011-C rental in Riga cost? **A:** 40,00 € per day, 100,00 € per week (7 days), 400,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 195,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Testo 535 (IVS-03)
 - **URL:** https://ivancovs.com/en/instrument/testo-535/
-- **Rates:** From 12.5 EUR/day (50 EUR/week, 150 EUR/month), deposit 75 EUR.
+- **Rates:** 50 EUR for the 1st day, then 25 EUR for each next day (100 EUR/week, 400 EUR/month), deposit 75 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Testo 535 is a professional CO₂ meter equipped with a drift-free 2-channel infrared NDIR sensor for reliable indoor air quality checks. It shows objectively whether a building's ventilation keeps up with occupancy in offices, classrooms, meeting rooms, and homes.
 - **Technical Data & Included Items:**
   - CO₂ measuring range: 0 to 10,000 ppm, resolution 1 ppm
@@ -356,7 +304,7 @@
 - **FAQ:**
   - **Q:** What CO₂ level indicates poor ventilation? **A:** Indoor levels under 800–1,000 ppm feel fresh; readings consistently above 1,200 ppm show insufficient fresh air exchange.
   - **Q:** Can Testo 535 log CO₂ levels over time? **A:** Yes, connect it via Bluetooth to the Testo Smart App to record trends and export reports.
-  - **Q:** How much does CO₂ meter Testo 535 rental in Riga cost? **A:** 12,50 € per day, 50,00 € per week (7 days), 150,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does CO₂ meter Testo 535 rental in Riga cost? **A:** 50,00 € per day, 100,00 € per week (7 days), 400,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 75,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
@@ -365,7 +313,7 @@
 
 #### NSF-150ADMX (IVS-15)
 - **URL:** https://ivancovs.com/en/instrument/nsf-150admx/
-- **Rates:** From 7.5 EUR/day (30 EUR/week, 90 EUR/month), no deposit.
+- **Rates:** 30 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Eurolite NSF-150ADMX is a high-output 1,500 W smoke machine with a 2.5-litre tank designed to visualise airflow and locate leaks in large ducts and commercial spaces. Its dense plume and 4–5 m throw quickly reveal bypasses, loose joints, and exhaust hood capture performance.
 - **Technical Data & Included Items:**
   - Heater power: 1,500 W (230 V mains), warm-up time 3–4 minutes
@@ -384,14 +332,14 @@
 - **FAQ:**
   - **Q:** How long does it take to heat up? **A:** Roughly 3 to 4 minutes after plugging into a standard 230 V outlet.
   - **Q:** Can I trigger smoke output remotely from across the room? **A:** Yes, both a wireless remote control and a wired timer remote are supplied.
-  - **Q:** How much does Smoke generator NSF-150ADMX rental in Riga cost? **A:** 7,50 € per day, 30,00 € per week (7 days), 90,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Smoke generator NSF-150ADMX rental in Riga cost? **A:** 30,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Portable 4 Gas Detector (IVS-41)
 - **URL:** https://ivancovs.com/en/instrument/portable-4-gas-detector/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Bosean BH-4S is a rugged 4-gas personal safety monitor that continuously tracks combustible gases (0–100% LEL), oxygen (O₂ 0–30%), carbon monoxide (CO 0–1,000 ppm), and hydrogen sulphide (H₂S 0–100 ppm). Housed in an Ex ib explosion-proof IP65 body with triple alarm, it protects crews in confined spaces.
 - **Technical Data & Included Items:**
   - Combustible gases (EX/LEL): 0 to 100% LEL (catalytic sensor)
@@ -410,14 +358,14 @@
 - **FAQ:**
   - **Q:** Which four gases does the BH-4S monitor simultaneously? **A:** Combustible gases (% LEL), oxygen (O₂), carbon monoxide (CO), and hydrogen sulphide (H₂S).
   - **Q:** Is it rated for hazardous confined spaces? **A:** Yes, it carries Ex ib IIB T3 Gb intrinsic safety protection and an IP65 dust/water enclosure.
-  - **Q:** How much does 4-gas detector Bosean BH-4S rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does 4-gas detector Bosean BH-4S rental in Riga cost? **A:** 15,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### TELESIN (IVS-33)
 - **URL:** https://ivancovs.com/en/instrument/telesin/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The TELESIN C40 is a pocket-sized cordless 40 W smoke generator with a 20 m wireless remote for visualising airflow patterns and pinpointing air leaks. Weighing under 300 g with four interchangeable nozzles, it goes anywhere on a ladder or building site without needing a mains cord.
 - **Technical Data & Included Items:**
   - Output power: 40 W, battery-powered with USB Type-C fast charging
@@ -436,7 +384,7 @@
 - **FAQ:**
   - **Q:** Is the smoke safe to use in furnished homes and offices? **A:** Yes, it vaporises a certified plant-glycerine and propylene glycol fluid safe for indoor use.
   - **Q:** Can I run it without a power outlet? **A:** Yes, it runs completely cordless on an internal USB-C rechargeable battery.
-  - **Q:** How much does Portable smoke machine TELESIN rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Portable smoke machine TELESIN rental in Riga cost? **A:** 15,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
@@ -445,7 +393,7 @@
 
 #### DR-S220 (IVS-24)
 - **URL:** https://ivancovs.com/en/instrument/dr-s220/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Meokon DR-S220 (MD-S220) is a digital micro-differential pressure gauge featuring a large 4-digit LCD display and an IP65 dust- and moisture-resistant housing. It is built for checking filter pressure drop, cleanroom airlock cascades, and boiler room pressure balance.
 - **Technical Data & Included Items:**
   - Pressure ranges: ±100 Pa, ±500 Pa, ±1 kPa, 0–2 kPa (calibration-dependent)
@@ -464,14 +412,14 @@
 - **FAQ:**
   - **Q:** What pressure units does DR-S220 display? **A:** It supports Pa, kPa, mmH₂O, and mbar on a high-contrast 4-digit LCD.
   - **Q:** Is it suitable for damp plant rooms? **A:** Yes, the IP65 housing protects against dust and water splashes.
-  - **Q:** How much does Differential pressure gauge DR-S220 rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Differential pressure gauge DR-S220 rental in Riga cost? **A:** 15,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Manometer GT5101 (IVS-42)
 - **URL:** https://ivancovs.com/en/instrument/manometer-gt5101/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 25 EUR for the 1st day, then 18 EUR for each next day (72 EUR/week, 288 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Benetech GT5101 is a high-sensitivity ±500 Pa micromanometer with 0.1 Pa resolution built specifically for fine low-pressure differentials. Offering 11 selectable units, Zero calibration, and Min/Max/Avg tracking, it excels at checking cleanroom airlocks, filter drop, and chimney draught.
 - **Technical Data & Included Items:**
   - Measuring range: ±500 Pa (±5 hPa / ±5 mbar / ±2.007 inH₂O)
@@ -490,40 +438,14 @@
 - **FAQ:**
   - **Q:** Why pick a ±500 Pa micromanometer over a higher-range gauge? **A:** Its narrow ±500 Pa span and 0.1 Pa resolution make tiny 5–25 Pa draught and door pressure differences clear and accurate.
   - **Q:** Are silicone hoses included? **A:** Yes, 4 flexible silicone tubes and 3× AAA batteries are packed in the pouch.
-  - **Q:** How much does Micromanometer Manometer GT5101 rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
-  - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
-  - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
-  - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
-
-#### ST-B168DL (IVS-28)
-- **URL:** https://ivancovs.com/en/instrument/st-b168dl/
-- **Rates:** From 6 EUR/day (24 EUR/week, 72 EUR/month), no deposit.
-- **Summary:** The Super Stars ST-B168DL is a rugged digital manifold gauge with a ball valve and a built-in database of 90 refrigerants including R32, R410A, R134a, and R1234yf. Its three modes cover pressure/saturation temperature, vacuum percentage, and nitrogen pressure-decay leak testing.
-- **Technical Data & Included Items:**
-  - Pressure range: 0 to 6,000 kPa (0 to 60 bar / 0 to 870 psi), 100 bar overload
-  - Accuracy: ±0.5% of full scale
-  - Built-in database: 90 refrigerants (R32, R410A, R134a, R1234yf, R22, R404A, etc.)
-  - 3 operating modes: pressure/temperature, vacuum percentage, pressure-leak test
-  - Aluminium alloy body with ball valve and rubber boot, 9 V battery
-  - Included: ST-B168DL digital gauge with ball valve, 9 V battery, packaging.
-- **Where It Is Used & Field Notes:**
-  - Built for HVAC/R technicians installing or servicing heat pumps, chillers, and A/C systems:
-  - Nitrogen pressure-decay tightness testing on refrigeration lines
-  - Checking vacuum levels prior to charging refrigerant
-  - Reading pressure and saturation temperatures for 90 refrigerants
-  - F-gas leak and system checks alongside a glycol/electrolyte refractometer
-  - Field notes: Rated up to 100 bar overload in a rubber-armoured aluminium body with an integrated ball valve. No deposit required.
-- **FAQ:**
-  - **Q:** Which refrigerants are stored in ST-B168DL? **A:** Approximately 90 refrigerants including R32, R410A, R134a, R1234yf, R22, and R404A.
-  - **Q:** Does it include a pressure-decay leak test mode? **A:** Yes, it has dedicated pressure/temperature, vacuum percentage, and leak-test modes.
-  - **Q:** How much does Digital manifold gauge ST-B168DL rental in Riga cost? **A:** 6,00 € per day, 24,00 € per week (7 days), 72,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Micromanometer Manometer GT5101 rental in Riga cost? **A:** 25,00 € per day, 72,00 € per week (7 days), 288,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Testo 440 dP (IVS-04)
 - **URL:** https://ivancovs.com/en/instrument/testo-440-dp/
-- **Rates:** From 15 EUR/day (60 EUR/week, 180 EUR/month), deposit 90 EUR.
+- **Rates:** 30 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), deposit 90 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Testo 440 dP is a flagship HVAC and indoor air quality instrument featuring an integrated differential pressure sensor (−150 to +150 hPa). Built-in guided menus handle duct traverses, K-factor volume calculations, and EN ISO 7730 comfort evaluations with storage for 7,500 logs.
 - **Technical Data & Included Items:**
   - Differential pressure (built-in): −150 to +150 hPa (−15,000 to +15,000 Pa)
@@ -542,14 +464,14 @@
 - **FAQ:**
   - **Q:** Does Testo 440 dP require paid software to download reports? **A:** No, connect via USB and export stored logs directly as CSV or PDF files.
   - **Q:** What pressure range does the built-in sensor cover? **A:** It measures differential pressure from −150 to +150 hPa with 0.05 hPa accuracy in the critical low-pressure range.
-  - **Q:** How much does Differential pressure meter Testo 440 dP rental in Riga cost? **A:** 15,00 € per day, 60,00 € per week (7 days), 180,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Differential pressure meter Testo 440 dP rental in Riga cost? **A:** 30,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 90,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 510i (IVS-06)
 - **URL:** https://ivancovs.com/en/instrument/testo-510i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 510i is a wireless differential pressure smart probe with a rear magnet for hands-free mounting on metal ducts and boilers. Streaming data to the Testo Smart App, it handles filter pressure drops, gas manifold checks, draught testing, and Pitot airflow measurements.
 - **Technical Data & Included Items:**
   - Differential pressure: −150 to +150 hPa (−15,000 to +15,000 Pa)
@@ -568,14 +490,14 @@
 - **FAQ:**
   - **Q:** Are pressure hoses included with the probe? **A:** Yes, both 4 mm and 5 mm connecting hoses with an adapter are included.
   - **Q:** Can several testo 510i probes be used at once? **A:** Yes, multiple Testo smart probes connect simultaneously to the Testo Smart App.
-  - **Q:** How much does Differential pressure smart probe testo 510i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Differential pressure smart probe testo 510i rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 511 (IVS-12)
 - **URL:** https://ivancovs.com/en/instrument/testo-511/
-- **Rates:** From 9 EUR/day (36 EUR/week, 108 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 511 is a pocket-sized absolute pressure meter and barometer offering 0.1 hPa resolution across 300 to 1,200 hPa. It provides barometric compensation for precision Pitot airflow calculations as well as sea-level pressure and barometric altitude readings.
 - **Technical Data & Included Items:**
   - Measuring range: 300 to 1,200 hPa (mbar), resolution 0.1 hPa
@@ -594,14 +516,14 @@
 - **FAQ:**
   - **Q:** Why do ventilation engineers measure absolute pressure? **A:** Air density depends on barometric pressure; entering the true local absolute pressure ensures accurate Pitot volume flow results.
   - **Q:** Which pressure units are supported? **A:** You can switch between hPa, mbar, Pa, mmH₂O, inH₂O, mmHg, and psi.
-  - **Q:** How much does Absolute pressure meter testo 511 rental in Riga cost? **A:** 9,00 € per day, 36,00 € per week (7 days), 108,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Absolute pressure meter testo 511 rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 549i (IVS-10)
 - **URL:** https://ivancovs.com/en/instrument/testo-549i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 549i is a Bluetooth high-pressure probe (−1 to +60 bar) that threads straight onto refrigeration and heat-pump service ports without hoses. Eliminating hoses prevents refrigerant loss while the Testo Smart App automatically computes evaporation and condensation temperatures.
 - **Technical Data & Included Items:**
   - Measuring range: −1 to +60 bar (−100 to 6,000 kPa / −14.5 to 870 psi)
@@ -620,7 +542,7 @@
 - **FAQ:**
   - **Q:** Does testo 549i require manifold hoses? **A:** No, it mounts directly onto standard 7/16" UNF (1/4" SAE) service valves without hoses.
   - **Q:** How do I measure superheat and subcooling? **A:** Pair testo 549i with the testo 115i pipe-clamp thermometer and the Testo Smart App calculates both values live.
-  - **Q:** How much does High-pressure smart probe testo 549i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does High-pressure smart probe testo 549i rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
@@ -629,7 +551,7 @@
 
 #### AL-NK-200 (IVS-19)
 - **URL:** https://ivancovs.com/en/instrument/al-nk-200/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 25 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The AL-NK-200 is a rugged mechanical push-pull force gauge (dynamometer) rated up to 200 N (~20 kgf). Requiring no batteries or charging, it offers live Track and Peak Hold modes along with five interchangeable tips for testing springs, latches, dampers, and doors.
 - **Technical Data & Included Items:**
   - Maximum load: 200 N (20 kgf / 45 lbf)
@@ -648,14 +570,14 @@
 - **FAQ:**
   - **Q:** Does AL-NK-200 hold the peak force reading? **A:** Yes, select Peak Hold mode and the needle locks at the maximum load until reset.
   - **Q:** Are pull hooks and push tips included? **A:** Yes, the plastic case includes flat, cone, V-tip, hook, and extension attachments.
-  - **Q:** How much does Force gauge AL-NK-200 rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Force gauge AL-NK-200 rental in Riga cost? **A:** 25,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### FNIRSI ERD-10 (IVS-26)
 - **URL:** https://ivancovs.com/en/instrument/fnirsi-erd-10/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The FNIRSI ERD-10 is a pocket 3-band EMF detector measuring electric fields (1–1,999 V/m), magnetic fields (0.01–99.99 µT), and radio-frequency power density across 50 Hz to 3.5 GHz. Its colour TFT bar-graph display flags elevated zones with visual and audible alerts.
 - **Technical Data & Included Items:**
   - Electric field (EF): 1 to 1,999 V/m (alarm threshold >40 V/m)
@@ -674,14 +596,14 @@
 - **FAQ:**
   - **Q:** Can FNIRSI ERD-10 be used for certified regulatory reports? **A:** No, it is an assessment and screening tool rather than an accredited compliance instrument.
   - **Q:** Does it detect both 50 Hz power lines and Wi-Fi / 5G signals? **A:** Yes, it covers 50 Hz to 3.5 GHz across electric, magnetic, and RF bands.
-  - **Q:** How much does EMF radiation detector FNIRSI ERD-10 rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does EMF radiation detector FNIRSI ERD-10 rental in Riga cost? **A:** 15,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Hanmatek CO601 (IVS-25)
 - **URL:** https://ivancovs.com/en/instrument/hanmatek-co601/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Hanmatek CO601 combines a 600 A AC/DC True RMS clamp multimeter with a digital oscilloscope (1 MHz voltage / 1 kHz current bandwidth, 5 MSa/s) on a 2.8" colour screen. It lets engineers inspect VFD waveforms, motor inrush spikes, and electrical panel loads with a single handheld tool.
 - **Technical Data & Included Items:**
   - Oscilloscope bandwidth: 1 MHz (voltage), 1 kHz (current), 5 MSa/s sampling
@@ -700,14 +622,14 @@
 - **FAQ:**
   - **Q:** Does Hanmatek CO601 measure DC current as well as AC? **A:** Yes, it measures both AC and DC True RMS current up to 600 A.
   - **Q:** Are test leads and a thermocouple included? **A:** Yes, standard test probes, a K-type thermocouple, and a Type-C charging cable are supplied.
-  - **Q:** How much does Clamp oscilloscope Hanmatek CO601 rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Clamp oscilloscope Hanmatek CO601 rental in Riga cost? **A:** 15,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### HoldPeak (IVS-16)
 - **URL:** https://ivancovs.com/en/instrument/holdpeak/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 25 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The HoldPeak HP-DT-10S is a handheld LED stroboscope for non-contact rotation speed measurement from 60 to 99,999 RPM. By matching flash frequency to rotation, it visually freezes moving fan blades, pulleys, and belts so you can measure RPM and inspect parts without stopping the machine.
 - **Technical Data & Included Items:**
   - Measuring range: 60 to 99,999 RPM (1 to 1,666 Hz), 0.001% quartz accuracy
@@ -726,14 +648,14 @@
 - **FAQ:**
   - **Q:** Do I need reflective tape on the shaft? **A:** No, a stroboscope flashes in sync with a natural mark or blade on the rotating part, requiring no stickers.
   - **Q:** Can I measure behind a safety guard? **A:** Yes, the 16-LED array produces 1,500 lux at 30 cm, making readings easy through mesh guards.
-  - **Q:** How much does Strobe tachometer HoldPeak rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Strobe tachometer HoldPeak rental in Riga cost? **A:** 25,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Nohawk NP (IVS-20)
 - **URL:** https://ivancovs.com/en/instrument/nohawk-np/
-- **Rates:** From 10 EUR/day (40 EUR/week, 120 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 5 EUR for each next day (20 EUR/week, 80 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Nohawk NP is a long-range laser rangefinder combining 6× monocular optics with a side colour touchscreen for outdoor and large-hall surveys (0.2 to 600/800 m). Its built-in tilt sensor calculates building heights and horizontal distances without climbing ladders or roofs.
 - **Technical Data & Included Items:**
   - Measuring range: 0.2 to 600 / 800 m, accuracy ±0.5 m
@@ -752,14 +674,14 @@
 - **FAQ:**
   - **Q:** Is Nohawk NP suitable for millimetre interior measurements? **A:** No, its ±0.5 m accuracy and 6× optics are engineered for long-range outdoor distances, heights, and large halls up to 600–800 m.
   - **Q:** How is it charged? **A:** It uses an internal rechargeable battery charged via the included USB cable.
-  - **Q:** How much does Laser rangefinder Nohawk NP rental in Riga cost? **A:** 10,00 € per day, 40,00 € per week (7 days), 120,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Laser rangefinder Nohawk NP rental in Riga cost? **A:** 10,00 € per day, 20,00 € per week (7 days), 80,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### PCE 318 (IVS-14)
 - **URL:** https://ivancovs.com/en/instrument/pce-318/
-- **Rates:** From 10 EUR/day (40 EUR/week, 120 EUR/month), no deposit.
+- **Rates:** 30 EUR for the 1st day, then 20 EUR for each next day (80 EUR/week, 320 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The PCE 318 is a Class 2 sound level meter and data logger (26 to 130 dB) compliant with IEC 61672-1. It is suited for checking noise emissions from ventilation units, heat pumps, and industrial equipment, as well as workplace acoustic assessments with PC data export.
 - **Technical Data & Included Items:**
   - Measuring range: 26 to 130 dB across 6 sub-ranges, accuracy ±1.4 dB (Class 2)
@@ -778,14 +700,14 @@
 - **FAQ:**
   - **Q:** What is the difference between A and C frequency weighting? **A:** A-weighting reflects human ear sensitivity for general noise limits; C-weighting captures low-frequency rumble from fans and compressors.
   - **Q:** Does PCE 318 support outdoor measurements? **A:** Yes, use the included windscreen over the microphone capsule to suppress wind noise.
-  - **Q:** How much does Sound level meter PCE 318 rental in Riga cost? **A:** 10,00 € per day, 40,00 € per week (7 days), 120,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Sound level meter PCE 318 rental in Riga cost? **A:** 30,00 € per day, 80,00 € per week (7 days), 320,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### PEAKMETER PM2019A (IVS-37)
 - **URL:** https://ivancovs.com/en/instrument/peakmeter-pm2019a/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 5 EUR for each next day (20 EUR/week, 80 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The PEAKMETER PM2019A is an AC current meter equipped with a 75 mm flexible Rogowski coil measuring 30 A, 300 A, and 3,000 A. The bendable loop wraps effortlessly around wide busbars, thick feeder bundles, and crowded switchgear where rigid clamp jaws simply cannot fit.
 - **Technical Data & Included Items:**
   - AC current: 30 A / 300 A / 3,000 A (resolution down to 0.01 A), accuracy ±(3.0% + 5)
@@ -804,14 +726,14 @@
 - **FAQ:**
   - **Q:** Why choose a Rogowski coil over standard clamp jaws? **A:** The thin flexible loop slips between tight cables and wraps around wide busbars without shutting power down.
   - **Q:** Does PM2019A measure DC current? **A:** No, Rogowski coils measure AC current only (40 Hz to 1 kHz, up to 3,000 A).
-  - **Q:** How much does Flexible clamp meter PEAKMETER PM2019A rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Flexible clamp meter PEAKMETER PM2019A rental in Riga cost? **A:** 10,00 € per day, 20,00 € per week (7 days), 80,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Refraktometrs (IVS-39)
 - **URL:** https://ivancovs.com/en/instrument/refraktometrs/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 5 EUR for each next day (20 EUR/week, 80 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The RHA-503ATC is an optical refractometer with Automatic Temperature Compensation (ATC) for fast checks of ethylene and propylene glycol freezing point (−50 to 0 °C), screenwash, and battery electrolyte gravity. Requiring no batteries, it gives an instant reading from just a couple of drops.
 - **Technical Data & Included Items:**
   - Ethylene glycol freezing point: −50 to 0 °C (±5 °C)
@@ -830,14 +752,14 @@
 - **FAQ:**
   - **Q:** Does it check both car antifreeze and HVAC glycol loops? **A:** Yes, the reticle has separate scales for both ethylene glycol and propylene glycol down to −50 °C.
   - **Q:** Does it require batteries? **A:** No, it is fully optical and uses ambient light.
-  - **Q:** How much does Antifreeze refractometer RHA-503ATC rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Antifreeze refractometer RHA-503ATC rental in Riga cost? **A:** 10,00 € per day, 20,00 € per week (7 days), 80,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### SK8202 (IVS-34)
 - **URL:** https://ivancovs.com/en/instrument/sk8202/
-- **Rates:** From 12 EUR/day (48 EUR/week, 144 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 5 EUR for each next day (20 EUR/week, 80 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The SNAKOL SK8202 is a spectral lux meter with cosine correction that simultaneously measures illuminance (0.5–300,000 lux), correlated colour temperature (2,500–8,000 K), and Colour Rendering Index (CRI 20–100 Ra). Weighing only 70 g, it verifies both workplace lighting levels and LED lamp quality.
 - **Technical Data & Included Items:**
   - Illuminance: 0.5 to 300,000 lux (0.1 lux resolution), accuracy ±(4% + 10)
@@ -856,7 +778,7 @@
 - **FAQ:**
   - **Q:** What extra data does SK8202 give compared to a basic lux meter? **A:** In addition to lux, it measures light colour temperature in Kelvin (CCT) and Colour Rendering Index (CRI / Ra).
   - **Q:** Does it handle both dim corridors and bright daylight? **A:** Yes, the sensor spans from 0.5 up to 300,000 lux.
-  - **Q:** How much does Lux & CRI light meter SK8202 rental in Riga cost? **A:** 12,00 € per day, 48,00 € per week (7 days), 144,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Lux & CRI light meter SK8202 rental in Riga cost? **A:** 10,00 € per day, 20,00 € per week (7 days), 80,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
@@ -865,7 +787,7 @@
 
 #### Freshliance (IVS-31)
 - **URL:** https://ivancovs.com/en/instrument/freshliance/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 7 EUR for the 1st day, then 5 EUR for each next day (20 EUR/week, 80 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Freshliance BlueTag TH20 is a Bluetooth temperature (−30 to +70 °C) and humidity (0–100 %RH) data logger storing up to 65,000 points. Via the T-keeper mobile app, it generates encrypted PDF and CSV reports ready for GDP warehouse mapping, cold-chain transport, and facility audits.
 - **Technical Data & Included Items:**
   - Temperature: −30 to +70 °C, accuracy ±0.5 °C (−20 to +40 °C)
@@ -884,14 +806,14 @@
 - **FAQ:**
   - **Q:** How do I download reports from the Freshliance loggers? **A:** Use the free T-keeper app over Bluetooth 5.2 to export encrypted PDF and CSV files directly on your phone.
   - **Q:** How many units are available for a warehouse audit? **A:** We stock 20 Freshliance BlueTag TH20 loggers (plus 6 Xiaomi sensors), available individually or as a discounted weekly kit.
-  - **Q:** How much does Bluetooth temp/RH logger Freshliance rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Bluetooth temp/RH logger Freshliance rental in Riga cost? **A:** 7,00 € per day, 20,00 € per week (7 days), 80,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### HOLDPEAK HP-5000T (IVS-30)
 - **URL:** https://ivancovs.com/en/instrument/holdpeak-hp-5000t/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The HOLDPEAK HP-5000T is a non-destructive pinless moisture meter with a spherical RF probe that detects hidden moisture 20 to 40 mm below surfaces without leaving pinholes. Its colour LCD displays a relative scale with clear DRY / RISK / WET alerts across wood, concrete, plaster, and masonry.
 - **Technical Data & Included Items:**
   - Sensor type: spherical high-frequency electromagnetic field probe (pinless)
@@ -910,14 +832,14 @@
 - **FAQ:**
   - **Q:** Will HP-5000T mark finished walls, tiles, or timber? **A:** No, the spherical sensor scans 20–40 mm deep by resting gently on the surface without pins or drilling.
   - **Q:** Does it read relative values or exact moisture percentage? **A:** It displays a relative moisture index with DRY / RISK / WET zones tuned to each material preset.
-  - **Q:** How much does Pinless moisture meter HOLDPEAK HP-5000T rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Pinless moisture meter HOLDPEAK HP-5000T rental in Riga cost? **A:** 15,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### HTM208 (IVS-18)
 - **URL:** https://ivancovs.com/en/instrument/htm208/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 30 EUR for the 1st day, then 20 EUR for each next day (80 EUR/week, 320 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Hantek HTM208 is an 8-channel isolated thermocouple data logger featuring a 2.8" colour TFT display that plots real-time temperature curves across all eight inputs simultaneously. Supporting K, J, T, E, R, S, B, and N thermocouples, it handles everything from boiler manifolds to high-temperature ovens.
 - **Technical Data & Included Items:**
   - Channels: 8 isolated universal thermocouple inputs (K, J, T, E, R, S, B, N)
@@ -936,14 +858,14 @@
 - **FAQ:**
   - **Q:** Are all 8 thermocouple probes included? **A:** Yes, the case contains 8 K-type thermocouple probes, USB cable, and charger.
   - **Q:** Can I view multi-channel graphs without a laptop? **A:** Yes, the 2.8" colour screen plots all 8 channels live directly on the unit.
-  - **Q:** How much does 8-channel temperature logger HTM208 rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does 8-channel temperature logger HTM208 rental in Riga cost? **A:** 30,00 € per day, 80,00 € per week (7 days), 320,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### TASI TA612A (IVS-22)
 - **URL:** https://ivancovs.com/en/instrument/tasi-ta612a/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 30 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The TASI TA612A is a 4-channel K/J-type thermocouple thermometer with a 5,000-point data logger and direct T1−T2 / T3−T4 differential readout. It lets you track all four airflow paths of a heat-recovery unit or two heating circuits simultaneously and download results via USB.
 - **Technical Data & Included Items:**
   - Channels: 4 independent K and J thermocouple inputs
@@ -962,14 +884,14 @@
 - **FAQ:**
   - **Q:** Does it show temperature differences automatically? **A:** Yes, it calculates T1−T2 and T3−T4 directly on the display.
   - **Q:** Are all four probes included? **A:** Yes, four K-type wire thermocouple probes are supplied in the carry bag.
-  - **Q:** How much does 4-channel thermometer TASI TA612A rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does 4-channel thermometer TASI TA612A rental in Riga cost? **A:** 30,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 115i (IVS-11)
 - **URL:** https://ivancovs.com/en/instrument/testo-115i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 115i is a Bluetooth clamp thermometer for measuring surface temperature on pipes from 6 to 35 mm without opening the circuit. Its high-tension spring grip ensures solid thermal contact, and together with the testo 549i it automatically computes superheat and subcooling.
 - **Technical Data & Included Items:**
   - Temperature range: −40 to +150 °C
@@ -988,14 +910,14 @@
 - **FAQ:**
   - **Q:** What pipe sizes fit the testo 115i clamp? **A:** The spring-loaded clamp fits pipes from 6 mm to 35 mm in diameter.
   - **Q:** Does it work with A2L and A3 refrigerants? **A:** Yes, the testo 115i is rated for use on A2L and A3 refrigerant pipework.
-  - **Q:** How much does Clamp thermometer testo 115i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Clamp thermometer testo 115i rental in Riga cost? **A:** 10,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### testo 605i (IVS-07)
 - **URL:** https://ivancovs.com/en/instrument/testo-605i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The testo 605i is a compact Bluetooth thermo-hygrometer featuring a 90° bending probe shaft for easy insertion into ventilation ducts. Alongside air temperature and relative humidity, it automatically calculates dew point and wet-bulb temperature inside the Testo Smart App.
 - **Technical Data & Included Items:**
   - Temperature: −20 to +60 °C, accuracy ±0.5 °C (0 to +60 °C)
@@ -1014,14 +936,14 @@
 - **FAQ:**
   - **Q:** Does testo 605i calculate dew point automatically? **A:** Yes, the Testo Smart App computes both dew point and wet-bulb temperature in real time.
   - **Q:** Is the probe suitable for ductwork? **A:** Yes, the slim shaft bends up to 90° to fit through test holes in air ducts.
-  - **Q:** How much does Smart thermo-hygrometer testo 605i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Smart thermo-hygrometer testo 605i rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Testo 915i (IVS-09)
 - **URL:** https://ivancovs.com/en/instrument/testo-915i/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Testo 915i is a wireless smart thermometer equipped with a fast-response K-type thermocouple probe covering −50 to +400 °C. Its locking handle accepts all standard K-type probes and streams live temperature curves to your smartphone from up to 100 m away.
 - **Technical Data & Included Items:**
   - Measuring range (K-type thermocouple): −50 to +400 °C
@@ -1040,33 +962,7 @@
 - **FAQ:**
   - **Q:** Does Testo 915i accept standard K-type probes? **A:** Yes, the innovative quick-lock mechanism works with standard K-type thermocouple probes.
   - **Q:** What is the Bluetooth wireless range? **A:** Up to 100 m in line of sight to your smartphone or tablet.
-  - **Q:** How much does Wireless thermometer Testo 915i rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
-  - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
-  - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
-  - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
-
-#### XIAOMI (IVS-29)
-- **URL:** https://ivancovs.com/en/instrument/xiaomi/
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
-- **Summary:** The Xiaomi LYWSD03MMC is a pocket-sized indoor climate sensor built around a Swiss Sensirion digital element and a crisp 1.5" LCD display. With six units in stock, you can easily monitor multiple rooms, cabinets, or warehouse zones simultaneously via the Mi Home Bluetooth app.
-- **Technical Data & Included Items:**
-  - Temperature: 0 to 60 °C (0.1 °C resolution); humidity: 0 to 99 %RH (1 % resolution)
-  - Sensor: high-sensitivity Swiss Sensirion digital sensor
-  - Display: 1.5" LCD with comfort indicator
-  - Connectivity: Bluetooth Low Energy 4.2 to Mi Home / Xiaomi Home app
-  - Dimensions: 43 × 43 × 12.5 mm, weight 18 g, CR2032 battery (up to 1 year)
-  - Included: LYWSD03MMC sensor, adhesive wall mount pad, user manual.
-- **Where It Is Used & Field Notes:**
-  - Practical for multi-room indoor climate comparisons and temporary monitoring:
-  - Comparing temperature and humidity across multiple rooms or office zones
-  - Warehouse temperature mapping alongside 20× Freshliance loggers
-  - Tracking room drying progress after plastering or flooding
-  - Monitoring server racks, archives, and storage cabinets
-  - Field notes: Six units are available individually or bundled in the Warehouse Temperature Mapping Kit. Weighs just 18 g with no deposit required.
-- **FAQ:**
-  - **Q:** How many Xiaomi sensors can I rent at once? **A:** Six units are stocked and can be booked per unit or as part of the 26-sensor Warehouse Mapping Kit.
-  - **Q:** Can I read it without opening the phone app? **A:** Yes, live temperature and humidity are always visible on the 1.5" LCD display.
-  - **Q:** How much does Temp & humidity sensor XIAOMI rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Wireless thermometer Testo 915i rental in Riga cost? **A:** 10,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
@@ -1075,7 +971,7 @@
 
 #### Endoskops (IVS-36)
 - **URL:** https://ivancovs.com/en/instrument/endoskops/
-- **Rates:** From 20 EUR/day (80 EUR/week, 240 EUR/month), no deposit.
+- **Rates:** 10 EUR for the 1st day, then 5 EUR for each next day (20 EUR/week, 80 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** This Anesok two-way articulating borescope features a mechanically steerable 180° camera head in 1080P Full HD with IP67 water and oil resistance. Unlike straight fixed probes, the articulating tip turns inside cylinders, pipes, heat exchangers, and wall cavities so you can inspect hidden surfaces without disassembly.
 - **Technical Data & Included Items:**
   - Camera head: 2-way 180° mechanical articulation with rotation lock
@@ -1094,14 +990,14 @@
 - **FAQ:**
   - **Q:** Why is a 180° articulating borescope better than a standard endoscope? **A:** Fixed probes only look straight ahead; 180° articulation lets you bend the tip around corners and look back at valves or pipe joints.
   - **Q:** Is the probe waterproof and oil-resistant? **A:** Yes, the camera tip is IP67 rated against water and engine oil.
-  - **Q:** How much does Articulating borescope Endoskops rental in Riga cost? **A:** 20,00 € per day, 80,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Articulating borescope Endoskops rental in Riga cost? **A:** 10,00 € per day, 20,00 € per week (7 days), 80,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### TOOLTOP (IVS-35)
 - **URL:** https://ivancovs.com/en/instrument/tooltop/
-- **Rates:** From 35 EUR/day (125 EUR/week, 420 EUR/month), no deposit.
+- **Rates:** 30 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The TOOLTOP is a compact USB Type-C thermal camera for Android smartphones and tablets covering −20 to +550 °C at a smooth 25 Hz frame rate. With <50 mK thermal sensitivity, it clearly highlights insulation voids, draughty window seals, underfloor heating loops, and overheated electrical breakers.
 - **Technical Data & Included Items:**
   - IR sensor resolution: 256×192 (T7) or 96×96 (T3)
@@ -1121,7 +1017,7 @@
 - **FAQ:**
   - **Q:** Does TOOLTOP work with iPhones? **A:** No, this model uses a USB Type-C connector for Android smartphones and tablets with OTG support.
   - **Q:** Can it locate underfloor heating pipes before drilling? **A:** Yes, <50 mK sensitivity makes warm underfloor loops clearly visible on screen while heating is running.
-  - **Q:** How much does Thermal camera TOOLTOP rental in Riga cost? **A:** 35,00 € per day, 125,00 € per week (7 days), 420,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Thermal camera TOOLTOP rental in Riga cost? **A:** 30,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
@@ -1130,7 +1026,7 @@
 
 #### GM100 Thickness gauge ultrasonic (IVS-45)
 - **URL:** https://ivancovs.com/en/instrument/gm100-thickness-gauge-ultrasonic/
-- **Rates:** From 3 EUR/day (12 EUR/week, 36 EUR/month), no deposit.
+- **Rates:** 15 EUR for the 1st day, then 7 EUR for each next day (28 EUR/week, 112 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Benetech GM100 is an ultrasonic wall-thickness gauge for measuring steel, copper, aluminium, glass, and PVC from a single accessible side (1.2 to 225 mm in steel). Equipped with 12 preset sound velocities and an on-body 4.0 mm reference block, it spots pipe corrosion and verifies wall thickness effortlessly.
 - **Technical Data & Included Items:**
   - Measuring range (steel): 1.2 to 225.0 mm; min. steel pipe Ø 20 × 3.0 mm
@@ -1149,14 +1045,14 @@
 - **FAQ:**
   - **Q:** Is GM100 for measuring car paint thickness? **A:** No, GM100 measures solid metal, pipe, and plastic walls from 1.2 to 225 mm. Use the NK-200 for automotive paint.
   - **Q:** What is the minimum pipe size it can measure? **A:** For steel pipes, the minimum specified pipe size is Ø 20 × 3.0 mm.
-  - **Q:** How much does Ultrasonic thickness gauge GM100 rental in Riga cost? **A:** 3,00 € per day, 12,00 € per week (7 days), 36,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Ultrasonic thickness gauge GM100 rental in Riga cost? **A:** 15,00 € per day, 28,00 € per week (7 days), 112,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### NK-200 (IVS-17)
 - **URL:** https://ivancovs.com/en/instrument/nk-200/
-- **Rates:** From 12.5 EUR/day (50 EUR/week, 150 EUR/month), no deposit.
+- **Rates:** 20 EUR for the 1st day, then 15 EUR for each next day (60 EUR/week, 240 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Nohawk NK-200 is a digital coating thickness gauge (0 to 2,000 µm) that automatically identifies steel (Fe) and aluminium (NFe) substrates. Essential when inspecting a used car before purchase, it reveals hidden resprays, clearcoat blends, and body filler in seconds.
 - **Technical Data & Included Items:**
   - Measuring range: 0 to 2,000 µm (0 to 78.7 mils)
@@ -1175,14 +1071,14 @@
 - **FAQ:**
   - **Q:** Does NK-200 work on aluminium car panels? **A:** Yes, it switches automatically between magnetic induction for steel (Fe) and eddy currents for aluminium (NFe).
   - **Q:** What reading indicates factory car paint? **A:** Most modern factory finishes read roughly 80–150 µm; 200+ µm suggests a respray and 500+ µm typically indicates body filler.
-  - **Q:** How much does Paint thickness gauge NK-200 rental in Riga cost? **A:** 12,50 € per day, 50,00 € per week (7 days), 150,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Paint thickness gauge NK-200 rental in Riga cost? **A:** 20,00 € per day, 60,00 € per week (7 days), 240,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### TUF-3000L Heat Water Flowmeter (IVS-43)
 - **URL:** https://ivancovs.com/en/instrument/tuf-3000l-heat-water-flowmeter/
-- **Rates:** From 12.5 EUR/day (50 EUR/week, 150 EUR/month), deposit 75 EUR.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), deposit 75 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The TUF-3000L (TUF-2000H) is a handheld clamp-on ultrasonic flowmeter that measures liquid flow through existing pipes without cutting, drilling, or draining the system. Supporting steel, copper, cast iron, and PVC pipes from DN15 to DN6000 mm, it runs up to 24 hours on battery with built-in logging.
 - **Technical Data & Included Items:**
   - Pipe diameters: DN15 to DN6000 mm (TS-2 sensors DN15–100 mm; TM-1 DN50–700 mm)
@@ -1201,14 +1097,14 @@
 - **FAQ:**
   - **Q:** Do I have to drain or cut the pipe to measure flow? **A:** No, the ultrasonic transducers clamp directly onto the outside of the pipe using acoustic coupling gel.
   - **Q:** Why is the GM100 thickness gauge often rented together with it? **A:** Knowing exact pipe wall thickness lets you calculate true internal bore diameter, boosting flow accuracy on corroded or unlabelled pipes.
-  - **Q:** How much does Ultrasonic flowmeter TUF-3000L rental in Riga cost? **A:** 12,50 € per day, 50,00 € per week (7 days), 150,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Ultrasonic flowmeter TUF-3000L rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 75,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### Ultrasonic Transducer (IVS-44)
 - **URL:** https://ivancovs.com/en/instrument/ultrasonic-transducer/
-- **Rates:** From 12.5 EUR/day (50 EUR/week, 150 EUR/month), deposit 75 EUR.
+- **Rates:** 20 EUR for the 1st day, then 10 EUR for each next day (40 EUR/week, 160 EUR/month), deposit 75 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The TUF-2000B (Ultrasonic Transducer) is a clamp-on ultrasonic flow and thermal energy (BTU/MWh) meter paired with dual PT100 supply/return temperature sensors. Compliant with EN 1434 and housed in an IP67 enclosure, it audits heating and cooling output on DN15–DN6000 mm pipes without cutting in.
 - **Technical Data & Included Items:**
   - Application: volumetric flowmeter + heating/cooling BTU/MWh energy meter
@@ -1227,14 +1123,14 @@
 - **FAQ:**
   - **Q:** How does this differ from the TUF-3000L handheld flowmeter? **A:** This unit adds two PT100 temperature sensors for EN 1434 thermal energy calculation, Modbus/4–20 mA outputs, and an IP67 enclosure for longer-term monitoring.
   - **Q:** What power supply does it use? **A:** It accepts either 220 V AC mains or 24 V DC.
-  - **Q:** How much does Ultrasonic heat & flow meter TUF-2000B rental in Riga cost? **A:** 12,50 € per day, 50,00 € per week (7 days), 150,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Ultrasonic heat & flow meter TUF-2000B rental in Riga cost? **A:** 20,00 € per day, 40,00 € per week (7 days), 160,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 75,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
 #### VM6370 Vibrometer (IVS-46)
 - **URL:** https://ivancovs.com/en/instrument/vm6370-vibrometer/
-- **Rates:** From 7.5 EUR/day (30 EUR/week, 90 EUR/month), no deposit.
+- **Rates:** 30 EUR for the 1st day, then 20 EUR for each next day (80 EUR/week, 320 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Summary:** The Landtek VM6370 is a piezoelectric vibration meter that simultaneously displays acceleration (0.1–400 m/s²), True RMS velocity (0.01–400 mm/s), and displacement (0.001–4 mm) on one screen. Built to ISO 2954 guidelines, it helps maintenance teams spot fan imbalance, misalignment, and failing bearings early.
 - **Technical Data & Included Items:**
   - Simultaneous readout: Acceleration, Velocity (True RMS), and Displacement
@@ -1253,18 +1149,18 @@
 - **FAQ:**
   - **Q:** Why does VM6370 display acceleration, velocity, and displacement together? **A:** RMS velocity (mm/s) grades overall machine health under ISO 2954, acceleration (m/s²) highlights bearing faults early, and displacement (mm) tracks low-frequency wobble.
   - **Q:** Are both a magnetic base and hand probes included? **A:** Yes, the cabled sensor comes with a strong magnetic mount plus conical and spherical probe tips.
-  - **Q:** How much does Vibration meter VM6370 rental in Riga cost? **A:** 7,50 € per day, 30,00 € per week (7 days), 90,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Vibration meter VM6370 rental in Riga cost? **A:** 30,00 € per day, 80,00 € per week (7 days), 320,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
-## Complete Task Kits — 20 Ready-Made Sets
+## Complete Task Kits — 18 Ready-Made Sets
 
 ### Boiler Room Hydraulic Balancing
 - **URL:** https://ivancovs.com/en/instrument/katlu-majas-hidrauliska-balansesana/
 - **Included Instruments:** Meokon MD-S220 + Hantek HTM208B + Refractometer RHA-503ATC
 - **Task Description:** Differential pressure, temperature and antifreeze check.
-- **Rates:** From 10 EUR/day (40 EUR/week, 120 EUR/month), no deposit.
+- **Rates:** 49.5 EUR for the 1st day, then 29 EUR for each next day (116 EUR/week, 464 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Heating system balancing.
   - Included
@@ -1282,7 +1178,7 @@
 - **FAQ:**
   - **Q:** How many heating branches can be monitored at once? **A:** With 8 isolated thermocouple channels, you can log supply and return on 4 circuits simultaneously.
   - **Q:** Are all 8 thermocouples included? **A:** Yes, all 8 K-type thermocouple probes come inside the HTM208 case.
-  - **Q:** How much does Meokon MD-S220 + Hantek HTM208B + Refractometer RHA-503ATC rental in Riga cost? **A:** 10,00 € per day, 40,00 € per week (7 days), 120,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Meokon MD-S220 + Hantek HTM208B + Refractometer RHA-503ATC rental in Riga cost? **A:** 49,50 € per day, 116,00 € per week (7 days), 464,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Meokon MD-S220, Hantek HTM208B, Refractometer RHA-503ATC. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1292,7 +1188,7 @@
 - **URL:** https://ivancovs.com/en/instrument/auto-pirceja-super-check/
 - **Included Instruments:** Nohawk NK-200 + Anesok borescope + Refractometer RHA-503ATC
 - **Task Description:** Paint thickness, borescope inspection, antifreeze check.
-- **Rates:** From 25 EUR/day (100 EUR/week, 300 EUR/month), no deposit.
+- **Rates:** 36 EUR for the 1st day, then 22.5 EUR for each next day (90 EUR/week, 360 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Checking a car before purchase.
   - Included
@@ -1310,7 +1206,7 @@
 - **FAQ:**
   - **Q:** Does the paint gauge work on aluminium bonnets and doors? **A:** Yes, the NK-200 automatically detects both steel (Fe) and aluminium (NFe) panels.
   - **Q:** How much do I save with the Super-Check bundle? **A:** You save €10.50/day—getting all three inspection tools for €25/day with no deposit.
-  - **Q:** How much does Nohawk NK-200 + Anesok borescope + Refractometer RHA-503ATC rental in Riga cost? **A:** 25,00 € per day, 100,00 € per week (7 days), 300,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Nohawk NK-200 + Anesok borescope + Refractometer RHA-503ATC rental in Riga cost? **A:** 36,00 € per day, 90,00 € per week (7 days), 360,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Nohawk NK-200, Anesok borescope, Refractometer RHA-503ATC. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1320,7 +1216,7 @@
 - **URL:** https://ivancovs.com/en/instrument/tirtelpu-cleanroom-dalinu-audits/
 - **Included Instruments:** SISCO PC-HZ011C + Testo 440 dP + Swema 03+
 - **Task Description:** Airborne particles, pressure and air velocity.
-- **Rates:** From 55 EUR/day (220 EUR/week, 660 EUR/month), deposit 200 EUR.
+- **Rates:** 135 EUR for the 1st day, then 81 EUR for each next day (324 EUR/week, 1296 EUR/month), deposit 200 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Clean rooms, HEPA.
   - Included
@@ -1338,7 +1234,7 @@
 - **FAQ:**
   - **Q:** Does this kit cover all three cleanroom commissioning pillars? **A:** Yes: particle concentration (HZ-011-C), pressure cascade (Testo 440 dP), and laminar velocity (Swema 03+).
   - **Q:** Are consumables included? **A:** Yes, a zero-count purge filter and thermal printer roll are supplied with the HZ-011-C.
-  - **Q:** How much does SISCO PC-HZ011C + Testo 440 dP + Swema 03+ rental in Riga cost? **A:** 55,00 € per day, 220,00 € per week (7 days), 660,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does SISCO PC-HZ011C + Testo 440 dP + Swema 03+ rental in Riga cost? **A:** 135,00 € per day, 324,00 € per week (7 days), 1296,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 200,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** Which instruments are in the kit? **A:** SISCO PC-HZ011C, Testo 440 dP, Swema 03+. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1348,7 +1244,7 @@
 - **URL:** https://ivancovs.com/en/instrument/komforta-mikroklimats-un-caurvejs/
 - **Included Instruments:** Swema 03+ + Testo 535 + Testo 605i
 - **Task Description:** Air velocity, CO₂, temperature and humidity.
-- **Rates:** From 34 EUR/day (136 EUR/week, 408 EUR/month), deposit 195 EUR.
+- **Rates:** 135 EUR for the 1st day, then 76.5 EUR for each next day (306 EUR/week, 1224 EUR/month), deposit 195 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Draught audit in offices.
   - Included
@@ -1366,7 +1262,7 @@
 - **FAQ:**
   - **Q:** Which comfort issues does this kit diagnose? **A:** It quantifies the three biggest indoor complaints: cold draughts (Swema 03+), stale air/high CO₂ (Testo 535), and dry or humid conditions (testo 605i).
   - **Q:** Are calibration certificates included? **A:** Yes, Swema 03+, Testo 535, and testo 605i all include calibration documentation.
-  - **Q:** How much does Swema 03+ + Testo 535 + Testo 605i rental in Riga cost? **A:** 34,00 € per day, 136,00 € per week (7 days), 408,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Swema 03+ + Testo 535 + Testo 605i rental in Riga cost? **A:** 135,00 € per day, 306,00 € per week (7 days), 1224,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 195,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** Which instruments are in the kit? **A:** Swema 03+, Testo 535, Testo 605i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1376,7 +1272,7 @@
 - **URL:** https://ivancovs.com/en/instrument/gaisa-vadu-nopluzu-un-spiediena-tests/
 - **Included Instruments:** Fluke 922 + Eurolite NSF-150A DMX + Testo 510i
 - **Task Description:** Duct pressure and smoke for tracing leaks.
-- **Rates:** From 31 EUR/day (124 EUR/week, 372 EUR/month), deposit 165 EUR.
+- **Rates:** 81 EUR for the 1st day, then 45 EUR for each next day (180 EUR/week, 720 EUR/month), deposit 165 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Air duct leakage testing.
   - Included
@@ -1394,7 +1290,7 @@
 - **FAQ:**
   - **Q:** Why include the 1,500 W smoke machine instead of a pocket fogger? **A:** Large commercial trunk ducts and risers quickly dilute small foggers; the 1,500 W / 2.5 L unit fills long runs rapidly.
   - **Q:** Are Pitot tubes and hoses included? **A:** Yes, Fluke 922 includes its 30.5 cm Pitot tube and hoses, and testo 510i includes 4/5 mm tubing.
-  - **Q:** How much does Fluke 922 + Eurolite NSF-150A DMX + Testo 510i rental in Riga cost? **A:** 31,00 € per day, 124,00 € per week (7 days), 372,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Fluke 922 + Eurolite NSF-150A DMX + Testo 510i rental in Riga cost? **A:** 81,00 € per day, 180,00 € per week (7 days), 720,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 165,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** Which instruments are in the kit? **A:** Fluke 922, Eurolite NSF-150A DMX, Testo 510i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1404,7 +1300,7 @@
 - **URL:** https://ivancovs.com/en/instrument/elektromotoru-gultnu-veselibas-tests/
 - **Included Instruments:** Landtek VM-6370 + HoldPeak HP-DT-10S + Tooltop T3/T7 thermal imager
 - **Task Description:** Vibration, rotation speed and heat.
-- **Rates:** From 41 EUR/day (164 EUR/week, 492 EUR/month), no deposit.
+- **Rates:** 76.5 EUR for the 1st day, then 45 EUR for each next day (180 EUR/week, 720 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Vibration monitoring.
   - Included
@@ -1422,7 +1318,7 @@
 - **FAQ:**
   - **Q:** Why combine vibration, strobe, and thermal imaging on motors? **A:** Vibration reveals unbalance and early bearing faults, the stroboscope checks RPM and belt slip without stopping, and thermal imaging catches hot bearings or phases instantly.
   - **Q:** Do we have to shut the motor down? **A:** No, all three tools diagnose the machine while running under normal load.
-  - **Q:** How much does Landtek VM-6370 + HoldPeak HP-DT-10S + Tooltop T3/T7 thermal imager rental in Riga cost? **A:** 41,00 € per day, 164,00 € per week (7 days), 492,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Landtek VM-6370 + HoldPeak HP-DT-10S + Tooltop T3/T7 thermal imager rental in Riga cost? **A:** 76,50 € per day, 180,00 € per week (7 days), 720,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Landtek VM-6370, HoldPeak HP-DT-10S, Tooltop T3/T7 thermal imager. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1432,7 +1328,7 @@
 - **URL:** https://ivancovs.com/en/instrument/dzineja-turbinas-padzilinata-diagnostika/
 - **Included Instruments:** Anesok borescope + Tooltop T3/T7 thermal imager + Peakmeter PM2019A
 - **Task Description:** Borescope inspection, heat and current.
-- **Rates:** From 45 EUR/day (180 EUR/week, 540 EUR/month), no deposit.
+- **Rates:** 45 EUR for the 1st day, then 22.5 EUR for each next day (90 EUR/week, 360 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Engine and turbocharger.
   - Included
@@ -1450,36 +1346,9 @@
 - **FAQ:**
   - **Q:** How much does this bundle save per day? **A:** You save €13/day compared to booking the borescope, thermal camera, and flexible clamp separately.
   - **Q:** Is the borescope safe around oil and coolant? **A:** Yes, the 180° articulating probe head is IP67 rated against water and engine oil.
-  - **Q:** How much does Anesok borescope + Tooltop T3/T7 thermal imager + Peakmeter PM2019A rental in Riga cost? **A:** 45,00 € per day, 180,00 € per week (7 days), 540,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Anesok borescope + Tooltop T3/T7 thermal imager + Peakmeter PM2019A rental in Riga cost? **A:** 45,00 € per day, 90,00 € per week (7 days), 360,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Anesok borescope, Tooltop T3/T7 thermal imager, Peakmeter PM2019A. The kit is rented as a whole; its instruments cannot be booked separately.
-  - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
-  - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
-
-### F-Gas Leak & Pressure Test
-- **URL:** https://ivancovs.com/en/instrument/f-gazu-nopluzu-spiediena-tests/
-- **Included Instruments:** SuperStars ST-B168DL + Refractometer RHA-503ATC
-- **Task Description:** Pressure in refrigeration and A/C systems, antifreeze check.
-- **Rates:** From 8 EUR/day (32 EUR/week, 96 EUR/month), no deposit.
-- **Set Details:**
-  - Nitrogen pressure testing.
-  - Included
-  - ST-B168DL: Digital manifold gauge for air conditioning and refrigeration.
-  - Refraktometrs: Refractometer for antifreeze and battery fluid.
-  - The kit is rented as a whole. If an instrument is out in a kit, it cannot be booked separately.
-- **Where It Is Used & Field Notes:**
-  - Practical combo for A/C, chiller, and ground-source heat-pump contractors:
-  - Nitrogen pressure-decay leak testing and vacuum checks on refrigerant circuits
-  - Monitoring saturation pressure/temperature across 90 gases (R32, R410A, R134a)
-  - Verifying ethylene/propylene glycol freeze protection down to −50 °C
-  - Saves €1/day with no deposit required
-  - Field notes: The ST-B168DL handles up to 100 bar overload with an integrated ball valve, while the optical refractometer works without batteries.
-- **FAQ:**
-  - **Q:** Why bundle a refractometer with the manifold gauge? **A:** Chillers and brine heat pumps combine refrigerant lines with glycol loops—this kit checks both circuits in one visit.
-  - **Q:** Is R32 supported in the digital gauge? **A:** Yes, R32 is included among the 90 stored refrigerants.
-  - **Q:** How much does SuperStars ST-B168DL + Refractometer RHA-503ATC rental in Riga cost? **A:** 8,00 € per day, 32,00 € per week (7 days), 96,00 € per month. The invoice is issued with 21% VAT.
-  - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
-  - **Q:** Which instruments are in the kit? **A:** SuperStars ST-B168DL, Refractometer RHA-503ATC. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
@@ -1487,7 +1356,7 @@
 - **URL:** https://ivancovs.com/en/instrument/gridas-ieklasanas-mitruma-drosiba/
 - **Included Instruments:** HoldPeak HP-5000T + Testo 605i
 - **Task Description:** Material moisture, air temperature and humidity.
-- **Rates:** From 7 EUR/day (28 EUR/week, 84 EUR/month), no deposit.
+- **Rates:** 31.5 EUR for the 1st day, then 18 EUR for each next day (72 EUR/week, 288 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Parquet, laminate, epoxy.
   - Included
@@ -1504,7 +1373,7 @@
 - **FAQ:**
   - **Q:** Why check dew point as well as subfloor moisture? **A:** Resin and epoxy floors fail if slab temperature approaches dew point; testo 605i alerts you immediately while HP-5000T checks damp spots inside the screed.
   - **Q:** Does HP-5000T leave marks on wood or screed? **A:** No, its smooth spherical RF probe scans non-destructively.
-  - **Q:** How much does HoldPeak HP-5000T + Testo 605i rental in Riga cost? **A:** 7,00 € per day, 28,00 € per week (7 days), 84,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does HoldPeak HP-5000T + Testo 605i rental in Riga cost? **A:** 31,50 € per day, 72,00 € per week (7 days), 288,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** HoldPeak HP-5000T, Testo 605i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1514,7 +1383,7 @@
 - **URL:** https://ivancovs.com/en/instrument/majas-siltuma-zudumu-pilnais-audits/
 - **Included Instruments:** Tooltop T3/T7 thermal imager + HoldPeak HP-5000T + Testo 605i
 - **Task Description:** Thermal imaging, material moisture, temperature and humidity.
-- **Rates:** From 39 EUR/day (156 EUR/week, 468 EUR/month), no deposit.
+- **Rates:** 58.5 EUR for the 1st day, then 31.5 EUR for each next day (126 EUR/week, 504 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Heat and cold leaks.
   - Included
@@ -1532,7 +1401,7 @@
 - **FAQ:**
   - **Q:** Why combine a moisture meter and hygrometer with a thermal camera? **A:** Thermal cameras show cold areas, while HP-5000T tells you if the wall is actually wet and testo 605i confirms whether surface temperature is below dew point.
   - **Q:** Does the thermal camera work on iPhone? **A:** No, the TOOLTOP module plugs into Android USB Type-C phones/tablets with OTG.
-  - **Q:** How much does Tooltop T3/T7 thermal imager + HoldPeak HP-5000T + Testo 605i rental in Riga cost? **A:** 39,00 € per day, 156,00 € per week (7 days), 468,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Tooltop T3/T7 thermal imager + HoldPeak HP-5000T + Testo 605i rental in Riga cost? **A:** 58,50 € per day, 126,00 € per week (7 days), 504,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Tooltop T3/T7 thermal imager, HoldPeak HP-5000T, Testo 605i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1542,7 +1411,7 @@
 - **URL:** https://ivancovs.com/en/instrument/darba-vides-pilna-sertifikacija/
 - **Included Instruments:** PCE-318 + Snakol SK-8202 + Testo 535 + Testo 605i
 - **Task Description:** Light, noise, CO₂, temperature and humidity.
-- **Rates:** From 36 EUR/day (144 EUR/week, 432 EUR/month), deposit 75 EUR.
+- **Rates:** 99 EUR for the 1st day, then 54 EUR for each next day (216 EUR/week, 864 EUR/month), deposit 75 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Workplace assessment.
   - Included
@@ -1561,7 +1430,7 @@
 - **FAQ:**
   - **Q:** Which workplace parameters are covered in one kit? **A:** Noise (dB A/C), lighting (lux, CCT, CRI), fresh-air CO₂ (ppm), and temperature/relative humidity.
   - **Q:** Are calibration documents included for the Testo instruments? **A:** Yes, both Testo 535 and testo 605i include calibration certificates.
-  - **Q:** How much does PCE-318 + Snakol SK-8202 + Testo 535 + Testo 605i rental in Riga cost? **A:** 36,00 € per day, 144,00 € per week (7 days), 432,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does PCE-318 + Snakol SK-8202 + Testo 535 + Testo 605i rental in Riga cost? **A:** 99,00 € per day, 216,00 € per week (7 days), 864,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 75,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** Which instruments are in the kit? **A:** PCE-318, Snakol SK-8202, Testo 535, Testo 605i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1571,7 +1440,7 @@
 - **URL:** https://ivancovs.com/en/instrument/siltumsuknu-chiller-master-kit/
 - **Included Instruments:** 2× Testo 549i + 2× Testo 115i + Testo 510i
 - **Task Description:** Pressure and temperature in heating and refrigeration systems.
-- **Rates:** From 23 EUR/day (92 EUR/week, 276 EUR/month), no deposit.
+- **Rates:** 72 EUR for the 1st day, then 39.5 EUR for each next day (158 EUR/week, 632 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Heat pumps and refrigeration.
   - Included
@@ -1589,7 +1458,7 @@
 - **FAQ:**
   - **Q:** Why are two testo 549i and two testo 115i probes included? **A:** Measuring both suction and liquid lines simultaneously lets the Testo Smart App compute superheat and subcooling live.
   - **Q:** Is a security deposit required? **A:** No deposit is required for this 5-probe kit.
-  - **Q:** How much does 2× Testo 549i + 2× Testo 115i + Testo 510i rental in Riga cost? **A:** 23,00 € per day, 92,00 € per week (7 days), 276,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does 2× Testo 549i + 2× Testo 115i + Testo 510i rental in Riga cost? **A:** 72,00 € per day, 158,00 € per week (7 days), 632,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** 2× Testo 549i, 2× Testo 115i, Testo 510i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1599,7 +1468,7 @@
 - **URL:** https://ivancovs.com/en/instrument/caurulu-nopluzu-aizserejumu-detektivs/
 - **Included Instruments:** Anesok borescope + Tooltop T3/T7 thermal imager
 - **Task Description:** Borescope and thermal imaging inspection.
-- **Rates:** From 45 EUR/day (180 EUR/week, 540 EUR/month), no deposit.
+- **Rates:** 36 EUR for the 1st day, then 18 EUR for each next day (72 EUR/week, 288 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Plumbing detective.
   - Included
@@ -1616,7 +1485,7 @@
 - **FAQ:**
   - **Q:** How do the thermal camera and borescope work together for leak detection? **A:** The thermal imager pinpoints the leak zone non-destructively from the surface, while the borescope inspects inside the pipe or wall void directly.
   - **Q:** Is a deposit required? **A:** No security deposit is needed.
-  - **Q:** How much does Anesok borescope + Tooltop T3/T7 thermal imager rental in Riga cost? **A:** 45,00 € per day, 180,00 € per week (7 days), 540,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Anesok borescope + Tooltop T3/T7 thermal imager rental in Riga cost? **A:** 36,00 € per day, 72,00 € per week (7 days), 288,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Anesok borescope, Tooltop T3/T7 thermal imager. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1626,7 +1495,7 @@
 - **URL:** https://ivancovs.com/en/instrument/caurulu-ultraskanas-plusmas-siltuma-audits/
 - **Included Instruments:** TUF-3000L + Benetech GM100
 - **Task Description:** Pipe flow without cutting in, and wall thickness.
-- **Rates:** From 25 EUR/day (100 EUR/week, 300 EUR/month), deposit 75 EUR.
+- **Rates:** 49.5 EUR for the 1st day, then 24.5 EUR for each next day (98 EUR/week, 392 EUR/month), deposit 75 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Clamp-on heat meter.
   - Included
@@ -1643,7 +1512,7 @@
 - **FAQ:**
   - **Q:** Why include the GM100 thickness gauge in this flow kit? **A:** Ultrasonic flowmeters compute internal flow area from pipe OD and wall thickness—measuring real wall thickness with GM100 boosts flow accuracy.
   - **Q:** Do we need to drain or cut any pipes? **A:** No, all three instruments operate externally using acoustic coupling gel.
-  - **Q:** How much does TUF-3000L + Benetech GM100 rental in Riga cost? **A:** 25,00 € per day, 100,00 € per week (7 days), 300,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does TUF-3000L + Benetech GM100 rental in Riga cost? **A:** 49,50 € per day, 98,00 € per week (7 days), 392,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 75,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** Which instruments are in the kit? **A:** TUF-3000L, Benetech GM100. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1653,7 +1522,7 @@
 - **URL:** https://ivancovs.com/en/instrument/ventilacijas-atra-parbaude-duo/
 - **Included Instruments:** Testo 405i + Testo 410i
 - **Task Description:** Air velocity and temperature.
-- **Rates:** From 9 EUR/day (36 EUR/week, 108 EUR/month), no deposit.
+- **Rates:** 31.5 EUR for the 1st day, then 18 EUR for each next day (72 EUR/week, 288 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Quick draught check.
   - Included
@@ -1670,7 +1539,7 @@
 - **FAQ:**
   - **Q:** Why rent both testo 405i and testo 410i together? **A:** Use testo 405i inside ducts and at very low speeds, and testo 410i for quick grille and diffuser readings—both feed into one app screen.
   - **Q:** Is a deposit required for this kit? **A:** No, this kit is rented without any security deposit.
-  - **Q:** How much does Testo 405i + Testo 410i rental in Riga cost? **A:** 9,00 € per day, 36,00 € per week (7 days), 108,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Testo 405i + Testo 410i rental in Riga cost? **A:** 31,50 € per day, 72,00 € per week (7 days), 288,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Testo 405i, Testo 410i. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1680,7 +1549,7 @@
 - **URL:** https://ivancovs.com/en/instrument/dumu-parbaude-blower-door-trace/
 - **Included Instruments:** Telesin C40 smoke generator + Benetech GT5101
 - **Task Description:** Smoke and pressure: airtightness of rooms and ducts.
-- **Rates:** From 5 EUR/day (20 EUR/week, 60 EUR/month), no deposit.
+- **Rates:** 36 EUR for the 1st day, then 22.5 EUR for each next day (90 EUR/week, 360 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Airtightness of timber-frame houses.
   - Included
@@ -1697,7 +1566,7 @@
 - **FAQ:**
   - **Q:** Does this kit include a Blower Door fan? **A:** No, it includes the TELESIN C40 smoke tracer and GT5101 micromanometer to monitor ±500 Pa differential pressure and visualise leaks.
   - **Q:** Does the kit work without 230 V power on a construction site? **A:** Yes, TELESIN runs on a USB-C battery and GT5101 runs on 3× AAA batteries.
-  - **Q:** How much does Telesin C40 smoke generator + Benetech GT5101 rental in Riga cost? **A:** 5,00 € per day, 20,00 € per week (7 days), 60,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Telesin C40 smoke generator + Benetech GT5101 rental in Riga cost? **A:** 36,00 € per day, 90,00 € per week (7 days), 360,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Telesin C40 smoke generator, Benetech GT5101. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1707,7 +1576,7 @@
 - **URL:** https://ivancovs.com/en/instrument/elektrosadales-jaudas-parametru-audits/
 - **Included Instruments:** Hanmatek CO601 + Tooltop T3/T7 thermal imager
 - **Task Description:** Current, waveform and heat.
-- **Rates:** From 35 EUR/day (140 EUR/week, 420 EUR/month), no deposit.
+- **Rates:** 40.5 EUR for the 1st day, then 20 EUR for each next day (80 EUR/week, 320 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Switchboard electrical audit.
   - Included
@@ -1724,7 +1593,7 @@
 - **FAQ:**
   - **Q:** How much does the bundle save? **A:** You save €5/day—€35/day instead of €40/day separately, with no deposit required.
   - **Q:** Why inspect electrical panels with both a thermal camera and clamp meter? **A:** Thermal imaging immediately highlights loose or overloaded connections, while the CO601 verifies exact current draw and waveform quality.
-  - **Q:** How much does Hanmatek CO601 + Tooltop T3/T7 thermal imager rental in Riga cost? **A:** 35,00 € per day, 140,00 € per week (7 days), 420,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Hanmatek CO601 + Tooltop T3/T7 thermal imager rental in Riga cost? **A:** 40,50 € per day, 80,00 € per week (7 days), 320,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Hanmatek CO601, Tooltop T3/T7 thermal imager. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1734,7 +1603,7 @@
 - **URL:** https://ivancovs.com/en/instrument/ventilacijas-nodosana-ekspluatacija-pro/
 - **Included Instruments:** Testo 420 + Testo 417 + Telesin C40 smoke generator
 - **Task Description:** Airflow and air velocity, smoke to visualise air movement.
-- **Rates:** From 67 EUR/day (268 EUR/week, 804 EUR/month), deposit 200 EUR.
+- **Rates:** 112.5 EUR for the 1st day, then 65 EUR for each next day (260 EUR/week, 1040 EUR/month), deposit 200 EUR. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Ventilation commissioning for the building authority (Būvvalde).
   - Included
@@ -1752,36 +1621,9 @@
 - **FAQ:**
   - **Q:** Why combine Testo 420 and Testo 417 in one kit? **A:** The 610×610 mm Testo 420 hood excels on ceiling swirl diffusers, while the compact Testo 417 reaches tight wall grilles and extract valves.
   - **Q:** How much does the bundle save per day? **A:** Renting the complete kit includes a €7/day bundle discount versus separate bookings.
-  - **Q:** How much does Testo 420 + Testo 417 + Telesin C40 smoke generator rental in Riga cost? **A:** 67,00 € per day, 268,00 € per week (7 days), 804,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Testo 420 + Testo 417 + Telesin C40 smoke generator rental in Riga cost? **A:** 112,50 € per day, 260,00 € per week (7 days), 1040,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** Yes, the deposit is 200,00 €. It is paid in cash at pick-up and returned in cash after return and inspection.
   - **Q:** Which instruments are in the kit? **A:** Testo 420, Testo 417, Telesin C40 smoke generator. The kit is rented as a whole; its instruments cannot be booked separately.
-  - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
-  - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
-
-### Warehouse Temperature Mapping
-- **URL:** https://ivancovs.com/en/instrument/noliktavu-temperaturas-kartesana/
-- **Included Instruments:** 20× Freshliance BlueTag TH20 + 6× Xiaomi LYWSD03MMC
-- **Task Description:** Temperature and humidity data logging.
-- **Rates:** From 10 EUR/day (70 EUR/week, 210 EUR/month), no deposit.
-- **Set Details:**
-  - GDP warehouses.
-  - Included
-  - 20× Freshliance: Bluetooth temperature and humidity logger for warehouses and transport.
-  - 6× XIAOMI: Bluetooth temperature and humidity sensor.
-  - The kit is rented as a whole. If an instrument is out in a kit, it cannot be booked separately.
-- **Where It Is Used & Field Notes:**
-  - Purpose-built for GDP warehouse validation, cold stores, and logistics hubs:
-  - 3D multi-height mapping across high/low racking, loading bays, and cold rooms
-  - Wireless encrypted PDF and CSV report export via the T-keeper app (20× Freshliance)
-  - Visual spot monitoring near doors and staging areas (6× Xiaomi LCD sensors)
-  - Special flat weekly rate: €70 for 7 days for all 26 sensors combined
-  - Field notes: All 20 Freshliance TH20 loggers include calibration certificates and adhesive mounting pads for quick racking deployment. Rented with zero security deposit.
-- **FAQ:**
-  - **Q:** What is the weekly price for all 26 sensors? **A:** The 7-day rental rate for the entire 26-sensor kit is €70 (+ 21% VAT invoice), with no deposit required.
-  - **Q:** Do the Freshliance loggers include calibration certificates for GDP audits? **A:** Yes, every Freshliance BlueTag TH20 includes a calibration certificate and outputs encrypted PDF and CSV reports.
-  - **Q:** How much does 20× Freshliance BlueTag TH20 + 6× Xiaomi LYWSD03MMC rental in Riga cost? **A:** 10,00 € per day, 70,00 € per week (7 days), 210,00 € per month. The invoice is issued with 21% VAT.
-  - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
-  - **Q:** Which instruments are in the kit? **A:** 20× Freshliance BlueTag TH20, 6× Xiaomi LYWSD03MMC. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
   - **Q:** How do I book? **A:** Choose pickup and return dates and times on the page; double bookings are not possible. Questions can be asked on WhatsApp.
 
@@ -1789,7 +1631,7 @@
 - **URL:** https://ivancovs.com/en/instrument/aku-tvertnu-un-sahtu-drosibas-komplekts/
 - **Included Instruments:** Bosean BH-4S gas detector + FNIRSI ERD-10
 - **Task Description:** Gas detection (O₂, CO, H₂S, combustible) and electromagnetic fields.
-- **Rates:** From 9 EUR/day (36 EUR/week, 108 EUR/month), no deposit.
+- **Rates:** 27 EUR for the 1st day, then 15.5 EUR for each next day (62 EUR/week, 248 EUR/month), no deposit. Prices exclude VAT (21% VAT is added to the invoice).
 - **Set Details:**
   - Wells and tanks.
   - Included
@@ -1806,7 +1648,7 @@
 - **FAQ:**
   - **Q:** Which four gases does the kit monitor? **A:** Combustible gases (% LEL), oxygen (O₂), carbon monoxide (CO), and hydrogen sulphide (H₂S).
   - **Q:** Is a security deposit required? **A:** No, this safety kit is rented without any deposit.
-  - **Q:** How much does Bosean BH-4S gas detector + FNIRSI ERD-10 rental in Riga cost? **A:** 9,00 € per day, 36,00 € per week (7 days), 108,00 € per month. The invoice is issued with 21% VAT.
+  - **Q:** How much does Bosean BH-4S gas detector + FNIRSI ERD-10 rental in Riga cost? **A:** 27,00 € per day, 62,00 € per week (7 days), 248,00 € per month. The invoice is issued with 21% VAT.
   - **Q:** Is a deposit required? **A:** No deposit is required for this instrument.
   - **Q:** Which instruments are in the kit? **A:** Bosean BH-4S gas detector, FNIRSI ERD-10. The kit is rented as a whole; its instruments cannot be booked separately.
   - **Q:** How do I pick up and return the instrument? **A:** The instrument is handed over and taken back in Riga on working days from 9:00 to 18:00. Weekends by arrangement. An ID is required (passport, licence or ID card).
@@ -1839,7 +1681,7 @@
 
 ## Optional
 
-- [Full Technical Catalog & FAQ (llms-full.txt)](https://ivancovs.com/llms-full.txt): Complete specifications, rental set contents, usage scenarios, and Q&A for all 46 instruments and 20 kits.
+- [Full Technical Catalog & FAQ (llms-full.txt)](https://ivancovs.com/llms-full.txt): Complete specifications, rental set contents, usage scenarios, and Q&A for all 42 instruments and 18 kits.
 - [Distance Rental Contract (EN)](https://ivancovs.com/en/distance-contract/): Legal terms of rental, pick-up/return, deposits, and customer liability.
 - [Privacy Policy (EN)](https://ivancovs.com/en/privacy-policy/): GDPR and cookie policy.
 - [XML Sitemap](https://ivancovs.com/sitemap_index.xml): Index of all LV, RU, and EN pages.

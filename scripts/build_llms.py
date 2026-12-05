@@ -23,7 +23,7 @@ def get(u: str) -> str:
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; IvancovsLLMSBuilder/1.0)"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
             if i == 5:
                 raise
             time.sleep(2 * (i + 1))
@@ -86,7 +86,8 @@ def parse_category_usage():
 def parse_book_pricing(page: str):
     m = re.search(r'<div class="card book"[^>]*>(.*?)</ul>', page, re.S)
     blk = strip_html(m.group(1)) if m else ""
-    day = re.search(r"([\d.,]+)\s*€\s*/\s*day", blk, re.I)
+    day = re.search(r"([\d.,]+)\s*€\s*/\s*(?:1st day|day)", blk, re.I)
+    nxt = re.search(r"([\d.,]+)\s*€\s*/\s*each next day", blk, re.I)
     week = re.search(r"Week\s*\(7 days\)\s*([\d.,]+)\s*€", blk, re.I)
     month = re.search(r"Month\s*([\d.,]+)\s*€", blk, re.I)
     dep = re.search(r"Deposit\s*(?:([\d.,]+)\s*€|not required)", blk, re.I)
@@ -95,6 +96,7 @@ def parse_book_pricing(page: str):
         dep_val = fmt_num(dep.group(1)) if dep.group(1) else "0"
     return {
         "day": fmt_num(day.group(1)) if day else "",
+        "next": fmt_num(nxt.group(1)) if nxt else (fmt_num(day.group(1)) if day else ""),
         "week": fmt_num(week.group(1)) if week else "",
         "month": fmt_num(month.group(1)) if month else "",
         "deposit": dep_val,
@@ -130,8 +132,13 @@ def parse_product_sections(page: str):
     return what_for, tech_data, where_used, faqs
 
 
-def pricing_line(day: str, week: str, month: str, deposit: str) -> str:
-    parts = [f"From {day} EUR/day"]
+def pricing_line(day: str, nxt: str, week: str, month: str, deposit: str) -> str:
+    """Цены без PVN: первый день, каждый следующий, неделя, месяц, залог."""
+    if nxt and nxt != day:
+        head = f"{day} EUR for the 1st day, then {nxt} EUR for each next day"
+    else:
+        head = f"{day} EUR/day"
+    parts = [head]
     tiers = []
     if week:
         tiers.append(f"{week} EUR/week")
@@ -142,7 +149,7 @@ def pricing_line(day: str, week: str, month: str, deposit: str) -> str:
         dep_str = f"deposit {deposit} EUR"
     else:
         dep_str = "no deposit"
-    return f"{parts[0]}{tier_str}, {dep_str}."
+    return f"{parts[0]}{tier_str}, {dep_str}. Prices exclude VAT (21% VAT is added to the invoice)."
 
 
 def main():
@@ -189,6 +196,7 @@ def main():
                 "url": en_u,
                 "caption": cap,
                 "day": day,
+                "next": book["next"],
                 "week": book["week"],
                 "month": book["month"],
                 "deposit": book["deposit"],
@@ -203,6 +211,7 @@ def main():
             continue
         cat = row["Categories"].replace("\\,", ",")
         day_val = fmt_num(row.get("Regular price", "")) or day
+        next_val = fmt_num(row.get("Meta: _ivs_price_next", "")) or book["next"]
         week_val = fmt_num(row.get("Meta: _ivs_price_week", "")) or book["week"]
         month_val = fmt_num(row.get("Meta: _ivs_price_month", "")) or book["month"]
         dep_raw = row.get("Meta: _ivs_deposit", "")
@@ -214,6 +223,7 @@ def main():
             "url": en_u,
             "short": row["Short description"],
             "day": day_val,
+            "next": next_val,
             "week": week_val,
             "month": month_val,
             "deposit": dep_val,
@@ -265,7 +275,7 @@ def main():
     # 4. Build compact llms.txt
     L = [
         "# IVANCOVS: measuring instrument rental in Riga, Latvia\n",
-        "> IVANCOVS (SIA \"Delumix\") rents 46 professional measuring instruments and 20 task-specific kits by the day, week, or month in Riga, Latvia, alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).\n",
+        "> IVANCOVS (SIA \"Delumix\") rents professional measuring instruments and task-specific kits in Riga, Latvia (1st day plus each next day, with cheaper week and month rates; all prices exclude VAT), alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).\n",
         "## About & Trust Credentials\n",
         "- **Operator:** SIA \"Delumix\" (Reg. No. LV40203480127; Construction company reg. no. 18743).",
         "- **Lead Specialist:** Mg.sc.ing. Dmitrijs Ivancovs — 25 years of practical experience in ventilation balancing, HVAC audits, expert assessments, and training; Latvian representative of a textile air diffuser manufacturer.",
@@ -281,7 +291,7 @@ def main():
         "- **ID Requirement:** Passport, driving licence, or national ID card at pick-up.",
         "",
         "## Main Catalog & Knowledge Base\n",
-        f"- [Catalog, English]({BASE}/en/rent/): All {n} instruments and {len(kits)} kits with daily, weekly, and monthly rates.",
+        f"- [Catalog, English]({BASE}/en/rent/): All {n} instruments and {len(kits)} kits with first-day, next-day, weekly, and monthly rates (excl. VAT).",
         f"- [Katalogs, latviešu]({BASE}/noma/): Visi mērinstrumenti un komplekti ar cenām Rīgā.",
         f"- [Каталог, русский]({BASE}/ru/arenda/): Аренда измерительных приборов и комплектов в Риге.",
         f"- [Full Technical Specs & FAQ (llms-full.txt)]({BASE}/llms-full.txt): Complete technical data, rental set contents, usage scenarios, and FAQs.",
@@ -300,18 +310,18 @@ def main():
                 L.append(f"- [Kit group — {name}]({cu}): Ready-made instrument sets for {name.lower()}.")
     L.append("")
 
-    L.append("## Instruments by category (daily, weekly, monthly EUR & deposit)\n")
+    L.append("## Instruments by category (1st day, next days, week, month, EUR excl. VAT, and deposit)\n")
     for cat in sorted(cats):
         L.append(f"### {cat}\n")
         for it in sorted(cats[cat], key=lambda x: x["name"].lower()):
-            p_str = pricing_line(it["day"], it["week"], it["month"], it["deposit"])
+            p_str = pricing_line(it["day"], it["next"], it["week"], it["month"], it["deposit"])
             L.append(f"- [{it['name']}]({it['url']}): {it['short']} {p_str}")
         L.append("")
 
     if kits:
         L.append("## Ready-made kits (task, included instruments, rates & deposit)\n")
         for k in sorted(kits, key=lambda x: x["title"].lower()):
-            p_str = pricing_line(k["day"], k["week"], k["month"], k["deposit"])
+            p_str = pricing_line(k["day"], k["next"], k["week"], k["month"], k["deposit"])
             cap = f" {k['caption']}" if k["caption"] else ""
             L.append(f"- [{k['title']} ({k['devices']})]({k['url']}):{cap} {p_str}")
         L.append("")
@@ -354,7 +364,7 @@ def main():
         for it in sorted(cats[cat], key=lambda x: x["name"].lower()):
             F.append(f"#### {it['name']} ({it['sku']})")
             F.append(f"- **URL:** {it['url']}")
-            F.append(f"- **Rates:** {pricing_line(it['day'], it['week'], it['month'], it['deposit'])}")
+            F.append(f"- **Rates:** {pricing_line(it['day'], it['next'], it['week'], it['month'], it['deposit'])}")
             F.append(f"- **Summary:** {it['what_for'] or it['short']}")
             if it["tech_data"]:
                 F.append("- **Technical Data & Included Items:**")
@@ -376,7 +386,7 @@ def main():
         F.append(f"- **URL:** {k['url']}")
         F.append(f"- **Included Instruments:** {k['devices']}")
         F.append(f"- **Task Description:** {k['caption']}")
-        F.append(f"- **Rates:** {pricing_line(k['day'], k['week'], k['month'], k['deposit'])}")
+        F.append(f"- **Rates:** {pricing_line(k['day'], k['next'], k['week'], k['month'], k['deposit'])}")
         if k["tech_data"]:
             F.append("- **Set Details:**")
             for line in k["tech_data"].splitlines():
