@@ -65,7 +65,7 @@ while ( have_posts() ) :
 				// Фаза 6: календарь выбора дат и бронь.
 				do_action( 'ivs_booking_calendar', $product );
 				?>
-				<div class="row"><span><?php ivs_e( 'Izsniegšana / atgriešana', 'Выдача / возврат', 'Pickup / return' ); ?></span><span>9:00–18:00</span></div>
+				<div class="row"><span><?php ivs_e( 'Izsniegšana / atgriešana', 'Выдача / возврат', 'Pickup / return' ); ?></span><span><?php ivs_e( 'izsniegšana 9:00–18:00, atgriešana līdz 12:00', 'выдача 9:00–18:00, возврат до 12:00', 'pickup 9:00–18:00, return by 12:00' ); ?></span></div>
 				<ul class="rules">
 					<li><?php ivs_e( 'Jāuzrāda dokuments (pase, tiesības vai ID)', 'Нужен документ (паспорт, права или ID)', 'An ID is required (passport, licence or ID card)' ); ?></li>
 					<li><?php ivs_e( 'Brīvdienas: pēc vienošanās', 'Выходные: по договорённости', 'Weekends: by arrangement' ); ?></li>

@@ -242,7 +242,7 @@ function ivs_render_invoice( $order ) {
 	if ( $s['iban'] ) {
 		echo '<p>Apmaksa pārskaitījumā: ' . esc_html( $s['bank'] ) . ', konts ' . esc_html( $s['iban'] ) . ', atsauce: ' . esc_html( $no ) . '.</p>';
 	}
-	echo '<p class="mut">Rēķins sagatavots elektroniski un ir derīgs bez paraksta. Instrumentu izsniedz un pieņem 9:00–18:00, uzrādot vienu dokumentu (pase, tiesības vai ID). ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
+	echo '<p class="mut">Rēķins sagatavots elektroniski un ir derīgs bez paraksta. Instrumentu izsniedz 9:00–18:00 un pieņem 9:00–12:00, uzrādot vienu dokumentu (pase, tiesības vai ID). ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
 }
 
 /* ---------- Акт выдачи ---------- */
@@ -296,7 +296,7 @@ function ivs_render_act( $order ) {
 	if ( $deposit > 0 ) {
 		echo '<p>Drošības nauda: <b>' . esc_html( ivs_money( $deposit ) ) . '</b> (atmaksājama pēc instrumentu atgriešanas).</p>';
 	}
-	echo '<p>Nomnieks apstiprina, ka instrumenti izsniegti darba kārtībā, bez redzamiem bojājumiem, un apņemas tos atgriezt norādītajā laikā (līdz 18:00) tādā pašā stāvoklī.</p>';
+	echo '<p>Nomnieks apstiprina, ka instrumenti izsniegti darba kārtībā, bez redzamiem bojājumiem, un apņemas tos atgriezt norādītajā laikā (līdz 12:00) tādā pašā stāvoklī.</p>';
 	echo '<div class="sign"><div>Iznomātājs (paraksts)</div><div>Nomnieks (paraksts)</div></div></body></html>';
 }
 

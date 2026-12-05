@@ -16,6 +16,7 @@
   var comps = cfg.comps || [];
   var kit = comps.length > 0;
   var cfree = {};
+  var endfree = {}, cend = {}, ret = [];
   var kitInputs = form.querySelectorAll('.ivs-kit input');
   var max = 1;
   var from = '', to = '';
@@ -30,6 +31,7 @@
   var special = { open: [], closed: [] };
   function weekend(s) { return special.closed.indexOf(s) >= 0 || (dow(s) >= 5 && special.open.indexOf(s) < 0); }
   function days(a, b) { return Math.round((utc(b) - utc(a)) / 86400000) + 1; }
+  function endOn(s) { return Object.prototype.hasOwnProperty.call(endfree, s) ? endfree[s] : max; }
   function freeOn(s) { return Object.prototype.hasOwnProperty.call(free, s) ? free[s] : max; }
   var last = addDays(today, cfg.horizon);
 
@@ -68,6 +70,24 @@
     return m && Object.prototype.hasOwnProperty.call(m, s) ? m[s] : c.total;
   }
   // Доступен ли день: для обычного прибора свободно не меньше выбранного числа, для комплекта хватает каждого прибора.
+  function compEnd(c, s) {
+    var m = cend[c.id];
+    return m && Object.prototype.hasOwnProperty.call(m, s) ? m[s] : c.total;
+  }
+  // Можно ли вернуть прибор утром этого дня (до 12:00).
+  function endOk(s) {
+    if (!kit) return endOn(s) >= want();
+    var l = sel();
+    for (var i = 0; i < l.length; i++) if (compEnd(l[i].c, s) < l[i].n) return false;
+    return true;
+  }
+  // Период a..s: дни от выдачи до дня перед возвратом заняты целиком, в день возврата прибор нужен до 12:00.
+  function canEnd(a, s) {
+    if (s < a || weekend(s) || s > last || !endOk(s)) return false;
+    var stop = s === a ? s : addDays(s, -1);
+    for (var c = a; c <= stop; c = addDays(c, 1)) if (!availOk(c)) return false;
+    return true;
+  }
   function availOk(s) {
     if (!kit) return freeOn(s) >= want();
     var l = sel();
@@ -80,7 +100,11 @@
     for (var i = 0; i < l.length; i++) { var p = l[i].c.price > 0 ? l[i].c.price : 1; a += p * l[i].n; b += p * l[i].c.def; }
     return b > 0 ? Math.min(1, a / b) : 1;
   }
-  function pickable(s) { return s > today && s <= last && !weekend(s) && availOk(s); }
+  function pickable(s) {
+    if (s <= today || s > last || weekend(s)) return false;
+    if (from && !to && s >= from && canEnd(from, s)) return true;
+    return availOk(s);
+  }
 
   function render() {
     var y = +view.slice(0, 4), m = +view.slice(5, 7);
@@ -95,7 +119,7 @@
       var ok = pickable(s);
       var past = s <= today || s > last;
       if (past) cls += ' off';
-      else if (!availOk(s)) cls += ' busy';
+      else if (!availOk(s) && !(from && !to && canEnd(from, s))) cls += ' busy';
       else if (weekend(s)) cls += ' we';
       if (from && s === from) cls += ' sel start';
       else if (to && s === to) cls += ' sel end';
@@ -108,9 +132,29 @@
   }
 
   function rangeOk(a, b) {
-    for (var s = a; s <= b; s = addDays(s, 1)) if (!availOk(s)) return false;
-    return true;
+    return canEnd(a, b);
   }
+
+  var tFrom = form.querySelector('[name=ivs_t_from]');
+  var tTo = form.querySelector('[name=ivs_t_to]');
+  // В день, когда прибор возвращают утром, выдача с 13:00; при выдаче и возврате в один день возврат позже выдачи.
+  function syncTimes() {
+    var late = from && ret.indexOf(from) >= 0, i, o;
+    for (i = 0; i < tFrom.options.length; i++) {
+      o = tFrom.options[i];
+      o.disabled = o.hidden = late && o.value < '13:00';
+    }
+    if (tFrom.options[tFrom.selectedIndex].disabled) tFrom.value = '13:00';
+    var same = from && to && from === to;
+    for (i = 0; i < tTo.options.length; i++) {
+      o = tTo.options[i];
+      o.disabled = o.hidden = !!same && o.value <= tFrom.value;
+    }
+    if (tTo.options[tTo.selectedIndex].disabled) {
+      for (i = 0; i < tTo.options.length; i++) if (!tTo.options[i].disabled) { tTo.selectedIndex = i; break; }
+    }
+  }
+  tFrom.addEventListener('change', syncTimes);
 
   function update() {
     var ready = from && to;
@@ -124,6 +168,7 @@
     hint.textContent = '';
     var n = days(from, to);
     renderSum(n);
+    syncTimes();
   }
 
   function renderSum(n) {
@@ -152,9 +197,7 @@
     if (!from || to || s < from) { from = s; to = ''; }
     else {
       // Внутри периода не должно быть полностью занятых дней.
-      var okRange = true;
-      for (var c = from; c <= s; c = addDays(c, 1)) if (!availOk(c)) okRange = false;
-      if (!okRange || weekend(s)) { hint.textContent = T.busy; from = s; to = ''; if (!pickable(s)) from = ''; }
+      if (!canEnd(from, s)) { hint.textContent = T.busy; from = s; to = ''; if (!pickable(s)) from = ''; }
       else to = s;
     }
     render(); update();
@@ -181,6 +224,6 @@
 
   render(); update();
   fetch(cfg.rest, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-    free = j.free || {}; cfree = j.cfree || {}; max = j.max || 1; if (j.days) special = { open: j.days.open || [], closed: j.days.closed || [] }; render(); update();
+    free = j.free || {}; cfree = j.cfree || {}; endfree = j.endfree || {}; cend = j.cend || {}; ret = j.ret || []; max = j.max || 1; if (j.days) special = { open: j.days.open || [], closed: j.days.closed || [] }; render(); update();
   }).catch(function () {});
 })();

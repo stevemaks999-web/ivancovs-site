@@ -71,7 +71,7 @@ $has_portrait = file_exists( get_theme_file_path( 'assets/dmitrijs.jpg' ) );
 	<h2><?php ivs_e( 'Kā tas darbojas', 'Как это работает', 'How it works' ); ?></h2>
 	<div class="grid g4 steps">
 		<div class="card"><b><?php ivs_e( 'Izvēlieties', 'Выберите', 'Choose' ); ?></b><p class="mut"><?php ivs_e( 'Instruments vai gatavs komplekts', 'Прибор или готовый комплект', 'An instrument or a ready kit' ); ?></p></div>
-		<div class="card"><b><?php ivs_e( 'Rezervējiet', 'Забронируйте', 'Book' ); ?></b><p class="mut"><?php ivs_e( 'Datumi 9:00–18:00, bez dubultām rezervācijām', 'Даты 9:00–18:00, без двойных броней', 'Dates 9:00–18:00, no double bookings' ); ?></p></div>
+		<div class="card"><b><?php ivs_e( 'Rezervējiet', 'Забронируйте', 'Book' ); ?></b><p class="mut"><?php ivs_e( 'Saņemšana 9:00–18:00, atgriešana līdz 12:00, bez dubultām rezervācijām', 'Выдача 9:00–18:00, возврат до 12:00, без двойных броней', 'Pickup 9:00–18:00, return by 12:00, no double bookings' ); ?></p></div>
 		<div class="card"><b><?php ivs_e( 'Samaksājiet', 'Оплатите', 'Pay' ); ?></b><p class="mut"><?php ivs_e( 'Karte vai banka, drošības nauda instrumentiem no 500 €', 'Карта или банк, залог для приборов от 500 €', 'Card or bank, deposit for instruments from 500 €' ); ?></p></div>
 		<div class="card"><b><?php ivs_e( 'Saņemiet', 'Получите', 'Collect' ); ?></b><p class="mut"><?php ivs_e( 'Ar dokumentu, akts un rēķins e-pastā', 'С документом, акт и счёт на почту', 'With an ID, handover act and invoice by email' ); ?></p></div>
 	</div>
