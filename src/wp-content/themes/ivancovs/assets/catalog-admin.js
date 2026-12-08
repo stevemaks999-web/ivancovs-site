@@ -205,17 +205,17 @@
 
 	function renderTable(rows) {
 		if (state.bulkMode) {
-			return `<table class="ic-table">
+			return `<table class="ic-table ic-bulk-table">
 				<thead><tr>
 					<th>Товар</th>
-					<th>На сайте</th>
-					<th>1-й день €</th>
-					<th>След. день €</th>
-					<th>Неделя €</th>
-					<th>Месяц €</th>
+					<th>Виден</th>
+					<th>1-й д. €</th>
+					<th>След. €</th>
+					<th>Нед. €</th>
+					<th>Мес. €</th>
 					<th></th>
 					<th>Залог €</th>
-					<th>Штук</th>
+					<th>Шт.</th>
 				</tr></thead>
 				<tbody>${rows.map(renderBulkRow).join('')}</tbody>
 			</table>`;
@@ -307,7 +307,7 @@
 			<td><input class="ic-num-in" type="number" step="0.5" min="0" data-bulk="price_month" data-id="${p.id}" value="${esc(d.price_month)}"></td>
 			<td><button type="button" class="ic-btn sm" data-act="bulk-calc" data-id="${p.id}" title="Неделя = 4×след., Месяц = 16×след.">×4/×16</button></td>
 			<td><input class="ic-num-in" type="number" step="1" min="0" data-bulk="deposit" data-id="${p.id}" value="${esc(d.deposit)}"></td>
-			<td><input class="ic-num-in" type="number" step="1" min="1" style="width:62px" data-bulk="units" data-id="${p.id}" value="${esc(d.units)}"></td>
+			<td><input class="ic-num-in" type="number" step="1" min="1" style="width:50px" data-bulk="units" data-id="${p.id}" value="${esc(d.units)}"></td>
 		</tr>`;
 	}
 

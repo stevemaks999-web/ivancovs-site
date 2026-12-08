@@ -324,17 +324,17 @@ table.ic-table {
 	text-align: left;
 }
 table.ic-table th {
-	padding: 10px 10px;
+	padding: 9px 8px;
 	font-size: 11px;
 	text-transform: uppercase;
-	letter-spacing: 0.04em;
+	letter-spacing: 0.03em;
 	color: var(--ic-mut);
 	background: #f8fafc;
 	border-bottom: 1px solid var(--ic-line);
 	white-space: nowrap;
 }
 table.ic-table td {
-	padding: 10px 10px;
+	padding: 9px 8px;
 	border-bottom: 1px solid var(--ic-line);
 	vertical-align: middle;
 }
@@ -355,12 +355,12 @@ table.ic-table tbody tr:last-child td {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	min-width: 195px;
+	min-width: 170px;
 }
 .ic-thumb {
-	width: 52px;
-	height: 52px;
-	border-radius: 9px;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
 	border: 1px solid var(--ic-line);
 	background: #f3f6fa;
 	flex: none;
@@ -484,14 +484,39 @@ table.ic-table tbody tr:last-child td {
 	white-space: nowrap;
 }
 .ic-num-in {
-	width: 66px;
-	padding: 6px 6px;
+	width: 58px;
+	padding: 5px 5px;
 	border: 1px solid var(--ic-line);
 	border-radius: 7px;
 	font-size: 13px;
 	font-weight: 600;
 	text-align: right;
 	background: #fff;
+}
+table.ic-table.ic-bulk-table th,
+table.ic-table.ic-bulk-table td {
+	padding: 8px 5px;
+}
+table.ic-table.ic-bulk-table th:first-child,
+table.ic-table.ic-bulk-table td:first-child {
+	padding-left: 10px;
+}
+table.ic-table.ic-bulk-table th:last-child,
+table.ic-table.ic-bulk-table td:last-child {
+	padding-right: 10px;
+}
+table.ic-table.ic-bulk-table .ic-prod-cell {
+	min-width: 155px;
+	max-width: 240px;
+	gap: 8px;
+}
+table.ic-table.ic-bulk-table .ic-thumb {
+	width: 36px;
+	height: 36px;
+}
+table.ic-table.ic-bulk-table .ic-title {
+	font-size: 13px;
+	line-height: 1.25;
 }
 .ic-num-in:focus {
 	outline: none;
@@ -501,8 +526,9 @@ table.ic-table tbody tr:last-child td {
 .ic-actions {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: 4px;
 	justify-content: flex-end;
+	white-space: nowrap;
 }
 
 /* Плавающая панель сохранения цен */
