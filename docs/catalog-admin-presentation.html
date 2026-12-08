@@ -401,10 +401,10 @@ html, body {
 					<div class="ui-row" style="background:#f8fafc">
 						<b>IVANCOV<span style="color:var(--acc)">S</span></b>
 						<div style="display:flex;gap:4px;flex-wrap:wrap">
+							<span class="ui-btn-m">📅 Календарь броней</span>
 							<span class="ui-btn-m">Заказы</span>
 							<span class="ui-btn-m">Выходные</span>
 							<span class="ui-btn-m">Telegram</span>
-							<span class="ui-btn-m">Во весь экран</span>
 							<span class="ui-btn-m">+ Комплект</span>
 							<span class="ui-btn-m prim">+ Новый прибор</span>
 						</div>
@@ -422,16 +422,16 @@ html, body {
 						<span class="ui-btn-m">☑️ Быстрая правка цен</span>
 					</div>
 					<div class="ui-row">
-						<div><b>Testo 420</b> <span class="ui-pill">IVS-01</span> <span class="ui-pill green">На сайте</span></div>
-						<div><span class="ui-btn-m">Изменить</span> <span class="ui-btn-m">⧉</span> <span class="ui-btn-m">↗</span> <span class="ui-btn-m" style="color:var(--err)">🗑</span></div>
+						<div><b>Testo 420</b> <span class="ui-pill">IVS-01</span> <span class="ui-pill green">На сайте</span> <span class="ui-pill blue">2 брон.</span></div>
+						<div><span class="ui-btn-m">📅</span> <span class="ui-btn-m">Изменить</span> <span class="ui-btn-m">⧉</span> <span class="ui-btn-m" style="color:var(--err)">🗑</span></div>
 					</div>
 				</div>
 
 				<div class="num-list">
-					<div class="num-item"><div class="num-dot">1</div><div><b>Шапка</b><span>Переход в Заказы, Выходные, Telegram и добавление товаров.</span></div></div>
+					<div class="num-item"><div class="num-dot">1</div><div><b>Шапка</b><span>«📅 Календарь броней», Заказы, Выходные, Telegram и добавление.</span></div></div>
 					<div class="num-item"><div class="num-dot">2</div><div><b>Счётчики</b><span>Клик фильтрует список (например, «Скрытые» или «Без фото»).</span></div></div>
 					<div class="num-item"><div class="num-dot">3</div><div><b>Поиск и режим цен</b><span>Мгновенный поиск + массовое редактирование цен.</span></div></div>
-					<div class="num-item"><div class="num-dot">4</div><div><b>Строка товара</b><span>Тумблер показа, «Изменить», копия ⧉, сайт ↗, корзина 🗑.</span></div></div>
+					<div class="num-item"><div class="num-dot">4</div><div><b>Строка товара</b><span>Тумблер показа, календарь 📅, «Изменить», копия ⧉, корзина 🗑.</span></div></div>
 				</div>
 			</div>
 		</div>
@@ -632,30 +632,29 @@ html, body {
 	<!-- СЛАЙД 8: КАЛЕНДАРЬ -->
 	<section class="slide" data-title="Календарь">
 		<div>
-			<div class="slide-tag">Календарь и брони</div>
-			<h2>Календарь, выходные и ручная бронь</h2>
-			<p class="lead">Двойные брони невозможны. Выходные, праздники и выдачи для себя управляются в пару кликов.</p>
+			<div class="slide-tag">Календарь в админке</div>
+			<h2>Календарь броней и снятия с сайта</h2>
+			<p class="lead">Кнопка <b>«📅 Календарь броней»</b> в шапке (или <b>📅</b> на любом приборе) показывает занятость, заказы и ручные блоки.</p>
 
 			<div class="g3">
 				<div class="card white">
-					<h3>1. Как видит клиент</h3>
-					<p><b>Выдача:</b> 9:00–18:00<br><b>Возврат:</b> до 12:00<br><b>В тот же день:</b> с 13:00 уже можно выдать следующему.<br><b>Горизонт:</b> до 60 дней.</p>
+					<h3>1. Сетка по дням</h3>
+					<p>Видно свободные штуки (<code>2/3</code>), полностью занятые дни, выходные и утренний возврат <b>↩</b> (выдача с 13:00).</p>
 					<div class="cal-grid">
 						<span class="cal-d h">Пн</span><span class="cal-d h">Вт</span><span class="cal-d h">Ср</span><span class="cal-d h">Чт</span><span class="cal-d h">Пт</span><span class="cal-d h">Сб</span><span class="cal-d h">Вс</span>
-						<span class="cal-d">10</span><span class="cal-d blk">11</span><span class="cal-d blk">12</span><span class="cal-d ok">13</span><span class="cal-d">14</span><span class="cal-d off">15</span><span class="cal-d off">16</span>
+						<span class="cal-d">10</span><span class="cal-d blk">11</span><span class="cal-d blk">12</span><span class="cal-d ok">↩13</span><span class="cal-d">14</span><span class="cal-d off">15</span><span class="cal-d off">16</span>
 					</div>
 				</div>
 
 				<div class="card acc">
-					<h3>2. Выходные и праздники</h3>
-					<p style="margin-bottom:8px">Кнопка <b>«Выходные»</b> в шапке админки (или <b>🗓 Выходные дни</b> в Telegram):</p>
-					<p>● Суббота и воскресенье закрыты по умолчанию.<br>● 🟢 Нажатие открывает нужный выходной.<br>● 🔴 Будний день можно закрыть (праздник).</p>
+					<h3>2. Снять для себя в админке</h3>
+					<p style="margin-bottom:8px">Прямо над календарём прибора: выберите <b>Штук</b>, <b>Даты</b> и <b>Время (9:00–18:00)</b> → <b>«Снять с сайта»</b>.</p>
+					<p>Вернуть раньше времени — кнопка <b>«↩ Вернуть на сайт»</b> (видно и в Telegram).</p>
 				</div>
 
 				<div class="card ok">
-					<h3>3. Снять для себя и Google</h3>
-					<p style="margin-bottom:8px"><b>Прибор нужен самому?</b> В Telegram нажмите <b>📅 Забронировать</b> → выберите прибор, даты и время. Вернуть на сайт — в разделе <b>🚫 Снятые</b>.</p>
-					<p><b>Google Календарь «Брони»:</b> туда автоматически попадают все выдачи и возвраты.</p>
+					<h3>3. Заказы, выходные и Google</h3>
+					<p style="margin-bottom:8px">● <b>Клик на день</b> — кто забирает, телефон, счёт и ссылка на заказ.<br>● <b>Выходные</b> — открыть нужную субботу/воскресенье.<br>● <b>Google Календарь</b> — все выдачи и возвраты попадают туда сами.</p>
 				</div>
 			</div>
 		</div>
@@ -705,7 +704,7 @@ html, body {
 						<tr><td><b>Поменять 10 цен сразу</b></td><td><b>Быстрая правка цен</b> → цифры → <span class="kbd">×4/×16</span> → <b>Сохранить все цены</b></td></tr>
 						<tr><td><b>Добавить прибор / комплект</b></td><td><b>+ Новый прибор</b> или <b>+ Комплект</b> → фото → цены → <b>Сохранить</b></td></tr>
 						<tr><td><b>Скрыть прибор с витрины</b></td><td>Тумблер <b>На сайте / Скрыт</b></td></tr>
-						<tr><td><b>Снять прибор на свои даты</b></td><td><b>Telegram</b> → <b>📅 Забронировать</b> (потом вернуть в «Снятые»)</td></tr>
+						<tr><td><b>Посмотреть календарь / снять на даты</b></td><td><b>📅</b> на приборе (или <b>📅 Календарь броней</b> в шапке) → <b>Снять с сайта</b></td></tr>
 						<tr><td><b>Открыть выходной / закрыть праздник</b></td><td><b>Выходные</b> в шапке (или <b>🗓 Выходные дни</b> в Telegram)</td></tr>
 					</tbody>
 				</table>
