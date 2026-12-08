@@ -111,7 +111,7 @@ function ivs_cat_build_lv_html( $specs, $kit ) {
 	return $out;
 }
 
-/** Подсчёт активных и будущих броней по товарам. */
+/** Подсчёт активных и будущих броней по товарам (без задвоения многосоставных комплектов). */
 function ivs_cat_booking_counts() {
 	global $wpdb;
 	$counts = array();
@@ -122,16 +122,30 @@ function ivs_cat_booking_counts() {
 	$today = function_exists( 'ivs_book_today' ) ? ivs_book_today() : wp_date( 'Y-m-d' );
 	$rows  = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT product_id, component_id, COUNT(*) AS cnt FROM {$t} WHERE active = 1 AND date_to >= %s GROUP BY product_id, component_id", // phpcs:ignore
+			"SELECT id, order_id, item_id, product_id, component_id, date_from, date_to FROM {$t} WHERE active = 1 AND date_to >= %s", // phpcs:ignore
 			$today
 		)
 	);
+	$seen_prod = array();
+	$seen_comp = array();
 	foreach ( (array) $rows as $r ) {
-		$pid             = (int) $r->product_id;
-		$cid             = (int) $r->component_id;
-		$counts[ $pid ]  = ( $counts[ $pid ] ?? 0 ) + (int) $r->cnt;
+		$pid = (int) $r->product_id;
+		$cid = (int) $r->component_id;
+		$sig = ( (int) $r->order_id > 0 )
+			? (int) $r->order_id . ':' . (int) $r->item_id . ':' . $r->date_from . ':' . $r->date_to . ':' . $pid
+			: 'blk:' . (int) $r->id;
+		if ( $pid && empty( $seen_prod[ $pid ][ $sig ] ) ) {
+			$seen_prod[ $pid ][ $sig ] = true;
+			$counts[ $pid ]            = ( $counts[ $pid ] ?? 0 ) + 1;
+		}
 		if ( $cid && $cid !== $pid ) {
-			$counts[ $cid ] = ( $counts[ $cid ] ?? 0 ) + (int) $r->cnt;
+			$csig = ( (int) $r->order_id > 0 )
+				? (int) $r->order_id . ':' . (int) $r->item_id . ':' . $r->date_from . ':' . $r->date_to . ':' . $cid
+				: 'blk:' . (int) $r->id;
+			if ( empty( $seen_comp[ $cid ][ $csig ] ) ) {
+				$seen_comp[ $cid ][ $csig ] = true;
+				$counts[ $cid ]            = ( $counts[ $cid ] ?? 0 ) + 1;
+			}
 		}
 	}
 	return $counts;
@@ -178,6 +192,7 @@ function ivs_cat_serialize_product( $post, $booking_counts = array(), $kit_refs 
 		'price_month'  => $month,
 		'deposit'      => $dep,
 		'units'        => $units,
+		'total_units'  => ( $is_kit && function_exists( 'ivs_book_total_units' ) ) ? max( 1, ivs_book_total_units( $id ) ) : $units,
 		'cat_ids'      => $cat_ids,
 		'thumb_id'     => $thumb_id,
 		'thumb_url'    => $thumb_url,
@@ -463,11 +478,15 @@ add_action( 'rest_api_init', function () {
 			if ( ! $rows ) {
 				return new WP_Error( 'empty', 'Нет изменений для сохранения', array( 'status' => 400 ) );
 			}
-			$updated = array();
+			$updated  = array();
+			$products = array();
+			$bookings = ivs_cat_booking_counts();
+			$all      = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'publish', 'draft', 'private' ), 'posts_per_page' => -1 ) );
+			$kit_refs = ivs_cat_kit_refs( $all );
 			foreach ( $rows as $row ) {
 				$id = absint( $row['id'] ?? 0 );
 				$p  = $id ? wc_get_product( $id ) : null;
-				if ( ! $p ) {
+				if ( ! $p || 'trash' === $p->get_status() ) {
 					continue;
 				}
 				if ( isset( $row['price_first'] ) ) {
@@ -496,9 +515,10 @@ add_action( 'rest_api_init', function () {
 				}
 				wc_delete_product_transients( $id );
 				clean_post_cache( $id );
-				$updated[] = $id;
+				$updated[]  = $id;
+				$products[] = ivs_cat_serialize_product( get_post( $id ), $bookings, $kit_refs, false );
 			}
-			return new WP_REST_Response( array( 'updated' => $updated ), 200 );
+			return new WP_REST_Response( array( 'updated' => $updated, 'products' => $products ), 200 );
 		},
 	) );
 
@@ -531,11 +551,26 @@ add_action( 'rest_api_init', function () {
 				'_regular_price', '_price', '_ivs_price_next', '_ivs_price_week', '_ivs_price_month',
 				'_ivs_deposit', '_ivs_kit_items', '_ivs_kit_discount', '_stock', '_thumbnail_id',
 				'_product_image_gallery', '_ivs_short_ru', '_ivs_short_en', '_ivs_desc_ru', '_ivs_desc_en',
+				'_ivs_rich_override',
 			);
 			foreach ( $copy_keys as $mk ) {
 				$val = get_post_meta( $src->ID, $mk, true );
 				if ( '' !== $val && null !== $val ) {
 					update_post_meta( $new_id, $mk, $val );
+				}
+			}
+			// Если у оригинала SEO-блоки лежали в product-seo-rich.json без переопределения, перенесём их в копию.
+			if ( '' === (string) get_post_meta( $new_id, '_ivs_rich_override', true ) && function_exists( 'ivs_product_rich' ) ) {
+				$seed = array();
+				foreach ( array( 'lv', 'ru', 'en' ) as $lcode ) {
+					$r = ivs_product_rich( $src->ID, $lcode );
+					if ( $r ) {
+						unset( $r['meta_desc'] );
+						$seed[ $lcode ] = $r;
+					}
+				}
+				if ( $seed ) {
+					update_post_meta( $new_id, '_ivs_rich_override', wp_json_encode( $seed, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
 				}
 			}
 			update_post_meta( $new_id, '_sku', $new_sku );
@@ -671,7 +706,248 @@ add_action( 'rest_api_init', function () {
 			), 201 );
 		},
 	) );
+
+	register_rest_route( 'ivs/v1/catalog', '/bookings', array(
+		'methods'             => 'GET',
+		'permission_callback' => $perm,
+		'callback'            => function ( WP_REST_Request $req ) {
+			$pid = absint( $req->get_param( 'product_id' ) );
+			return new WP_REST_Response( ivs_cat_bookings_payload( $pid ), 200 );
+		},
+	) );
+
+	register_rest_route( 'ivs/v1/catalog', '/blocks', array(
+		'methods'             => 'POST',
+		'permission_callback' => $perm,
+		'callback'            => function ( WP_REST_Request $req ) {
+			if ( ! function_exists( 'ivs_book_table' ) ) {
+				return new WP_Error( 'no_booking', 'Модуль бронирования не подключён', array( 'status' => 500 ) );
+			}
+			$body = (array) $req->get_json_params();
+			$pid  = absint( $body['product_id'] ?? 0 );
+			$post = $pid ? get_post( $pid ) : null;
+			if ( ! $post || 'product' !== $post->post_type || 'trash' === $post->post_status ) {
+				return new WP_Error( 'not_found', 'Прибор не найден', array( 'status' => 404 ) );
+			}
+			if ( function_exists( 'ivs_book_is_kit' ) && ivs_book_is_kit( $pid ) ) {
+				return new WP_Error( 'is_kit', 'Снимать с сайта можно отдельные приборы — комплекты закроются автоматически.', array( 'status' => 400 ) );
+			}
+			$from = sanitize_text_field( (string) ( $body['date_from'] ?? '' ) );
+			$to   = sanitize_text_field( (string) ( $body['date_to'] ?? '' ) );
+			$tf   = sanitize_text_field( (string) ( $body['t_from'] ?? '09:00' ) );
+			$tt   = sanitize_text_field( (string) ( $body['t_to'] ?? '18:00' ) );
+			$today = function_exists( 'ivs_book_today' ) ? ivs_book_today() : wp_date( 'Y-m-d' );
+			if ( ! function_exists( 'ivs_book_is_ymd' ) || ! ivs_book_is_ymd( $from ) || ! ivs_book_is_ymd( $to ) || $to < $from ) {
+				return new WP_Error( 'bad_dates', 'Укажите корректные даты (возврат не раньше начала).', array( 'status' => 400 ) );
+			}
+			if ( $to < $today ) {
+				return new WP_Error( 'past_date', 'Нельзя снять прибор на прошедшие даты.', array( 'status' => 400 ) );
+			}
+			if ( function_exists( 'ivs_book_valid_time' ) && ( ! ivs_book_valid_time( $tf ) || ! ivs_book_valid_time( $tt ) ) ) {
+				return new WP_Error( 'bad_time', 'Время должно быть с 09:00 до 18:00 (шаг 30 мин).', array( 'status' => 400 ) );
+			}
+			if ( $from === $to && function_exists( 'ivs_book_mins' ) && ivs_book_mins( $tt ) <= ivs_book_mins( $tf ) ) {
+				return new WP_Error( 'bad_time_order', 'При снятии на один день время возврата должно быть позже начала.', array( 'status' => 400 ) );
+			}
+			$units = function_exists( 'ivs_book_units' ) ? ivs_book_units( $pid ) : 1;
+			$qty   = max( 1, min( absint( $body['qty'] ?? $units ), $units ) );
+			$free  = function_exists( 'ivs_book_free_for_range' ) ? ivs_book_free_for_range( $pid, $from, $to, 0, null, true ) : $units;
+			if ( $free < $qty ) {
+				return new WP_Error( 'busy', 'На эти даты свободно только ' . max( 0, (int) $free ) . ' шт.', array( 'status' => 409 ) );
+			}
+			global $wpdb;
+			$wpdb->insert( ivs_book_table(), array( // phpcs:ignore
+				'order_id'     => 0,
+				'item_id'      => 0,
+				'product_id'   => $pid,
+				'component_id' => $pid,
+				'qty'          => $qty,
+				'date_from'    => $from,
+				'date_to'      => $to,
+				't_from'       => preg_replace( '/\D/', '', $tf ),
+				't_to'         => preg_replace( '/\D/', '', $tt ),
+				'active'       => 1,
+				'created'      => current_time( 'mysql', true ),
+			) );
+			$view_pid = absint( $body['view_product_id'] ?? $pid );
+			$res      = ivs_cat_bookings_payload( $view_pid );
+			$res['booking_counts'] = ivs_cat_booking_counts();
+			return new WP_REST_Response( $res, 201 );
+		},
+	) );
+
+	register_rest_route( 'ivs/v1/catalog', '/blocks/(?P<id>\d+)/delete', array(
+		'methods'             => 'POST',
+		'permission_callback' => $perm,
+		'callback'            => function ( WP_REST_Request $req ) {
+			if ( ! function_exists( 'ivs_book_table' ) ) {
+				return new WP_Error( 'no_booking', 'Модуль бронирования не подключён', array( 'status' => 500 ) );
+			}
+			global $wpdb;
+			$bid  = absint( $req['id'] );
+			$body = (array) $req->get_json_params();
+			$pid  = absint( $body['product_id'] ?? $req->get_param( 'product_id' ) );
+			$wpdb->delete( ivs_book_table(), array( 'id' => $bid, 'order_id' => 0 ) ); // phpcs:ignore
+			$res                   = ivs_cat_bookings_payload( $pid );
+			$res['booking_counts'] = ivs_cat_booking_counts();
+			return new WP_REST_Response( $res, 200 );
+		},
+	) );
 } );
+
+/** Формирует календарь занятости и список активных броней (по прибору или по всему каталогу). */
+function ivs_cat_bookings_payload( $product_id = 0 ) {
+	global $wpdb;
+	$today   = function_exists( 'ivs_book_today' ) ? ivs_book_today() : wp_date( 'Y-m-d' );
+	$horizon = defined( 'IVS_BOOK_HORIZON' ) ? IVS_BOOK_HORIZON : 60;
+	$to      = gmdate( 'Y-m-d', strtotime( $today . ' UTC' ) + $horizon * DAY_IN_SECONDS );
+	$special = function_exists( 'ivs_book_special_days' ) ? ivs_book_special_days() : array( 'open' => array(), 'closed' => array() );
+	$out     = array(
+		'today'        => $today,
+		'horizon'      => $horizon,
+		'special_days' => $special,
+		'bookings'     => array(),
+		'calendar'     => null,
+	);
+	if ( ! function_exists( 'ivs_book_table' ) ) {
+		return $out;
+	}
+
+	$t    = ivs_book_table();
+	$rows = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT id, order_id, item_id, product_id, component_id, qty, date_from, date_to, t_from, t_to FROM {$t} WHERE active = 1 AND date_to >= %s ORDER BY date_from ASC, id ASC", // phpcs:ignore
+			$today
+		)
+	);
+
+	$filter_cids = array();
+	if ( $product_id > 0 ) {
+		$comp        = function_exists( 'ivs_book_components' ) ? ivs_book_components( $product_id ) : array( $product_id => 1 );
+		$filter_cids = array_map( 'intval', array_keys( $comp ) );
+	}
+
+	$fmt_hhmm = function ( $v ) {
+		$d = preg_replace( '/\D/', '', (string) $v );
+		return 4 === strlen( $d ) ? substr( $d, 0, 2 ) . ':' . substr( $d, 2, 2 ) : '';
+	};
+	$st_labels = array(
+		'on-hold'    => 'Ждёт оплаты',
+		'pending'    => 'Не оплачен',
+		'processing' => 'Принят',
+		'completed'  => 'Закрыт',
+		'cancelled'  => 'Отменён',
+	);
+
+	$grouped      = array();
+	$orders_cache = array();
+	foreach ( (array) $rows as $r ) {
+		$oid = (int) $r->order_id;
+		$pid = (int) $r->product_id;
+		$cid = (int) $r->component_id;
+		if ( $product_id > 0 && $pid !== $product_id && ! in_array( $cid, $filter_cids, true ) ) {
+			continue;
+		}
+		$key = $oid > 0
+			? ( $oid . ':' . (int) $r->item_id . ':' . $pid . ':' . $r->date_from . ':' . $r->date_to )
+			: ( 'blk:' . (int) $r->id );
+
+		if ( isset( $grouped[ $key ] ) ) {
+			if ( $cid && ! in_array( $cid, $grouped[ $key ]['_cids'], true ) ) {
+				$grouped[ $key ]['_cids'][]       = $cid;
+				$grouped[ $key ]['components'][] = html_entity_decode( get_the_title( $cid ), ENT_QUOTES, 'UTF-8' );
+			}
+			continue;
+		}
+
+		$entry = array(
+			'id'            => (int) $r->id,
+			'order_id'      => $oid,
+			'is_block'      => 0 === $oid,
+			'product_id'    => $pid,
+			'product_title' => html_entity_decode( get_the_title( $pid ), ENT_QUOTES, 'UTF-8' ),
+			'component_id'  => $cid,
+			'via_component' => ( $product_id > 0 && $pid !== $product_id ),
+			'components'    => $cid ? array( html_entity_decode( get_the_title( $cid ), ENT_QUOTES, 'UTF-8' ) ) : array(),
+			'_cids'         => $cid ? array( $cid ) : array(),
+			'qty'           => (int) $r->qty,
+			'date_from'     => $r->date_from,
+			'date_to'       => $r->date_to,
+			't_from'        => $fmt_hhmm( $r->t_from ),
+			't_to'          => $fmt_hhmm( $r->t_to ),
+		);
+
+		if ( $oid > 0 ) {
+			if ( ! array_key_exists( $oid, $orders_cache ) ) {
+				$orders_cache[ $oid ] = function_exists( 'wc_get_order' ) ? wc_get_order( $oid ) : null;
+			}
+			$order = $orders_cache[ $oid ];
+			if ( $order ) {
+				$st = $order->get_status();
+				if ( $order->get_meta( '_ivs_returned_at' ) ) {
+					$st_lbl = 'Возвращён';
+				} elseif ( $order->get_meta( '_ivs_issued_at' ) ) {
+					$st_lbl = 'Выдан';
+				} else {
+					$st_lbl = $st_labels[ $st ] ?? $st;
+				}
+				$item = $order->get_item( (int) $r->item_id );
+				if ( $item ) {
+					$entry['qty']    = (int) $item->get_quantity();
+					$entry['t_from'] = (string) $item->get_meta( '_ivs_t_from' ) ?: $entry['t_from'];
+					$entry['t_to']   = (string) $item->get_meta( '_ivs_t_to' ) ?: $entry['t_to'];
+				}
+				$entry['order_status']       = $st;
+				$entry['order_status_label'] = $st_lbl;
+				$entry['order_url']          = $order->get_edit_order_url();
+				$entry['invoice_url']        = function_exists( 'ivs_doc_url' ) ? ivs_doc_url( $order, 'invoice' ) : '';
+				$entry['pickup_name']        = function_exists( 'ivs_book_pickup_name' ) ? ivs_book_pickup_name( $order ) : '';
+				$entry['customer_name']      = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
+				$entry['customer_phone']     = (string) $order->get_billing_phone();
+				$entry['customer_email']     = (string) $order->get_billing_email();
+				$entry['issued_at']          = (string) $order->get_meta( '_ivs_issued_at' );
+				$entry['returned_at']        = (string) $order->get_meta( '_ivs_returned_at' );
+				$entry['total']              = (float) $order->get_total();
+			}
+		}
+
+		$grouped[ $key ] = $entry;
+	}
+
+	foreach ( $grouped as &$g ) {
+		unset( $g['_cids'] );
+	}
+	unset( $g );
+	$out['bookings'] = array_values( $grouped );
+
+	if ( $product_id > 0 && 'product' === get_post_type( $product_id ) ) {
+		$is_kit = function_exists( 'ivs_book_is_kit' ) && ivs_book_is_kit( $product_id );
+		$comp   = function_exists( 'ivs_book_components' ) ? ivs_book_components( $product_id ) : array( $product_id => 1 );
+		$comps  = array();
+		if ( $is_kit && ! isset( $comp[ $product_id ] ) ) {
+			foreach ( $comp as $cid => $need ) {
+				$comps[] = array(
+					'id'    => (int) $cid,
+					'title' => html_entity_decode( get_the_title( $cid ), ENT_QUOTES, 'UTF-8' ),
+					'need'  => (int) $need,
+					'units' => function_exists( 'ivs_book_units' ) ? ivs_book_units( $cid ) : 1,
+				);
+			}
+		}
+		$out['calendar'] = array(
+			'product_id' => $product_id,
+			'title'      => html_entity_decode( get_the_title( $product_id ), ENT_QUOTES, 'UTF-8' ),
+			'is_kit'     => $is_kit,
+			'max'        => function_exists( 'ivs_book_total_units' ) ? max( 1, ivs_book_total_units( $product_id ) ) : 1,
+			'free'       => (object) ( function_exists( 'ivs_book_busy_days' ) ? ivs_book_busy_days( $product_id, $today, $to ) : array() ),
+			'endfree'    => (object) ( function_exists( 'ivs_book_busy_days' ) ? ivs_book_busy_days( $product_id, $today, $to, 0, null, 'end' ) : array() ),
+			'ret'        => function_exists( 'ivs_book_return_days' ) ? ivs_book_return_days( $product_id, $today, $to ) : array(),
+			'components' => $comps,
+		);
+	}
+
+	return $out;
+}
 
 /** Сохранение (создание или обновление) товара или комплекта. */
 function ivs_cat_handle_save( $id, $data ) {
@@ -717,7 +993,16 @@ function ivs_cat_handle_save( $id, $data ) {
 	$en      = isset( $i18n['en'] ) && is_array( $i18n['en'] ) ? $i18n['en'] : array();
 	$lv_cont = isset( $data['lv_content'] ) && is_array( $data['lv_content'] ) ? $data['lv_content'] : array();
 
-	$short_lv = trim( sanitize_textarea_field( (string) ( $lv['short'] ?? $lv['overview'] ?? '' ) ) );
+	$clean_line = function ( $v ) {
+		$s = preg_replace( '/<(?=\s*\d)/', '&lt;', (string) $v );
+		return html_entity_decode( sanitize_text_field( $s ), ENT_QUOTES, 'UTF-8' );
+	};
+	$clean_text = function ( $v ) {
+		$s = preg_replace( '/<(?=\s*\d)/', '&lt;', (string) $v );
+		return html_entity_decode( sanitize_textarea_field( $s ), ENT_QUOTES, 'UTF-8' );
+	};
+
+	$short_lv = trim( $clean_text( $lv['short'] ?? $lv['overview'] ?? '' ) );
 	$mode     = ( isset( $lv_cont['mode'] ) && 'html' === $lv_cont['mode'] ) ? 'html' : 'lines';
 	if ( 'html' === $mode ) {
 		$post_content = wp_kses_post( (string) ( $lv_cont['html'] ?? '' ) );
@@ -822,15 +1107,15 @@ function ivs_cat_handle_save( $id, $data ) {
 	}
 
 	// Переводы RU/EN в пост-мете.
-	$short_ru = trim( sanitize_textarea_field( (string) ( $ru['short'] ?? $ru['overview'] ?? '' ) ) );
-	$short_en = trim( sanitize_textarea_field( (string) ( $en['short'] ?? $en['overview'] ?? '' ) ) );
+	$short_ru = trim( $clean_text( $ru['short'] ?? $ru['overview'] ?? '' ) );
+	$short_en = trim( $clean_text( $en['short'] ?? $en['overview'] ?? '' ) );
 	update_post_meta( $id, '_ivs_short_ru', $short_ru );
 	update_post_meta( $id, '_ivs_short_en', $short_en );
 
-	$ru_specs = array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $ru['specs'] ?? array() ) ) ) );
-	$ru_kit   = trim( sanitize_text_field( (string) ( $ru['kit'] ?? '' ) ) );
-	$en_specs = array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $en['specs'] ?? array() ) ) ) );
-	$en_kit   = trim( sanitize_text_field( (string) ( $en['kit'] ?? '' ) ) );
+	$ru_specs = array_values( array_filter( array_map( $clean_line, (array) ( $ru['specs'] ?? array() ) ) ) );
+	$ru_kit   = trim( $clean_line( $ru['kit'] ?? '' ) );
+	$en_specs = array_values( array_filter( array_map( $clean_line, (array) ( $en['specs'] ?? array() ) ) ) );
+	$en_kit   = trim( $clean_line( $en['kit'] ?? '' ) );
 
 	$build_loc_html = function ( $specs, $kit, $lbl ) {
 		$h = '';
@@ -849,13 +1134,13 @@ function ivs_cat_handle_save( $id, $data ) {
 	update_post_meta( $id, '_ivs_desc_ru', $ru_specs || $ru_kit ? $build_loc_html( $ru_specs, $ru_kit, 'Комплектация:' ) : wp_kses_post( (string) ( $ru['raw_desc'] ?? '' ) ) );
 	update_post_meta( $id, '_ivs_desc_en', $en_specs || $en_kit ? $build_loc_html( $en_specs, $en_kit, 'Included:' ) : wp_kses_post( (string) ( $en['raw_desc'] ?? '' ) ) );
 
-	// Сохраняем расширенные SEO-блоки (_ivs_rich_override), чтобы правки сразу меняли текст на сайте.
-	$clean_faqs = function ( $arr ) {
+	// Сохраняем расширенные SEO-блоки (_ivs_rich_override) только для полей, отличающихся от product-seo-rich.json.
+	$clean_faqs = function ( $arr ) use ( $clean_line, $clean_text ) {
 		$out = array();
 		foreach ( (array) $arr as $pair ) {
 			if ( is_array( $pair ) && count( $pair ) >= 2 ) {
-				$q = trim( sanitize_text_field( (string) $pair[0] ) );
-				$a = trim( sanitize_textarea_field( (string) $pair[1] ) );
+				$q = trim( $clean_line( $pair[0] ) );
+				$a = trim( $clean_text( $pair[1] ) );
 				if ( '' !== $q && '' !== $a ) {
 					$out[] = array( $q, $a );
 				}
@@ -863,43 +1148,65 @@ function ivs_cat_handle_save( $id, $data ) {
 		}
 		return $out;
 	};
-	$clean_pts = function ( $arr ) {
-		return array_values( array_filter( array_map( 'sanitize_text_field', (array) $arr ), function ( $x ) {
+	$clean_pts = function ( $arr ) use ( $clean_line ) {
+		return array_values( array_filter( array_map( $clean_line, (array) $arr ), function ( $x ) {
 			return '' !== trim( $x );
 		} ) );
 	};
 
-	$rich_override = array(
+	$rich_candidate = array(
 		'lv' => array(
-			'label'        => trim( sanitize_text_field( (string) ( $lv['label'] ?? '' ) ) ),
-			'overview'     => trim( sanitize_textarea_field( (string) ( $lv['overview'] ?? $short_lv ) ) ),
-			'usage_intro'  => trim( sanitize_textarea_field( (string) ( $lv['usage_intro'] ?? '' ) ) ),
+			'label'        => trim( $clean_line( $lv['label'] ?? '' ) ),
+			'overview'     => trim( $clean_text( $lv['overview'] ?? $short_lv ) ),
+			'usage_intro'  => trim( $clean_text( $lv['usage_intro'] ?? '' ) ),
 			'usage_points' => $clean_pts( $lv['usage_points'] ?? array() ),
-			'field_notes'  => trim( sanitize_textarea_field( (string) ( $lv['field_notes'] ?? '' ) ) ),
+			'field_notes'  => trim( $clean_text( $lv['field_notes'] ?? '' ) ),
 			'faqs'         => $clean_faqs( $lv['faqs'] ?? array() ),
 		),
 		'ru' => array(
-			'label'        => trim( sanitize_text_field( (string) ( $ru['label'] ?? '' ) ) ),
-			'overview'     => trim( sanitize_textarea_field( (string) ( $ru['overview'] ?? $short_ru ) ) ),
+			'label'        => trim( $clean_line( $ru['label'] ?? '' ) ),
+			'overview'     => trim( $clean_text( $ru['overview'] ?? $short_ru ) ),
 			'specs'        => $ru_specs,
 			'kit'          => $ru_kit,
-			'usage_intro'  => trim( sanitize_textarea_field( (string) ( $ru['usage_intro'] ?? '' ) ) ),
+			'usage_intro'  => trim( $clean_text( $ru['usage_intro'] ?? '' ) ),
 			'usage_points' => $clean_pts( $ru['usage_points'] ?? array() ),
-			'field_notes'  => trim( sanitize_textarea_field( (string) ( $ru['field_notes'] ?? '' ) ) ),
+			'field_notes'  => trim( $clean_text( $ru['field_notes'] ?? '' ) ),
 			'faqs'         => $clean_faqs( $ru['faqs'] ?? array() ),
 		),
 		'en' => array(
-			'label'        => trim( sanitize_text_field( (string) ( $en['label'] ?? '' ) ) ),
-			'overview'     => trim( sanitize_textarea_field( (string) ( $en['overview'] ?? $short_en ) ) ),
+			'label'        => trim( $clean_line( $en['label'] ?? '' ) ),
+			'overview'     => trim( $clean_text( $en['overview'] ?? $short_en ) ),
 			'specs'        => $en_specs,
 			'kit'          => $en_kit,
-			'usage_intro'  => trim( sanitize_textarea_field( (string) ( $en['usage_intro'] ?? '' ) ) ),
+			'usage_intro'  => trim( $clean_text( $en['usage_intro'] ?? '' ) ),
 			'usage_points' => $clean_pts( $en['usage_points'] ?? array() ),
-			'field_notes'  => trim( sanitize_textarea_field( (string) ( $en['field_notes'] ?? '' ) ) ),
+			'field_notes'  => trim( $clean_text( $en['field_notes'] ?? '' ) ),
 			'faqs'         => $clean_faqs( $en['faqs'] ?? array() ),
 		),
 	);
-	update_post_meta( $id, '_ivs_rich_override', wp_json_encode( $rich_override, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+	$json_all      = function_exists( 'ivs_product_rich_all' ) ? ivs_product_rich_all() : array();
+	$post_slug     = (string) get_post_field( 'post_name', $id );
+	$json_base     = ( '' !== $post_slug && isset( $json_all[ $post_slug ] ) && is_array( $json_all[ $post_slug ] ) ) ? $json_all[ $post_slug ] : array();
+	$rich_override = array();
+	foreach ( $rich_candidate as $lcode => $fields ) {
+		$base_lang = isset( $json_base[ $lcode ] ) && is_array( $json_base[ $lcode ] ) ? $json_base[ $lcode ] : array();
+		foreach ( $fields as $fk => $fv ) {
+			$has_base = array_key_exists( $fk, $base_lang );
+			$is_empty = is_array( $fv ) ? empty( $fv ) : ( '' === $fv );
+			if ( $has_base ) {
+				if ( $fv !== $base_lang[ $fk ] ) {
+					$rich_override[ $lcode ][ $fk ] = $fv;
+				}
+			} elseif ( ! $is_empty ) {
+				$rich_override[ $lcode ][ $fk ] = $fv;
+			}
+		}
+	}
+	if ( $rich_override ) {
+		update_post_meta( $id, '_ivs_rich_override', wp_json_encode( $rich_override, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+	} else {
+		delete_post_meta( $id, '_ivs_rich_override' );
+	}
 
 	wc_delete_product_transients( $id );
 	clean_post_cache( $id );
