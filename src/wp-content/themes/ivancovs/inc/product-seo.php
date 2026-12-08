@@ -24,15 +24,41 @@ function ivs_product_rich_all() {
 	return $cache;
 }
 
+/** Карта slug => ID для быстрого поиска переопределений из админки. */
+function ivs_product_slug_id( $slug ) {
+	static $map = null;
+	if ( null === $map ) {
+		global $wpdb;
+		$map  = array();
+		$rows = $wpdb->get_results( "SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type='product'" ); // phpcs:ignore
+		foreach ( $rows as $r ) {
+			if ( '' !== $r->post_name ) {
+				$map[ $r->post_name ] = (int) $r->ID;
+			}
+		}
+	}
+	return $map[ $slug ] ?? 0;
+}
+
 /** Возвращает локализованный блок SEO-данных по слагу или ID товара (пустой массив, если записи нет). */
 function ivs_product_rich( $slug_or_id, $lang = null ) {
 	$all  = ivs_product_rich_all();
+	$id   = is_numeric( $slug_or_id ) ? (int) $slug_or_id : ivs_product_slug_id( (string) $slug_or_id );
 	$slug = is_numeric( $slug_or_id ) ? (string) get_post_field( 'post_name', (int) $slug_or_id ) : (string) $slug_or_id;
 	$lang = $lang ? $lang : ivs_lang();
-	if ( '' === $slug || empty( $all[ $slug ][ $lang ] ) || ! is_array( $all[ $slug ][ $lang ] ) ) {
-		return array();
+	$base = ( '' !== $slug && ! empty( $all[ $slug ][ $lang ] ) && is_array( $all[ $slug ][ $lang ] ) ) ? $all[ $slug ][ $lang ] : array();
+	if ( $id ) {
+		$raw = get_post_meta( $id, '_ivs_rich_override', true );
+		if ( is_string( $raw ) && '' !== $raw ) {
+			$ovr = json_decode( $raw, true );
+			if ( is_array( $ovr ) && ! empty( $ovr[ $lang ] ) && is_array( $ovr[ $lang ] ) ) {
+				foreach ( $ovr[ $lang ] as $k => $v ) {
+					$base[ $k ] = $v;
+				}
+			}
+		}
 	}
-	return $all[ $slug ][ $lang ];
+	return $base;
 }
 
 /** Общий текст категории: где применяют такие приборы. Ключ: слаг категории (для комплектов 'komplekti'). */
