@@ -17,6 +17,7 @@
 		dirtyBulk: {}, // id => { price_first, price_next, price_week, price_month, deposit, units, status }
 		drawer: null, // { data, langTab, dirty, loading, saving, seoOpen, lvHtmlMode, buyPrice }
 		mediaModal: null, // { loading, items, search, page, pages, target: 'main'|'gallery' }
+		bookingsModal: null, // { productId, title, loading, saving, month, selectedDate, data, form }
 		fullscreen: localStorage.getItem('ivs_cat_fs') === '1',
 		toasts: [],
 	};
@@ -36,6 +37,77 @@
 	};
 	const round2 = (v) => Math.round(num(v) * 100) / 100;
 	const roundHalf = (v) => Math.round(num(v) * 2) / 2;
+	const fmtDateRu = (ymd) => (ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd)) ? `${ymd.slice(8, 10)}.${ymd.slice(5, 7)}.${ymd.slice(0, 4)}` : (ymd || '');
+	const calcRentPrice = (p, days) => {
+		const first = Math.max(0, num(p.price_first));
+		const nxtVal = num(p.price_next);
+		const next = nxtVal > 0 ? nxtVal : first;
+		const units = [];
+		if (num(p.price_week) > 0) units.push([7, num(p.price_week)]);
+		if (num(p.price_month) > 0) units.push([30, num(p.price_month)]);
+		const dp = [0];
+		for (let i = 1; i <= days; i++) {
+			let best = dp[i - 1] + (i === 1 ? first : next);
+			for (const [uDays, uPrice] of units) {
+				best = Math.min(best, dp[Math.max(0, i - uDays)] + uPrice);
+			}
+			dp[i] = best;
+		}
+		return round2(dp[days] || 0);
+	};
+	const buildLvHtml = (specs, kit) => {
+		const lines = (specs || []).map((s) => String(s || '').trim()).filter(Boolean);
+		let out = '';
+		if (lines.length) {
+			out += '<ul>' + lines.map((l) => `<li>${esc(l)}</li>`).join('') + '</ul>';
+		}
+		const k = String(kit || '').trim();
+		if (k) {
+			out += `<p><strong>Komplektācija:</strong> ${esc(k)}</p>`;
+		}
+		return out;
+	};
+	const parseLvHtml = (html) => {
+		const raw = String(html || '').trim();
+		if (!raw) return { clean: true, specs: [], kit: '' };
+		const doc = new DOMParser().parseFromString(raw, 'text/html');
+		let kit = '';
+		const bodyKids = Array.from(doc.body.children);
+		let extraMarkup = false;
+		const specs = [];
+		for (const el of bodyKids) {
+			const tag = el.tagName.toUpperCase();
+			if (tag === 'UL') {
+				for (const kid of Array.from(el.children)) {
+					if (kid.tagName.toUpperCase() === 'LI') {
+						const t = (kid.textContent || '').trim();
+						if (t) specs.push(t);
+					} else {
+						extraMarkup = true;
+					}
+				}
+			} else if (tag === 'P' && !kit && /^\s*Komplekt[āa]cija:/i.test(el.textContent || '')) {
+				kit = (el.textContent || '').replace(/^\s*Komplekt[āa]cija:\s*/i, '').trim();
+			} else {
+				extraMarkup = true;
+				const txt = (el.textContent || '').trim();
+				if (txt) {
+					for (const line of txt.split('\n')) {
+						const tl = line.trim();
+						if (tl) specs.push(tl);
+					}
+				}
+			}
+		}
+		if (!bodyKids.length && (doc.body.textContent || '').trim()) {
+			extraMarkup = true;
+			for (const line of (doc.body.textContent || '').split('\n')) {
+				const tl = line.trim();
+				if (tl) specs.push(tl);
+			}
+		}
+		return { clean: !extraMarkup, specs, kit };
+	};
 
 	async function api(path, opts = {}) {
 		const headers = Object.assign({ 'X-WP-Nonce': cfg.nonce || '' }, opts.headers || {});
@@ -135,6 +207,7 @@
 					${cfg.isDev ? '<span class="ic-badge dev">ТЕСТОВЫЙ САЙТ (STAGING)</span>' : ''}
 				</div>
 				<div class="ic-nav">
+					<button type="button" class="ic-btn sm" data-act="all-bookings">📅 Календарь броней</button>
 					<a class="ic-btn sm" href="${esc(cfg.ordersUrl || '#')}">Заказы</a>
 					<a class="ic-btn sm" href="${esc(cfg.daysUrl || '#')}">Выходные</a>
 					<a class="ic-btn sm" href="${esc(cfg.tgUrl || '#')}">Telegram</a>
@@ -194,6 +267,7 @@
 
 		renderDrawer();
 		renderMediaModal();
+		renderBookingsModal();
 	}
 
 	function statBtn(key, label, val, cls = '') {
@@ -204,7 +278,7 @@
 	}
 
 	function renderTable(rows) {
-		if (state.bulkMode) {
+		if (state.bulkMode && state.filter !== 'trash') {
 			return `<table class="ic-table ic-bulk-table">
 				<thead><tr>
 					<th>Товар</th>
@@ -246,7 +320,7 @@
 					${p.sku ? `<span class="ic-pill">${esc(p.sku)}</span>` : ''}
 					${p.is_kit ? '<span class="ic-pill kit">Комплект</span>' : ''}
 					${cats.map((c) => `<span>${esc(c)}</span>`).join(' · ')}
-					${p.bookings > 0 ? `<span class="ic-pill book">Броней: ${p.bookings}</span>` : ''}
+					${p.bookings > 0 ? `<button type="button" class="ic-pill book" data-act="bookings" data-id="${p.id}" title="Календарь и брони">${p.bookings} брон.</button>` : ''}
 				</div>
 			</div>
 		</div>`;
@@ -275,13 +349,14 @@
 				<div class="ic-price-sub">мес: ${p.price_month > 0 ? fmtEur(p.price_month) : '—'}</div>
 			</td>
 			<td>${p.deposit > 0 ? `<span class="ic-pill">${fmtEur(p.deposit)}</span>` : '<span class="ic-price-sub">нет</span>'}</td>
-			<td><b>${p.units}</b> шт.</td>
+			<td><b>${p.is_kit ? (p.total_units || p.units) : p.units}</b> шт.</td>
 			<td>
 				<div class="ic-actions">
 					${isTrash
 						? `<button type="button" class="ic-btn sm" data-act="restore" data-id="${p.id}">Восстановить</button>
 						   <button type="button" class="ic-btn sm danger" data-act="purge" data-id="${p.id}">Удалить навсегда</button>`
 						: `<button type="button" class="ic-btn sm soft" data-act="edit" data-id="${p.id}">Изменить</button>
+						   <button type="button" class="ic-btn sm icon" data-act="bookings" data-id="${p.id}" title="Календарь и брони">📅</button>
 						   <button type="button" class="ic-btn sm icon" data-act="duplicate" data-id="${p.id}" title="Создать копию">⧉</button>
 						   ${isPub && p.permalink ? `<a class="ic-btn sm icon" href="${esc(p.permalink)}" target="_blank" rel="noopener" title="Открыть на сайте">↗</a>` : ''}
 						   <button type="button" class="ic-btn sm icon danger" data-act="trash" data-id="${p.id}" title="В корзину">🗑</button>`}
@@ -451,11 +526,14 @@
 			return { idx, title: kp.title, qty: kp.qty, found };
 		});
 
-		const ex1 = num(p.price_first);
-		const ex3 = round2(num(p.price_first) + 2 * num(p.price_next));
-		const ex7 = num(p.price_week) > 0 ? num(p.price_week) : round2(num(p.price_first) + 6 * num(p.price_next));
+		const ex1 = calcRentPrice(p, 1);
+		const ex3 = calcRentPrice(p, 3);
+		const ex7 = calcRentPrice(p, 7);
 
 		const catsFiltered = state.categories.filter((c) => (p.is_kit ? c.is_kit : !c.is_kit));
+		const prevBody = backdrop.querySelector('.ic-d-body');
+		const prevScroll = prevBody && backdrop.dataset.pid === String(p.id) ? prevBody.scrollTop : 0;
+		backdrop.dataset.pid = String(p.id);
 
 		backdrop.innerHTML = `
 		<div class="ic-drawer">
@@ -469,6 +547,7 @@
 					</div>
 				</div>
 				<div class="ic-nav">
+					${p.id && p.status !== 'trash' ? `<button type="button" class="ic-btn sm" data-dact="open-bookings">📅 Брони${p.bookings ? ` (${p.bookings})` : ''}</button>` : ''}
 					${p.id && p.permalink ? `<a class="ic-btn sm" href="${esc(p.permalink)}" target="_blank" rel="noopener">На сайте ↗</a>` : ''}
 					<button type="button" class="ic-btn primary" data-dact="save" ${dr.saving ? 'disabled' : ''}>${dr.saving ? 'Сохранение…' : 'Сохранить'}</button>
 					<button type="button" class="ic-btn icon" data-dact="close" title="Закрыть">✕</button>
@@ -477,7 +556,7 @@
 
 			<div class="ic-d-body">
 				${p.bookings > 0 ? `<div class="ic-alert info">📅 Сейчас по этому товару есть активных/будущих броней: <b>${p.bookings}</b>. Цены и описания менять можно — существующие заказы не изменятся.</div>` : ''}
-				${(p.in_kits && p.in_kits.length) ? `<div class="ic-alert info">🧩 Входит в комплекты: ${p.in_kits.map((k) => `<b>${esc(k.title)}</b>`).join(', ')}. При переименовании прибора комплекты обновятся автоматически.</div>` : ''}
+				${(p.in_kits && p.in_kits.length) ? `<div class="ic-alert ${p.status !== 'publish' && p.in_kits.some((k) => k.status === 'publish') ? 'warn' : 'info'}">🧩 Входит в комплекты: ${p.in_kits.map((k) => `<b>${esc(k.title)}</b>`).join(', ')}. При переименовании прибора комплекты обновятся автоматически.${p.status !== 'publish' && p.in_kits.some((k) => k.status === 'publish') ? ' Прибор скрыт, но опубликованные комплекты с ним всё ещё учитывают его наличие.' : ''}</div>` : ''}
 
 				<!-- 1. Фотографии -->
 				<div class="ic-sec">
@@ -535,8 +614,11 @@
 							</div>
 							<div class="ic-field">
 								<label>Количество (шт. на складе)</label>
-								<input type="number" min="1" step="1" data-df="units" value="${esc(p.units)}">
-								<span class="ic-hint">Сколько параллельных броней доступно</span>
+								${p.is_kit
+									? `<input type="text" value="${esc(String(p.total_units || p.units) + ' шт. (по приборам)')}" disabled style="background:#f8fafc;color:var(--ic-mut)">
+									   <span class="ic-hint">Для комплекта считается автоматически по входящим приборам</span>`
+									: `<input type="number" min="1" step="1" data-df="units" value="${esc(p.units)}">
+									   <span class="ic-hint">Сколько параллельных броней доступно</span>`}
 							</div>
 						</div>
 					</div>
@@ -600,7 +682,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="ic-hint" style="margin-top:10px">
+					<div class="ic-hint ic-price-preview" style="margin-top:10px">
 						Клиент увидит (без PVN / с PVN 21%): 1 день — <b>${fmtEur(ex1)}</b> (${fmtEur(round2(ex1 * 1.21))}) ·
 						3 дня — <b>${fmtEur(ex3)}</b> (${fmtEur(round2(ex3 * 1.21))}) ·
 						7 дней — <b>${fmtEur(ex7)}</b> (${fmtEur(round2(ex7 * 1.21))})
@@ -626,13 +708,15 @@
 			</div>
 
 			<div class="ic-d-foot">
-				<span class="ic-hint">${dr.dirty ? '● Есть несохранённые правки' : 'Все изменения сохранены'}</span>
+				<span class="ic-hint ic-d-dirty">${dr.dirty ? '● Есть несохранённые правки' : 'Все изменения сохранены'}</span>
 				<div class="ic-nav">
 					<button type="button" class="ic-btn" data-dact="close">Закрыть</button>
 					<button type="button" class="ic-btn primary" data-dact="save" ${dr.saving ? 'disabled' : ''}>${dr.saving ? 'Сохранение…' : 'Сохранить изменения'}</button>
 				</div>
 			</div>
 		</div>`;
+		const newBody = backdrop.querySelector('.ic-d-body');
+		if (newBody && prevScroll) newBody.scrollTop = prevScroll;
 	}
 
 	function renderKitSection(instrumentsList, kitPartsRich, sumFirst, sumNext, p) {
@@ -825,6 +909,328 @@
 		</div>`;
 	}
 
+	/* ---------- Модалка календаря и броней ---------- */
+	const RU_MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+	const RU_WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+	function timeSelectOptions(selected) {
+		const opts = [];
+		for (let m = 9 * 60; m <= 18 * 60; m += 30) {
+			const v = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+			opts.push(`<option value="${v}" ${v === selected ? 'selected' : ''}>${v}</option>`);
+		}
+		return opts.join('');
+	}
+
+	function applyBookingCounts(countsMap) {
+		if (!countsMap) return;
+		for (const p of state.products) {
+			p.bookings = countsMap[p.id] ? parseInt(countsMap[p.id], 10) : 0;
+		}
+		if (state.drawer && state.drawer.data && state.drawer.data.id) {
+			const cid = state.drawer.data.id;
+			state.drawer.data.bookings = countsMap[cid] ? parseInt(countsMap[cid], 10) : 0;
+		}
+	}
+
+	async function openBookingsModal(productId = 0) {
+		const prod = productId ? state.products.find((x) => x.id === productId) : null;
+		const nowYm = new Date().toISOString().slice(0, 7);
+		state.bookingsModal = {
+			productId: productId || 0,
+			title: prod ? prod.title : 'Все активные брони',
+			loading: true,
+			saving: false,
+			month: nowYm,
+			selectedDate: '',
+			pickStep: 0,
+			data: null,
+			form: {
+				qty: prod ? Math.max(1, prod.units || 1) : 1,
+				date_from: '',
+				date_to: '',
+				t_from: '09:00',
+				t_to: '18:00',
+			},
+		};
+		renderBookingsModal();
+		try {
+			const res = await api('/bookings' + (productId ? ('?product_id=' + productId) : ''));
+			if (state.bookingsModal && state.bookingsModal.productId === (productId || 0)) {
+				state.bookingsModal.loading = false;
+				state.bookingsModal.data = res;
+				if (res.today) {
+					state.bookingsModal.month = res.today.slice(0, 7);
+					state.bookingsModal.form.date_from = res.today;
+					state.bookingsModal.form.date_to = res.today;
+				}
+				renderBookingsModal();
+			}
+		} catch (e) {
+			toast(e.message, 'err');
+			if (state.bookingsModal) {
+				state.bookingsModal.loading = false;
+				renderBookingsModal();
+			}
+		}
+	}
+
+	function shiftYm(ym, delta) {
+		let y = parseInt(ym.slice(0, 4), 10);
+		let m = parseInt(ym.slice(5, 7), 10) + delta;
+		if (m < 1) { m = 12; y--; }
+		else if (m > 12) { m = 1; y++; }
+		return `${y}-${String(m).padStart(2, '0')}`;
+	}
+
+	function renderBookingsCalendar(m) {
+		const d = m.data;
+		const cal = d && d.calendar;
+		if (!cal) return '';
+		const ym = m.month || d.today.slice(0, 7);
+		const y = parseInt(ym.slice(0, 4), 10);
+		const mo = parseInt(ym.slice(5, 7), 10);
+		const daysInMonth = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+		const firstDow = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7;
+		const max = Math.max(1, cal.max || 1);
+		const freeMap = cal.free || {};
+		const retSet = new Set(cal.ret || []);
+		const openSet = new Set((d.special_days && d.special_days.open) || []);
+		const closedSet = new Set((d.special_days && d.special_days.closed) || []);
+
+		let cells = '';
+		for (let i = 0; i < firstDow; i++) cells += '<span></span>';
+		for (let day = 1; day <= daysInMonth; day++) {
+			const ymd = `${ym}-${String(day).padStart(2, '0')}`;
+			const isPast = ymd < d.today;
+			const dow = (new Date(Date.UTC(y, mo - 1, day)).getUTCDay() + 6) % 7;
+			const isClosed = closedSet.has(ymd) || (dow >= 5 && !openSet.has(ymd));
+			const free = Object.prototype.hasOwnProperty.call(freeMap, ymd) ? freeMap[ymd] : max;
+			const isRet = retSet.has(ymd);
+			let cls = 'ic-cal-day';
+			if (isPast) cls += ' past';
+			else if (free <= 0) cls += ' full';
+			else if (free < max) cls += ' part';
+			else if (isClosed) cls += ' we';
+			if (m.selectedDate === ymd) cls += ' sel';
+			const freeLbl = isPast ? '' : (max > 1 ? `${free}/${max}` : (free > 0 ? 'своб.' : 'занят'));
+			cells += `<button type="button" class="${cls}" data-bact="cal-day" data-date="${ymd}" ${isPast ? 'disabled' : ''} title="${esc(ymd + (isRet ? ' · утренний возврат (выдача с 13:00)' : ''))}">
+				${isRet && !isPast ? '<span class="ret-dot">↩</span>' : ''}
+				<span class="dn">${day}</span>
+				<span class="df">${freeLbl}</span>
+			</button>`;
+		}
+
+		return `<div class="ic-cal-box">
+			<div class="ic-cal-head">
+				<button type="button" class="ic-btn sm icon" data-bact="cal-prev">‹</button>
+				<b>${RU_MONTHS[mo - 1]} ${y}</b>
+				<button type="button" class="ic-btn sm icon" data-bact="cal-next">›</button>
+			</div>
+			<div class="ic-cal-weekdays">${RU_WD.map((w) => `<span>${w}</span>`).join('')}</div>
+			<div class="ic-cal-days">${cells}</div>
+			<div class="ic-cal-legend">
+				<span><i style="background:#fff"></i>Свободно</span>
+				<span><i style="background:var(--ic-warn-soft)"></i>Частично</span>
+				<span><i style="background:var(--ic-err-soft)"></i>Занято</span>
+				<span><i style="background:#f1f5f9"></i>Выходной</span>
+				<span><b style="color:var(--ic-acc)">↩</b> Возврат утром</span>
+			</div>
+		</div>`;
+	}
+
+	function renderBookingCard(b, showProdTitle) {
+		const timeIn = b.t_from ? ` ${b.t_from}` : '';
+		const timeOut = b.t_to ? ` ${b.t_to}` : '';
+		const range = `${fmtDateRu(b.date_from)}${timeIn} → ${fmtDateRu(b.date_to)}${timeOut}`;
+		if (b.is_block) {
+			return `<div class="ic-book-card block">
+				<div class="ic-book-top">
+					<div>
+						<span class="ic-pill warn">Снято вручную</span>
+						${showProdTitle || b.via_component ? `<b>${esc(b.product_title)}</b>` : ''}
+						<span class="ic-pill">${b.qty} шт.</span>
+					</div>
+					<button type="button" class="ic-btn sm" data-bact="unblock" data-id="${b.id}">↩ Вернуть на сайт</button>
+				</div>
+				<div class="ic-hint" style="color:var(--ic-ink);font-weight:600">${esc(range)}</div>
+				${b.via_component ? `<div class="ic-hint">Закрывает комплект через входящий прибор</div>` : ''}
+			</div>`;
+		}
+		const stCls = (b.returned_at || b.order_status === 'completed') ? 'ok' : (b.issued_at ? 'book' : 'warn');
+		return `<div class="ic-book-card order">
+			<div class="ic-book-top">
+				<div>
+					<span class="ic-pill ${stCls}">Заказ №${b.order_id} · ${esc(b.order_status_label || b.order_status || '')}</span>
+					${showProdTitle || b.via_component ? `<b>${esc(b.product_title)}</b>` : ''}
+					<span class="ic-pill">${b.qty} шт.</span>
+				</div>
+				<div class="ic-nav">
+					${b.invoice_url ? `<a class="ic-btn sm" href="${esc(b.invoice_url)}" target="_blank" rel="noopener">Счёт ↗</a>` : ''}
+					${b.order_url ? `<a class="ic-btn sm soft" href="${esc(b.order_url)}" target="_blank" rel="noopener">Открыть заказ ↗</a>` : ''}
+				</div>
+			</div>
+			<div class="ic-hint" style="color:var(--ic-ink);font-weight:600">${esc(range)}</div>
+			<div class="ic-hint">
+				${b.pickup_name ? `Заберёт: <b>${esc(b.pickup_name)}</b> · ` : ''}
+				${b.customer_phone ? `${esc(b.customer_phone)} · ` : ''}
+				${b.customer_email ? esc(b.customer_email) : ''}
+				${b.total ? ` · <b>${fmtEur(b.total)}</b>` : ''}
+			</div>
+			${b.via_component ? `<div class="ic-hint">Влияет через компонент: ${esc((b.components || []).join(', '))}</div>` : ''}
+		</div>`;
+	}
+
+	function renderBookingsModal() {
+		let el = document.getElementById('ic-bookings-backdrop');
+		if (!state.bookingsModal) {
+			if (el) el.remove();
+			return;
+		}
+		if (!el) {
+			el = document.createElement('div');
+			el.id = 'ic-bookings-backdrop';
+			el.className = 'ic-backdrop';
+			el.style.zIndex = '100220';
+			document.body.appendChild(el);
+		}
+		const prevBody = el.querySelector('.ic-book-body');
+		const prevScroll = prevBody && el.dataset.pid === String(state.bookingsModal.productId) ? prevBody.scrollTop : 0;
+		el.dataset.pid = String(state.bookingsModal.productId);
+
+		const m = state.bookingsModal;
+		const d = m.data;
+		const cal = d && d.calendar;
+		const allBookings = (d && d.bookings) || [];
+		const list = m.selectedDate
+			? allBookings.filter((b) => b.date_from <= m.selectedDate && b.date_to >= m.selectedDate)
+			: allBookings;
+
+		let bodyHtml = '<div class="ic-empty">Загрузка календаря и броней…</div>';
+		if (!m.loading && d) {
+			const showProd = !m.productId;
+			const listHtml = `<div>
+				<div class="ic-sec-h" style="margin-bottom:8px">
+					<span>${m.selectedDate ? `Брони на ${fmtDateRu(m.selectedDate)}` : `Активные и будущие брони (${list.length})`}</span>
+					${m.selectedDate ? '<button type="button" class="ic-btn sm" data-bact="clear-date">Показать все</button>' : ''}
+				</div>
+				<div class="ic-book-list">
+					${list.length ? list.map((b) => renderBookingCard(b, showProd)).join('') : '<div class="ic-sec ic-empty" style="padding:22px">Броней и снятий нет.</div>'}
+				</div>
+			</div>`;
+
+			if (cal) {
+				const prod = state.products.find((x) => x.id === m.productId);
+				const maxUnits = prod ? Math.max(1, prod.units || 1) : Math.max(1, cal.max || 1);
+				const blockFormHtml = cal.is_kit
+					? `<div class="ic-alert info">🧩 Это комплект. Чтобы закрыть даты вручную, снимите с сайта нужный прибор из состава: ${(cal.components || []).map((c) => `<b>${esc(c.title)}</b> (${c.need} из ${c.units} шт.)`).join(', ') || 'компоненты'}.</div>`
+					: `<div class="ic-sec">
+						<div class="ic-sec-h" style="margin-bottom:10px">
+							<span>Снять прибор с сайта вручную</span>
+							<span class="ic-hint">Видно в Telegram в «Снятые»</span>
+						</div>
+						<div class="ic-block-form">
+							<div class="ic-field">
+								<label>Штук (макс ${maxUnits})</label>
+								<input type="number" min="1" max="${maxUnits}" step="1" data-bf="qty" value="${esc(m.form.qty)}">
+							</div>
+							<div class="ic-field">
+								<label>С даты</label>
+								<input type="date" min="${esc(d.today)}" data-bf="date_from" value="${esc(m.form.date_from)}">
+							</div>
+							<div class="ic-field">
+								<label>Время с</label>
+								<select data-bf="t_from">${timeSelectOptions(m.form.t_from)}</select>
+							</div>
+							<div class="ic-field">
+								<label>По дату</label>
+								<input type="date" min="${esc(m.form.date_from || d.today)}" data-bf="date_to" value="${esc(m.form.date_to)}">
+							</div>
+							<div class="ic-field">
+								<label>Время до</label>
+								<select data-bf="t_to">${timeSelectOptions(m.form.t_to)}</select>
+							</div>
+						</div>
+						<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+							<span class="ic-hint">Нажмите дату в календаре слева или выберите период вручную</span>
+							<button type="button" class="ic-btn primary sm" data-bact="add-block" ${m.saving ? 'disabled' : ''}>${m.saving ? 'Сохраняю…' : 'Снять с сайта'}</button>
+						</div>
+					</div>`;
+
+				bodyHtml = `${blockFormHtml}
+				<div class="ic-book-grid">
+					${renderBookingsCalendar(m)}
+					${listHtml}
+				</div>`;
+			} else {
+				bodyHtml = listHtml;
+			}
+		}
+
+		el.innerHTML = `<div class="ic-book-modal">
+			<div class="ic-d-head">
+				<div>
+					<h3 class="ic-d-title">${m.productId ? `📅 Календарь и брони: ${esc(m.title)}` : '📅 Все активные брони и снятия'}</h3>
+					${cal ? `<div class="ic-meta-line"><span>Доступно максимум: <b>${cal.max}</b> шт.</span>${cal.is_kit ? '<span class="ic-pill kit">Комплект</span>' : ''}</div>` : ''}
+				</div>
+				<div class="ic-nav">
+					<button type="button" class="ic-btn sm" data-bact="refresh">🔄 Обновить</button>
+					<button type="button" class="ic-btn icon" data-bact="close" title="Закрыть">✕</button>
+				</div>
+			</div>
+			<div class="ic-book-body">${bodyHtml}</div>
+		</div>`;
+		const newBody = el.querySelector('.ic-book-body');
+		if (newBody && prevScroll) newBody.scrollTop = prevScroll;
+	}
+
+	async function createBlock() {
+		const m = state.bookingsModal;
+		if (!m || m.saving) return;
+		m.saving = true;
+		renderBookingsModal();
+		try {
+			const res = await api('/blocks', {
+				method: 'POST',
+				body: {
+					product_id: m.productId,
+					view_product_id: m.productId,
+					qty: parseInt(m.form.qty, 10) || 1,
+					date_from: m.form.date_from,
+					date_to: m.form.date_to,
+					t_from: m.form.t_from,
+					t_to: m.form.t_to,
+				},
+			});
+			m.data = res;
+			m.saving = false;
+			applyBookingCounts(res.booking_counts);
+			render();
+			toast('Прибор снят с сайта на выбранные даты', 'ok');
+		} catch (e) {
+			m.saving = false;
+			renderBookingsModal();
+			toast(e.message, 'err');
+		}
+	}
+
+	async function deleteBlock(blockId) {
+		const m = state.bookingsModal;
+		if (!m) return;
+		try {
+			const res = await api('/blocks/' + blockId + '/delete', {
+				method: 'POST',
+				body: { product_id: m.productId },
+			});
+			m.data = res;
+			applyBookingCounts(res.booking_counts);
+			render();
+			toast('Снятие отменено — прибор снова на сайте', 'ok');
+		} catch (e) {
+			toast(e.message, 'err');
+		}
+	}
+
 	function attachPhotoToDrawer(id, url) {
 		if (!state.drawer) return;
 		const p = state.drawer.data;
@@ -935,10 +1341,17 @@
 		const items = Object.entries(state.dirtyBulk).map(([id, d]) => Object.assign({ id: parseInt(id, 10) }, d));
 		if (!items.length) return;
 		try {
-			await api('/bulk-prices', { method: 'POST', body: { items } });
-			for (const it of items) {
-				const p = state.products.find((x) => x.id === it.id);
-				if (p) Object.assign(p, it);
+			const res = await api('/bulk-prices', { method: 'POST', body: { items } });
+			if (Array.isArray(res.products) && res.products.length) {
+				for (const srv of res.products) {
+					const idx = state.products.findIndex((x) => x.id === srv.id);
+					if (idx >= 0) state.products[idx] = srv;
+				}
+			} else {
+				for (const it of items) {
+					const p = state.products.find((x) => x.id === it.id);
+					if (p) Object.assign(p, it);
+				}
 			}
 			state.dirtyBulk = {};
 			render();
@@ -1023,6 +1436,8 @@
 		else if (act === 'new-inst') openEditor(0, false);
 		else if (act === 'new-kit') openEditor(0, true);
 		else if (act === 'edit') openEditor(id);
+		else if (act === 'bookings') openBookingsModal(id);
+		else if (act === 'all-bookings') openBookingsModal(0);
 		else if (act === 'duplicate') duplicateProduct(id);
 		else if (act === 'trash') trashProduct(id);
 		else if (act === 'restore') restoreProduct(id);
@@ -1093,11 +1508,41 @@
 		}
 	});
 
-	/* События внутри Drawer и Media Modal (на document.body) */
+	/* События внутри Drawer, Media Modal и Bookings Modal (на document.body) */
 	document.body.addEventListener('click', (e) => {
 		// Закрытие по клику на фон
 		if (e.target.id === 'ic-drawer-backdrop') { closeDrawer(); return; }
 		if (e.target.id === 'ic-media-backdrop') { state.mediaModal = null; renderMediaModal(); return; }
+		if (e.target.id === 'ic-bookings-backdrop') { state.bookingsModal = null; renderBookingsModal(); return; }
+
+		const bbtn = e.target.closest('[data-bact]');
+		if (bbtn && state.bookingsModal) {
+			const ba = bbtn.dataset.bact;
+			const bm = state.bookingsModal;
+			if (ba === 'close') { state.bookingsModal = null; renderBookingsModal(); }
+			else if (ba === 'refresh') openBookingsModal(bm.productId);
+			else if (ba === 'cal-prev') { bm.month = shiftYm(bm.month, -1); renderBookingsModal(); }
+			else if (ba === 'cal-next') { bm.month = shiftYm(bm.month, 1); renderBookingsModal(); }
+			else if (ba === 'clear-date') { bm.selectedDate = ''; renderBookingsModal(); }
+			else if (ba === 'add-block') createBlock();
+			else if (ba === 'unblock') deleteBlock(parseInt(bbtn.dataset.id, 10));
+			else if (ba === 'cal-day') {
+				const dt = bbtn.dataset.date;
+				bm.selectedDate = bm.selectedDate === dt ? '' : dt;
+				if (bm.data && bm.data.calendar && !bm.data.calendar.is_kit) {
+					if (!bm.pickStep || dt < bm.form.date_from) {
+						bm.form.date_from = dt;
+						bm.form.date_to = dt;
+						bm.pickStep = 1;
+					} else {
+						bm.form.date_to = dt;
+						bm.pickStep = 0;
+					}
+				}
+				renderBookingsModal();
+			}
+			return;
+		}
 
 		const mbtn = e.target.closest('[data-mact]');
 		if (mbtn && state.mediaModal) {
@@ -1123,11 +1568,24 @@
 
 		if (da === 'close') closeDrawer();
 		else if (da === 'save') saveDrawer();
+		else if (da === 'open-bookings') openBookingsModal(p.id);
 		else if (da === 'open-media') openMediaModal();
 		else if (da === 'lang') { state.drawer.langTab = dbtn.dataset.lang; renderDrawer(); }
 		else if (da === 'toggle-lv-mode') {
-			state.drawer.lvHtmlMode = !state.drawer.lvHtmlMode;
-			p.lv_content.mode = state.drawer.lvHtmlMode ? 'html' : 'lines';
+			if (!state.drawer.lvHtmlMode) {
+				p.lv_content.html = buildLvHtml(p.lv_content.specs, p.lv_content.kit);
+				state.drawer.lvHtmlMode = true;
+				p.lv_content.mode = 'html';
+			} else {
+				const parsed = parseLvHtml(p.lv_content.html);
+				if (!parsed.clean && !confirm('В HTML есть нестандартные теги. При переключении на список строк разметка упростится. Продолжить?')) {
+					return;
+				}
+				p.lv_content.specs = parsed.specs;
+				p.lv_content.kit = parsed.kit;
+				state.drawer.lvHtmlMode = false;
+				p.lv_content.mode = 'lines';
+			}
 			renderDrawer();
 		}
 		else if (da === 'calc-week-month') {
@@ -1245,9 +1703,35 @@
 		else if (da === 'purge') purgeProduct(p.id);
 	});
 
-	document.body.addEventListener('input', (e) => {
+	function syncDrawerLiveUi() {
 		if (!state.drawer) return;
+		const p = state.drawer.data;
+		const dirtyEl = document.querySelector('#ic-drawer-backdrop .ic-d-dirty');
+		if (dirtyEl) dirtyEl.textContent = state.drawer.dirty ? '● Есть несохранённые правки' : 'Все изменения сохранены';
+		const prevEl = document.querySelector('#ic-drawer-backdrop .ic-price-preview');
+		if (prevEl) {
+			const ex1 = calcRentPrice(p, 1);
+			const ex3 = calcRentPrice(p, 3);
+			const ex7 = calcRentPrice(p, 7);
+			prevEl.innerHTML = `Клиент увидит (без PVN / с PVN 21%): 1 день — <b>${fmtEur(ex1)}</b> (${fmtEur(round2(ex1 * 1.21))}) · 3 дня — <b>${fmtEur(ex3)}</b> (${fmtEur(round2(ex3 * 1.21))}) · 7 дней — <b>${fmtEur(ex7)}</b> (${fmtEur(round2(ex7 * 1.21))})`;
+		}
+	}
+
+	document.body.addEventListener('input', (e) => {
 		const el = e.target;
+		if (el.dataset && el.dataset.bf && state.bookingsModal) {
+			state.bookingsModal.form[el.dataset.bf] = el.value;
+			if (el.dataset.bf === 'date_from') {
+				const toInp = document.querySelector('#ic-bookings-backdrop [data-bf="date_to"]');
+				if (toInp) toInp.min = el.value;
+				if (state.bookingsModal.form.date_to < el.value) {
+					state.bookingsModal.form.date_to = el.value;
+					if (toInp) toInp.value = el.value;
+				}
+			}
+			return;
+		}
+		if (!state.drawer) return;
 		const p = state.drawer.data;
 		const l = state.drawer.langTab;
 		if (el.dataset.df) {
@@ -1255,6 +1739,7 @@
 			if (k === 'buyPrice') { state.drawer.buyPrice = el.value; return; }
 			p[k] = el.value;
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		} else if (el.dataset.di18n) {
 			const k = el.dataset.di18n;
 			if (k === 'usage_points') p.i18n[l][k] = el.value.split('\n');
@@ -1263,31 +1748,49 @@
 				if (k === 'short') p.i18n[l].overview = el.value;
 			}
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		} else if (el.dataset.dspecs) {
 			const lines = el.value.split('\n');
 			if (l === 'lv') p.lv_content.specs = lines;
 			else p.i18n[l].specs = lines;
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		} else if (el.dataset.dkit) {
 			if (l === 'lv') p.lv_content.kit = el.value;
 			else p.i18n[l].kit = el.value;
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		} else if (el.dataset.dlv === 'html') {
 			p.lv_content.html = el.value;
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		} else if (el.dataset.dfaqQ !== undefined) {
 			const i = parseInt(el.dataset.dfaqQ, 10);
 			p.i18n[l].faqs[i][0] = el.value;
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		} else if (el.dataset.dfaqA !== undefined) {
 			const i = parseInt(el.dataset.dfaqA, 10);
 			p.i18n[l].faqs[i][1] = el.value;
 			state.drawer.dirty = true;
+			syncDrawerLiveUi();
 		}
 	});
 
 	document.body.addEventListener('change', (e) => {
 		const el = e.target;
+		if (el.dataset && el.dataset.bf && state.bookingsModal) {
+			state.bookingsModal.form[el.dataset.bf] = el.value;
+			if (el.dataset.bf === 'date_from') {
+				const toInp = document.querySelector('#ic-bookings-backdrop [data-bf="date_to"]');
+				if (toInp) toInp.min = el.value;
+				if (state.bookingsModal.form.date_to < el.value) {
+					state.bookingsModal.form.date_to = el.value;
+					if (toInp) toInp.value = el.value;
+				}
+			}
+			return;
+		}
 		if (el.id === 'ic-file-input') {
 			uploadFiles(Array.from(el.files || []));
 			el.value = '';
@@ -1333,12 +1836,19 @@
 		}
 	});
 
-	// Горячие клавиши: Esc закрывает окно, / ставит фокус на поиск
+	// Горячие клавиши: Esc закрывает окно, / ставит фокус на поиск, Enter в поиске медиатеки запускает поиск
 	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Enter' && e.target && e.target.id === 'ic-media-q' && state.mediaModal) {
+			e.preventDefault();
+			state.mediaModal.search = e.target.value || '';
+			loadMedia(1);
+			return;
+		}
 		if (e.key === 'Escape') {
 			if (state.mediaModal) { state.mediaModal = null; renderMediaModal(); }
+			else if (state.bookingsModal) { state.bookingsModal = null; renderBookingsModal(); }
 			else if (state.drawer) closeDrawer();
-		} else if (e.key === '/' && !state.drawer && !state.mediaModal && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+		} else if (e.key === '/' && !state.drawer && !state.mediaModal && !state.bookingsModal && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
 			e.preventDefault();
 			document.getElementById('ic-search')?.focus();
 		}

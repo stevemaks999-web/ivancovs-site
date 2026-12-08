@@ -417,6 +417,14 @@ table.ic-table tbody tr:last-child td {
 	background: var(--ic-acc-soft);
 	color: var(--ic-acc);
 }
+button.ic-pill.book {
+	border: 0;
+	cursor: pointer;
+	font-family: inherit;
+}
+button.ic-pill.book:hover {
+	background: #d8e9fc;
+}
 .ic-pill.draft {
 	background: #f1f5f9;
 	color: #64748b;
@@ -865,12 +873,12 @@ table.ic-table.ic-bulk-table .ic-title {
 	margin-top: 4px;
 }
 
-/* Уведомления (Toast) */
+/* Уведомления (Toast) — поверх Drawer (100100) и модалок (100200) */
 .ic-toasts {
 	position: fixed;
 	bottom: 20px;
 	right: 20px;
-	z-index: 99999;
+	z-index: 100300;
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
@@ -898,7 +906,208 @@ table.ic-table.ic-bulk-table .ic-title {
 	color: var(--ic-mut);
 }
 
+/* Модалка календаря и броней */
+.ic-book-modal {
+	background: var(--ic-bg);
+	width: min(920px, 96vw);
+	max-height: 90vh;
+	margin: auto;
+	border-radius: 14px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	box-shadow: 0 20px 50px rgba(15, 27, 45, 0.35);
+}
+.ic-book-body {
+	padding: 16px 20px 24px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.ic-book-grid {
+	display: grid;
+	grid-template-columns: 1.05fr 0.95fr;
+	gap: 14px;
+	align-items: start;
+}
+.ic-cal-box {
+	background: var(--ic-card);
+	border: 1px solid var(--ic-line);
+	border-radius: var(--ic-radius);
+	padding: 14px;
+}
+.ic-cal-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+.ic-cal-head b {
+	font-size: 14px;
+}
+.ic-cal-weekdays,
+.ic-cal-days {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+}
+.ic-cal-weekdays span {
+	text-align: center;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ic-mut);
+	padding-bottom: 4px;
+}
+.ic-cal-day {
+	border: 1px solid var(--ic-line);
+	border-radius: 8px;
+	background: #fff;
+	min-height: 44px;
+	padding: 4px 2px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	cursor: pointer;
+	font-family: inherit;
+	color: var(--ic-ink);
+	position: relative;
+	transition: border-color 0.12s, background 0.12s;
+}
+.ic-cal-day:hover:not(:disabled) {
+	border-color: var(--ic-acc);
+}
+.ic-cal-day .dn {
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+.ic-cal-day .df {
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--ic-ok);
+}
+.ic-cal-day.past {
+	background: #f8fafc;
+	color: #94a3b8;
+	cursor: default;
+	border-color: #edf1f6;
+}
+.ic-cal-day.we {
+	background: #f1f5f9;
+	color: #64748b;
+}
+.ic-cal-day.part {
+	background: var(--ic-warn-soft);
+	border-color: #f3d092;
+}
+.ic-cal-day.part .df {
+	color: var(--ic-warn);
+}
+.ic-cal-day.full {
+	background: var(--ic-err-soft);
+	border-color: #f3c1c1;
+}
+.ic-cal-day.full .df {
+	color: var(--ic-err);
+}
+.ic-cal-day.sel {
+	outline: 2px solid var(--ic-acc);
+	outline-offset: -1px;
+	background: var(--ic-acc-soft);
+}
+.ic-cal-day .ret-dot {
+	position: absolute;
+	top: 3px;
+	right: 4px;
+	font-size: 9px;
+	color: var(--ic-acc);
+	font-weight: 700;
+}
+.ic-cal-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 10px;
+	font-size: 11px;
+	color: var(--ic-mut);
+}
+.ic-cal-legend i {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	vertical-align: -1px;
+	margin-right: 4px;
+	border: 1px solid rgba(0,0,0,0.12);
+}
+.ic-book-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.ic-book-card {
+	background: var(--ic-card);
+	border: 1px solid var(--ic-line);
+	border-radius: 10px;
+	padding: 11px 13px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.ic-book-card.block {
+	border-left: 4px solid var(--ic-warn);
+}
+.ic-book-card.order {
+	border-left: 4px solid var(--ic-acc);
+}
+.ic-book-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.ic-pill.ok {
+	background: var(--ic-ok-soft);
+	color: var(--ic-ok);
+}
+.ic-pill.warn {
+	background: var(--ic-warn-soft);
+	color: var(--ic-warn);
+}
+.ic-block-form {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 8px;
+	align-items: end;
+}
+.ic-book-modal .ic-field input[type="date"],
+.ic-book-modal .ic-field input[type="number"],
+.ic-book-modal .ic-field select {
+	width: 100%;
+	min-height: 36px;
+	padding: 6px 8px;
+	border: 1px solid var(--ic-line);
+	border-radius: 8px;
+	font-size: 13px;
+	color: var(--ic-ink);
+	background: #fff;
+	font-family: inherit;
+	box-sizing: border-box;
+}
+
 @media (max-width: 820px) {
+	.ic-book-grid {
+		grid-template-columns: 1fr;
+	}
+	.ic-block-form {
+		grid-template-columns: 1fr 1fr;
+	}
 	.ivs-cat-root {
 		padding: 12px 12px 70px;
 	}

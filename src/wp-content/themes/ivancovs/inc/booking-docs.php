@@ -327,13 +327,18 @@ function ivs_issue_box( $post_or_order ) {
 		printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $d ), selected( $doc, $d, false ), esc_html( '' === $d ? '— выбрать —' : $d ) );
 	}
 	echo '</select></label> &nbsp; <label><input type="checkbox" name="ivs_doc_checked" value="1"' . checked( $checked, true, false ) . '> документ проверен</label></p>';
-	echo '<p class="description">Нажмите «Обновить» в правой колонке, чтобы сохранить.</p><p>';
+	echo '<input type="hidden" name="ivs_issue_action" value="">';
+	echo '<p class="description">Нажмите «Обновить» в правой колонке, чтобы сохранить, или сразу нажмите «Прибор выдан» (данные сохранятся вместе с выдачей).</p><p>';
 	echo '<a class="button" target="_blank" href="' . esc_url( ivs_doc_url( $order, 'act' ) ) . '">Акт выдачи (печать)</a> ';
 	echo '<a class="button" target="_blank" href="' . esc_url( ivs_doc_url( $order, 'invoice' ) ) . '">Счёт</a> ';
 	if ( ! $order->get_meta( '_ivs_issued_at' ) ) {
-		echo '<a class="button button-primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=ivs_issue&order_id=' . $order->get_id() ), 'ivs_issue_' . $order->get_id() ) ) . '">Прибор выдан</a>';
+		if ( $order->has_status( array( 'on-hold', 'pending', 'processing' ) ) ) {
+			echo '<button type="button" class="button button-primary" onclick="var f=this.form;if(f&&f.ivs_issue_action){f.ivs_issue_action.value=\'issue\';f.requestSubmit?f.requestSubmit():f.submit();}">Прибор выдан</button>';
+		} else {
+			echo '<span class="description">Выдача недоступна для статуса «' . esc_html( wc_get_order_status_name( $order->get_status() ) ) . '».</span>';
+		}
 	} elseif ( ! $order->get_meta( '_ivs_returned_at' ) ) {
-		echo 'Выдан: ' . esc_html( $order->get_meta( '_ivs_issued_at' ) ) . ' &nbsp; <a class="button button-primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=ivs_return&order_id=' . $order->get_id() ), 'ivs_return_' . $order->get_id() ) ) . '">Прибор возвращён</a>';
+		echo 'Выдан: ' . esc_html( $order->get_meta( '_ivs_issued_at' ) ) . ' &nbsp; <button type="button" class="button button-primary" onclick="var f=this.form;if(f&&f.ivs_issue_action){f.ivs_issue_action.value=\'return\';f.requestSubmit?f.requestSubmit():f.submit();}">Прибор возвращён</button>';
 	} else {
 		echo 'Выдан: ' . esc_html( $order->get_meta( '_ivs_issued_at' ) ) . ' · Возвращён: ' . esc_html( $order->get_meta( '_ivs_returned_at' ) );
 	}
@@ -360,6 +365,18 @@ add_action( 'woocommerce_process_shop_order_meta', function ( $order_id ) {
 	$order->update_meta_data( '_ivs_doc_type', isset( $_POST['ivs_doc_type'] ) ? sanitize_text_field( wp_unslash( $_POST['ivs_doc_type'] ) ) : '' );
 	$order->update_meta_data( '_ivs_doc_checked', empty( $_POST['ivs_doc_checked'] ) ? '' : '1' );
 	$order->save();
+	$act = isset( $_POST['ivs_issue_action'] ) ? sanitize_key( wp_unslash( $_POST['ivs_issue_action'] ) ) : '';
+	if ( 'issue' === $act && $order->has_status( array( 'on-hold', 'pending', 'processing' ) ) ) {
+		$err = ivs_do_issue( $order );
+		if ( $err && class_exists( 'WC_Admin_Meta_Boxes' ) ) {
+			WC_Admin_Meta_Boxes::add_error( $err );
+		}
+	} elseif ( 'return' === $act ) {
+		$err = ivs_do_return( $order );
+		if ( $err && class_exists( 'WC_Admin_Meta_Boxes' ) ) {
+			WC_Admin_Meta_Boxes::add_error( $err );
+		}
+	}
 } );
 
 /** Выдача одним нажатием: серийные номера и документ необязательны (их можно вписать в заказе для акта). Возвращает текст ошибки или ''. */
@@ -429,8 +446,25 @@ function ivs_release_dates_of_order( $order_id ) {
 	global $wpdb;
 	$wpdb->delete( ivs_book_table(), array( 'order_id' => (int) $order_id ) ); // phpcs:ignore
 }
+function ivs_deactivate_dates_of_order( $order_id ) {
+	global $wpdb;
+	$wpdb->update( ivs_book_table(), array( 'active' => 0 ), array( 'order_id' => (int) $order_id ) ); // phpcs:ignore
+}
 add_action( 'woocommerce_before_delete_order', 'ivs_release_dates_of_order' );
 add_action( 'woocommerce_delete_order', 'ivs_release_dates_of_order' );
+add_action( 'woocommerce_before_trash_order', 'ivs_deactivate_dates_of_order' );
+add_action( 'woocommerce_trash_order', 'ivs_deactivate_dates_of_order' );
+add_action( 'wp_trash_post', function ( $post_id ) {
+	if ( function_exists( 'wc_get_order' ) && wc_get_order( $post_id ) ) {
+		ivs_deactivate_dates_of_order( $post_id );
+	}
+} );
+add_action( 'woocommerce_untrash_order', function ( $order_id ) {
+	$order = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
+	if ( $order && function_exists( 'ivs_book_save_order' ) ) {
+		ivs_book_save_order( $order );
+	}
+} );
 
 // Один раз чистим брони уже удалённых заказов.
 add_action( 'init', function () {
