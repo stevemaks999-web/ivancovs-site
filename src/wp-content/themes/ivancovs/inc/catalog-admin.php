@@ -46,6 +46,14 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	);
 } );
 
+add_action( 'admin_head', function () {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $screen && 'toplevel_page_ivs-catalog' === $screen->id ) {
+		remove_all_actions( 'admin_notices' );
+		remove_all_actions( 'all_admin_notices' );
+	}
+}, 1 );
+
 function ivs_catalog_admin_page() {
 	if ( ! current_user_can( 'manage_woocommerce' ) ) {
 		return;
@@ -153,10 +161,11 @@ function ivs_cat_serialize_product( $post, $booking_counts = array(), $kit_refs 
 	$thumb_id  = (int) get_post_thumbnail_id( $id );
 	$thumb_url = $thumb_id ? (string) wp_get_attachment_image_url( $thumb_id, 'medium' ) : '';
 
-	$slug = (string) $post->post_name;
-	$item = array(
+	$slug  = (string) $post->post_name;
+	$title = trim( html_entity_decode( (string) $post->post_title, ENT_QUOTES, 'UTF-8' ) );
+	$item  = array(
 		'id'           => $id,
-		'title'        => html_entity_decode( (string) $post->post_title, ENT_QUOTES, 'UTF-8' ),
+		'title'        => '' !== $title ? $title : '(Без названия #' . $id . ')',
 		'slug'         => $slug,
 		'status'       => (string) $post->post_status,
 		'sku'          => $sku,

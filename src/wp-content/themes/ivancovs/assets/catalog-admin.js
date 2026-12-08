@@ -439,7 +439,7 @@
 			}
 		}
 
-		const instrumentsList = state.products.filter((x) => !x.is_kit && x.status !== 'trash');
+		const instrumentsList = state.products.filter((x) => !x.is_kit && x.status !== 'trash' && !String(x.title || '').startsWith('(Без названия'));
 		const kitParts = parseKitItems(p.kit_items);
 		let kitSumFirst = 0, kitSumNext = 0;
 		const kitPartsRich = kitParts.map((kp, idx) => {
@@ -795,7 +795,7 @@
 			el = document.createElement('div');
 			el.id = 'ic-media-backdrop';
 			el.className = 'ic-backdrop';
-			el.style.zIndex = '99950';
+			el.style.zIndex = '100200';
 			document.body.appendChild(el);
 		}
 		const m = state.mediaModal;

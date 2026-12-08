@@ -39,7 +39,8 @@ body.ivs-cat-fs.wp-toolbar {
 .toplevel_page_ivs-catalog .notice,
 .toplevel_page_ivs-catalog .updated,
 .toplevel_page_ivs-catalog .update-nag,
-.toplevel_page_ivs-catalog #screen-meta {
+.toplevel_page_ivs-catalog #screen-meta,
+.toplevel_page_ivs-catalog #wpbody-content > div:not(#ivs-cat-root):not(.clear) {
 	display: none !important;
 }
 .toplevel_page_ivs-catalog #wpcontent {
@@ -323,8 +324,8 @@ table.ic-table {
 	text-align: left;
 }
 table.ic-table th {
-	padding: 11px 14px;
-	font-size: 12px;
+	padding: 10px 10px;
+	font-size: 11px;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
 	color: var(--ic-mut);
@@ -333,7 +334,7 @@ table.ic-table th {
 	white-space: nowrap;
 }
 table.ic-table td {
-	padding: 11px 14px;
+	padding: 10px 10px;
 	border-bottom: 1px solid var(--ic-line);
 	vertical-align: middle;
 }
@@ -353,8 +354,8 @@ table.ic-table tbody tr:last-child td {
 .ic-prod-cell {
 	display: flex;
 	align-items: center;
-	gap: 12px;
-	min-width: 250px;
+	gap: 10px;
+	min-width: 195px;
 }
 .ic-thumb {
 	width: 52px;
@@ -483,8 +484,8 @@ table.ic-table tbody tr:last-child td {
 	white-space: nowrap;
 }
 .ic-num-in {
-	width: 76px;
-	padding: 6px 8px;
+	width: 66px;
+	padding: 6px 6px;
 	border: 1px solid var(--ic-line);
 	border-radius: 7px;
 	font-size: 13px;
@@ -521,13 +522,13 @@ table.ic-table tbody tr:last-child td {
 	gap: 14px;
 }
 
-/* Правая панель редактора (Drawer) */
+/* Правая панель редактора (Drawer) — поверх #wpadminbar */
 .ic-backdrop {
 	position: fixed;
 	inset: 0;
 	background: rgba(15, 27, 45, 0.42);
 	backdrop-filter: blur(2px);
-	z-index: 99900;
+	z-index: 100100;
 	display: flex;
 	justify-content: flex-end;
 }
