@@ -483,13 +483,15 @@ table.ic-table tbody tr:last-child td {
 	color: var(--ic-mut);
 	white-space: nowrap;
 }
-.ic-num-in {
-	width: 58px;
-	padding: 5px 5px;
+.ivs-cat-root input.ic-num-in {
+	width: 62px;
+	min-height: 32px;
+	padding: 4px 5px;
 	border: 1px solid var(--ic-line);
 	border-radius: 7px;
 	font-size: 13px;
 	font-weight: 600;
+	line-height: 1.2;
 	text-align: right;
 	background: #fff;
 }
@@ -518,7 +520,7 @@ table.ic-table.ic-bulk-table .ic-title {
 	font-size: 13px;
 	line-height: 1.25;
 }
-.ic-num-in:focus {
+.ivs-cat-root input.ic-num-in:focus {
 	outline: none;
 	border-color: var(--ic-acc);
 	box-shadow: 0 0 0 2px rgba(11, 107, 203, 0.15);
@@ -640,15 +642,17 @@ table.ic-table.ic-bulk-table .ic-title {
 	font-weight: 600;
 	color: var(--ic-mut);
 }
-.ic-field input[type="text"],
-.ic-field input[type="number"],
-.ic-field select,
-.ic-field textarea {
+.ivs-cat-root .ic-field input[type="text"],
+.ivs-cat-root .ic-field input[type="number"],
+.ivs-cat-root .ic-field select,
+.ivs-cat-root .ic-field textarea {
 	width: 100%;
-	padding: 8px 10px;
+	min-height: 36px;
+	padding: 7px 10px;
 	border: 1px solid var(--ic-line);
 	border-radius: 8px;
 	font-size: 14px;
+	line-height: 1.35;
 	color: var(--ic-ink);
 	background: #fff;
 	font-family: inherit;
