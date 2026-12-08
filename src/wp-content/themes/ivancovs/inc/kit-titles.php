@@ -107,10 +107,26 @@ function ivs_kit_key( $title ) {
 	return trim( html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES ), "«» \t\n\r" );
 }
 
+/** Проверяет, редактировался ли текст комплекта через новую админку. */
+function ivs_kit_custom_caption( $post_id, $lang ) {
+	if ( ! get_post_meta( $post_id, '_ivs_short_edited', true ) ) {
+		return null;
+	}
+	if ( 'lv' === $lang ) {
+		return (string) get_post_field( 'post_excerpt', $post_id );
+	}
+	$v = (string) get_post_meta( $post_id, '_ivs_short_' . $lang, true );
+	return '' !== $v ? $v : (string) get_post_field( 'post_excerpt', $post_id );
+}
+
 add_filter( 'get_the_excerpt', function ( $excerpt, $post ) {
 	$lang = ivs_lang();
 	if ( ! $post || 'product' !== $post->post_type ) {
 		return $excerpt;
+	}
+	$custom = ivs_kit_custom_caption( $post->ID, $lang );
+	if ( null !== $custom ) {
+		return $custom;
 	}
 	$map = ivs_kit_captions();
 	$key = ivs_kit_key( $post->post_title );
@@ -126,6 +142,12 @@ add_filter( 'the_title', function ( $title, $id = 0 ) {
 	$clean = trim( $title );
 	$clean = preg_replace( '/^(«|&laquo;|&#171;)\s*/u', '', $clean );
 	$clean = preg_replace( '/\s*(»|&raquo;|&#187;)$/u', '', $clean );
+	if ( get_post_meta( $id, '_ivs_kit_items_edited', true ) ) {
+		$items = trim( (string) get_post_meta( $id, '_ivs_kit_items', true ) );
+		if ( '' !== $items ) {
+			return implode( ' + ', array_map( 'trim', explode( ',', $items ) ) );
+		}
+	}
 	$real  = ivs_kit_device_title( ivs_kit_key( $clean ) );
 	return '' !== $real ? $real : $clean;
 }, 10, 2 );
@@ -142,6 +164,12 @@ add_filter( 'woocommerce_product_get_name', function ( $name, $product ) {
 	if ( ! ivs_kit_front_context() ) {
 		return $name;
 	}
+	if ( $product && get_post_meta( $product->get_id(), '_ivs_kit_items_edited', true ) ) {
+		$items = trim( (string) get_post_meta( $product->get_id(), '_ivs_kit_items', true ) );
+		if ( '' !== $items ) {
+			return implode( ' + ', array_map( 'trim', explode( ',', $items ) ) );
+		}
+	}
 	$real = ivs_kit_device_title( ivs_kit_key( $name ) );
 	return '' !== $real ? $real : $name;
 }, 20, 2 );
@@ -149,6 +177,12 @@ add_filter( 'woocommerce_product_get_name', function ( $name, $product ) {
 add_filter( 'woocommerce_product_get_short_description', function ( $desc, $product ) {
 	if ( ! ivs_kit_front_context() ) {
 		return $desc;
+	}
+	if ( $product ) {
+		$custom = ivs_kit_custom_caption( $product->get_id(), ivs_lang() );
+		if ( null !== $custom ) {
+			return $custom;
+		}
 	}
 	$map = ivs_kit_captions();
 	$key = ivs_kit_key( $product->get_name( 'edit' ) );
