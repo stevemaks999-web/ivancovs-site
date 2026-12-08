@@ -63,15 +63,18 @@ function ivs_book_units( $product_id ) {
 	return '' === $q ? 1 : max( 1, (int) $q );
 }
 
-/** Находит товар по названию без учёта регистра. Названия приборов уникальны. */
+/** Находит товар по названию без учёта регистра. Названия приборов уникальны (приоритет опубликованным). */
 function ivs_book_find_by_title( $title ) {
 	static $map = null;
 	if ( null === $map ) {
 		global $wpdb;
 		$map  = array();
-		$rows = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type='product' AND post_status IN ('publish','private')" ); // phpcs:ignore
+		$rows = $wpdb->get_results( "SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type='product' AND post_status IN ('publish','private','draft') ORDER BY FIELD(post_status, 'publish', 'private', 'draft')" ); // phpcs:ignore
 		foreach ( $rows as $r ) {
-			$map[ mb_strtolower( trim( html_entity_decode( $r->post_title ) ) ) ] = (int) $r->ID;
+			$k = mb_strtolower( trim( html_entity_decode( $r->post_title ) ) );
+			if ( '' !== $k && ! isset( $map[ $k ] ) ) {
+				$map[ $k ] = (int) $r->ID;
+			}
 		}
 	}
 	return $map[ mb_strtolower( trim( $title ) ) ] ?? 0;
