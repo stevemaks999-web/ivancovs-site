@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivancovs — Презентация по юзабилити админки каталога</title>
+<style>
+:root {
+	--bg: #eef2f7;
+	--stage: #ffffff;
+	--ink: #0f1b2d;
+	--mut: #526075;
+	--line: #dce3ee;
+	--acc: #0b6bcb;
+	--acc-soft: #eaf3fd;
+	--ok: #15803d;
+	--ok-soft: #e8f7ee;
+	--warn: #b45309;
+	--warn-soft: #fef5e6;
+	--err: #b91c1c;
+	--err-soft: #fdecec;
+	--dark: #0f1b2d;
+	--radius: 16px;
+}
+* { box-sizing: border-box; }
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: var(--ink);
+	background: var(--bg);
+}
+
+/* Верхняя панель управления презентацией */
+.topbar {
+	position: fixed;
+	top: 0; left: 0; right: 0;
+	height: 54px;
+	background: rgba(15, 27, 45, 0.96);
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 20px;
+	z-index: 100;
+	backdrop-filter: blur(8px);
+}
+.tb-left { display: flex; align-items: center; gap: 14px; }
+.tb-logo { font-weight: 800; letter-spacing: 0.5px; font-size: 16px; }
+.tb-logo i { font-style: normal; color: #60a5fa; }
+.tb-sub { font-size: 13px; color: #9fb2cc; }
+.tb-right { display: flex; align-items: center; gap: 8px; }
+.tb-btn {
+	border: 1px solid rgba(255,255,255,0.2);
+	background: rgba(255,255,255,0.08);
+	color: #fff;
+	padding: 6px 12px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+.tb-btn:hover { background: rgba(255,255,255,0.18); }
+.tb-btn.primary { background: var(--acc); border-color: var(--acc); }
+.tb-btn.primary:hover { background: #0958a8; }
+
+/* Контейнер слайда */
+.deck {
+	padding: 68px 24px 14px;
+	min-height: calc(100vh - 64px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.slide {
+	display: none;
+	width: min(1140px, 100%);
+	min-height: 540px;
+	background: var(--stage);
+	border-radius: 20px;
+	border: 1px solid var(--line);
+	box-shadow: 0 18px 50px rgba(15, 27, 45, 0.1);
+	padding: 28px 38px 22px;
+	position: relative;
+	flex-direction: column;
+	justify-content: space-between;
+	animation: fadeSlide 0.2s ease-out;
+}
+.slide.active { display: flex; }
+@keyframes fadeSlide {
+	from { opacity: 0.4; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--acc);
+	background: var(--acc-soft);
+	padding: 5px 12px;
+	border-radius: 99px;
+	align-self: flex-start;
+	margin-bottom: 12px;
+}
+.slide h1 {
+	font-size: 34px;
+	line-height: 1.15;
+	margin: 0 0 10px;
+	letter-spacing: -0.02em;
+}
+.slide h2 {
+	font-size: 26px;
+	line-height: 1.2;
+	margin: 0 0 6px;
+	letter-spacing: -0.015em;
+}
+.lead {
+	font-size: 16px;
+	color: var(--mut);
+	margin: 0 0 18px;
+	max-width: 820px;
+	line-height: 1.45;
+}
+
+/* Нижняя полоса слайда */
+.slide-foot {
+	margin-top: 16px;
+	padding-top: 10px;
+	border-top: 1px solid var(--line);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 12px;
+	color: var(--mut);
+}
+
+/* Сетки и карточки */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.g12 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+
+.card {
+	background: #f8fafd;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 18px 20px;
+}
+.card.white { background: #fff; }
+.card.acc { background: var(--acc-soft); border-color: #c7dff9; }
+.card.ok { background: var(--ok-soft); border-color: #bce6cb; }
+.card.warn { background: var(--warn-soft); border-color: #f6d59b; }
+.card.err { background: var(--err-soft); border-color: #f5c2c2; }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { margin: 0; font-size: 14px; color: var(--mut); line-height: 1.5; }
+
+/* Обложка */
+.hero-slide {
+	background: linear-gradient(135deg, #0f1b2d 0%, #163d6b 100%);
+	color: #fff;
+	border: 0;
+}
+.hero-slide .slide-tag { background: rgba(255,255,255,0.14); color: #93c5fd; }
+.hero-slide .lead { color: #cbd8ea; }
+.hero-slide .slide-foot { border-top-color: rgba(255,255,255,0.16); color: #9fb2cc; }
+.hero-url {
+	display: inline-block;
+	background: rgba(255,255,255,0.12);
+	border: 1px solid rgba(255,255,255,0.22);
+	padding: 10px 16px;
+	border-radius: 10px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 14px;
+	color: #fff;
+	margin-top: 6px;
+}
+.hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.hero-box {
+	background: rgba(255,255,255,0.08);
+	border: 1px solid rgba(255,255,255,0.15);
+	border-radius: 12px;
+	padding: 16px;
+}
+.hero-box b { display: block; font-size: 16px; margin-bottom: 5px; color: #fff; }
+.hero-box span { font-size: 13px; color: #cbd8ea; line-height: 1.45; display: block; }
+
+/* Макеты UI внутри слайдов */
+.ui-mock {
+	background: #f4f6f9;
+	border: 1px solid #cbd5e1;
+	border-radius: 14px;
+	padding: 14px;
+	font-size: 12px;
+}
+.ui-row {
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 10px 12px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+.ui-row:last-child { margin-bottom: 0; }
+.ui-pill {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 700;
+	background: #e9eff7;
+	color: #334155;
+}
+.ui-pill.blue { background: var(--acc-soft); color: var(--acc); }
+.ui-pill.green { background: var(--ok-soft); color: var(--ok); }
+.ui-pill.amber { background: var(--warn-soft); color: var(--warn); }
+.ui-pill.red { background: var(--err-soft); color: var(--err); }
+.ui-btn-m {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 7px;
+	font-size: 11px;
+	font-weight: 700;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+}
+.ui-btn-m.prim { background: var(--acc); border-color: var(--acc); color: #fff; }
+
+/* Нумерованные маркеры */
+.num-list { display: flex; flex-direction: column; gap: 10px; }
+.num-item { display: flex; gap: 12px; align-items: flex-start; }
+.num-dot {
+	width: 26px; height: 26px;
+	border-radius: 50%;
+	background: var(--acc);
+	color: #fff;
+	font-weight: 800;
+	font-size: 13px;
+	display: grid;
+	place-items: center;
+	flex: none;
+	margin-top: 1px;
+}
+.num-item > div > b { display: block; font-size: 14px; margin-bottom: 2px; }
+.num-item > div > span { font-size: 13px; color: var(--mut); line-height: 1.45; display: block; }
+
+/* Таблица шпаргалки */
+.cheat { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cheat th {
+	text-align: left;
+	padding: 10px 12px;
+	background: #f1f5f9;
+	border-bottom: 2px solid var(--line);
+	font-size: 12px;
+	text-transform: uppercase;
+	color: var(--mut);
+}
+.cheat td {
+	padding: 11px 12px;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+.cheat tr:last-child td { border-bottom: 0; }
+.kbd {
+	display: inline-block;
+	padding: 2px 7px;
+	border-radius: 5px;
+	border: 1px solid #cbd5e1;
+	background: #fff;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+/* Нижняя навигация */
+.nav-bar {
+	position: static;
+	margin: 4px auto 20px;
+	width: fit-content;
+	background: rgba(15, 27, 45, 0.94);
+	color: #fff;
+	padding: 7px 14px;
+	border-radius: 99px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-shadow: 0 10px 30px rgba(15, 27, 45, 0.2);
+}
+.nav-arrow {
+	width: 32px; height: 32px;
+	border-radius: 50%;
+	border: 0;
+	background: rgba(255,255,255,0.12);
+	color: #fff;
+	font-size: 16px;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+}
+.nav-arrow:hover { background: var(--acc); }
+.nav-arrow:disabled { opacity: 0.35; cursor: default; }
+.dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+	width: 8px; height: 8px;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.28);
+	cursor: pointer;
+	border: 0;
+	padding: 0;
+	transition: all 0.15s;
+}
+.dot.on { width: 22px; border-radius: 99px; background: #60a5fa; }
+.counter { font-size: 12px; color: #cbd8ea; font-weight: 600; min-width: 44px; text-align: center; }
+
+/* Режим сетки всех слайдов */
+.deck.overview {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+	gap: 20px;
+	align-items: stretch;
+	padding-bottom: 40px;
+}
+.deck.overview .slide {
+	display: flex;
+	min-height: 340px;
+	padding: 22px;
+	cursor: pointer;
+	overflow: hidden;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+.deck.overview .slide .g12,
+.deck.overview .slide .g3,
+.deck.overview .slide .g4,
+.deck.overview .slide .hero-grid {
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+.deck.overview .slide .g2 {
+	grid-template-columns: 1fr;
+	gap: 10px;
+}
+.deck.overview .slide:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 36px rgba(11, 107, 203, 0.16);
+	border-color: var(--acc);
+}
+
+@media (max-width: 900px) {
+	.slide { padding: 24px 20px; min-height: auto; }
+	.g2, .g3, .g4, .g12, .hero-grid { grid-template-columns: 1fr; }
+	.slide h1 { font-size: 26px; }
+	.slide h2 { font-size: 22px; }
+}
+
+@media print {
+	@page { size: landscape; margin: 10mm; }
+	body { background: #fff; }
+	.topbar, .nav-bar { display: none !important; }
+	.deck { display: block !important; padding: 0 !important; }
+	.slide {
+		display: flex !important;
+		width: 100% !important;
+		min-height: 175mm;
+		page-break-after: always;
+		box-shadow: none !important;
+		border: 1px solid #d5dce6 !important;
+		margin-bottom: 10mm;
+	}
+	.slide:last-child { page-break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+	<div class="tb-left">
+		<span class="tb-logo">IVANCOV<i>S</i></span>
+		<span class="tb-sub">Гид по юзабилити админки каталога</span>
+	</div>
+	<div class="tb-right">
+		<button type="button" class="tb-btn" id="btn-overview">Все слайды</button>
+		<button type="button" class="tb-btn" onclick="window.print()">Печать / PDF</button>
+		<a class="tb-btn primary" href="https://ivancovs.com/wp-admin/admin.php?page=ivs-catalog" target="_blank" rel="noopener">Открыть админку ↗</a>
+	</div>
+</header>
+
+<main class="deck" id="deck">
+
+	<!-- СЛАЙД 1 -->
+	<section class="slide hero-slide active" data-title="Введение">
+		<div>
+			<div class="slide-tag">Инструкция для Дмитрия</div>
+			<h1>Админка «Каталог аренды»:<br>что, куда и как нажимать</h1>
+			<p class="lead">Быстрый пульт управления приборами, комплектами, ценами и фотографиями. Работает без тормозов стандартного WooCommerce и защищает сайт от случайных поломок.</p>
+			<div class="hero-url">Куда заходить: ivancovs.com/wp-admin/ → Каталог аренды</div>
+		</div>
+
+		<div class="hero-grid">
+			<div class="hero-box">
+				<b>⚡ Без тормозов</b>
+				<span>Все 72 позиции загружаются за один раз. Поиск, фильтры и переключения работают мгновенно, без перезагрузок страницы.</span>
+			</div>
+			<div class="hero-box">
+				<b>🛡 Нельзя сломать сайт</b>
+				<span>Нет лишних настроек плагинов, кода или доставки. Прибор с активной бронью нельзя случайно удалить, а переименования сами обновляют комплекты.</span>
+			</div>
+			<div class="hero-box">
+				<b>🌍 Сразу на 3 языка</b>
+				<span>В одной карточке прибора редактируются LV, RU и EN тексты, фото и тарифы — изменения сразу появляются на витрине сайта.</span>
+			</div>
+		</div>
+
+		<div class="slide-foot">
+			<span>Управление клавиатурой: стрелки ← → · все слайды · PDF</span>
+			<span>Слайд 1 из 10</span>
+		</div>
+	</section>
+
+	<!-- СЛАЙД 2 -->
+	<section class="slide" data-title="Карта экрана">
+		<div>
+			<div class="slide-tag">Ориентация</div>
+			<h2>Что где находится на главном экране</h2>
+			<p class="lead">Весь каталог помещается на одном экране. Сверху — фильтры и действия, ниже — таблица приборов и комплектов.</p>
+
+			<div class="g12">
+				<div class="ui-mock">
+					<div class="ui-row" style="background:#f8fafc">
+						<div><b>IVANCOV<span style="color:var(--acc)">S</span></b> <span class="ui-pill blue">1. Каталог аренды</span></div>
+						<div style="display:flex;gap:5px;flex-wrap:wrap">
+							<span class="ui-btn-m">Заказы</span>
+							<span class="ui-btn-m">Выходные</span>
+							<span class="ui-btn-m">Telegram</span>
+							<span class="ui-btn-m">Во весь экран</span>
+							<span class="ui-btn-m">+ Комплект</span>
+							<span class="ui-btn-m prim">+ Новый прибор</span>
+						</div>
+					</div>
+					<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px">
+						<div class="ui-row" style="margin:0;padding:6px;flex-direction:column;align-items:flex-start;border-color:var(--acc)"><small>Всего</small><b>72</b></div>
+						<div class="ui-row" style="margin:0;padding:6px;flex-direction:column;align-items:flex-start"><small>На сайте</small><b style="color:var(--ok)">60</b></div>
+						<div class="ui-row" style="margin:0;padding:6px;flex-direction:column;align-items:flex-start"><small>Приборы</small><b>52</b></div>
+						<div class="ui-row" style="margin:0;padding:6px;flex-direction:column;align-items:flex-start"><small>Комплекты</small><b>20</b></div>
+						<div class="ui-row" style="margin:0;padding:6px;flex-direction:column;align-items:flex-start"><small>Скрытые</small><b>12</b></div>
+						<div class="ui-row" style="margin:0;padding:6px;flex-direction:column;align-items:flex-start"><small>Без фото</small><b style="color:var(--warn)">2</b></div>
+					</div>
+					<div class="ui-row">
+						<span style="color:var(--mut)">3. Поиск: testo 420, KIT…</span>
+						<div style="display:flex;gap:6px">
+							<span class="ui-btn-m">Все категории ▾</span>
+							<span class="ui-btn-m">☑️ Быстрая правка цен</span>
+						</div>
+					</div>
+					<div class="ui-row">
+						<div><b>Testo 420</b> <span class="ui-pill">IVS-01</span> <span class="ui-pill green">На сайте</span></div>
+						<div style="display:flex;gap:5px;align-items:center">
+							<span>70 € / 40 €</span>
+							<span class="ui-btn-m">Изменить</span>
+							<span class="ui-btn-m">⧉</span>
+							<span class="ui-btn-m">↗</span>
+							<span class="ui-btn-m" style="color:var(--err)">🗑</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="num-list">
+					<div class="num-item">
+						<div class="num-dot">1</div>
+						<div><b>Верхняя панель</b><span>Быстрый переход в Заказы, Выходные дни и Telegram. Кнопка «Во весь экран» убирает меню WordPress.</span></div>
+					</div>
+					<div class="num-item">
+						<div class="num-dot">2</div>
+						<div><b>Счётчики-фильтры</b><span>Нажмите на любую карточку (например, «Скрытые» или «Без фото»), чтобы увидеть только нужные позиции.</span></div>
+					</div>
+					<div class="num-item">
+						<div class="num-dot">3</div>
+						<div><b>Поиск и таблица цен</b><span>Фильтрует мгновенно при вводе. Тумблер «Быстрая правка цен» открывает массовое редактирование тарифов.</span></div>
+					</div>
+					<div class="num-item">
+						<div class="num-dot">4</div>
+						<div><b>Действия в строке</b><span>Переключатель сразу скрывает или включает товар на сайте; «Изменить» открывает полную карточку.</span></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Карта главного экрана</span><span>Слайд 2 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 3 -->
+	<section class="slide" data-title="Цены и статус">
+		<div>
+			<div class="slide-tag">Ежедневная задача</div>
+			<h2>Как быстро скрыть прибор или поменять цены</h2>
+			<p class="lead">Не нужно заходить внутрь каждого товара, чтобы убрать его с витрины или обновить тарифы.</p>
+
+			<div class="g2">
+				<div class="card white">
+					<h3>1. Включить или скрыть товар — 1 клик</h3>
+					<p style="margin-bottom:14px">В колонке <b>«Статус»</b> переключите тумблер:</p>
+					<div class="ui-mock">
+						<div class="ui-row">
+							<span><b>Testo 417</b></span>
+							<span class="ui-pill green">● На сайте</span>
+						</div>
+						<div class="ui-row">
+							<span><b>Старый прибор</b></span>
+							<span class="ui-pill">○ Скрыт</span>
+						</div>
+					</div>
+					<p style="margin-top:12px">Если прибор скрыт, клиенты его не видят и не могут забронировать. История заказов и броней при этом полностью сохраняется.</p>
+				</div>
+
+				<div class="card acc">
+					<h3>2. Массовая правка цен за 30 секунд</h3>
+					<div class="num-list" style="margin-top:12px">
+						<div class="num-item"><div class="num-dot">1</div><div><b>Включите «Быстрая правка цен»</b><span>Столбцы превратятся в поля ввода прямо в таблице.</span></div></div>
+						<div class="num-item"><div class="num-dot">2</div><div><b>Поменяйте «1-й день» и «След. день»</b><span>Нажмите кнопку <span class="kbd">×4/×16</span> — Неделя (4×след.) и Месяц (16×след.) посчитаются сами.</span></div></div>
+						<div class="num-item"><div class="num-dot">3</div><div><b>Нажмите «Сохранить все цены»</b><span>На чёрной панели внизу экрана — все изменённые строки обновятся за один запрос.</span></div></div>
+					</div>
+				</div>
+			</div>
+
+			<div class="card warn" style="margin-top:16px">
+				<b>Важно про PVN:</b> Все цены в админке всегда указываются <b>без PVN</b> (как на карточках сайта). Налог 21% сайт автоматически добавляет при оформлении заказа и в счёте.
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Цены и статус</span><span>Слайд 3 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 4 -->
+	<section class="slide" data-title="Новый прибор">
+		<div>
+			<div class="slide-tag">Добавление товара</div>
+			<h2>Как добавить новый прибор</h2>
+			<p class="lead">Нажмите синюю кнопку <b>«+ Новый прибор»</b> в правом верхнем углу — откроется выдвижная панель с четырьмя простыми блоками.</p>
+
+			<div class="g4">
+				<div class="card white">
+					<span class="ui-pill blue" style="margin-bottom:8px">Блок 1</span>
+					<h3>Фотографии</h3>
+					<p>Перетащите фото прямо в пунктирную рамку или нажмите «+ Загрузить с компьютера». Первое фото автоматически станет главным.</p>
+				</div>
+				<div class="card white">
+					<span class="ui-pill blue" style="margin-bottom:8px">Блок 2</span>
+					<h3>Название и штуки</h3>
+					<p>Введите название (на латышском, например <i>Testo 420</i>), выберите категорию и укажите <b>Количество (шт.)</b>, чтобы клиенты могли бронировать параллельно.</p>
+				</div>
+				<div class="card white">
+					<span class="ui-pill blue" style="margin-bottom:8px">Блок 3</span>
+					<h3>Тарифы и залог</h3>
+					<p>Задайте 1-й день и следующий, нажмите <b>«Посчитать ×4 и ×16»</b>. Если есть цена закупки ≥ 500 €, введите её в помощник — он посчитает 15% (до 200 €).</p>
+				</div>
+				<div class="card white">
+					<span class="ui-pill blue" style="margin-bottom:8px">Блок 4</span>
+					<h3>Тексты и публикация</h3>
+					<p>Заполните короткое описание и характеристики. Если нужно доработать позже — выключите тумблер <b>«Виден на сайте»</b> и сохраните как черновик.</p>
+				</div>
+			</div>
+
+			<div class="g2" style="margin-top:18px">
+				<div class="card ok">
+					<h3>Артикул (SKU) подставляется сам</h3>
+					<p>Для нового прибора автоматически предлагается следующий свободный номер (например, <b>IVS-47</b>), чтобы не было дублей и путаницы.</p>
+				</div>
+				<div class="card">
+					<h3>Живой предпросмотр расчёта</h3>
+					<p>Под полями тарифов сразу видно, сколько заплатит клиент за <b>1, 3 и 7 дней</b> — без PVN и с PVN 21%. Удобно проверять перед сохранением.</p>
+				</div>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Добавление нового прибора</span><span>Слайд 4 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 5 -->
+	<section class="slide" data-title="Фотографии">
+		<div>
+			<div class="slide-tag">Медиа и обложки</div>
+			<h2>Как работать с фотографиями без тормозов</h2>
+			<p class="lead">Стандартная тяжёлая библиотека WordPress больше не грузится. Загрузка и сортировка происходят прямо внутри карточки товара.</p>
+
+			<div class="g12">
+				<div class="ui-mock">
+					<div style="border:2px dashed #93c5fd;border-radius:10px;padding:16px;text-align:center;background:#eaf3fd;color:var(--acc);font-weight:700;margin-bottom:12px">
+						Перетащите фото сюда (JPG, PNG, WebP) — до 12 МБ
+					</div>
+					<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+						<div class="card white" style="padding:8px;border-color:var(--acc)">
+							<div style="height:64px;background:#f1f5f9;border-radius:6px;display:grid;place-items:center;margin-bottom:6px;font-weight:700;color:var(--acc)">Фото 1</div>
+							<span class="ui-pill blue">Главное</span>
+						</div>
+						<div class="card white" style="padding:8px">
+							<div style="height:64px;background:#f1f5f9;border-radius:6px;display:grid;place-items:center;margin-bottom:6px">Фото 2</div>
+							<span class="ui-btn-m">★ Главн.</span> <span class="ui-btn-m" style="color:var(--err)">✕</span>
+						</div>
+						<div class="card white" style="padding:8px">
+							<div style="height:64px;background:#f1f5f9;border-radius:6px;display:grid;place-items:center;margin-bottom:6px">Фото 3</div>
+							<div style="display:flex;gap:4px;flex-wrap:nowrap"><span class="ui-btn-m" style="padding:4px 6px">★ Главн.</span><span class="ui-btn-m" style="padding:4px 6px">←</span><span class="ui-btn-m" style="padding:4px 6px;color:var(--err)">✕</span></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="num-list">
+					<div class="num-item"><div class="num-dot">1</div><div><b>Загрузка пачкой</b><span>Можно выбрать или перетащить сразу несколько снимков — первое станет обложкой, остальные уйдут в галерею.</span></div></div>
+					<div class="num-item"><div class="num-dot">2</div><div><b>Поменять главное фото</b><span>Нажмите <b>«★ Главн.»</b> на любом снимке — он сразу встанет на обложку, а старое главное фото перейдёт в галерею.</span></div></div>
+					<div class="num-item"><div class="num-dot">3</div><div><b>Выбрать из уже загруженных</b><span>Кнопка «Из загруженных на сайте» открывает быструю сетку с поиском по имени файла.</span></div></div>
+					<div class="num-item"><div class="num-dot">4</div><div><b>Контроль пробелов</b><span>Счётчик <b>«Без фото»</b> наверху таблицы сразу покажет все товары, где забыли поставить картинку.</span></div></div>
+				</div>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Работа с фотографиями</span><span>Слайд 5 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 6 -->
+	<section class="slide" data-title="Комплекты">
+		<div>
+			<div class="slide-tag">Конструктор комплектов</div>
+			<h2>Как собрать или изменить Комплект</h2>
+			<p class="lead">Кнопка <b>«+ Комплект»</b> создаёт готовый набор приборов под задачу. Больше не нужно писать названия приборов вручную в метаполя.</p>
+
+			<div class="g12">
+				<div class="ui-mock">
+					<div class="ui-row" style="background:#f8fafc">
+						<b>3. Состав комплекта</b>
+						<span class="ui-btn-m prim">Рассчитать цену (−10%)</span>
+					</div>
+					<div class="ui-row">
+						<span><b>Testo 549i</b> <small style="color:var(--mut)">(20 € / 10 €)</small></span>
+						<div><span class="ui-btn-m">−</span> <b>2×</b> <span class="ui-btn-m">+</span> <span class="ui-btn-m" style="color:var(--err)">✕</span></div>
+					</div>
+					<div class="ui-row">
+						<span><b>Testo 115i</b> <small style="color:var(--mut)">(10 € / 7 €)</small></span>
+						<div><span class="ui-btn-m">−</span> <b>2×</b> <span class="ui-btn-m">+</span> <span class="ui-btn-m" style="color:var(--err)">✕</span></div>
+					</div>
+					<div class="ui-row">
+						<span style="color:var(--mut)">Выберите прибор для добавления ▾</span>
+						<span class="ui-btn-m">+ Добавить</span>
+					</div>
+					<div style="padding:8px 4px 0;color:var(--mut)">Сумма по отдельности: 1-й день <b>60 €</b>, след. <b>34 €</b> → с −10%: <b>54 € / 30,5 €</b> (скидка <b>6 €</b>)</div>
+				</div>
+
+				<div style="display:flex;flex-direction:column;gap:14px">
+					<div class="card white">
+						<h3>Связанный календарь броней</h3>
+						<p>Если клиент бронирует комплект, все входящие приборы автоматически закрываются на эти даты. Если отдельный прибор уже занят — комплект тоже недоступен.</p>
+					</div>
+					<div class="card acc">
+						<h3>Автоматическая скидка −10%</h3>
+						<p>Нажмите <b>«Рассчитать цену (−10%)»</b> — система посчитает сумму приборов, округлит цену до <b>0,5 €</b>, выставит неделю (<b>×4</b>), месяц (<b>×16</b>) и размер плашки «Скидка за комплект».</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Конструктор комплектов</span><span>Слайд 6 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 7 -->
+	<section class="slide" data-title="Языки и описания">
+		<div>
+			<div class="slide-tag">Мультиязычность</div>
+			<h2>Тексты и характеристики на 3 языках (LV · RU · EN)</h2>
+			<p class="lead">Не нужно создавать 3 разных товара для разных языков. Все переводы лежат в одной карточке в трёх вкладках.</p>
+
+			<div class="g3">
+				<div class="card white">
+					<span class="ui-pill green" style="margin-bottom:8px">🇱🇻 LV ✓</span>
+					<h3>Латышский (основной)</h3>
+					<p>Обязателен для карточки в каталоге. Короткое описание — 1–2 предложения «Для чего нужен». Характеристики пишутся по одной в строку.</p>
+				</div>
+				<div class="card white">
+					<span class="ui-pill blue" style="margin-bottom:8px">🇷🇺 RU ✓</span>
+					<h3>Русский (/ru/pribor/…)</h3>
+					<p>Переключается вкладкой <b>RU</b> в этом же окне. Галочка <b>✓</b> на вкладке сразу подсказывает, что перевод уже заполнен.</p>
+				</div>
+				<div class="card white">
+					<span class="ui-pill blue" style="margin-bottom:8px">🇬🇧 EN ✓</span>
+					<h3>Английский (/en/instrument/…)</h3>
+					<p>Если перевод пока не добавлен, сайт автоматически подставит латышский текст, так что страница никогда не будет пустой.</p>
+				</div>
+			</div>
+
+			<div class="g2" style="margin-top:18px">
+				<div class="card">
+					<h3>Никакого HTML-кода</h3>
+					<p>В поле «Технические характеристики» просто вводите каждый параметр с новой строки (например: <i>Диапазон: 0…10 000 ppm</i>) — сайт сам превратит их в аккуратный список.</p>
+				</div>
+				<div class="card">
+					<h3>Блоки «Где применяют» и FAQ</h3>
+					<p>Спрятаны в аккордеоне <b>«Дополнительно»</b> внизу вкладки языка, чтобы не загромождать экран, но их можно в любой момент открыть и поправить прямо на живой сайт.</p>
+				</div>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Описания и переводы</span><span>Слайд 7 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 8 -->
+	<section class="slide" data-title="Безопасное удаление">
+		<div>
+			<div class="slide-tag">Защита от ошибок</div>
+			<h2>Безопасное удаление и защита броней</h2>
+			<p class="lead">Встроенные предохранители не дадут случайно сломать текущие заказы, комплекты или историю счетов.</p>
+
+			<div class="g3">
+				<div class="card warn">
+					<h3>1. Временно убрать с сайта</h3>
+					<p><b>Когда:</b> прибор в ремонте, на калибровке или больше не сдаётся.<br><br><b>Что делать:</b> переключите тумблер в <b>«Скрыт»</b>. Не удаляйте — так не потеряются старые счета и заказы.</p>
+				</div>
+				<div class="card err">
+					<h3>2. Защита активных броней</h3>
+					<p><b>Если у прибора есть активная или будущая бронь:</b> кнопка корзины <b>заблокирует удаление</b> и покажет число броней. Скрыть прибор с витрины при этом можно.</p>
+				</div>
+				<div class="card ok">
+					<h3>3. Корзина и восстановление</h3>
+					<p>Кнопка <b>🗑</b> отправляет товар в <b>Корзину</b>, а не стирает сразу. Ошиблись? Откройте вкладку <b>«Корзина»</b> и нажмите <b>«Восстановить»</b>.</p>
+				</div>
+			</div>
+
+			<div class="card acc" style="margin-top:18px">
+				<h3>Умная защита при переименовании</h3>
+				<p>Если поменять название прибора (например, уточнить модель), админка проверит все комплекты, куда он входит, и <b>сама обновит название в их составе</b> — календарь комплектов продолжит работать без сбоев.</p>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Безопасность данных</span><span>Слайд 8 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 9 -->
+	<section class="slide" data-title="Фишки и доступ">
+		<div>
+			<div class="slide-tag">Удобство и доступ</div>
+			<h2>Полезные кнопки и настройка прав Дмитрия</h2>
+			<p class="lead">Мелкие детали, которые экономят время каждый день, и правильная настройка аккаунта для безопасности.</p>
+
+			<div class="g2">
+				<div class="card white">
+					<h3>Ускорители работы</h3>
+					<div class="num-list" style="margin-top:10px">
+						<div class="num-item"><div class="num-dot">⧉</div><div><b>Кнопка копирования в строке</b><span>Создаёт черновик-копию прибора со всеми фото и категориями — удобно для похожих моделей.</span></div></div>
+						<div class="num-item"><div class="num-dot">↗</div><div><b>Просмотр на сайте</b><span>Кнопка «На сайте ↗» сразу открывает готовую карточку в новой вкладке для проверки.</span></div></div>
+						<div class="num-item"><div class="num-dot">⛶</div><div><b>Режим «Во весь экран»</b><span>Скрывает боковое меню WordPress, оставляя максимум места для таблицы цен.</span></div></div>
+						<div class="num-item"><div class="num-dot">/</div><div><b>Горячие клавиши</b><span>Нажмите <span class="kbd">/</span> для мгновенного поиска и <span class="kbd">Esc</span> чтобы закрыть карточку.</span></div></div>
+					</div>
+				</div>
+
+				<div class="card acc">
+					<h3>Безопасный доступ для Дмитрия</h3>
+					<p style="margin-bottom:12px">Чтобы никто случайно не зашёл в плагины, темы, PHP-код или настройки домена:</p>
+					<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:var(--ink)">
+						<li>Создайте для Дмитрия отдельный логин в WordPress с ролью <b>Менеджер магазина (<code>shop_manager</code>)</b>.</li>
+						<li>Он будет видеть <b>Каталог аренды</b>, заказы, выходные дни и настройки Telegram.</li>
+						<li>У него <b>не будет доступа</b> к плагинам, внешнему виду, пользователям и настройкам WordPress.</li>
+						<li>В Telegram доступ уже закрыт одноразовым кодом только под личный чат Дмитрия.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Фишки и разграничение прав</span><span>Слайд 9 из 10</span></div>
+	</section>
+
+	<!-- СЛАЙД 10 -->
+	<section class="slide" data-title="Шпаргалка">
+		<div>
+			<div class="slide-tag">Памятка</div>
+			<h2>Шпаргалка на каждый день: что куда нажимать</h2>
+			<p class="lead">Быстрая таблица всех частых операций в новой админке.</p>
+
+			<div class="card white" style="padding:0;overflow:hidden">
+				<table class="cheat">
+					<thead>
+						<tr>
+							<th>Задача</th>
+							<th>Куда нажать</th>
+							<th>Что произойдёт</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><b>Поменять цену 1 прибора</b></td>
+							<td>Найти в поиске → <b>Изменить</b> → блок «Цены» → <b>Сохранить</b></td>
+							<td>Цена сразу обновится на карточке, в калькуляторе броней и в Google-разметке.</td>
+						</tr>
+						<tr>
+							<td><b>Обновить цены на 10 приборов</b></td>
+							<td>Включить <b>Быстрая правка цен</b> → вписать цены → <span class="kbd">×4/×16</span> → <b>Сохранить все цены</b></td>
+							<td>Все изменённые строки сохранятся за 1 клик без открытия карточек.</td>
+						</tr>
+						<tr>
+							<td><b>Добавить новый прибор</b></td>
+							<td><b>+ Новый прибор</b> → перетащить фото → цены → LV/RU/EN → <b>Сохранить</b></td>
+							<td>Сразу появится в каталоге и в календаре бронирования.</td>
+						</tr>
+						<tr>
+							<td><b>Собрать новый комплект</b></td>
+							<td><b>+ Комплект</b> → добавить приборы → <b>Рассчитать цену (−10%)</b> → <b>Сохранить</b></td>
+							<td>Посчитает скидку и свяжет календарь комплекта с входящими приборами.</td>
+						</tr>
+						<tr>
+							<td><b>Закрыть даты для себя</b></td>
+							<td>Нажать <b>Telegram</b> в шапке → в боте <b>📅 Забронировать</b></td>
+							<td>Прибор снимется с сайта только на нужные даты и часы, а не пропадёт из каталога.</td>
+						</tr>
+						<tr>
+							<td><b>Убрать товар с сайта</b></td>
+							<td>Переключатель <b>На сайте / Скрыт</b> (или <b>🗑</b> в корзину, если нет броней)</td>
+							<td>Клиенты перестанут видеть товар, старые заказы и счета останутся целыми.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="slide-foot"><span>Ivancovs · Шпаргалка</span><span>Слайд 10 из 10</span></div>
+	</section>
+
+</main>
+
+<nav class="nav-bar" aria-label="Навигация по слайдам">
+	<button type="button" class="nav-arrow" id="prev-btn" title="Предыдущий (←)">←</button>
+	<div class="dots" id="dots"></div>
+	<span class="counter" id="counter">1 / 10</span>
+	<button type="button" class="nav-arrow" id="next-btn" title="Следующий (→)">→</button>
+</nav>
+
+<script>
+(() => {
+	const deck = document.getElementById('deck');
+	const slides = Array.from(deck.querySelectorAll('.slide'));
+	const dotsWrap = document.getElementById('dots');
+	const counter = document.getElementById('counter');
+	const prevBtn = document.getElementById('prev-btn');
+	const nextBtn = document.getElementById('next-btn');
+	const overviewBtn = document.getElementById('btn-overview');
+	let cur = 0;
+	let overview = false;
+
+	dotsWrap.innerHTML = slides.map((s, i) =>
+		`<button type="button" class="dot ${i === 0 ? 'on' : ''}" data-idx="${i}" title="${s.dataset.title || ('Слайд ' + (i + 1))}"></button>`
+	).join('');
+
+	function go(idx) {
+		cur = Math.max(0, Math.min(slides.length - 1, idx));
+		slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+		Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('on', i === cur));
+		counter.textContent = `${cur + 1} / ${slides.length}`;
+		prevBtn.disabled = cur === 0;
+		nextBtn.disabled = cur === slides.length - 1;
+		if (overview) toggleOverview(false);
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+
+	function toggleOverview(force) {
+		overview = force !== undefined ? force : !overview;
+		deck.classList.toggle('overview', overview);
+		overviewBtn.textContent = overview ? 'К слайду' : 'Все слайды';
+	}
+
+	prevBtn.addEventListener('click', () => go(cur - 1));
+	nextBtn.addEventListener('click', () => go(cur + 1));
+	dotsWrap.addEventListener('click', (e) => {
+		const btn = e.target.closest('[data-idx]');
+		if (btn) go(parseInt(btn.dataset.idx, 10));
+	});
+	overviewBtn.addEventListener('click', () => toggleOverview());
+
+	slides.forEach((s, i) => {
+		s.addEventListener('click', () => {
+			if (overview) go(i);
+		});
+	});
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+			if (!overview) { e.preventDefault(); go(cur + 1); }
+		} else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+			if (!overview) { e.preventDefault(); go(cur - 1); }
+		} else if (e.key === 'Escape' && overview) {
+			toggleOverview(false);
+		}
+	});
+})();
+</script>
+</body>
+</html>
