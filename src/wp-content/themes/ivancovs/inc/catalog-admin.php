@@ -39,6 +39,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 			'siteUrl'   => esc_url_raw( function_exists( 'ivs_shop_url' ) ? ivs_shop_url() : home_url( '/noma/' ) ),
 			'ordersUrl' => esc_url_raw( admin_url( 'admin.php?page=wc-orders' ) ),
 			'daysUrl'   => esc_url_raw( admin_url( 'admin.php?page=ivs-days' ) ),
+			'invoiceUrl' => esc_url_raw( admin_url( 'admin.php?page=ivs-manual-invoice' ) ),
 			'tgUrl'     => esc_url_raw( admin_url( 'admin.php?page=ivs-telegram' ) ),
 			'isDev'     => function_exists( 'ivs_is_dev_install' ) ? ivs_is_dev_install() : false,
 		) ) . ';',

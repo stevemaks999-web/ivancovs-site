@@ -200,6 +200,7 @@
 					<button type="button" class="ic-btn sm" data-act="all-bookings">📅 Календарь броней</button>
 					<a class="ic-btn sm" href="${esc(cfg.ordersUrl || '#')}">Заказы</a>
 					<a class="ic-btn sm" href="${esc(cfg.daysUrl || '#')}">Выходные</a>
+					<a class="ic-btn sm" href="${esc(cfg.invoiceUrl || '#')}">🧾 Счёт вручную</a>
 					<a class="ic-btn sm" href="${esc(cfg.tgUrl || '#')}">Telegram</a>
 					<a class="ic-btn sm" href="${esc(cfg.siteUrl || '/')}" target="_blank" rel="noopener">Открыть сайт ↗</a>
 					<button type="button" class="ic-btn sm" data-act="toggle-fs">${state.fullscreen ? 'Обычный вид' : 'Во весь экран'}</button>
