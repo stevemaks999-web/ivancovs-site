@@ -118,7 +118,7 @@
       else if (from && to && s > from && s < to) cls += ' mid';
       h += '<button type="button" class="' + cls + '" data-d="' + s + '"' + (ok ? '' : ' disabled') + '>' + d + '</button>';
     }
-    h += '</div><div class="ivs-legend"><span class="busy">■</span> ' + (cfg.lang === 'ru' ? 'занято' : cfg.lang === 'en' ? 'taken' : 'aizņemts') +
+    h += '</div><div class="ivs-legend"><span class="free">■</span> ' + (cfg.lang === 'ru' ? 'свободно' : cfg.lang === 'en' ? 'free' : 'brīvs') + ' <span class="busy">■</span> ' + (cfg.lang === 'ru' ? 'занято' : cfg.lang === 'en' ? 'taken' : 'aizņemts') +
       ' <span class="we">■</span> ' + (cfg.lang === 'ru' ? 'выходные: по договорённости' : cfg.lang === 'en' ? 'weekend: by arrangement' : 'brīvdienas: pēc vienošanās') + '</div>';
     calEl.innerHTML = h;
   }

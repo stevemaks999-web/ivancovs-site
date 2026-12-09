@@ -443,7 +443,7 @@ function ivs_tg_screen_home( $note = '' ) {
 		if ( ! $o ) {
 			continue;
 		}
-		if ( in_array( $o->get_status(), array( 'on-hold', 'pending' ), true ) ) {
+		if ( 'cod' !== $o->get_payment_method() && in_array( $o->get_status(), array( 'on-hold', 'pending' ), true ) ) {
 			$wait++;
 		} elseif ( $o->get_meta( '_ivs_issued_at' ) && ! $o->get_meta( '_ivs_returned_at' ) ) {
 			$going++;
@@ -878,6 +878,15 @@ function ivs_tg_screen_calls( $per = 'w' ) {
 
 /* ---------- Заказ: текст и кнопки ---------- */
 
+/** «1 сутки», «2 суток» и т. д. */
+function ivs_tg_days( $n ) {
+	$n   = (int) $n;
+	$m10 = $n % 10;
+	$m100 = $n % 100;
+	$w   = ( 1 === $m10 && 11 !== $m100 ) ? 'сутки' : 'суток';
+	return $n . ' ' . $w;
+}
+
 function ivs_tg_order_text( $order ) {
 	$st    = array(
 		'on-hold'    => 'ждёт оплаты',
@@ -887,6 +896,10 @@ function ivs_tg_order_text( $order ) {
 		'cancelled'  => 'отменён',
 	);
 	$state = $st[ $order->get_status() ] ?? $order->get_status();
+	$cod   = 'cod' === $order->get_payment_method();
+	if ( $cod && in_array( $order->get_status(), array( 'on-hold', 'pending', 'processing' ), true ) ) {
+		$state = 'оплата на месте';
+	}
 	if ( $order->get_meta( '_ivs_returned_at' ) ) {
 		$state = 'возвращён ' . $order->get_meta( '_ivs_returned_at' );
 	} elseif ( $order->get_meta( '_ivs_issued_at' ) ) {
@@ -897,11 +910,19 @@ function ivs_tg_order_text( $order ) {
 		$t .= '• ' . ivs_tg_h( $item->get_name() ) . ' × ' . (int) $item->get_quantity();
 		if ( $item->get_meta( '_ivs_from' ) ) {
 			$t .= "\n   " . ivs_tg_h( $item->get_meta( '_ivs_from' ) . ' ' . $item->get_meta( '_ivs_t_from' ) . ' → ' . $item->get_meta( '_ivs_to' ) . ' ' . $item->get_meta( '_ivs_t_to' ) );
+			// Сутки календарные: день выдачи считается, день возврата (до 12:00) нет.
+			$t .= ' · ' . ivs_tg_days( ivs_book_days( $item->get_meta( '_ivs_from' ), $item->get_meta( '_ivs_to' ) ) );
 		}
 		$t .= "\n";
 	}
 	list( , $dep ) = ivs_order_lines( $order );
 	$t .= 'Итого: <b>' . ivs_tg_h( ivs_money( $order->get_total() ) ) . '</b>' . ( $dep > 0 ? ' (залог ' . ivs_tg_h( ivs_money( $dep ) ) . ')' : '' ) . "\n";
+	if ( $cod ) {
+		$rent = (float) $order->get_total() - $dep;
+		$t   .= '💳 На месте: аренда ' . ivs_tg_h( ivs_money( $rent ) ) . ' наличными или картой (NFC, чек на почту)' . ( $dep > 0 ? ', залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' только наличными' : '' ) . "\n";
+	} elseif ( $order->is_paid() ) {
+		$t .= '💳 Оплачено онлайн' . ( $dep > 0 ? '. Залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' берём наличными при выдаче' : '' ) . "\n";
+	}
 	$t .= '👤 Заберёт: ' . ivs_tg_h( ivs_book_pickup_name( $order ) ) . "\n";
 	$t .= '✉️ ' . ivs_tg_h( $order->get_billing_email() );
 	if ( $order->get_billing_phone() ) {
