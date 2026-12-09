@@ -878,6 +878,51 @@ function ivs_tg_screen_calls( $per = 'w' ) {
 
 /* ---------- Заказ: текст и кнопки ---------- */
 
+/** Чек в боте: выбор способа оплаты, ссылка на чек, отправка клиенту на почту. Возвращает короткий ответ на нажатие. */
+function ivs_tg_receipt( $chat, $mid, $order, $act ) {
+	$id  = (int) $order->get_id();
+	$ans = '';
+	$map = array( 'rcc' => 'cash', 'rck' => 'card', 'rco' => 'online' );
+	if ( 'rc' === $act && ! ivs_receipt_get( $order ) && ivs_receipt_default( $order ) ) {
+		$act = 'rco';
+	}
+	if ( isset( $map[ $act ] ) ) {
+		$err = ivs_receipt_issue( $order, $map[ $act ], 'в Telegram' );
+		$ans = $err ? $err : 'Чек выписан';
+	} elseif ( 'rcm' === $act ) {
+		$err = ivs_receipt_email( $order );
+		$ans = $err ? $err : 'Чек отправлен клиенту на почту';
+	}
+	$r = ivs_receipt_get( $order );
+	if ( ! $r ) {
+		$kb = array(
+			array(
+				array( 'text' => '💵 Наличные', 'callback_data' => 'o|' . $id . '|rcc' ),
+				array( 'text' => '💳 Карта', 'callback_data' => 'o|' . $id . '|rck' ),
+			),
+			array( array( 'text' => '‹ Заказ', 'callback_data' => 'oc|' . $id ) ),
+		);
+		ivs_tg_show( $chat, '🧾 <b>Чек по заказу №' . $id . "</b>\nКак клиент платит за аренду?" . ( 'cod' !== $order->get_payment_method() ? "\n<i>Заказ оплачен онлайн, выбирайте только если брали деньги на месте.</i>" : '' ), $kb, $mid );
+		return $ans;
+	}
+	$lbl = ivs_receipt_methods()[ $r['method'] ][0];
+	$sw  = array();
+	foreach ( array( 'cash' => '💵 Наличные', 'card' => '💳 Карта' ) as $k => $t ) {
+		if ( $k !== $r['method'] ) {
+			$sw[] = array( 'text' => '↔ ' . $t, 'callback_data' => 'o|' . $id . '|' . ( 'cash' === $k ? 'rcc' : 'rck' ) );
+		}
+	}
+	$kb = array(
+		array( array( 'text' => '🧾 Открыть чек', 'url' => ivs_doc_url( $order, 'receipt' ) ), array( 'text' => '✉️ На почту клиенту', 'callback_data' => 'o|' . $id . '|rcm' ) ),
+	);
+	if ( $sw && 'online' !== $r['method'] ) {
+		$kb[] = $sw;
+	}
+	$kb[] = array( array( 'text' => '‹ Заказ', 'callback_data' => 'oc|' . $id ) );
+	ivs_tg_show( $chat, '🧾 <b>Чек ' . ivs_tg_h( $r['no'] ) . "</b>\n" . ivs_tg_h( $lbl ) . ' · ' . ivs_tg_h( $r['at'] ), $kb, $mid );
+	return $ans;
+}
+
 /** «1 сутки», «2 суток» и т. д. */
 function ivs_tg_days( $n ) {
 	$n   = (int) $n;
@@ -947,6 +992,7 @@ function ivs_tg_order_keyboard( $order ) {
 	$kb[] = array(
 		array( 'text' => 'Открыть заказ', 'url' => $order->get_edit_order_url() ),
 		array( 'text' => 'Счёт', 'url' => ivs_doc_url( $order, 'invoice' ) ),
+		array( 'text' => '🧾 Чек', 'callback_data' => 'o|' . $id . '|rc' ),
 	);
 	if ( ivs_tg_can_delete( $order ) ) {
 		$kb[] = array( array( 'text' => '🗑 Удалить заказ', 'callback_data' => 'o|' . $id . '|del' ) );
@@ -1065,6 +1111,9 @@ function ivs_tg_on_callback( $cb ) {
 					ivs_notify_tg_action( 'Заказ №' . $oid . ' удалён' );
 					ivs_tg_go( $chat, $mid, 'orders' );
 				}
+				$order = null;
+			} elseif ( in_array( $act, array( 'rc', 'rcc', 'rck', 'rco', 'rcm' ), true ) ) {
+				$ans = ivs_tg_receipt( $chat, $mid, $order, $act );
 				$order = null;
 			} elseif ( 'return' === $act ) {
 				$err = ivs_do_return( $order, 'в Telegram' );

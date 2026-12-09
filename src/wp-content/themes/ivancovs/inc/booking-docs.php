@@ -136,6 +136,9 @@ add_action( 'template_redirect', function () {
 	if ( ! $order || ! ivs_order_has_booking( $order ) || ! ivs_doc_can_view( $order ) ) {
 		wp_die( 'Dokuments nav pieejams.', 'Dokuments', array( 'response' => 404 ) );
 	}
+	if ( 'receipt' === $type && ! ivs_receipt_get( $order ) ) {
+		wp_die( 'Dokuments nav pieejams.', 'Dokuments', array( 'response' => 404 ) );
+	}
 	if ( 'act' === $type && ! current_user_can( 'manage_woocommerce' ) ) {
 		wp_die( 'Dokuments nav pieejams.', 'Dokuments', array( 'response' => 404 ) );
 	}
@@ -144,6 +147,8 @@ add_action( 'template_redirect', function () {
 	header( 'Content-Type: text/html; charset=utf-8' );
 	if ( 'invoice' === $type ) {
 		ivs_render_invoice( $order );
+	} elseif ( 'receipt' === $type ) {
+		ivs_render_receipt( $order );
 	} elseif ( 'act' === $type ) {
 		ivs_render_act( $order );
 	} else {
@@ -343,6 +348,7 @@ function ivs_issue_box( $post_or_order ) {
 		echo 'Выдан: ' . esc_html( $order->get_meta( '_ivs_issued_at' ) ) . ' · Возвращён: ' . esc_html( $order->get_meta( '_ivs_returned_at' ) );
 	}
 	echo '</p>';
+	echo ivs_receipt_admin_html( $order ); // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 add_action( 'woocommerce_process_shop_order_meta', function ( $order_id ) {
