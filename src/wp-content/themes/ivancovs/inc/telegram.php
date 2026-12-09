@@ -203,6 +203,31 @@ add_action( 'rest_api_init', function () {
 	) );
 } );
 
+/** Состояние связи бота с сайтом (для администратора): адрес связи, очередь и последняя ошибка Telegram. Токен не показывается. */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ivs/v1', '/tg-status', array(
+		'methods'             => 'GET',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_woocommerce' );
+		},
+		'callback'            => function () {
+			$o    = ivs_tg_opts();
+			$hook = ivs_tg_token() ? ivs_tg_call( 'getWebhookInfo' ) : null;
+			$h    = ( $hook && ! is_wp_error( $hook ) ) ? $hook['result'] : array();
+			return array(
+				'token_set'    => (bool) ivs_tg_token(),
+				'chats'        => count( (array) $o['chats'] ),
+				'webhook_host' => isset( $h['url'] ) ? wp_parse_url( $h['url'], PHP_URL_HOST ) . wp_parse_url( $h['url'], PHP_URL_PATH ) : '',
+				'expected'     => wp_parse_url( rest_url( 'ivs/v1/tg' ), PHP_URL_HOST ) . wp_parse_url( rest_url( 'ivs/v1/tg' ), PHP_URL_PATH ),
+				'pending'      => $h['pending_update_count'] ?? null,
+				'last_error'   => $h['last_error_message'] ?? '',
+				'last_error_at' => isset( $h['last_error_date'] ) ? gmdate( 'Y-m-d H:i:s', (int) $h['last_error_date'] ) . ' UTC' : '',
+				'menu_version' => (int) $o['menu'],
+			);
+		},
+	) );
+} );
+
 function ivs_tg_is_paired( $chat_id ) {
 	$o = ivs_tg_opts();
 	return in_array( (string) $chat_id, array_map( 'strval', $o['chats'] ), true );
