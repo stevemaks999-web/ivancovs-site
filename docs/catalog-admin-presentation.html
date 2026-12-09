@@ -335,7 +335,8 @@ html, body {
 
 @media print {
 	@page { size: landscape; margin: 10mm; }
-	body { background: #fff; }
+	* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	html, body, .deck { background: #fff !important; height: auto !important; min-height: 0 !important; }
 	.topbar, .nav-bar { display: none !important; }
 	.deck { display: block !important; padding: 0 !important; }
 	.slide {
@@ -344,6 +345,9 @@ html, body {
 		min-height: 0;
 		page-break-after: always;
 		break-after: page;
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
 		box-shadow: none !important;
 		border: 1px solid #d5dce6 !important;
 		margin-bottom: 0;
