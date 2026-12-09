@@ -87,16 +87,16 @@ function ivs_cod_settings( $o ) {
 	$o['enabled']            = 'yes';
 	$o['enable_for_virtual'] = 'yes';
 	$o['enable_for_methods'] = array();
-	$o['title']              = ivs_t( 'Skaidrā naudā saņemot', 'Наличными при получении', 'Cash on pickup' );
+	$o['title']              = ivs_t( 'Skaidrā naudā vai ar karti, saņemot', 'Наличными или картой при получении', 'Cash or card on pickup' );
 	$o['description']        = ivs_t(
-		'Nomu un drošības naudu maksājat skaidrā naudā, saņemot instrumentu. Drošības nauda tiek atdota skaidrā naudā pēc instrumenta atgriešanas un pārbaudes.',
-		'Аренду и залог вы платите наличными при получении прибора. Залог мы возвращаем наличными после возврата и осмотра прибора.',
-		'You pay the rental and the deposit in cash when you collect the instrument. The deposit is returned in cash after the instrument is returned and checked.'
+		'Nomu varat samaksāt skaidrā naudā vai ar karti (NFC no tālruņa uz tālruni), saņemot instrumentu; čeks tiks nosūtīts uz e-pastu. Drošības naudu maksā skaidrā naudā, un to atdod skaidrā naudā pēc instrumenta atgriešanas un pārbaudes.',
+		'Аренду можно оплатить наличными или картой (NFC с телефона на телефон) при получении прибора, чек придёт на почту. Залог вносится наличными и возвращается наличными после возврата и осмотра прибора.',
+		'You can pay the rental in cash or by card (NFC, phone to phone) when you collect the instrument; the receipt is sent by e-mail. The deposit is paid in cash and returned in cash after the instrument is returned and checked.'
 	);
 	$o['instructions'] = ivs_t(
-		'Nomu un drošības naudu maksājiet skaidrā naudā, saņemot instrumentu.',
-		'Аренду и залог оплачиваете наличными при получении прибора.',
-		'Pay the rental and the deposit in cash when you collect the instrument.'
+		'Nomu maksājiet skaidrā naudā vai ar karti, saņemot instrumentu (čeks uz e-pastu); drošības naudu — skaidrā naudā.',
+		'Аренду оплачиваете наличными или картой при получении прибора (чек на почту), залог — наличными.',
+		'Pay the rental in cash or by card when you collect the instrument (receipt by e-mail); the deposit in cash.'
 	);
 	return $o;
 }

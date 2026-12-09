@@ -93,7 +93,7 @@ function ivs_em_data( $order ) {
 
 function ivs_em_pay_label( $order, $kind ) {
 	if ( 'cod' === $kind ) {
-		return ivs_em( $order, 'Skaidrā naudā saņemot', 'Наличными при получении', 'Cash on pickup' );
+		return ivs_em( $order, 'Skaidrā naudā vai ar karti saņemot', 'Наличными или картой при получении', 'Cash or card on pickup' );
 	}
 	if ( 'paid' === $kind ) {
 		return ivs_em( $order, 'Apmaksāts tiešsaistē', 'Оплачено онлайн', 'Paid online' );
@@ -259,15 +259,15 @@ function ivs_em_order_notes( $order, $kind ) {
 		$pay = $d['deposit'] > 0
 			? ivs_em(
 				$order,
-				'Apmaksa un drošības nauda: saņemot jāmaksā ' . $rent . ' (noma) + ' . $dep . ' (drošības nauda). Būsim pateicīgi, ja sagatavosiet precīzu naudu.',
-				'Оплата и залог: к оплате при получении ' . $rent . ' (аренда) + ' . $dep . ' (залог). Будем благодарны, если подготовите сумму без сдачи.',
-				'Payment and deposit: due on pickup, ' . $rent . ' (rental) + ' . $dep . ' (deposit). Exact change is greatly appreciated.'
+				'Apmaksa un drošības nauda: saņemot jāmaksā ' . $rent . ' (noma) + ' . $dep . ' (drošības nauda). Nomu varat apmaksāt skaidrā naudā vai ar karti (NFC), čeks tiks nosūtīts uz e-pastu; drošības nauda — skaidrā naudā.',
+				'Оплата и залог: к оплате при получении ' . $rent . ' (аренда) + ' . $dep . ' (залог). Аренду можно оплатить наличными или картой (NFC), чек придёт на почту; залог наличными.',
+				'Payment and deposit: due on pickup, ' . $rent . ' (rental) + ' . $dep . ' (deposit). Pay the rental in cash or by card (NFC), the receipt comes by e-mail; the deposit in cash.'
 			)
 			: ivs_em(
 				$order,
-				'Apmaksa: saņemot jāmaksā ' . $rent . ' (noma). Būsim pateicīgi, ja sagatavosiet precīzu naudu.',
-				'Оплата: к оплате при получении ' . $rent . ' (аренда). Будем благодарны, если подготовите сумму без сдачи.',
-				'Payment: due on pickup, ' . $rent . ' (rental). Exact change is greatly appreciated.'
+				'Apmaksa: saņemot jāmaksā ' . $rent . ' (noma). Varat maksāt skaidrā naudā vai ar karti (NFC), čeks tiks nosūtīts uz e-pastu.',
+				'Оплата: к оплате при получении ' . $rent . ' (аренда). Можно наличными или картой (NFC), чек придёт на почту.',
+				'Payment: due on pickup, ' . $rent . ' (rental). Pay in cash or by card (NFC); the receipt comes by e-mail.'
 			);
 	} elseif ( 'paid' === $d['kind'] ) {
 		$pay = $d['deposit'] > 0
