@@ -155,6 +155,7 @@ if ( class_exists( 'WC_Payment_Gateway' ) && ! class_exists( 'IVS_Gateway_Klix' 
 		public function init_form_fields() {
 			$this->form_fields = array(
 				'enabled'  => array( 'title' => 'Включить', 'type' => 'checkbox', 'label' => 'Принимать оплату через Klix', 'default' => 'no' ),
+				'admin_only' => array( 'title' => 'Проба', 'type' => 'checkbox', 'label' => 'Показывать только администраторам (пробный платёж)', 'default' => 'yes' ),
 				'brand_id' => array( 'title' => 'Brand ID', 'type' => 'text' ),
 				'secret'   => array( 'title' => 'Secret Key', 'type' => 'password' ),
 			);
@@ -162,6 +163,9 @@ if ( class_exists( 'WC_Payment_Gateway' ) && ! class_exists( 'IVS_Gateway_Klix' 
 
 		public function is_available() {
 			$c = ivs_klix_conf();
+			if ( 'yes' === $this->get_option( 'admin_only', 'yes' ) && ! current_user_can( 'manage_options' ) ) {
+				return false;
+			}
 			return 'yes' === $this->enabled && $c['brand'] && $c['secret'];
 		}
 
