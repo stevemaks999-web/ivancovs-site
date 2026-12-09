@@ -133,18 +133,13 @@ def parse_product_sections(page: str):
 
 
 def pricing_line(day: str, nxt: str, week: str, month: str, deposit: str) -> str:
-    """Цены без PVN: первый день, каждый следующий, неделя, месяц, залог."""
+    """Цены без PVN: первый день, каждый следующий, залог. Сутки календарные."""
     if nxt and nxt != day:
         head = f"{day} EUR for the 1st day, then {nxt} EUR for each next day"
     else:
         head = f"{day} EUR/day"
     parts = [head]
-    tiers = []
-    if week:
-        tiers.append(f"{week} EUR/week")
-    if month:
-        tiers.append(f"{month} EUR/month")
-    tier_str = f" ({', '.join(tiers)})" if tiers else ""
+    tier_str = ""  # недель и месяцев нет: сутки календарные (решение Дмитрия 9.12.2026)
     if deposit and deposit != "0":
         dep_str = f"deposit {deposit} EUR"
     else:
@@ -275,7 +270,7 @@ def main():
     # 4. Build compact llms.txt
     L = [
         "# IVANCOVS: measuring instrument rental in Riga, Latvia\n",
-        "> IVANCOVS (SIA \"Delumix\") rents professional measuring instruments and task-specific kits in Riga, Latvia (1st day plus each next day, with cheaper week and month rates; all prices exclude VAT), alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).\n",
+        "> IVANCOVS (SIA \"Delumix\") rents professional measuring instruments and task-specific kits in Riga, Latvia (1st day plus each next day, counted in calendar days: the pickup day counts, the return day up to 12:00 does not; all prices exclude VAT), alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).\n",
         "## About & Trust Credentials\n",
         "- **Operator:** SIA \"Delumix\" (Reg. No. LV40203480127; Construction company reg. no. 18743).",
         "- **Lead Specialist:** Mg.sc.ing. Dmitrijs Ivancovs — 25 years of practical experience in ventilation balancing, HVAC audits, expert assessments, and training; Latvian representative of a textile air diffuser manufacturer.",
@@ -291,7 +286,7 @@ def main():
         "- **ID Requirement:** Passport, driving licence, or national ID card at pick-up.",
         "",
         "## Main Catalog & Knowledge Base\n",
-        f"- [Catalog, English]({BASE}/en/rent/): All {n} instruments and {len(kits)} kits with first-day, next-day, weekly, and monthly rates (excl. VAT).",
+        f"- [Catalog, English]({BASE}/en/rent/): All {n} instruments and {len(kits)} kits with first-day and next-day rates (excl. VAT).",
         f"- [Katalogs, latviešu]({BASE}/noma/): Visi mērinstrumenti un komplekti ar cenām Rīgā.",
         f"- [Каталог, русский]({BASE}/ru/arenda/): Аренда измерительных приборов и комплектов в Риге.",
         f"- [Full Technical Specs & FAQ (llms-full.txt)]({BASE}/llms-full.txt): Complete technical data, rental set contents, usage scenarios, and FAQs.",
@@ -310,7 +305,7 @@ def main():
                 L.append(f"- [Kit group — {name}]({cu}): Ready-made instrument sets for {name.lower()}.")
     L.append("")
 
-    L.append("## Instruments by category (1st day, next days, week, month, EUR excl. VAT, and deposit)\n")
+    L.append("## Instruments by category (1st day, next days, EUR excl. VAT, and deposit)\n")
     for cat in sorted(cats):
         L.append(f"### {cat}\n")
         for it in sorted(cats[cat], key=lambda x: x["name"].lower()):

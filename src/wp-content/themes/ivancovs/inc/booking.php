@@ -390,8 +390,12 @@ function ivs_book_today() {
 	return wp_date( 'Y-m-d' );
 }
 
+/**
+ * Число оплачиваемых суток: календарные дни, как в гостинице. День выдачи считается, день возврата нет
+ * (возврат только до 12:00). Выдача и возврат в один день: одни сутки.
+ */
 function ivs_book_days( $from, $to ) {
-	return (int) ( ( strtotime( $to . ' UTC' ) - strtotime( $from . ' UTC' ) ) / DAY_IN_SECONDS ) + 1;
+	return max( 1, (int) ( ( strtotime( $to . ' UTC' ) - strtotime( $from . ' UTC' ) ) / DAY_IN_SECONDS ) );
 }
 
 /** Время выдачи (до 18:00) и возврата (до 12:00): целый час или полчаса. */
@@ -404,30 +408,16 @@ function ivs_book_valid_time( $t, $to = IVS_BOOK_TIME_TO ) {
 }
 
 /**
- * Цена одной штуки за n дней: первый день по своей цене, каждый следующий по цене следующего дня,
- * при этом берётся самое дешёвое сочетание с неделями и месяцами.
+ * Цена одной штуки за n суток: первые сутки по своей цене, каждые следующие по цене следующих суток.
+ * Недель и месяцев в расчёте нет: все сутки календарные.
  */
 function ivs_book_price( $product_id, $days ) {
 	$first = ivs_book_day_price( $product_id );
 	$next  = function_exists( 'ivs_price_next' ) ? ivs_price_next( $product_id ) : $first;
-	$units = array();
-	$w     = (float) get_post_meta( $product_id, '_ivs_price_week', true );
-	$m     = (float) get_post_meta( $product_id, '_ivs_price_month', true );
-	if ( $w > 0 ) {
-		$units[] = array( 7, $w );
+	if ( $days < 1 ) {
+		return 0.0;
 	}
-	if ( $m > 0 ) {
-		$units[] = array( 30, $m );
-	}
-	$dp = array( 0.0 );
-	for ( $i = 1; $i <= $days; $i++ ) {
-		$best = $dp[ $i - 1 ] + ( 1 === $i ? $first : $next );
-		foreach ( $units as $u ) {
-			$best = min( $best, $dp[ max( 0, $i - $u[0] ) ] + $u[1] );
-		}
-		$dp[ $i ] = $best;
-	}
-	return round( $dp[ $days ], 2 );
+	return round( $first + ( $days - 1 ) * $next, 2 );
 }
 
 function ivs_book_deposit( $product_id ) {
@@ -529,8 +519,6 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 		'rest'    => esc_url_raw( rest_url( 'ivs/v1/availability/' . $id ) ),
 		'day'     => (float) $product->get_price(),
 		'next'    => function_exists( 'ivs_price_next' ) ? ivs_price_next( $id ) : (float) $product->get_price(),
-		'week'    => (float) get_post_meta( $id, '_ivs_price_week', true ),
-		'month'   => (float) get_post_meta( $id, '_ivs_price_month', true ),
 		'deposit' => ivs_book_deposit( $id ),
 		'today'   => ivs_book_today(),
 		'horizon' => IVS_BOOK_HORIZON,

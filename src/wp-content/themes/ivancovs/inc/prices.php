@@ -62,8 +62,9 @@ function ivs_prices_apply() {
 		$p->set_price( (string) $row['first'] );
 		$p->save();
 		update_post_meta( $id, '_ivs_price_next', (string) $row['next'] );
-		update_post_meta( $id, '_ivs_price_week', (string) $row['week'] );
-		update_post_meta( $id, '_ivs_price_month', (string) $row['month'] );
+		// Недели и месяца в расчёте нет (сутки календарные): старые значения убираем.
+		delete_post_meta( $id, '_ivs_price_week' );
+		delete_post_meta( $id, '_ivs_price_month' );
 		if ( isset( $row['discount'] ) ) {
 			update_post_meta( $id, '_ivs_kit_discount', (string) $row['discount'] );
 		}

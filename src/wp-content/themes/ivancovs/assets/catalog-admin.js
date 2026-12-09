@@ -14,7 +14,7 @@
 		search: '',
 		sort: 'title',
 		bulkMode: false,
-		dirtyBulk: {}, // id => { price_first, price_next, price_week, price_month, deposit, units, status }
+		dirtyBulk: {}, // id => { price_first, price_next, deposit, units, status }
 		drawer: null, // { data, langTab, dirty, loading, saving, seoOpen, lvHtmlMode, buyPrice }
 		mediaModal: null, // { loading, items, search, page, pages, target: 'main'|'gallery' }
 		bookingsModal: null, // { productId, title, loading, saving, month, selectedDate, data, form }
@@ -42,18 +42,8 @@
 		const first = Math.max(0, num(p.price_first));
 		const nxtVal = num(p.price_next);
 		const next = nxtVal > 0 ? nxtVal : first;
-		const units = [];
-		if (num(p.price_week) > 0) units.push([7, num(p.price_week)]);
-		if (num(p.price_month) > 0) units.push([30, num(p.price_month)]);
-		const dp = [0];
-		for (let i = 1; i <= days; i++) {
-			let best = dp[i - 1] + (i === 1 ? first : next);
-			for (const [uDays, uPrice] of units) {
-				best = Math.min(best, dp[Math.max(0, i - uDays)] + uPrice);
-			}
-			dp[i] = best;
-		}
-		return round2(dp[days] || 0);
+		// Сутки календарные: первые по своей цене, каждые следующие по цене следующих суток.
+		return days < 1 ? 0 : round2(first + (days - 1) * next);
 	};
 	const buildLvHtml = (specs, kit) => {
 		const lines = (specs || []).map((s) => String(s || '').trim()).filter(Boolean);
@@ -285,9 +275,6 @@
 					<th>Виден</th>
 					<th>1-й д. €</th>
 					<th>След. €</th>
-					<th>Нед. €</th>
-					<th>Мес. €</th>
-					<th></th>
 					<th>Залог €</th>
 					<th>Шт.</th>
 				</tr></thead>
@@ -299,7 +286,6 @@
 				<th>Прибор / Комплект</th>
 				<th>Статус</th>
 				<th>1-й / след. день</th>
-				<th>Неделя / месяц</th>
 				<th>Залог</th>
 				<th>Штук</th>
 				<th style="text-align:right">Действия</th>
@@ -344,10 +330,6 @@
 				<div class="ic-price-main">${fmtEur(p.price_first)} / ${fmtEur(p.price_next)}</div>
 				<div class="ic-price-sub">без PVN</div>
 			</td>
-			<td>
-				<div class="ic-price-main">${p.price_week > 0 ? fmtEur(p.price_week) : '—'}</div>
-				<div class="ic-price-sub">мес: ${p.price_month > 0 ? fmtEur(p.price_month) : '—'}</div>
-			</td>
 			<td>${p.deposit > 0 ? `<span class="ic-pill">${fmtEur(p.deposit)}</span>` : '<span class="ic-price-sub">нет</span>'}</td>
 			<td><b>${p.is_kit ? (p.total_units || p.units) : p.units}</b> шт.</td>
 			<td>
@@ -378,9 +360,6 @@
 			</td>
 			<td><input class="ic-num-in" type="number" step="0.5" min="0" data-bulk="price_first" data-id="${p.id}" value="${esc(d.price_first)}"></td>
 			<td><input class="ic-num-in" type="number" step="0.5" min="0" data-bulk="price_next" data-id="${p.id}" value="${esc(d.price_next)}"></td>
-			<td><input class="ic-num-in" type="number" step="0.5" min="0" data-bulk="price_week" data-id="${p.id}" value="${esc(d.price_week)}"></td>
-			<td><input class="ic-num-in" type="number" step="0.5" min="0" data-bulk="price_month" data-id="${p.id}" value="${esc(d.price_month)}"></td>
-			<td><button type="button" class="ic-btn sm" data-act="bulk-calc" data-id="${p.id}" title="Неделя = 4×след., Месяц = 16×след.">×4/×16</button></td>
 			<td><input class="ic-num-in" type="number" step="1" min="0" data-bulk="deposit" data-id="${p.id}" value="${esc(d.deposit)}"></td>
 			<td><input class="ic-num-in" type="number" step="1" min="1" style="width:50px" data-bulk="units" data-id="${p.id}" value="${esc(d.units)}"></td>
 		</tr>`;
@@ -399,8 +378,6 @@
 			kit_discount: 0,
 			price_first: 20,
 			price_next: 10,
-			price_week: 40,
-			price_month: 160,
 			deposit: 0,
 			units: 1,
 			cat_ids: [],
@@ -649,9 +626,8 @@
 				<div class="ic-sec">
 					<div class="ic-sec-h">
 						<span>${p.is_kit ? '4' : '3'}. Цены аренды (без PVN) и залог</span>
-						<button type="button" class="ic-btn sm soft" data-dact="calc-week-month">Посчитать неделю (×4) и месяц (×16)</button>
 					</div>
-					<div class="ic-grid-4">
+					<div class="ic-grid-2">
 						<div class="ic-field">
 							<label>1-й день (€)</label>
 							<input type="number" step="0.5" min="0" data-df="price_first" value="${esc(p.price_first)}">
@@ -659,14 +635,6 @@
 						<div class="ic-field">
 							<label>След. день (€)</label>
 							<input type="number" step="0.5" min="0" data-df="price_next" value="${esc(p.price_next)}">
-						</div>
-						<div class="ic-field">
-							<label>Неделя 7 дн. (€)</label>
-							<input type="number" step="0.5" min="0" data-df="price_week" value="${esc(p.price_week)}">
-						</div>
-						<div class="ic-field">
-							<label>Месяц 30 дн. (€)</label>
-							<input type="number" step="0.5" min="0" data-df="price_month" value="${esc(p.price_month)}">
 						</div>
 					</div>
 					<div class="ic-grid-2" style="margin-top:12px">
@@ -1281,8 +1249,6 @@
 				kit_discount: num(p.kit_discount),
 				price_first: num(p.price_first),
 				price_next: num(p.price_next),
-				price_week: num(p.price_week),
-				price_month: num(p.price_month),
 				deposit: num(p.deposit),
 				units: Math.max(1, parseInt(p.units, 10) || 1),
 				cat_ids: p.cat_ids || [],
@@ -1444,16 +1410,6 @@
 		else if (act === 'purge') purgeProduct(id);
 		else if (act === 'bulk-cancel') { state.dirtyBulk = {}; render(); }
 		else if (act === 'bulk-save') saveBulk();
-		else if (act === 'bulk-calc') {
-			const p = state.products.find((x) => x.id === id);
-			if (!p) return;
-			const cur = Object.assign({}, p, state.dirtyBulk[id] || {});
-			const nxt = num(cur.price_next);
-			cur.price_week = round2(4 * nxt);
-			cur.price_month = round2(16 * nxt);
-			state.dirtyBulk[id] = cur;
-			render();
-		}
 	});
 
 	root.addEventListener('input', (e) => {
@@ -1472,7 +1428,6 @@
 			if (!p) return;
 			const cur = Object.assign({}, state.dirtyBulk[id] || {
 				price_first: p.price_first, price_next: p.price_next,
-				price_week: p.price_week, price_month: p.price_month,
 				deposit: p.deposit, units: p.units, status: p.status,
 			});
 			cur[field] = e.target.type === 'checkbox' ? (e.target.checked ? 'publish' : 'draft') : e.target.value;
@@ -1499,7 +1454,6 @@
 			if (!p) return;
 			const cur = Object.assign({}, state.dirtyBulk[id] || {
 				price_first: p.price_first, price_next: p.price_next,
-				price_week: p.price_week, price_month: p.price_month,
 				deposit: p.deposit, units: p.units, status: p.status,
 			});
 			cur.status = e.target.checked ? 'publish' : 'draft';
@@ -1588,14 +1542,6 @@
 			}
 			renderDrawer();
 		}
-		else if (da === 'calc-week-month') {
-			const nxt = num(p.price_next);
-			p.price_week = round2(4 * nxt);
-			p.price_month = round2(16 * nxt);
-			state.drawer.dirty = true;
-			renderDrawer();
-			toast('Неделя (×4) и месяц (×16) рассчитаны', 'ok');
-		}
 		else if (da === 'calc-deposit') {
 			const buy = num(state.drawer.buyPrice);
 			p.deposit = buy >= 500 ? Math.min(200, Math.round(buy * 0.15)) : 0;
@@ -1612,8 +1558,6 @@
 			if (sumF <= 0) { toast('Сначала добавьте приборы в комплект', 'err'); return; }
 			p.price_first = roundHalf(sumF * 0.9);
 			p.price_next = roundHalf(sumN * 0.9);
-			p.price_week = round2(4 * p.price_next);
-			p.price_month = round2(16 * p.price_next);
 			p.kit_discount = round2(Math.max(0, sumF - p.price_first));
 			state.drawer.dirty = true;
 			renderDrawer();

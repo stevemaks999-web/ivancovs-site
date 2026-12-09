@@ -145,8 +145,7 @@ function ivs_product_faq( $product ) {
 	$raw_nm  = ivs_seo_name( get_the_title( $id ) );
 	$name    = function_exists( 'ivs_seo_product_label' ) ? ivs_seo_product_label( $slug, $raw_nm ) : $raw_nm;
 	$day     = ivs_plain_price( $product->get_price() );
-	$week    = (float) get_post_meta( $id, '_ivs_price_week', true );
-	$month   = (float) get_post_meta( $id, '_ivs_price_month', true );
+	$next    = function_exists( 'ivs_price_next' ) ? (float) ivs_price_next( $id ) : 0;
 	$dep     = (float) get_post_meta( $id, '_ivs_deposit', true );
 	$kit     = trim( (string) get_post_meta( $id, '_ivs_kit_items', true ) );
 	if ( $kit && function_exists( 'ivs_kit_device_title' ) && function_exists( 'ivs_kit_key' ) ) {
@@ -169,12 +168,9 @@ function ivs_product_faq( $product ) {
 		$faq[] = array( ivs_t( "Kam paredzēts $name?", "Для чего нужен $name?", "What is $name used for?" ), $excerpt );
 	}
 
-	$prices = $day . ivs_t( ' dienā', ' за сутки', ' per day' );
-	if ( $week > 0 ) {
-		$prices .= ivs_t( ', ', ', ', ', ' ) . ivs_plain_price( $week ) . ivs_t( ' nedēļā (7 dienas)', ' за неделю (7 суток)', ' per week (7 days)' );
-	}
-	if ( $month > 0 ) {
-		$prices .= ', ' . ivs_plain_price( $month ) . ivs_t( ' mēnesī', ' за месяц', ' per month' );
+	$prices = $day . ivs_t( ' pirmā diena', ' за первые сутки', ' for the first day' );
+	if ( $next > 0 ) {
+		$prices .= ', ' . ivs_plain_price( $next ) . ivs_t( ' katra nākamā diena', ' за каждые следующие сутки', ' for each next day' );
 	}
 	$faq[] = array(
 		ivs_t( "Cik maksā $name noma Rīgā?", "Сколько стоит аренда $name в Риге?", "How much does $name rental in Riga cost?" ),
