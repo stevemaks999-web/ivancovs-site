@@ -998,10 +998,10 @@
 			<div class="ic-cal-weekdays">${RU_WD.map((w) => `<span>${w}</span>`).join('')}</div>
 			<div class="ic-cal-days">${cells}</div>
 			<div class="ic-cal-legend">
-				<span><i style="background:#fff"></i>Свободно</span>
+				<span><i style="background:#eef2f7"></i>Свободно</span>
 				<span><i style="background:var(--ic-warn-soft)"></i>Частично</span>
-				<span><i style="background:var(--ic-err-soft)"></i>Занято</span>
-				<span><i style="background:#f1f5f9"></i>Выходной</span>
+				<span><i style="background:#fde2e5"></i>Занято</span>
+				<span><i style="background:repeating-linear-gradient(45deg,#eef2f7,#eef2f7 3px,#e2e7ee 3px,#e2e7ee 6px)"></i>Выходные: по договорённости</span>
 				<span><b style="color:var(--ic-acc)">↩</b> Возврат утром</span>
 			</div>
 		</div>`;
