@@ -457,6 +457,7 @@ function ivs_tg_screen_home( $note = '' ) {
 		array( array( 'text' => '📋 Брони' . ( $act ? ' (' . count( $act ) . ')' : '' ), 'callback_data' => 'ol' ), array( 'text' => '📆 Сегодня и завтра', 'callback_data' => 'td' ) ),
 		array( array( 'text' => '🚫 Снятые' . ( $bl ? ' (' . $bl . ')' : '' ), 'callback_data' => 'ul' ), array( 'text' => '🗓 Выходные дни', 'callback_data' => 'dp|' . substr( ivs_book_today(), 0, 7 ) ) ),
 		array( array( 'text' => '💶 Доход', 'callback_data' => 'in|m' ), array( 'text' => '📞 Звонки', 'callback_data' => 'cl|w' ) ),
+		array( array( 'text' => '🧾 Счёт вручную (rēķins)', 'url' => admin_url( 'admin.php?page=ivs-manual-invoice' ) ) ),
 		array( array( 'text' => '🔄 Обновить', 'callback_data' => 'h' ) ),
 	);
 	return array( $t . "\n\nНомер заказа, отправленный сообщением, откроет его.", $kb );
