@@ -228,6 +228,22 @@ add_action( 'rest_api_init', function () {
 	) );
 } );
 
+/** Код подключения чата (для администратора, то же, что кнопка «Показать новый код» на странице Telegram). */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ivs/v1', '/tg-code', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_woocommerce' );
+		},
+		'callback'            => function () {
+			$o         = ivs_tg_opts();
+			$o['code'] = strtoupper( wp_generate_password( 8, false ) );
+			ivs_tg_save( $o );
+			return array( 'code' => $o['code'] );
+		},
+	) );
+} );
+
 function ivs_tg_is_paired( $chat_id ) {
 	$o = ivs_tg_opts();
 	return in_array( (string) $chat_id, array_map( 'strval', $o['chats'] ), true );
