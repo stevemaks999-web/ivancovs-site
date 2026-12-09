@@ -42,8 +42,6 @@ while ( have_posts() ) :
 		<div class="bookcol">
 
 			<?php
-			$ivs_week    = (float) get_post_meta( get_the_ID(), '_ivs_price_week', true );
-			$ivs_month   = (float) get_post_meta( get_the_ID(), '_ivs_price_month', true );
 			$ivs_deposit = (float) get_post_meta( get_the_ID(), '_ivs_deposit', true );
 			?>
 			<div class="card book" id="booking">
@@ -54,12 +52,6 @@ while ( have_posts() ) :
 				<?php endif; ?>
 				<div class="vatnote strong"><?php echo esc_html( ivs_vat_note( true ) ); ?></div>
 				<?php echo ivs_kit_discount_html( get_the_ID() ); // phpcs:ignore ?>
-				<?php if ( $ivs_week > 0 ) : ?>
-					<div class="row"><span><?php ivs_e( 'Nedēļā (7 dienas)', 'Неделя (7 суток)', 'Week (7 days)' ); ?></span><span><?php echo wp_kses_post( wc_price( $ivs_week ) ); ?></span></div>
-				<?php endif; ?>
-				<?php if ( $ivs_month > 0 ) : ?>
-					<div class="row"><span><?php ivs_e( 'Mēnesī', 'Месяц', 'Month' ); ?></span><span><?php echo wp_kses_post( wc_price( $ivs_month ) ); ?></span></div>
-				<?php endif; ?>
 				<div class="row"><span><?php ivs_e( 'Drošības nauda', 'Залог', 'Deposit' ); ?></span><span><?php echo $ivs_deposit > 0 ? wp_kses_post( wc_price( $ivs_deposit ) ) : esc_html( ivs_t( 'nav nepieciešama', 'не нужен', 'not required' ) ); ?></span></div>
 				<?php
 				// Фаза 6: календарь выбора дат и бронь.

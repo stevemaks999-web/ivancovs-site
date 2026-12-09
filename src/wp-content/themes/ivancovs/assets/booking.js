@@ -30,24 +30,16 @@
   function dow(s) { return (new Date(utc(s)).getUTCDay() + 6) % 7; } // 0 = Monday
   var special = { open: [], closed: [] };
   function weekend(s) { return special.closed.indexOf(s) >= 0 || (dow(s) >= 5 && special.open.indexOf(s) < 0); }
-  function days(a, b) { return Math.round((utc(b) - utc(a)) / 86400000) + 1; }
+  // Сутки календарные: день выдачи считается, день возврата (до 12:00) нет; в один день: одни сутки.
+  function days(a, b) { return Math.max(1, Math.round((utc(b) - utc(a)) / 86400000)); }
   function endOn(s) { return Object.prototype.hasOwnProperty.call(endfree, s) ? endfree[s] : max; }
   function freeOn(s) { return Object.prototype.hasOwnProperty.call(free, s) ? free[s] : max; }
   var last = addDays(today, cfg.horizon);
 
-  // Цена: первый день и каждый следующий, плюс самое дешёвое сочетание с неделями и месяцами (как на сервере).
+  // Цена: первые сутки и каждые следующие (как на сервере), без недель и месяцев.
   function price(n) {
     var next = cfg.next > 0 ? cfg.next : cfg.day;
-    var units = [];
-    if (cfg.week > 0) units.push([7, cfg.week]);
-    if (cfg.month > 0) units.push([30, cfg.month]);
-    var dp = [0];
-    for (var i = 1; i <= n; i++) {
-      var best = dp[i - 1] + (i === 1 ? cfg.day : next);
-      for (var u = 0; u < units.length; u++) best = Math.min(best, dp[Math.max(0, i - units[u][0])] + units[u][1]);
-      dp[i] = best;
-    }
-    return Math.round(dp[n] * 100) / 100;
+    return n < 1 ? 0 : Math.round((cfg.day + (n - 1) * next) * 100) / 100;
   }
   function money(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('.', ',') + ' ' + cfg.cur; }
 

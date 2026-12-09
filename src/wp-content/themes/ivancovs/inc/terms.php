@@ -15,13 +15,13 @@ function ivs_terms_sections( $lang ) {
 			array( '1. Vispārīgie veikala tirdzniecības noteikumi', array(
 				'Pārdevējs (iznomātājs): SIA “Delumix”, reģistrācijas Nr. 40203480127, PVN Nr. LV40203480127, juridiskā adrese: Lastādijas iela 32, Rīga, LV-1050. Tālrunis: ' . IVS_PHONE . ', e-pasts: ' . IVS_EMAIL . '. Mājaslapa: ivancovs.com.',
 				'Pircējs (nomnieks) ir fiziska vai juridiska persona, kas veic pasūtījumu mājaslapā. Pasūtījumā pircējs norāda savu vārdu, uzvārdu (juridiskai personai: nosaukumu un reģistrācijas numuru), e-pastu, tālruni un personas vārdu, uzvārdu, kas saņems instrumentu.',
-				'Pakalpojums: mērinstrumentu un ierīču noma (īre) uz izvēlētajiem datumiem. Katra instrumenta vai komplekta apraksts un nomas cena par diennakti, nedēļu un mēnesi ir norādīta tā lapā mājaslapā. Cenas ir norādītas eiro (EUR). Pasūtījuma kopsummā tiek parādīts PVN 21%.',
+				'Pakalpojums: mērinstrumentu un ierīču noma (īre) uz izvēlētajiem datumiem. Katra instrumenta vai komplekta apraksts un nomas cena (pirmā diena un katra nākamā diena) ir norādīta tā lapā mājaslapā. Nomas laiku skaita kalendārajās dienās: izsniegšanas diena tiek skaitīta, atgriešanas diena (atgriešana līdz plkst. 12:00) netiek skaitīta; izsniegšana un atgriešana vienā dienā ir viena diena. Cenas ir norādītas eiro (EUR). Pasūtījuma kopsummā tiek parādīts PVN 21%.',
 				'Papildus nomas maksai tiek ņemta atgriežama drošības nauda (depozīts), ko maksā tikai skaidrā naudā, saņemot instrumentu; ar karti drošības nauda netiek ņemta. Tā ir 15% no instrumenta tirgus vērtības, ne vairāk kā 200 EUR; instrumentiem ar iegādes vērtību zem 500 EUR drošības nauda nav jāmaksā.',
 				'Līgums ir noslēgts, kad pircējs ir apstiprinājis pasūtījumu, atzīmējis piekrišanu šiem noteikumiem un pasūtījums ir apmaksāts.',
 			) ),
 			array( '2. Apmaksas noteikumi', array(
 				'Pircējs saņem pasūtījuma apstiprinājumu e-pastā uz norādīto adresi uzreiz pēc pasūtījuma noformēšanas. Pēc apmaksas pircējs saņem rēķinu ar PVN 21% un instrumenta izsniegšanas aktu.',
-				'Apmaksas iespējas: maksājumu karte un bankas saite (internetbankas maksājums) ar Klix maksājumu risinājumu (AS “Citadele banka”). Maksājuma kartes dati netiek nodoti pārdevējam un tiek apstrādāti drošā maksājumu lapā.',
+				'Apmaksas iespējas: maksājumu karte un bankas saite (internetbankas maksājums) ar Klix maksājumu risinājumu (AS “Citadele banka”); skaidrā naudā vai ar karti (NFC) uz vietas, saņemot instrumentu (čeks tiek nosūtīts uz e-pastu). Maksājuma kartes dati netiek nodoti pārdevējam un tiek apstrādāti drošā maksājumu lapā vai maksājumu terminālī.',
 				'Pasūtījums tiek saglabāts uz izvēlētajiem datumiem. Ja maksājums netiek veikts noteiktajā laikā, pasūtījums tiek atcelts un datumi tiek atbrīvoti.',
 			) ),
 			array( '3. Preču vai pakalpojumu piegādes noteikumi', array(
@@ -56,13 +56,13 @@ function ivs_terms_sections( $lang ) {
 			array( '1. Общие условия торговли магазина', array(
 				'Продавец (арендодатель): SIA “Delumix”, рег. № 40203480127, номер плательщика PVN LV40203480127, юридический адрес: Lastādijas iela 32, Rīga, LV-1050. Телефон: ' . IVS_PHONE . ', e-mail: ' . IVS_EMAIL . '. Сайт: ivancovs.com.',
 				'Покупатель (арендатор) — физическое или юридическое лицо, оформившее заказ на сайте. В заказе покупатель указывает имя, фамилию (юрлицо: название и регистрационный номер), e-mail, телефон, а также имя и фамилию того, кто заберёт прибор.',
-				'Услуга: аренда измерительных приборов и устройств на выбранные даты. Описание каждого прибора или комплекта и цена аренды за сутки, неделю и месяц указаны на его странице. Цены в евро (EUR). В итоговой сумме заказа показан PVN 21%.',
+				'Услуга: аренда измерительных приборов и устройств на выбранные даты. Описание каждого прибора или комплекта и цена аренды (первые сутки и каждые следующие) указаны на его странице. Срок считается календарными сутками: день выдачи считается, день возврата (возврат до 12:00) не считается; выдача и возврат в один день — одни сутки. Цены в евро (EUR). В итоговой сумме заказа показан PVN 21%.',
 				'Помимо арендной платы берётся возвращаемый залог, который вносится только наличными при получении прибора; с карты залог не берётся. Он равен 15% рыночной стоимости прибора, но не более 200 EUR; за приборы со стоимостью закупки до 500 EUR залог не берётся.',
 				'Договор считается заключённым, когда покупатель подтвердил заказ, поставил отметку о согласии с этими условиями и заказ оплачен.',
 			) ),
 			array( '2. Условия оплаты', array(
 				'Подтверждение заказа приходит на указанный e-mail сразу после оформления. После оплаты покупатель получает счёт с PVN 21% и акт выдачи прибора.',
-				'Способы оплаты: банковская карта и банковская ссылка (интернет-банк) через платёжное решение Klix (AS “Citadele banka”). Данные карты продавцу не передаются и обрабатываются на защищённой платёжной странице.',
+				'Способы оплаты: банковская карта и банковская ссылка (интернет-банк) через платёжное решение Klix (AS “Citadele banka”); наличными или картой (NFC) на месте при получении прибора (чек отправляется на почту). Данные карты продавцу не передаются и обрабатываются на защищённой платёжной странице или в платёжном терминале.',
 				'Заказ резервируется на выбранные даты. Если оплата не поступила в установленное время, заказ отменяется, а даты освобождаются.',
 			) ),
 			array( '3. Условия доставки товаров или оказания услуг', array(
@@ -97,13 +97,13 @@ function ivs_terms_sections( $lang ) {
 			array( '1. General terms of sale', array(
 				'Seller (lessor): SIA “Delumix”, registration No. 40203480127, VAT No. LV40203480127, registered address: Lastādijas iela 32, Rīga, LV-1050. Phone: ' . IVS_PHONE . ', e-mail: ' . IVS_EMAIL . '. Website: ivancovs.com.',
 				'The buyer (renter) is a private person or a company placing an order on the website. In the order the buyer gives their name (a company: its name and registration number), e-mail, phone, and the name of the person who will collect the instrument.',
-				'Service: rental of measuring instruments and devices for the chosen dates. The description of each instrument or kit and its rental price per day, week and month are on its page. Prices are in euro (EUR). The order total shows VAT 21%.',
+				'Service: rental of measuring instruments and devices for the chosen dates. The description of each instrument or kit and its rental price (first day and each next day) are on its page. The rental period is counted in calendar days: the pickup day counts, the return day (return by 12:00) does not; pickup and return on the same day count as one day. Prices are in euro (EUR). The order total shows VAT 21%.',
 				'In addition to the rental fee, a refundable deposit is taken, paid in cash only when you collect the instrument; no deposit is taken on a card. It is 15% of the market value of the instrument, but no more than 200 EUR; no deposit is charged for instruments with a purchase value under 500 EUR.',
 				'The contract is concluded when the buyer has confirmed the order, ticked the box agreeing to these terms and the order has been paid.',
 			) ),
 			array( '2. Payment terms', array(
 				'The buyer receives an order confirmation by e-mail immediately after placing the order. After payment the buyer receives an invoice with VAT 21% and the instrument handover record.',
-				'Payment options: payment card and bank link (internet banking) through the Klix payment solution (AS “Citadele banka”). Card details are not passed to the seller and are processed on a secure payment page.',
+				'Payment options: payment card and bank link (internet banking) through the Klix payment solution (AS “Citadele banka”); cash or card (NFC) on the spot when you collect the instrument (the receipt is sent by e-mail). Card details are not passed to the seller and are processed on a secure payment page or in the payment terminal.',
 				'The order is reserved for the chosen dates. If payment is not made in the set time, the order is cancelled and the dates are released.',
 			) ),
 			array( '3. Delivery and performance terms', array(
