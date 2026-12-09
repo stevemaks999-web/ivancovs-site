@@ -220,11 +220,11 @@ html, body {
 	font-size: 11px;
 	margin-top: 8px;
 }
-.cal-d { padding: 6px 2px; border-radius: 6px; background: #fff; border: 1px solid var(--line); font-weight: 600; }
-.cal-d.h { background: none; border: 0; color: var(--mut); }
-.cal-d.off { background: #f1f5f9; color: #94a3b8; }
-.cal-d.ok { background: var(--ok-soft); border-color: #86efac; color: var(--ok); }
-.cal-d.blk { background: var(--err-soft); border-color: #fca5a5; color: var(--err); }
+.cal-d { padding: 6px 2px; border-radius: 6px; background: #eef2f7; border: 0; font-weight: 400; }
+.cal-d.h { background: none; color: var(--mut); }
+.cal-d.off { background: repeating-linear-gradient(45deg,#eef2f7,#eef2f7 4px,#e2e7ee 4px,#e2e7ee 8px); }
+.cal-d.ok { background: #0b6bcb; color: #fff; }
+.cal-d.blk { background: #fde2e5; color: #b3263a; text-decoration: line-through; }
 
 /* Нумерованные шаги */
 .num-list { display: flex; flex-direction: column; gap: 10px; }
@@ -639,10 +639,10 @@ html, body {
 			<div class="g3">
 				<div class="card white">
 					<h3>1. Сетка по дням</h3>
-					<p>Видно свободные штуки (<code>2/3</code>), полностью занятые дни, выходные и утренний возврат <b>↩</b> (выдача с 13:00).</p>
+					<p>Тот же вид, что у клиента на странице прибора: свободные дни серые, занятые красные, выходные в полоску, выбранный день синий. В админке ещё видно штуки (<code>2/3</code>) и утренний возврат <b>↩</b> (выдача с 13:00).</p>
 					<div class="cal-grid">
 						<span class="cal-d h">Пн</span><span class="cal-d h">Вт</span><span class="cal-d h">Ср</span><span class="cal-d h">Чт</span><span class="cal-d h">Пт</span><span class="cal-d h">Сб</span><span class="cal-d h">Вс</span>
-						<span class="cal-d">10</span><span class="cal-d blk">11</span><span class="cal-d blk">12</span><span class="cal-d ok">↩13</span><span class="cal-d">14</span><span class="cal-d off">15</span><span class="cal-d off">16</span>
+						<span class="cal-d">10</span><span class="cal-d blk">11</span><span class="cal-d blk">12</span><span class="cal-d ok">13</span><span class="cal-d">14</span><span class="cal-d off">15</span><span class="cal-d off">16</span>
 					</div>
 				</div>
 
@@ -656,6 +656,13 @@ html, body {
 					<h3>3. Заказы, выходные и Google</h3>
 					<p style="margin-bottom:8px">● <b>Клик на день</b> — кто забирает, телефон, счёт и ссылка на заказ.<br>● <b>Выходные</b> — открыть нужную субботу/воскресенье.<br>● <b>Google Календарь</b> — все выдачи и возвраты попадают туда сами.</p>
 				</div>
+			</div>
+
+			<div class="card warn" style="margin-top:14px">
+				<b>Как считаются сутки:</b> календарные дни. День выдачи считается, день возврата (до 12:00) нет; выдача и возврат в один день — одни сутки. Недели и месяца нет.
+			</div>
+			<div class="card ok" style="margin-top:10px">
+				<b>🤖 Бот в Telegram:</b> в карточке заказа теперь видно число суток («3 суток»), как оплата (онлайн или на месте) и что взять на месте: аренда наличными или картой (NFC), залог только наличными. Заказы с оплатой на месте не считаются «ждущими оплаты».
 			</div>
 		</div>
 		<div class="slide-foot"><span>Ivancovs · Календарь</span><span>8 / 10</span></div>

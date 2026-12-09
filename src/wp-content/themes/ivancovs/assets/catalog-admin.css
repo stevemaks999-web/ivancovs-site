@@ -931,6 +931,7 @@ table.ic-table.ic-bulk-table .ic-title {
 	gap: 14px;
 	align-items: start;
 }
+/* Календарь: тот же вид, что на странице прибора (style.css, .ivs-grid) */
 .ic-cal-box {
 	background: var(--ic-card);
 	border: 1px solid var(--ic-line);
@@ -941,31 +942,39 @@ table.ic-table.ic-bulk-table .ic-title {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 8px;
-	margin-bottom: 10px;
+	margin-bottom: 8px;
 }
 .ic-cal-head b {
-	font-size: 14px;
+	font-size: 15px;
+}
+.ic-cal-head .ic-btn.icon {
+	background: #eef2f7;
+	border: 1px solid #e2e7ee;
+	color: var(--ic-ink);
+	border-radius: 8px;
+	width: 36px;
+	height: 36px;
+	font-size: 18px;
+	padding: 0;
 }
 .ic-cal-weekdays,
 .ic-cal-days {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	gap: 4px;
+	gap: 3px;
+	text-align: center;
 }
 .ic-cal-weekdays span {
-	text-align: center;
-	font-size: 11px;
-	font-weight: 700;
-	color: var(--ic-mut);
-	padding-bottom: 4px;
+	font-size: 12px;
+	color: #5b6678;
+	padding: 4px 0;
 }
 .ic-cal-day {
-	border: 1px solid var(--ic-line);
-	border-radius: 8px;
-	background: #fff;
+	border: 0;
+	border-radius: 6px;
+	background: #eef2f7;
 	min-height: 44px;
-	padding: 4px 2px;
+	padding: 6px 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -975,66 +984,71 @@ table.ic-table.ic-bulk-table .ic-title {
 	font-family: inherit;
 	color: var(--ic-ink);
 	position: relative;
-	transition: border-color 0.12s, background 0.12s;
 }
 .ic-cal-day:hover:not(:disabled) {
-	border-color: var(--ic-acc);
+	outline: 2px solid var(--ic-acc);
+	outline-offset: -2px;
 }
 .ic-cal-day .dn {
-	font-size: 13px;
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 400;
 	line-height: 1.1;
 }
 .ic-cal-day .df {
 	font-size: 10px;
-	font-weight: 600;
 	line-height: 1;
-	color: var(--ic-ok);
+	color: #5b6678;
 }
 .ic-cal-day.past {
-	background: #f8fafc;
-	color: #94a3b8;
+	background: transparent;
+	opacity: 0.25;
 	cursor: default;
-	border-color: #edf1f6;
 }
 .ic-cal-day.we {
-	background: #f1f5f9;
-	color: #64748b;
+	background: repeating-linear-gradient(45deg, #eef2f7, #eef2f7 4px, #e2e7ee 4px, #e2e7ee 8px);
 }
 .ic-cal-day.part {
 	background: var(--ic-warn-soft);
-	border-color: #f3d092;
 }
 .ic-cal-day.part .df {
 	color: var(--ic-warn);
 }
 .ic-cal-day.full {
-	background: var(--ic-err-soft);
-	border-color: #f3c1c1;
+	background: #fde2e5;
+	color: #b3263a;
+}
+.ic-cal-day.full .dn {
+	text-decoration: line-through;
 }
 .ic-cal-day.full .df {
-	color: var(--ic-err);
+	color: #b3263a;
 }
 .ic-cal-day.sel {
-	outline: 2px solid var(--ic-acc);
-	outline-offset: -1px;
-	background: var(--ic-acc-soft);
+	background: var(--ic-acc);
+	color: #fff;
+	outline: 0;
+}
+.ic-cal-day.sel .df {
+	color: #fff;
 }
 .ic-cal-day .ret-dot {
 	position: absolute;
-	top: 3px;
+	top: 2px;
 	right: 4px;
 	font-size: 9px;
 	color: var(--ic-acc);
 	font-weight: 700;
 }
+.ic-cal-day.sel .ret-dot {
+	color: #fff;
+}
 .ic-cal-legend {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
-	margin-top: 10px;
-	font-size: 11px;
-	color: var(--ic-mut);
+	margin-top: 8px;
+	font-size: 12px;
+	color: #5b6678;
 }
 .ic-cal-legend i {
 	display: inline-block;
@@ -1043,7 +1057,6 @@ table.ic-table.ic-bulk-table .ic-title {
 	border-radius: 3px;
 	vertical-align: -1px;
 	margin-right: 4px;
-	border: 1px solid rgba(0,0,0,0.12);
 }
 .ic-book-list {
 	display: flex;
