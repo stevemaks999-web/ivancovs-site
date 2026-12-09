@@ -296,6 +296,8 @@ function ivs_tg_on_message( $m ) {
 		ivs_tg_go( $chat, 0, 'calls', 'w' );
 	} elseif ( '/income' === $cmd ) {
 		ivs_tg_go( $chat, 0, 'income', 'm' );
+	} elseif ( '/menu' === $cmd ) {
+		ivs_tg_open( $chat, '', true ); // как /start: окно приходит заново внизу чата, а не правится там, где оно закреплено выше
 	} elseif ( '/today' === $cmd ) {
 		ivs_tg_go( $chat, 0, 'today' );
 	} elseif ( '/block' === $cmd ) {
