@@ -81,7 +81,7 @@ while ( have_posts() ) :
 	</div>
 </div>
 <div class="stick">
-	<b><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small class="mut" style="font-weight:400"><?php ivs_e( 'bez PVN', 'без PVN', 'excl. VAT' ); ?> · <?php echo wp_kses_post( wc_price( ivs_with_vat( $product->get_price() ) ) ); ?> <?php ivs_e( 'ar PVN', 'с PVN', 'incl. VAT' ); ?> / <?php ivs_e( 'diena', 'сутки', 'day' ); ?></small></b>
+	<b><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small class="mut"><?php ivs_e( 'bez PVN', 'без PVN', 'excl. VAT' ); ?></small><span class="inc2"><?php echo wp_kses_post( wc_price( ivs_with_vat( $product->get_price() ) ) ); ?> <?php ivs_e( 'ar PVN', 'с PVN', 'incl. VAT' ); ?> / <?php ivs_e( 'diena', 'сутки', 'day' ); ?></span></b>
 	<a class="btn" href="#booking"><?php ivs_e( 'Rezervēt', 'Забронировать', 'Book' ); ?></a>
 	<a class="btn wa" href="<?php echo ivs_wa_link( $wa_text ); // phpcs:ignore ?>" aria-label="WhatsApp">WhatsApp</a>
 </div>

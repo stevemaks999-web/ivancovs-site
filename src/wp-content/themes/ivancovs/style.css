@@ -231,3 +231,12 @@ table.wc-block-cart-items td{border-top:1px solid var(--line)}
 .wc-block-components-notice-banner{border-radius:10px}
 .ivs-lookup button{background:var(--cell)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:8px!important}
 @media(max-width:860px){.wc-block-cart__main,.wc-block-checkout__main,.wc-block-cart__sidebar,.wc-block-checkout__sidebar{padding:14px!important}}
+
+@media(max-width:860px){
+ .stick b{display:flex;flex-direction:column;line-height:1.2;font-size:17px;min-width:0}
+ .stick b small{font-weight:400;font-size:12px;display:inline}
+ .stick b .inc2{font-size:12px;font-weight:400;color:var(--mut)}
+ .stick .btn{min-width:0;white-space:nowrap}
+ .price-line>small{display:block;font-size:13px}
+}
+@media(max-width:480px){.stick .btn.wa{display:none}}
