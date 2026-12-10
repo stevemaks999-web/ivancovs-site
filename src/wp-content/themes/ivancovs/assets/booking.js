@@ -23,6 +23,11 @@
   var today = cfg.today;
   var view = today.slice(0, 7); // YYYY-MM
 
+  function dayWord(n) {
+    if (T.days !== 'суток') return T.days;
+    var a = n % 100, b = n % 10;
+    return (a > 10 && a < 15) ? 'суток' : b === 1 ? 'сутки' : (b > 1 && b < 5) ? 'суток' : 'суток';
+  }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(y, m, d) { return y + '-' + pad(m) + '-' + pad(d); }
   function utc(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
@@ -176,7 +181,7 @@
     var rent = Math.round(price(n) * r * 100) / 100 * q;
     var dep = cfg.deposit * r * q;
     var vat = Math.round(rent * 21) / 100;
-    var h = '<div class="row"><span>' + T.rent + ': ' + n + ' ' + T.days + '</span><span></span></div>' +
+    var h = '<div class="row"><span>' + T.rent + ': ' + n + ' ' + dayWord(n) + '</span><span></span></div>' +
       '<div class="row"><span>' + T.ex + '</span><span>' + money(rent) + '</span></div>' +
       '<div class="row"><span>' + T.vatl + '</span><span>' + money(vat) + '</span></div>' +
       '<div class="row tot"><span>' + T.inc + '</span><span>' + money(Math.round((rent + vat) * 100) / 100) + '</span></div>';
