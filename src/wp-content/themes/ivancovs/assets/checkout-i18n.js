@@ -96,6 +96,10 @@
       var msg = document.createElement('div');
       msg.setAttribute('role', 'status');
       msg.style.cssText = 'margin-top:6px;font-size:13px';
+      var note = document.createElement('div');
+      note.style.cssText = 'margin-bottom:8px;font-size:13px;opacity:.8';
+      note.textContent = T.companyNote || '';
+      wrap.appendChild(note);
       wrap.appendChild(btn);
       wrap.appendChild(msg);
       box.parentNode.insertBefore(wrap, box.nextSibling);

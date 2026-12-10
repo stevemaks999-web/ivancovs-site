@@ -28,6 +28,9 @@ function ivs_hide_address_fields( $fields ) {
 	if ( isset( $fields['first_name'] ) ) {
 		$fields['first_name']['label'] = ivs_t( 'Vārds, uzvārds', 'Имя и фамилия', 'Full name' );
 	}
+	if ( isset( $fields['company'] ) ) {
+		$fields['company']['label'] = ivs_t( 'Uzņēmuma nosaukums (juridiskai personai)', 'Название фирмы (для юрлиц)', 'Company name (companies)' );
+	}
 	return $fields;
 }
 add_filter( 'woocommerce_default_address_fields', 'ivs_hide_address_fields', 99 );
@@ -41,6 +44,7 @@ add_filter( 'woocommerce_get_country_locale', function ( $locale ) {
 		$locale[ $cc ]['last_name']['required'] = false;
 		$locale[ $cc ]['last_name']['hidden']   = true;
 		$locale[ $cc ]['first_name']['label']   = ivs_t( 'Vārds, uzvārds', 'Имя и фамилия', 'Full name' );
+		$locale[ $cc ]['company']['label']      = ivs_t( 'Uzņēmuma nosaukums (juridiskai personai)', 'Название фирмы (для юрлиц)', 'Company name (companies)' );
 	}
 	return $locale;
 }, 99 );
@@ -78,6 +82,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'termsUrl'   => function_exists( 'ivs_terms_url' ) ? esc_url_raw( ivs_terms_url() ) : '',
 		'termsLink'  => ivs_t( 'Lasīt Distances līgumu (lietošanas noteikumus)', 'Читать договор (условия использования)', 'Read the Distance contract (terms of use)' ),
 		'lookupUrl'  => esc_url_raw( rest_url( 'ivancovs/v1/company' ) ),
+		'companyNote' => ivs_t( 'Privātpersonai šie lauki nav jāaizpilda. Ja pasūtāt kā uzņēmums, obligāti norādiet nosaukumu, reģistrācijas numuru un juridisko adresi (PVN Nr. — ja ir).', 'Частному лицу эти поля заполнять не нужно. Если заказываете как фирма, обязательно укажите название, рег. номер и юридический адрес (PVN — если есть).', 'Private customers can leave these fields empty. If you order as a company, the company name, registration number and registered address are required (VAT No. if you have one).' ),
 		'lookupBtn'  => ivs_t( 'Aizpildīt rekvizītus pēc reģ. Nr.', 'Заполнить реквизиты по рег. номеру', 'Fill in company details by reg. no.' ),
 		'lookupBusy' => ivs_t( 'Meklējam…', 'Ищем…', 'Searching…' ),
 		'lookupNeed' => ivs_t( 'Ievadiet reģistrācijas numuru (11 cipari) un nospiediet pogu.', 'Введите регистрационный номер (11 цифр) и нажмите кнопку.', 'Enter the registration number (11 digits) and press the button.' ),
@@ -131,9 +136,9 @@ add_action( 'woocommerce_init', function () {
 		return;
 	}
 	$fields = array(
-		'reg-nr'        => ivs_t( 'Reģistrācijas Nr. (obligāts juridiskai personai)', 'Регистрационный № (обязательно для юрлиц)', 'Registration No. (required for companies)' ),
+		'reg-nr'        => ivs_t( 'Reģistrācijas Nr. (juridiskai personai)', 'Регистрационный № (для юрлиц)', 'Registration No. (companies)' ),
 		'vat-nr'        => ivs_t( 'PVN Nr. (ja ir)', 'Номер плательщика PVN (если есть)', 'VAT No. (if any)' ),
-		'legal-address' => ivs_t( 'Juridiskā adrese (obligāta juridiskai personai)', 'Юридический адрес (обязательно для юрлиц)', 'Registered address (required for companies)' ),
+		'legal-address' => ivs_t( 'Juridiskā adrese (juridiskai personai)', 'Юридический адрес (для юрлиц)', 'Registered address (companies)' ),
 	);
 	foreach ( $fields as $key => $label ) {
 		woocommerce_register_additional_checkout_field( array(
