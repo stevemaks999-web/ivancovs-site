@@ -198,3 +198,36 @@ body.drawer-open{overflow:hidden}
 .ivs-vatrow{font-size:13px;margin-top:4px;color:var(--mut)}.ivs-vatrow b{color:var(--ink)}
 .ivs-vat-total{font-size:14px;font-weight:600;color:var(--ink);margin:2px 0 8px}
 .ivs-vat-item{font-size:12px}
+
+/* Корзина и оформление заказа в стиле сайта */
+.entry .wp-block-woocommerce-cart,.entry .wp-block-woocommerce-checkout{color:var(--ink)}
+.entry .wp-block-woocommerce-cart a,.entry .wp-block-woocommerce-checkout a{text-decoration:none}
+.entry .wp-block-woocommerce-cart a:not(.wc-block-components-button):hover,.entry .wp-block-woocommerce-checkout a:not(.wc-block-components-button):hover{text-decoration:underline}
+.entry h1{font-size:30px;margin:0 0 18px}
+.wc-block-cart,.wc-block-checkout{gap:24px}
+.wc-block-cart__main,.wc-block-checkout__main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px!important}
+.wc-block-cart__sidebar .wc-block-components-sidebar,.wc-block-cart__sidebar,.wc-block-checkout__sidebar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px!important;align-self:start}
+.wc-block-cart__sidebar .wp-block-woocommerce-cart-order-summary-block,.wc-block-checkout__sidebar .wp-block-woocommerce-checkout-order-summary-block{border:0!important;padding:0!important}
+.wc-block-components-title,.wc-block-cart__totals-title,.wc-block-components-checkout-step__title{color:var(--ink);font-weight:700;text-transform:none!important;font-size:18px!important;letter-spacing:0!important}
+table.wc-block-cart-items th{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+table.wc-block-cart-items td{border-top:1px solid var(--line)}
+.wc-block-cart-item__product a,.wc-block-components-product-name{color:var(--ink)!important;font-weight:600}
+.wc-block-components-product-metadata,.wc-block-components-product-metadata__description{color:var(--mut)}
+.wc-block-components-button:not(.is-link){background:var(--acc)!important;color:#fff!important;border:0;border-radius:8px;font-weight:600;padding:13px 20px;transition:background .15s}
+.wc-block-components-button:not(.is-link):hover{background:var(--acc2)!important}
+[data-theme=dark] .wc-block-components-button:not(.is-link){color:#08111f!important}
+.wc-block-components-button.is-link,.wc-block-cart-item__remove-link{color:var(--mut)!important}
+.wc-block-components-quantity-selector{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.wc-block-components-quantity-selector input,.wc-block-components-quantity-selector button{color:var(--ink)!important;background:transparent!important}
+.wc-block-components-text-input input,.wc-block-components-select-control select,.wc-block-components-country-input select,.wc-block-components-textarea{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important}
+.wc-block-components-text-input label,.wc-block-components-select-control label{color:var(--mut)!important}
+.wc-block-components-radio-control__option,.wc-block-components-radio-control-accordion-option{border:1px solid var(--line)!important;border-radius:10px!important;background:var(--card);color:var(--ink)}
+.wc-block-components-radio-control__label,.wc-block-components-radio-control__description{color:var(--ink)!important}
+.wc-block-components-totals-item{color:var(--ink)}
+.wc-block-components-totals-footer-item .wc-block-components-totals-item__value{font-size:22px;font-weight:800}
+.wc-block-components-totals-wrapper{border-color:var(--line)!important}
+.wc-block-components-order-summary,.wc-block-components-order-summary-item__description{color:var(--ink)}
+.wc-block-components-checkbox .wc-block-components-checkbox__input{border-color:var(--line);background:var(--card)}
+.wc-block-components-notice-banner{border-radius:10px}
+.ivs-lookup button{background:var(--cell)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:8px!important}
+@media(max-width:860px){.wc-block-cart__main,.wc-block-checkout__main,.wc-block-cart__sidebar,.wc-block-checkout__sidebar{padding:14px!important}}

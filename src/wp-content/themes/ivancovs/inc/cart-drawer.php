@@ -21,7 +21,7 @@ function ivs_cart_button() {
 	$n = ivs_cart_count();
 	printf(
 		'<a class="cartbtn" id="ivs-cart-btn" href="%1$s" aria-label="%2$s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.3a1 1 0 0 0 1-.8L21 7H6"/></svg><span class="cnt"%3$s>%4$d</span></a>',
-		esc_url( ivs_lang_url( wc_get_cart_url() ) ),
+		esc_url( wc_get_cart_url() ),
 		esc_attr( ivs_t( 'Grozs', 'Корзина', 'Cart' ) ),
 		$n > 0 ? '' : ' hidden',
 		$n // phpcs:ignore WordPress.Security.EscapeOutput
@@ -85,8 +85,8 @@ add_action( 'wp_footer', function () {
 		<div class="ivs-drawer-foot">
 			<div class="tot"><span><?php ivs_e( 'Kopā', 'Итого', 'Total' ); ?></span><span><?php echo ivs_price_pair_html( $sum ); // phpcs:ignore ?></span></div>
 			<a class="btn ghost block" href="<?php echo esc_url( ivs_lang_url( ivs_shop_url() ) ); ?>"><?php ivs_e( 'Turpināt iepirkties', 'Продолжить покупки', 'Continue shopping' ); ?></a>
-			<a class="btn block" href="<?php echo esc_url( ivs_lang_url( wc_get_checkout_url() ) ); ?>"><?php ivs_e( 'Noformēt pasūtījumu', 'Оформить заказ', 'Checkout' ); ?></a>
-			<a class="cartlink" href="<?php echo esc_url( ivs_lang_url( wc_get_cart_url() ) ); ?>"><?php ivs_e( 'Atvērt grozu', 'Открыть корзину', 'View cart' ); ?></a>
+			<a class="btn block" href="<?php echo esc_url( wc_get_checkout_url() ); ?>"><?php ivs_e( 'Noformēt pasūtījumu', 'Оформить заказ', 'Checkout' ); ?></a>
+			<a class="cartlink" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php ivs_e( 'Atvērt grozu', 'Открыть корзину', 'View cart' ); ?></a>
 		</div>
 		<?php endif; ?>
 	</aside>
