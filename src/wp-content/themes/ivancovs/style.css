@@ -240,3 +240,5 @@ table.wc-block-cart-items td{border-top:1px solid var(--line)}
  .price-line>small{display:block;font-size:13px}
 }
 @media(max-width:480px){.stick .btn.wa{display:none}}
+@media(max-width:560px){.book .row{flex-direction:column;gap:2px;text-align:left}.book .row>span:last-child{text-align:left}.book .row>span:first-child{color:var(--mut);font-size:13px}.book .row.sum{flex-direction:row}}
+@media(max-width:560px){.book form .row{flex-direction:row;gap:12px}.book form .row>span:last-child{text-align:right}.book form .row>span:first-child{color:inherit;font-size:inherit}}
