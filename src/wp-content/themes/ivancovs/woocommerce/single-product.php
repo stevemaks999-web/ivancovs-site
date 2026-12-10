@@ -63,8 +63,10 @@ while ( have_posts() ) :
 				<a class="btn wa block" href="<?php echo ivs_wa_link( $wa_text ); // phpcs:ignore ?>"><?php ivs_e( 'Jautāt WhatsApp', 'Спросить в WhatsApp', 'Ask on WhatsApp' ); ?></a>
 			</div>
 		</div>
-		<div class="info">
+		<div class="crosscol">
 			<?php do_action( 'ivs_after_booking', $product ); ?>
+		</div>
+		<div class="info">
 
 			<?php if ( $overview ) : ?>
 				<h2 style="margin-top:0"><?php ivs_e( 'Kam nepieciešams', 'Для чего нужен', 'What it is for' ); ?></h2>
