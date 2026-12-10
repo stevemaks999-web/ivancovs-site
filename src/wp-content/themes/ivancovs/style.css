@@ -242,3 +242,10 @@ table.wc-block-cart-items td{border-top:1px solid var(--line)}
 @media(max-width:480px){.stick .btn.wa{display:none}}
 @media(max-width:560px){.book .row{flex-direction:column;gap:2px;text-align:left}.book .row>span:last-child{text-align:left}.book .row>span:first-child{color:var(--mut);font-size:13px}.book .row.sum{flex-direction:row}}
 @media(max-width:560px){.book form .row{flex-direction:row;gap:12px}.book form .row>span:last-child{text-align:right}.book form .row>span:first-child{color:inherit;font-size:inherit}}
+
+/* Логотип-изображение */
+.logo{display:inline-flex;align-items:center;line-height:0}
+.logo img{height:20px;width:auto;display:block}
+[data-theme=dark] .logo img{filter:invert(1)}
+.flogo{height:18px;width:auto;margin-bottom:8px}
+@media(max-width:860px){.logo img{height:17px}}
