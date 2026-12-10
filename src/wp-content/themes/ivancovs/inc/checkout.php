@@ -103,9 +103,9 @@ function ivs_cod_settings( $o ) {
 	$o['enable_for_methods'] = array();
 	$o['title']              = ivs_t( 'Ar karti vai pārskaitījumu, saņemot', 'Картой или переводом при получении', 'Card or bank transfer on pickup' );
 	$o['description']        = ivs_t(
-		'Nomu samaksājiet, saņemot instrumentu: ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu. Čeks vai rēķins automātiski tiks nosūtīts uz e-pastu. Skaidrā naudā nomu nepieņemam. Drošības naudu maksā skaidrā naudā un atdod pēc instrumenta atgriešanas un pārbaudes.',
-		'Аренду оплачиваете при получении прибора: картой (POS-терминал на телефоне) или переводом. Чек или счёт автоматически придёт на почту. Наличные за аренду мы не принимаем. Залог вносится наличными и возвращается после возврата и осмотра прибора.',
-		'Pay the rental when you collect the instrument: by card (phone POS terminal) or bank transfer. The receipt or invoice is sent to your e-mail automatically. We do not accept cash for the rental. The deposit is paid in cash and returned after the instrument is returned and checked.'
+		'Nomu samaksājiet, saņemot instrumentu: ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu. Čeks vai rēķins automātiski tiks nosūtīts uz e-pastu. Skaidrā naudā nomu nepieņemam. Drošības naudu arī maksā ar karti un atmaksā uz karti pēc instrumenta atgriešanas un pārbaudes.',
+		'Аренду оплачиваете при получении прибора: картой (POS-терминал на телефоне) или переводом. Чек или счёт автоматически придёт на почту. Наличные за аренду мы не принимаем. Залог тоже вносится картой и возвращается на карту после возврата и осмотра прибора.',
+		'Pay the rental when you collect the instrument: by card (phone POS terminal) or bank transfer. The receipt or invoice is sent to your e-mail automatically. We do not accept cash for the rental. The deposit is also paid by card and refunded to the card after the instrument is returned and checked.'
 	);
 	$o['instructions'] = ivs_t(
 		'Nomu maksājiet ar karti vai pārskaitījumu, saņemot instrumentu (čeks vai rēķins uz e-pastu).',
@@ -125,9 +125,9 @@ add_filter( 'pre_option_woocommerce_checkout_company_field', function () {
 	return 'optional';
 } );
 
-// Телефон обязателен (на случай форс-мажора), адрес не нужен.
+// Телефон необязателен (решение Дмитрия 10.12), почта обязательна для счёта, адрес не нужен.
 add_filter( 'pre_option_woocommerce_checkout_phone_field', function () {
-	return 'required';
+	return 'optional';
 } );
 
 /** Рег. номер, номер плательщика PVN и юридический адрес. Заполняют только юрлица. */

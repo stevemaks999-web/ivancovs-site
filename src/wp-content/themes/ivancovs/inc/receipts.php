@@ -95,7 +95,7 @@ function ivs_render_receipt( $order ) {
 	echo '<p>Apmaksas veids: <b>' . esc_html( $meth ) . '</b></p>';
 	if ( $deposit > 0 ) {
 		$ret = (string) $order->get_meta( '_ivs_returned_at' );
-		echo '<p>Drošības nauda (ārpus PVN, atmaksājama): <b>' . esc_html( ivs_money( $deposit ) ) . '</b>, ' . ( $online ? 'tiek ņemta skaidrā naudā, saņemot instrumentu' : 'skaidrā naudā' ) . ( $ret ? '. Atmaksāta skaidrā naudā ' . esc_html( $ret ) : '. Tiks atmaksāta skaidrā naudā pēc instrumenta atgriešanas un pārbaudes' ) . '.</p>';
+		echo '<p>Drošības nauda (ārpus PVN, atmaksājama): <b>' . esc_html( ivs_money( $deposit ) ) . '</b>, ' . ( $online ? 'tiek ņemta ar karti, saņemot instrumentu' : 'ar karti' ) . ( $ret ? '. Atmaksāta uz karti ' . esc_html( $ret ) : '. Tiks atmaksāta uz karti pēc instrumenta atgriešanas un pārbaudes' ) . '.</p>';
 	}
 	echo '<p class="mut">Kvīts apliecina samaksu par nomu. ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
 }

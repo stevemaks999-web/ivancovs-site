@@ -259,9 +259,9 @@ function ivs_em_order_notes( $order, $kind ) {
 		$pay = $d['deposit'] > 0
 			? ivs_em(
 				$order,
-				'Apmaksa un drošības nauda: saņemot jāmaksā ' . $rent . ' (noma) + ' . $dep . ' (drošības nauda). Nomu varat apmaksāt ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu, čeks vai rēķins tiks nosūtīts uz e-pastu; drošības nauda — skaidrā naudā.',
-				'Оплата и залог: к оплате при получении ' . $rent . ' (аренда) + ' . $dep . ' (залог). Аренду можно оплатить картой (POS-терминал на телефоне) или переводом, чек или счёт придёт на почту; залог наличными.',
-				'Payment and deposit: due on pickup, ' . $rent . ' (rental) + ' . $dep . ' (deposit). Pay the rental by card (phone POS terminal) or bank transfer, the receipt or invoice comes by e-mail; the deposit in cash.'
+				'Apmaksa un drošības nauda: saņemot jāmaksā ' . $rent . ' (noma) + ' . $dep . ' (drošības nauda). Nomu varat apmaksāt ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu, čeks vai rēķins tiks nosūtīts uz e-pastu; drošības naudu arī varat samaksāt ar karti (terminālī).',
+				'Оплата и залог: к оплате при получении ' . $rent . ' (аренда) + ' . $dep . ' (залог). Аренду можно оплатить картой (POS-терминал на телефоне) или переводом, чек или счёт придёт на почту; залог тоже можно внести картой (на терминале).',
+				'Payment and deposit: due on pickup, ' . $rent . ' (rental) + ' . $dep . ' (deposit). Pay the rental by card (phone POS terminal) or bank transfer, the receipt or invoice comes by e-mail; the deposit can also be paid by card (on the terminal).'
 			)
 			: ivs_em(
 				$order,
@@ -291,9 +291,9 @@ function ivs_em_order_notes( $order, $kind ) {
 		$cd = ivs_money( $d['cash_dep'] );
 		echo '<li style="margin:0 0 10px">' . ivs_em_lead( ivs_em(
 			$order,
-			'Drošības nauda: ' . $cd . ' jāmaksā tikai skaidrā naudā, saņemot instrumentu (ar karti drošības nauda netiek ņemta). Mēs to atdodam skaidrā naudā pēc instrumenta atgriešanas un pārbaudes.',
-			'Залог: ' . $cd . ' вносится только наличными при получении прибора (с карты залог не берём). Мы возвращаем его наличными после возврата и проверки прибора.',
-			'Deposit: ' . $cd . ' is paid in cash only when you collect the equipment (no deposit is taken on a card). We return it in cash after the equipment is returned and checked.'
+			'Drošības nauda: ' . $cd . ' jāmaksā ar karti (maksājumu terminālī), saņemot instrumentu. Mēs to atmaksājam uz Jūsu karti pēc instrumenta atgriešanas un pārbaudes.',
+			'Залог: ' . $cd . ' вносится картой (на терминале) при получении прибора. Мы возвращаем его на вашу карту после возврата и проверки прибора.',
+			'Deposit: ' . $cd . ' is paid by card (on the terminal) when you collect the equipment. We refund it to your card after the equipment is returned and checked.'
 		) ) . '</li>';
 	}
 	echo '</ol>';
@@ -302,9 +302,9 @@ function ivs_em_order_notes( $order, $kind ) {
 		if ( 'cod' === $d['kind'] ) {
 			$ref = ivs_em(
 				$order,
-				'Drošības naudu atdodam skaidrā naudā uzreiz pēc instrumenta atgriešanas un pārbaudes.',
-				'Залог возвращаем наличными сразу после возврата и проверки прибора.',
-				'The deposit is returned in cash right after the equipment is returned and checked.'
+				'Drošības naudu atmaksājam uz Jūsu karti uzreiz pēc instrumenta atgriešanas un pārbaudes.',
+				'Залог возвращаем на вашу карту сразу после возврата и проверки прибора.',
+				'The deposit is refunded to your card right after the equipment is returned and checked.'
 			);
 		} else {
 			$ref = ivs_em(
@@ -392,9 +392,9 @@ function ivs_send_return_email( $order ) {
 		if ( 'cod' === $d['kind'] ) {
 			$t = ivs_em(
 				$order,
-				'Par drošības naudu (' . $dep . '): drošības nauda tika atgriezta Jums skaidrā naudā uz vietas pārbaudes laikā.',
-				'По поводу залога (' . $dep . '): залог вернули вам наличными на руки при осмотре на месте.',
-				'About your security deposit (' . $dep . '): it was returned to you in cash during the on-site inspection.'
+				'Par drošības naudu (' . $dep . '): drošības nauda tika atgriezta Jums uz karti pēc pārbaudes.',
+				'По поводу залога (' . $dep . '): залог вернули вам на карту после осмотра.',
+				'About your security deposit (' . $dep . '): it was refunded to your card after the inspection.'
 			);
 		} else {
 			$t = ivs_em(

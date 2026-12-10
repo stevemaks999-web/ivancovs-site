@@ -24,7 +24,7 @@ function ivs_with_vat( $amount ) {
 }
 
 /** Две цены сразу: без PVN и с PVN (разметка для карточек и страницы прибора). */
-function ivs_price_pair_html( $amount, $class = 'pp' ) {
+function ivs_price_pair_html( $amount, $class = 'ivpp' ) {
 	return '<span class="' . esc_attr( $class ) . '"><span class="ex">' . wp_kses_post( wc_price( $amount ) ) . ' <em>' . esc_html( ivs_t( 'bez PVN', 'без PVN', 'excl. VAT' ) ) . '</em></span>'
 		. ' <span class="inc">' . wp_kses_post( wc_price( ivs_with_vat( $amount ) ) ) . ' <em>' . esc_html( ivs_t( 'ar PVN', 'с PVN', 'incl. VAT' ) ) . '</em></span></span>';
 }

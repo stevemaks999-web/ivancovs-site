@@ -45,10 +45,10 @@ while ( have_posts() ) :
 			$ivs_deposit = (float) get_post_meta( get_the_ID(), '_ivs_deposit', true );
 			?>
 			<div class="card book" id="booking">
-				<div class="price-line"><?php echo ivs_price_pair_html( $product->get_price(), 'pp big' ); // phpcs:ignore ?> <small>/ <?php ivs_e( 'pirmā diena', 'первые сутки', '1st day' ); ?></small></div>
+				<div class="price-line"><?php echo ivs_price_pair_html( $product->get_price(), 'ivpp big' ); // phpcs:ignore ?> <small>/ <?php ivs_e( 'pirmā diena', 'первые сутки', '1st day' ); ?></small></div>
 				<?php $ivs_next = ivs_price_next( get_the_ID() ); ?>
 				<?php if ( abs( $ivs_next - (float) $product->get_price() ) > 0.001 ) : ?>
-					<div class="price-line next"><?php echo ivs_price_pair_html( $ivs_next, 'pp big' ); // phpcs:ignore ?> <small>/ <?php ivs_e( 'katra nākamā diena', 'каждые следующие сутки', 'each next day' ); ?></small></div>
+					<div class="price-line next"><?php echo ivs_price_pair_html( $ivs_next, 'ivpp big' ); // phpcs:ignore ?> <small>/ <?php ivs_e( 'katra nākamā diena', 'каждые следующие сутки', 'each next day' ); ?></small></div>
 				<?php endif; ?>
 				<?php echo ivs_kit_discount_html( get_the_ID() ); // phpcs:ignore ?>
 				<div class="row"><span><?php ivs_e( 'Drošības nauda', 'Залог', 'Deposit' ); ?></span><span><?php echo $ivs_deposit > 0 ? wp_kses_post( wc_price( $ivs_deposit ) ) : esc_html( ivs_t( 'nav nepieciešama', 'не нужен', 'not required' ) ); ?></span></div>

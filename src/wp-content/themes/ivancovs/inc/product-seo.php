@@ -180,7 +180,7 @@ function ivs_product_faq( $product ) {
 	$faq[] = array(
 		ivs_t( 'Vai nepieciešama drošības nauda?', 'Нужен ли залог?', 'Is a deposit required?' ),
 		$dep > 0
-			? ivs_t( 'Jā, drošības nauda ir ' . ivs_plain_price( $dep ) . '. To iemaksā skaidrā naudā saņemot instrumentu un atgriež skaidrā naudā pēc atdošanas un apskates.', 'Да, залог составляет ' . ivs_plain_price( $dep ) . '. Его вносят наличными при получении прибора и возвращают наличными после возврата и осмотра.', 'Yes, the deposit is ' . ivs_plain_price( $dep ) . '. It is paid in cash at pick-up and returned in cash after return and inspection.' )
+			? ivs_t( 'Jā, drošības nauda ir ' . ivs_plain_price( $dep ) . '. To iemaksā ar karti saņemot instrumentu un atmaksā uz karti pēc atdošanas un apskates.', 'Да, залог составляет ' . ivs_plain_price( $dep ) . '. Его вносят картой при получении прибора и возвращают на карту после возврата и осмотра.', 'Yes, the deposit is ' . ivs_plain_price( $dep ) . '. It is paid by card at pick-up and refunded to the card after return and inspection.' )
 			: ivs_t( 'Šim instrumentam drošības nauda nav nepieciešama.', 'Для этого прибора залог не нужен.', 'No deposit is required for this instrument.' ),
 	);
 
