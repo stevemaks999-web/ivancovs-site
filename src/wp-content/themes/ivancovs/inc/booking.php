@@ -2,9 +2,9 @@
 /**
  * Бронирование: даты, занятость, цена, залог, имя того, кто заберёт.
  *
- * Правила: выдача с 9:00 до 18:00, возврат с 9:00 до 12:00, в выходные только по договорённости.
- * Бронь занимает прибор на дни от выдачи до дня перед возвратом; в день возврата прибор нужен только до 12:00,
- * и другой клиент может получить его в тот же день с 13:00.
+ * Правила: выдача и возврат с 9:00 до 18:00, выходные обычные календарные сутки (закрыть можно отдельные даты).
+ * Бронь занимает прибор на дни от выдачи до дня перед возвратом; при возврате до 12:00 день возврата не считается,
+ * и другой клиент может получить прибор в тот же день с 13:00. Возврат после 12:00: день возврата считается сутками и занят.
  * Комплект занимает все свои приборы, а занятый прибор закрывает комплекты с ним.
  */
 
@@ -16,7 +16,8 @@ const IVS_BOOK_DB_VERSION = '2';
 const IVS_BOOK_HORIZON    = 60; // на сколько дней вперёд можно бронировать (и макс. срок аренды); просьба банка Citadele 27.11.2026: не дольше 1–2 месяцев
 const IVS_BOOK_TIME_FROM  = 9;
 const IVS_BOOK_TIME_TO    = 18;
-const IVS_BOOK_RETURN_TO  = 12; // вернуть прибор нужно до 12:00, чтобы выдать его другому в тот же день
+const IVS_BOOK_RETURN_TO  = 18; // вернуть прибор можно до 18:00
+const IVS_BOOK_RETURN_FREE = 12; // возврат до 12:00 включительно: день возврата не считается и не занят; позже 12:00 день возврата считается
 const IVS_BOOK_TURN_PICKUP = 13; // в день, когда прибор возвращают, новая выдача с 13:00
 
 /** Таблица броней: одна строка на прибор и заказ. */
@@ -201,6 +202,11 @@ function ivs_book_mins( $t ) {
 	return is_string( $t ) && preg_match( '/^(\d{1,2}):(\d{2})$/', $t, $m ) ? (int) $m[1] * 60 + (int) $m[2] : 0;
 }
 
+/** Возврат позже 12:00: день возврата считается сутками. */
+function ivs_book_is_late_return( $t_to ) {
+	return ivs_book_mins( $t_to ) > IVS_BOOK_RETURN_FREE * 60;
+}
+
 /**
  * Занятость прибора по дням из таблицы броней.
  * 'night' — сколько штук занято весь день (дни от выдачи до дня перед возвратом; у блокировок с сайта и однодневных броней и день возврата);
@@ -210,7 +216,7 @@ function ivs_book_mins( $t ) {
 function ivs_book_usage( $cid, $from, $to, $exclude_order = 0 ) {
 	global $wpdb;
 	$sql = $wpdb->prepare(
-		'SELECT order_id, date_from, date_to, t_from, qty FROM ' . ivs_book_table() . ' WHERE component_id=%d AND active=1 AND date_to>=%s AND date_from<=%s AND (order_id=0 OR order_id<>%d)', // phpcs:ignore
+		'SELECT order_id, date_from, date_to, t_from, t_to, qty FROM ' . ivs_book_table() . ' WHERE component_id=%d AND active=1 AND date_to>=%s AND date_from<=%s AND (order_id=0 OR order_id<>%d)', // phpcs:ignore
 		$cid,
 		$from,
 		$to,
@@ -222,16 +228,17 @@ function ivs_book_usage( $cid, $from, $to, $exclude_order = 0 ) {
 		$t    = strtotime( $r->date_to . ' UTC' );
 		$q    = (int) $r->qty;
 		$full = ( 0 === (int) $r->order_id || $f === $t ); // блокировка с сайта и бронь на один день занимают день целиком
+		$late = ivs_book_is_late_return( $r->t_to ); // возврат после 12:00: день возврата тоже занят целиком
 		for ( $d = $f; $d <= $t; $d += DAY_IN_SECONDS ) {
 			$k = ivs_book_ymd( $d );
-			if ( $full || $d < $t ) {
+			if ( $full || $late || $d < $t ) {
 				$out['night'][ $k ] = ( $out['night'][ $k ] ?? 0 ) + $q;
 			}
 			if ( $full || $d > $f || ivs_book_mins( $r->t_from ) < IVS_BOOK_TURN_PICKUP * 60 ) {
 				$out['end'][ $k ] = ( $out['end'][ $k ] ?? 0 ) + $q;
 			}
 		}
-		if ( ! $full ) {
+		if ( ! $full && ! $late ) {
 			$out['ret'][ ivs_book_ymd( $t ) ] = true;
 		}
 	}
@@ -335,10 +342,8 @@ function ivs_book_special_days() {
 /** Можно ли в этот день выдать и принять прибор. */
 function ivs_book_day_open( $ymd ) {
 	$d = ivs_book_special_days();
-	if ( in_array( $ymd, $d['closed'], true ) ) {
-		return false;
-	}
-	return ! ivs_book_is_weekend( $ymd ) || in_array( $ymd, $d['open'], true );
+	// Выходные обычные дни; закрыты только даты из списка «закрытые» (праздники и т.п.).
+	return ! in_array( $ymd, $d['closed'], true );
 }
 
 function ivs_book_parse_dates( $text ) {
@@ -378,7 +383,7 @@ function ivs_days_page() {
 		} ) );
 	};
 	echo '<div class="wrap"><h1>Выходные и особые дни</h1>';
-	echo '<p>Выдача с 9:00 до 18:00, возврат до 12:00, по будням. По субботам и воскресеньям онлайн-бронь закрыта: откройте здесь нужные выходные, и клиенты смогут выбрать их для выдачи и возврата. Праздничные будни можно закрыть.</p>';
+	echo '<p>Выдача и возврат с 9:00 до 18:00. Субботы и воскресенья обычные дни, онлайн-бронь открыта. Здесь можно закрыть отдельные даты (праздники, дни без работы).</p>';
 	echo '<form method="post"><table class="form-table">';
 	echo '<tr><th><label for="ivs_open">Открытые выходные</label></th><td><textarea id="ivs_open" name="ivs_open" rows="6" cols="30">' . esc_textarea( $keep( $d['open'] ) ) . '</textarea><p class="description">Одна дата на строку: ГГГГ-ММ-ДД или ДД.ММ.ГГГГ. Эти субботы и воскресенья доступны для выдачи и возврата.</p></td></tr>';
 	echo '<tr><th><label for="ivs_closed">Закрытые будни</label></th><td><textarea id="ivs_closed" name="ivs_closed" rows="6" cols="30">' . esc_textarea( $keep( $d['closed'] ) ) . '</textarea><p class="description">Праздники и дни, когда вы не работаете. В эти дни выдача и возврат недоступны.</p></td></tr>';
@@ -391,14 +396,18 @@ function ivs_book_today() {
 }
 
 /**
- * Число оплачиваемых суток: календарные дни, как в гостинице. День выдачи считается, день возврата нет
- * (возврат только до 12:00). Выдача и возврат в один день: одни сутки.
+ * Число оплачиваемых суток: календарные дни, как в гостинице. День выдачи считается, день возврата нет,
+ * если вернуть до 12:00; при возврате позже 12:00 считается и он. Выдача и возврат в один день: одни сутки.
  */
-function ivs_book_days( $from, $to ) {
-	return max( 1, (int) ( ( strtotime( $to . ' UTC' ) - strtotime( $from . ' UTC' ) ) / DAY_IN_SECONDS ) );
+function ivs_book_days( $from, $to, $t_to = '' ) {
+	$n = (int) ( ( strtotime( $to . ' UTC' ) - strtotime( $from . ' UTC' ) ) / DAY_IN_SECONDS );
+	if ( $n > 0 && ivs_book_is_late_return( $t_to ) ) {
+		$n++; // возврат после 12:00: день возврата тоже считается
+	}
+	return max( 1, $n );
 }
 
-/** Время выдачи (до 18:00) и возврата (до 12:00): целый час или полчаса. */
+/** Время выдачи и возврата (9:00–18:00): целый час или полчаса. */
 function ivs_book_valid_time( $t, $to = IVS_BOOK_TIME_TO ) {
 	if ( ! is_string( $t ) || ! preg_match( '/^(\d{1,2}):(00|30)$/', $t, $m ) ) {
 		return false;
@@ -444,13 +453,13 @@ function ivs_book_validate( $product_id, $from, $to, $t_from, $t_to, $qty, $excl
 		return ivs_t( 'Datumi ir pārāk tālu.', 'Даты слишком далеко.', 'The dates are too far ahead.' );
 	}
 	if ( ! ivs_book_day_open( $from ) || ! ivs_book_day_open( $to ) ) {
-		return ivs_t( 'Brīvdienās izsniegšana un atgriešana tikai pēc vienošanās ar Dmitriju.', 'В выходные и праздники выдача и возврат только по договорённости с Дмитрием.', 'Pickup and return are not available on this day (weekends by arrangement with Dmitrijs).' );
+		return ivs_t( 'Šajā dienā izsniegšana un atgriešana nav pieejama.', 'В этот день выдача и возврат недоступны.', 'Pickup and return are not available on this day.' );
 	}
 	if ( ! ivs_book_valid_time( $t_from ) ) {
 		return ivs_t( 'Izsniegšana no 9:00 līdz 18:00.', 'Выдача с 9:00 до 18:00.', 'Pickup between 9:00 and 18:00.' );
 	}
 	if ( ! ivs_book_valid_time( $t_to, IVS_BOOK_RETURN_TO ) ) {
-		return ivs_t( 'Atgriešana līdz 12:00, lai instrumentu varētu izsniegt nākamajam klientam tajā pašā dienā.', 'Возврат до 12:00, чтобы прибор можно было выдать следующему клиенту в тот же день.', 'Return by 12:00 so the instrument can go to the next customer the same day.' );
+		return ivs_t( 'Atgriešana no 9:00 līdz 18:00.', 'Возврат с 9:00 до 18:00.', 'Return between 9:00 and 18:00.' );
 	}
 	if ( $from === $to && ivs_book_mins( $t_to ) <= ivs_book_mins( $t_from ) ) {
 		return ivs_t( 'Atgriešanas laikam jābūt pēc saņemšanas laika.', 'Время возврата должно быть позже времени выдачи.', 'Return time must be after the pickup time.' );
@@ -461,7 +470,9 @@ function ivs_book_validate( $product_id, $from, $to, $t_from, $t_to, $qty, $excl
 	if ( $qty < 1 ) {
 		return ivs_t( 'Norādiet skaitu.', 'Укажите количество.', 'Please set the quantity.' );
 	}
-	if ( ivs_book_free_for_range( $product_id, $from, $to, $exclude_order, $sel ) < $qty ) {
+	// Возврат после 12:00: день возврата тоже занят.
+	$late = $to !== $from && ivs_book_is_late_return( $t_to );
+	if ( ivs_book_free_for_range( $product_id, $from, $to, $exclude_order, $sel, $late ) < $qty ) {
 		return ivs_t( 'Šajos datumos instruments nav pieejams.', 'На эти даты прибор занят.', 'This instrument is not available on these dates.' );
 	}
 	return '';
@@ -534,12 +545,14 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 			'ret'      => ivs_t( 'Tagad izvēlieties atgriešanas datumu', 'Теперь выберите дату возврата', 'Now choose the return date' ),
 			'days'     => ivs_t( 'dienas', 'суток', 'days' ),
 			'rent'     => ivs_t( 'Noma', 'Аренда', 'Rental' ),
-			'vat'      => ivs_t( 'Cenas bez PVN. PVN 21% tiks pievienots rēķinam.', 'Цены без PVN. PVN 21% добавится к счёту.', 'Prices exclude VAT. 21% VAT is added to the invoice.' ),
 			'dep'      => ivs_t( 'Drošības nauda (skaidrā naudā, saņemot)', 'Залог (наличными при получении)', 'Deposit (cash on pickup)' ),
 			'qty'      => ivs_t( 'Skaits', 'Количество', 'Quantity' ),
 			'time_in'  => ivs_t( 'Saņemšanas laiks', 'Время выдачи', 'Pickup time' ),
 			'time_out' => ivs_t( 'Atgriešanas laiks', 'Время возврата', 'Return time' ),
-			'weekend'  => ivs_t( 'Brīvdienas tikai pēc vienošanās (WhatsApp)', 'Выходные только по договорённости (WhatsApp)', 'Weekends by arrangement only (WhatsApp)' ),
+			'late'     => ivs_t( 'Atgriežot pēc 12:00, atgriešanas diena tiek skaitīta kā nomas diena.', 'При возврате после 12:00 день возврата считается как сутки аренды.', 'If returned after 12:00, the return day counts as a rental day.' ),
+			'ex'       => ivs_t( 'Kopā bez PVN', 'Итого без PVN', 'Total excl. VAT' ),
+			'vatl'     => 'PVN 21%',
+			'inc'      => ivs_t( 'Kopā ar PVN', 'Итого с PVN', 'Total incl. VAT' ),
 			'busy'     => ivs_t( 'Šajā periodā ir aizņemtas dienas', 'В этом периоде есть занятые дни', 'Some days in this period are taken' ),
 			'wd'       => ivs_lang() === 'lv' ? array( 'P', 'O', 'T', 'C', 'Pk', 'S', 'Sv' ) : ( ivs_lang() === 'ru' ? array( 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс' ) : array( 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su' ) ),
 		),
@@ -569,6 +582,7 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 			<select name="ivs_t_from"><?php ivs_book_time_options( '09:00' ); ?></select></label>
 		<label><?php ivs_e( 'Atgriešanas laiks', 'Время возврата', 'Return time' ); ?>
 			<select name="ivs_t_to"><?php ivs_book_time_options( '12:00', IVS_BOOK_RETURN_TO ); ?></select></label>
+		<p class="ivs-latenote mut"><?php ivs_e( 'Atgriežot līdz 12:00, atgriešanas diena netiek skaitīta. Pēc 12:00 tā tiek skaitīta kā nomas diena.', 'Возврат до 12:00: день возврата не считается. После 12:00 он считается как сутки аренды.', 'Return by 12:00: the return day is not counted. After 12:00 it counts as a rental day.' ); ?></p>
 	</div>
 	<div class="ivs-sum" hidden></div>
 	<input type="hidden" name="ivs_from" value="">
@@ -655,7 +669,7 @@ add_action( 'woocommerce_before_calculate_totals', function ( $cart ) {
 		if ( empty( $item['ivs_from'] ) ) {
 			continue;
 		}
-		$days = ivs_book_days( $item['ivs_from'], $item['ivs_to'] );
+		$days = ivs_book_days( $item['ivs_from'], $item['ivs_to'], $item['ivs_t_to'] ?? '' );
 		$item['data']->set_price( round( ivs_book_price( $item['product_id'], $days ) * ivs_book_kit_ratio( $item['product_id'], $item['ivs_kit'] ?? null ), 2 ) );
 	}
 }, 20 );
@@ -668,7 +682,7 @@ add_filter( 'woocommerce_get_item_data', function ( $data, $item ) {
 	if ( empty( $item['ivs_from'] ) ) {
 		return $data;
 	}
-	$days   = ivs_book_days( $item['ivs_from'], $item['ivs_to'] );
+	$days   = ivs_book_days( $item['ivs_from'], $item['ivs_to'], $item['ivs_t_to'] ?? '' );
 	$data[] = array(
 		'key'   => ivs_t( 'Saņemšana', 'Выдача', 'Pickup' ),
 		'value' => esc_html( $item['ivs_from'] . ' ' . $item['ivs_t_from'] ),
@@ -776,7 +790,7 @@ add_action( 'woocommerce_checkout_create_order_line_item', function ( $item, $ke
 	$item->add_meta_data( '_ivs_deposit', ivs_book_deposit( $values['product_id'] ) * ivs_book_kit_ratio( $values['product_id'], $values['ivs_kit'] ?? null ) * (int) $values['quantity'], true );
 	$item->add_meta_data( ivs_t( 'Saņemšana', 'Выдача', 'Pickup' ), $values['ivs_from'] . ' ' . $values['ivs_t_from'], true );
 	$item->add_meta_data( ivs_t( 'Atgriešana', 'Возврат', 'Return' ), $values['ivs_to'] . ' ' . $values['ivs_t_to'], true );
-	$item->add_meta_data( ivs_t( 'Dienas', 'Суток', 'Days' ), ivs_book_days( $values['ivs_from'], $values['ivs_to'] ), true );
+	$item->add_meta_data( ivs_t( 'Dienas', 'Суток', 'Days' ), ivs_book_days( $values['ivs_from'], $values['ivs_to'], $values['ivs_t_to'] ?? '' ), true );
 	if ( ! empty( $values['ivs_kit'] ) ) {
 		$item->add_meta_data( '_ivs_kit', wp_json_encode( $values['ivs_kit'] ), true );
 		$item->add_meta_data( ivs_t( 'Sastāvs', 'Состав', 'Contents' ), ivs_book_kit_text( $values['ivs_kit'] ), true );
@@ -916,7 +930,7 @@ add_action( 'woocommerce_store_api_checkout_order_processed', function ( $order 
 			$item->update_meta_data( '_ivs_t_to', $ci['ivs_t_to'] );
 			$item->update_meta_data( ivs_t( 'Saņemšana', 'Выдача', 'Pickup' ), $ci['ivs_from'] . ' ' . $ci['ivs_t_from'] );
 			$item->update_meta_data( ivs_t( 'Atgriešana', 'Возврат', 'Return' ), $ci['ivs_to'] . ' ' . $ci['ivs_t_to'] );
-			$item->update_meta_data( ivs_t( 'Dienas', 'Суток', 'Days' ), ivs_book_days( $ci['ivs_from'], $ci['ivs_to'] ) );
+			$item->update_meta_data( ivs_t( 'Dienas', 'Суток', 'Days' ), ivs_book_days( $ci['ivs_from'], $ci['ivs_to'], $ci['ivs_t_to'] ?? '' ) );
 			if ( ! empty( $ci['ivs_kit'] ) ) {
 				$item->update_meta_data( '_ivs_kit', wp_json_encode( $ci['ivs_kit'] ) );
 				$item->update_meta_data( ivs_t( 'Sastāvs', 'Состав', 'Contents' ), ivs_book_kit_text( $ci['ivs_kit'] ) );

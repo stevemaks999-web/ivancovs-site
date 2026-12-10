@@ -182,7 +182,7 @@ function ivs_order_lines( $order ) {
 			'to'    => $item->get_meta( '_ivs_to' ),
 			't_from' => $item->get_meta( '_ivs_t_from' ),
 			't_to'  => $item->get_meta( '_ivs_t_to' ),
-			'days'  => $item->get_meta( '_ivs_from' ) ? ivs_book_days( $item->get_meta( '_ivs_from' ), $item->get_meta( '_ivs_to' ) ) : 0,
+			'days'  => $item->get_meta( '_ivs_from' ) ? ivs_book_days( $item->get_meta( '_ivs_from' ), $item->get_meta( '_ivs_to' ), (string) $item->get_meta( '_ivs_t_to' ) ) : 0,
 			'gross' => $gross,
 			'net'   => $net,
 			'vat'   => round( $gross - $net, 2 ),
@@ -247,7 +247,7 @@ function ivs_render_invoice( $order ) {
 	if ( $s['iban'] ) {
 		echo '<p>Apmaksa pārskaitījumā: ' . esc_html( $s['bank'] ) . ', konts ' . esc_html( $s['iban'] ) . ', atsauce: ' . esc_html( $no ) . '.</p>';
 	}
-	echo '<p class="mut">Rēķins sagatavots elektroniski un ir derīgs bez paraksta. Instrumentu izsniedz 9:00–18:00 un pieņem 9:00–12:00, uzrādot vienu dokumentu (pase, tiesības vai ID). ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
+	echo '<p class="mut">Rēķins sagatavots elektroniski un ir derīgs bez paraksta. Instrumentu izsniedz un pieņem 9:00–18:00 (atgriežot līdz 12:00, atgriešanas diena netiek skaitīta), uzrādot vienu dokumentu (pase, tiesības vai ID). ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
 }
 
 /* ---------- Акт выдачи ---------- */

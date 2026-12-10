@@ -275,5 +275,5 @@ function ivs_mi_render( $d ) {
 	if ( $s['iban'] ) {
 		echo '<p>Apmaksa pārskaitījumā: ' . esc_html( $s['bank'] ) . ', konts ' . esc_html( $s['iban'] ) . ', atsauce: ' . esc_html( $d['no'] ) . '.</p>';
 	}
-	echo '<p class="mut">Rēķins sagatavots elektroniski un ir derīgs bez paraksta. Instrumentu izsniedz 9:00–18:00 un pieņem 9:00–12:00, uzrādot vienu dokumentu (pase, tiesības vai ID). ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
+	echo '<p class="mut">Rēķins sagatavots elektroniski un ir derīgs bez paraksta. Instrumentu izsniedz un pieņem 9:00–18:00 (atgriežot līdz 12:00, atgriešanas diena netiek skaitīta), uzrādot vienu dokumentu (pase, tiesības vai ID). ' . esc_html( $s['email'] . ', ' . $s['phone'] ) . '</p></body></html>';
 }

@@ -45,23 +45,20 @@ while ( have_posts() ) :
 			$ivs_deposit = (float) get_post_meta( get_the_ID(), '_ivs_deposit', true );
 			?>
 			<div class="card book" id="booking">
-				<div class="price-line"><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small>/ <?php ivs_e( 'pirmā diena', 'первые сутки', '1st day' ); ?></small></div>
+				<div class="price-line"><?php echo ivs_price_pair_html( $product->get_price(), 'pp big' ); // phpcs:ignore ?> <small>/ <?php ivs_e( 'pirmā diena', 'первые сутки', '1st day' ); ?></small></div>
 				<?php $ivs_next = ivs_price_next( get_the_ID() ); ?>
 				<?php if ( abs( $ivs_next - (float) $product->get_price() ) > 0.001 ) : ?>
-					<div class="price-line next"><?php echo wp_kses_post( wc_price( $ivs_next ) ); ?> <small>/ <?php ivs_e( 'katra nākamā diena', 'каждые следующие сутки', 'each next day' ); ?></small></div>
+					<div class="price-line next"><?php echo ivs_price_pair_html( $ivs_next, 'pp big' ); // phpcs:ignore ?> <small>/ <?php ivs_e( 'katra nākamā diena', 'каждые следующие сутки', 'each next day' ); ?></small></div>
 				<?php endif; ?>
-				<div class="vatnote strong"><?php echo esc_html( ivs_vat_note( true ) ); ?></div>
 				<?php echo ivs_kit_discount_html( get_the_ID() ); // phpcs:ignore ?>
 				<div class="row"><span><?php ivs_e( 'Drošības nauda', 'Залог', 'Deposit' ); ?></span><span><?php echo $ivs_deposit > 0 ? wp_kses_post( wc_price( $ivs_deposit ) ) : esc_html( ivs_t( 'nav nepieciešama', 'не нужен', 'not required' ) ); ?></span></div>
 				<?php
 				// Фаза 6: календарь выбора дат и бронь.
 				do_action( 'ivs_booking_calendar', $product );
 				?>
-				<div class="row"><span><?php ivs_e( 'Izsniegšana / atgriešana', 'Выдача / возврат', 'Pickup / return' ); ?></span><span><?php ivs_e( 'izsniegšana 9:00–18:00, atgriešana līdz 12:00', 'выдача 9:00–18:00, возврат до 12:00', 'pickup 9:00–18:00, return by 12:00' ); ?></span></div>
+				<div class="row"><span><?php ivs_e( 'Izsniegšana / atgriešana', 'Выдача / возврат', 'Pickup / return' ); ?></span><span><?php ivs_e( 'izsniegšana un atgriešana 9:00–18:00 (atgriežot līdz 12:00, atgriešanas diena netiek skaitīta)', 'выдача и возврат 9:00–18:00 (при возврате до 12:00 день возврата не считается)', 'pickup and return 9:00–18:00 (return day is not counted if returned by 12:00)' ); ?></span></div>
 				<ul class="rules">
 					<li><?php ivs_e( 'Jāuzrāda dokuments (pase, tiesības vai ID)', 'Нужен документ (паспорт, права или ID)', 'An ID is required (passport, licence or ID card)' ); ?></li>
-					<li><?php ivs_e( 'Brīvdienas: pēc vienošanās', 'Выходные: по договорённости', 'Weekends: by arrangement' ); ?></li>
-					<li><?php ivs_e( 'Cenas bez PVN; rēķinā pieskaita PVN 21%', 'Цены без PVN; в счёте добавляется PVN 21%', 'Prices exclude VAT; 21% VAT is added on the invoice' ); ?></li>
 				</ul>
 				<a class="btn wa block" href="<?php echo ivs_wa_link( $wa_text ); // phpcs:ignore ?>"><?php ivs_e( 'Jautāt WhatsApp', 'Спросить в WhatsApp', 'Ask on WhatsApp' ); ?></a>
 			</div>
@@ -82,7 +79,7 @@ while ( have_posts() ) :
 	</div>
 </div>
 <div class="stick">
-	<b><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small class="mut" style="font-weight:400">/ <?php ivs_e( 'diena', 'сутки', 'day' ); ?></small></b>
+	<b><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?> <small class="mut" style="font-weight:400"><?php ivs_e( 'bez PVN', 'без PVN', 'excl. VAT' ); ?> · <?php echo wp_kses_post( wc_price( ivs_with_vat( $product->get_price() ) ) ); ?> <?php ivs_e( 'ar PVN', 'с PVN', 'incl. VAT' ); ?> / <?php ivs_e( 'diena', 'сутки', 'day' ); ?></small></b>
 	<a class="btn" href="#booking"><?php ivs_e( 'Rezervēt', 'Забронировать', 'Book' ); ?></a>
 	<a class="btn wa" href="<?php echo ivs_wa_link( $wa_text ); // phpcs:ignore ?>" aria-label="WhatsApp">WhatsApp</a>
 </div>

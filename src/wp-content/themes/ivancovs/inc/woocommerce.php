@@ -18,18 +18,18 @@ add_filter( 'loop_shop_per_page', function () {
 	return 24;
 } );
 
-/** Цена в карточке: первый день и каждый следующий, всегда с пометкой «без PVN». */
+/** Цена в карточке: первые сутки и каждые следующие, сразу без PVN и с PVN. */
 function ivs_price_html( $product ) {
 	$price = $product->get_price();
 	if ( '' === $price ) {
 		return '';
 	}
 	$next = function_exists( 'ivs_price_next' ) ? ivs_price_next( $product->get_id() ) : (float) $price;
-	$out  = '<div class="price">' . wp_kses_post( wc_price( $price ) ) . ' <small>/ ' . esc_html( ivs_t( 'pirmā diena', 'первые сутки', '1st day' ) ) . '</small>';
+	$out  = '<div class="price"><div class="pl">' . ivs_price_pair_html( $price ) . ' <small>/ ' . esc_html( ivs_t( 'pirmā diena', 'первые сутки', '1st day' ) ) . '</small></div>';
 	if ( abs( $next - (float) $price ) > 0.001 ) {
-		$out .= '<br>' . wp_kses_post( wc_price( $next ) ) . ' <small>/ ' . esc_html( ivs_t( 'katra nākamā', 'каждые следующие', 'each next day' ) ) . '</small>';
+		$out .= '<div class="pl">' . ivs_price_pair_html( $next ) . ' <small>/ ' . esc_html( ivs_t( 'katra nākamā', 'каждые следующие', 'each next day' ) ) . '</small></div>';
 	}
-	return $out . '<div class="vatnote">' . esc_html( ivs_t( 'cena bez PVN, PVN 21% tiek pievienots', 'цена без PVN, PVN 21% добавляется', 'excl. VAT, 21% VAT added' ) ) . '</div></div>';
+	return $out . '</div>';
 }
 
 /** Скидка за комплект в евро (мета _ivs_kit_discount), 0 если не задана. */
@@ -149,4 +149,19 @@ add_action( 'pre_get_posts', function ( $q ) {
 		'include_children' => true,
 	);
 	$q->set( 'tax_query', $tax );
+} );
+
+
+/**
+ * Порядок приборов в каталоге: сначала те, у кого задан приоритет (1 = самый верх), остальные дальше по алфавиту.
+ * Приоритет Дмитрий ставит в админке каталога (поле «Позиция в каталоге»).
+ */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( is_admin() || ! $q->is_main_query() || $q->is_search() || ! ( $q->is_post_type_archive( 'product' ) || $q->is_tax( 'product_cat' ) ) ) {
+		return;
+	}
+	add_filter( 'posts_orderby', function ( $orderby ) {
+		global $wpdb;
+		return "(CASE WHEN {$wpdb->posts}.menu_order > 0 THEN 0 ELSE 1 END) ASC, {$wpdb->posts}.menu_order ASC, {$wpdb->posts}.post_title ASC";
+	}, 99 );
 } );

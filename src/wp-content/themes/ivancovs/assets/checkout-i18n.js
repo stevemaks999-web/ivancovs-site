@@ -6,7 +6,8 @@
     'Add coupons': T.coupon,
     'Phone': T.phone,
     'Proceed to Checkout': T.proceed,
-    'Estimated total': T.estimate
+    'Estimated total': T.estimate,
+    'Total': T.estimate
   };
   function fix(s) {
     var t = s.trim();
@@ -132,4 +133,61 @@
   }
   addLookup();
   new MutationObserver(addLookup).observe(document.body, { childList: true, subtree: true });
+
+  /* Цены с PVN: под каждой ценой в корзине и оформлении и под итогом (залог в PVN не входит). */
+  var M = T.money || { dec: ',', thou: ' ', sym: '€', pos: 'right_space' };
+  function parseMoney(t) {
+    var x = String(t || '').split(M.thou).join('').replace(M.dec, '.').replace(/[^0-9.\-]/g, '');
+    var n = parseFloat(x);
+    return isNaN(n) ? null : n;
+  }
+  function fmtMoney(n) {
+    var parts = (Math.round(n * 100) / 100).toFixed(2).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, M.thou);
+    var v = parts[0] + M.dec + parts[1];
+    switch (M.pos) {
+      case 'left': return M.sym + v;
+      case 'left_space': return M.sym + ' ' + v;
+      case 'right': return v + M.sym;
+      default: return v + ' ' + M.sym;
+    }
+  }
+  function setLine(host, cls, text) {
+    var el = host.nextElementSibling;
+    if (!el || !el.classList.contains(cls)) {
+      el = document.createElement('div');
+      el.className = cls + ' ivs-vatrow';
+      host.parentNode.insertBefore(el, host.nextSibling);
+    }
+    if (el.textContent !== text) el.textContent = text;
+  }
+  function addVat() {
+    var prices = document.querySelectorAll('.wc-block-components-product-price');
+    for (var i = 0; i < prices.length; i++) {
+      var v = prices[i].querySelector('.wc-block-components-product-price__value');
+      var n = v ? parseMoney(v.textContent) : null;
+      if (n !== null) setLine(prices[i], 'ivs-vat-item', fmtMoney(n * 1.21) + ' ' + T.incLine);
+    }
+    var foot = document.querySelector('.wc-block-components-totals-footer-item');
+    if (!foot) return;
+    var val = foot.querySelector('.wc-block-components-totals-item__value');
+    var total = val ? parseMoney(val.textContent) : null;
+    if (total === null) return;
+    var dep = 0;
+    var fees = document.querySelectorAll('.wc-block-components-totals-fees .wc-block-components-totals-item__value');
+    for (var f = 0; f < fees.length; f++) dep += parseMoney(fees[f].textContent) || 0;
+    var base = Math.max(0, total - dep);
+    var vat = Math.round(base * 21) / 100;
+    var host = foot;
+    var box = host.nextElementSibling;
+    if (!box || !box.classList.contains('ivs-vat-total')) {
+      box = document.createElement('div');
+      box.className = 'ivs-vat-total ivs-vatrow';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    var txt = T.vatLbl + ': ' + fmtMoney(vat) + ' · ' + T.incLbl + ': ' + fmtMoney(total + vat);
+    if (box.textContent !== txt) box.textContent = txt;
+  }
+  addVat();
+  new MutationObserver(addVat).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();

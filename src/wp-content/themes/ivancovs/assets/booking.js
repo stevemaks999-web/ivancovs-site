@@ -29,9 +29,15 @@
   function addDays(s, n) { var d = new Date(utc(s) + n * 86400000); return ymd(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
   function dow(s) { return (new Date(utc(s)).getUTCDay() + 6) % 7; } // 0 = Monday
   var special = { open: [], closed: [] };
-  function weekend(s) { return special.closed.indexOf(s) >= 0 || (dow(s) >= 5 && special.open.indexOf(s) < 0); }
-  // Сутки календарные: день выдачи считается, день возврата (до 12:00) нет; в один день: одни сутки.
-  function days(a, b) { return Math.max(1, Math.round((utc(b) - utc(a)) / 86400000)); }
+  // Выходные обычные дни; закрыты только даты, отмеченные Дмитрием (праздники).
+  function weekend(s) { return special.closed.indexOf(s) >= 0; }
+  // Сутки календарные: день выдачи считается; день возврата нет, если вернуть до 12:00, и да, если позже; в один день: одни сутки.
+  function isLate() { return !!tTo && tTo.value > '12:00'; }
+  function days(a, b) {
+    var n = Math.round((utc(b) - utc(a)) / 86400000);
+    if (n > 0 && isLate()) n++;
+    return Math.max(1, n);
+  }
   function endOn(s) { return Object.prototype.hasOwnProperty.call(endfree, s) ? endfree[s] : max; }
   function freeOn(s) { return Object.prototype.hasOwnProperty.call(free, s) ? free[s] : max; }
   var last = addDays(today, cfg.horizon);
@@ -112,14 +118,12 @@
       var past = s <= today || s > last;
       if (past) cls += ' off';
       else if (!availOk(s) && !(from && !to && canEnd(from, s))) cls += ' busy';
-      else if (weekend(s)) cls += ' we';
       if (from && s === from) cls += ' sel start';
       else if (to && s === to) cls += ' sel end';
       else if (from && to && s > from && s < to) cls += ' mid';
       h += '<button type="button" class="' + cls + '" data-d="' + s + '"' + (ok ? '' : ' disabled') + '>' + d + '</button>';
     }
-    h += '</div><div class="ivs-legend"><span class="free">■</span> ' + (cfg.lang === 'ru' ? 'свободно' : cfg.lang === 'en' ? 'free' : 'brīvs') + ' <span class="busy">■</span> ' + (cfg.lang === 'ru' ? 'занято' : cfg.lang === 'en' ? 'taken' : 'aizņemts') +
-      ' <span class="we">■</span> ' + (cfg.lang === 'ru' ? 'выходные: по договорённости' : cfg.lang === 'en' ? 'weekend: by arrangement' : 'brīvdienas: pēc vienošanās') + '</div>';
+    h += '</div><div class="ivs-legend"><span class="free">■</span> ' + (cfg.lang === 'ru' ? 'свободно' : cfg.lang === 'en' ? 'free' : 'brīvs') + ' <span class="busy">■</span> ' + (cfg.lang === 'ru' ? 'занято' : cfg.lang === 'en' ? 'taken' : 'aizņemts') + '</div>';
     calEl.innerHTML = h;
   }
 
@@ -138,15 +142,18 @@
     }
     if (tFrom.options[tFrom.selectedIndex].disabled) tFrom.value = '13:00';
     var same = from && to && from === to;
+    // Возврат после 12:00 занимает и день возврата: если он занят, остаются только утренние часы.
+    var lateBlocked = !!(from && to && from !== to && !availOk(to));
     for (i = 0; i < tTo.options.length; i++) {
       o = tTo.options[i];
-      o.disabled = o.hidden = !!same && o.value <= tFrom.value;
+      o.disabled = o.hidden = (!!same && o.value <= tFrom.value) || (lateBlocked && o.value > '12:00');
     }
     if (tTo.options[tTo.selectedIndex].disabled) {
       for (i = 0; i < tTo.options.length; i++) if (!tTo.options[i].disabled) { tTo.selectedIndex = i; break; }
     }
   }
-  tFrom.addEventListener('change', syncTimes);
+  tFrom.addEventListener('change', function () { syncTimes(); if (from && to) renderSum(days(from, to)); });
+  tTo.addEventListener('change', function () { if (from && to) renderSum(days(from, to)); });
 
   function update() {
     var ready = from && to;
@@ -168,9 +175,13 @@
     var r = ratio();
     var rent = Math.round(price(n) * r * 100) / 100 * q;
     var dep = cfg.deposit * r * q;
-    var h = '<div class="row"><span>' + T.rent + ': ' + n + ' ' + T.days + '</span><span>' + money(rent) + '</span></div>';
+    var vat = Math.round(rent * 21) / 100;
+    var h = '<div class="row"><span>' + T.rent + ': ' + n + ' ' + T.days + '</span><span></span></div>' +
+      '<div class="row"><span>' + T.ex + '</span><span>' + money(rent) + '</span></div>' +
+      '<div class="row"><span>' + T.vatl + '</span><span>' + money(vat) + '</span></div>' +
+      '<div class="row tot"><span>' + T.inc + '</span><span>' + money(Math.round((rent + vat) * 100) / 100) + '</span></div>';
     if (dep > 0) h += '<div class="row"><span>' + T.dep + '</span><span>' + money(dep) + '</span></div>';
-    if (T.vat) h += '<div class="vatnote">' + T.vat + '</div>';
+    if (n > 0 && isLate()) h += '<div class="vatnote">' + T.late + '</div>';
     sum.innerHTML = h;
   }
 

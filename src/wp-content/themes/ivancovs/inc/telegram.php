@@ -773,7 +773,7 @@ function ivs_tg_screen_dp( $ym, $note = '' ) {
 	}
 	$kb   = ivs_tg_cal( $ym, 'dp|', 'dd|', ivs_book_today(), $mark );
 	$kb[] = ivs_tg_home_row();
-	return array( ( $note ? $note . "\n\n" : '' ) . "🗓 <b>Выходные и особые дни</b>\nНажмите на дату:\n🟢 выходной открыт для выдачи и приёма\n🔴 будний день закрыт (праздник)\nПовторное нажатие убирает отметку.", $kb );
+	return array( ( $note ? $note . "\n\n" : '' ) . "🗓 <b>Закрытые дни</b>\nВыходные обычные дни, онлайн-бронь открыта. Нажмите на дату, чтобы закрыть её (праздник, нет работы):\n🔴 день закрыт\nПовторное нажатие убирает отметку.", $kb );
 }
 
 function ivs_tg_toggle_day( $date ) {
@@ -788,9 +788,6 @@ function ivs_tg_toggle_day( $date ) {
 	} elseif ( in_array( $date, $cl, true ) ) {
 		$cl   = array_values( array_diff( $cl, array( $date ) ) );
 		$note = ivs_tg_fmt_date( $date ) . ': отметка снята';
-	} elseif ( ivs_book_is_weekend( $date ) ) {
-		$op[] = $date;
-		$note = '🟢 ' . ivs_tg_fmt_date( $date ) . ': выходной открыт';
 	} else {
 		$cl[] = $date;
 		$note = '🔴 ' . ivs_tg_fmt_date( $date ) . ': день закрыт';
@@ -926,7 +923,7 @@ function ivs_tg_screen_calls( $per = 'w' ) {
 function ivs_tg_receipt( $chat, $mid, $order, $act ) {
 	$id  = (int) $order->get_id();
 	$ans = '';
-	$map = array( 'rcc' => 'cash', 'rck' => 'card', 'rco' => 'online' );
+	$map = array( 'rct' => 'transfer', 'rck' => 'card', 'rco' => 'online', 'rcc' => 'cash' );
 	if ( 'rc' === $act && ! ivs_receipt_get( $order ) && ivs_receipt_default( $order ) ) {
 		$act = 'rco';
 	}
@@ -941,8 +938,8 @@ function ivs_tg_receipt( $chat, $mid, $order, $act ) {
 	if ( ! $r ) {
 		$kb = array(
 			array(
-				array( 'text' => '💵 Наличные', 'callback_data' => 'o|' . $id . '|rcc' ),
 				array( 'text' => '💳 Карта', 'callback_data' => 'o|' . $id . '|rck' ),
+				array( 'text' => '🏦 Перевод', 'callback_data' => 'o|' . $id . '|rct' ),
 			),
 			array( array( 'text' => '‹ Заказ', 'callback_data' => 'oc|' . $id ) ),
 		);
@@ -951,9 +948,9 @@ function ivs_tg_receipt( $chat, $mid, $order, $act ) {
 	}
 	$lbl = ivs_receipt_methods()[ $r['method'] ][0];
 	$sw  = array();
-	foreach ( array( 'cash' => '💵 Наличные', 'card' => '💳 Карта' ) as $k => $t ) {
+	foreach ( array( 'transfer' => '🏦 Перевод', 'card' => '💳 Карта' ) as $k => $t ) {
 		if ( $k !== $r['method'] ) {
-			$sw[] = array( 'text' => '↔ ' . $t, 'callback_data' => 'o|' . $id . '|' . ( 'cash' === $k ? 'rcc' : 'rck' ) );
+			$sw[] = array( 'text' => '↔ ' . $t, 'callback_data' => 'o|' . $id . '|' . ( 'transfer' === $k ? 'rct' : 'rck' ) );
 		}
 	}
 	$kb = array(
@@ -1000,7 +997,7 @@ function ivs_tg_order_text( $order ) {
 		if ( $item->get_meta( '_ivs_from' ) ) {
 			$t .= "\n   " . ivs_tg_h( $item->get_meta( '_ivs_from' ) . ' ' . $item->get_meta( '_ivs_t_from' ) . ' → ' . $item->get_meta( '_ivs_to' ) . ' ' . $item->get_meta( '_ivs_t_to' ) );
 			// Сутки календарные: день выдачи считается, день возврата (до 12:00) нет.
-			$t .= ' · ' . ivs_tg_days( ivs_book_days( $item->get_meta( '_ivs_from' ), $item->get_meta( '_ivs_to' ) ) );
+			$t .= ' · ' . ivs_tg_days( ivs_book_days( $item->get_meta( '_ivs_from' ), $item->get_meta( '_ivs_to' ), (string) $item->get_meta( '_ivs_t_to' ) ) );
 		}
 		$t .= "\n";
 	}
@@ -1008,7 +1005,7 @@ function ivs_tg_order_text( $order ) {
 	$t .= 'Итого: <b>' . ivs_tg_h( ivs_money( $order->get_total() ) ) . '</b>' . ( $dep > 0 ? ' (залог ' . ivs_tg_h( ivs_money( $dep ) ) . ')' : '' ) . "\n";
 	if ( $cod ) {
 		$rent = (float) $order->get_total() - $dep;
-		$t   .= '💳 На месте: аренда ' . ivs_tg_h( ivs_money( $rent ) ) . ' наличными или картой (NFC, чек на почту)' . ( $dep > 0 ? ', залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' только наличными' : '' ) . "\n";
+		$t   .= '💳 На месте: аренда ' . ivs_tg_h( ivs_money( $rent ) ) . ' картой (терминал на телефоне) или переводом, чек на почту' . ( $dep > 0 ? ', залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' только наличными' : '' ) . "\n";
 	} elseif ( $order->is_paid() ) {
 		$t .= '💳 Оплачено онлайн' . ( $dep > 0 ? '. Залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' берём наличными при выдаче' : '' ) . "\n";
 	}
