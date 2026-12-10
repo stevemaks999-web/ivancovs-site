@@ -99,3 +99,39 @@ add_filter( 'render_block_woocommerce/cart', function ( $html ) {
 	$link = '<p class="ivs-back"><a href="' . esc_url( ivs_lang_url( ivs_shop_url() ) ) . '">← ' . esc_html( ivs_t( 'Turpināt iepirkties', 'Продолжить покупки', 'Continue shopping' ) ) . '</a></p>';
 	return $link . $html;
 } );
+
+/** Название страниц корзины и оформления на языке страницы (страница одна на все языки, в базе она латышская). */
+function ivs_cart_page_title( $id ) {
+	if ( ! function_exists( 'wc_get_page_id' ) || 'lv' === ivs_lang() ) {
+		return '';
+	}
+	if ( (int) $id === (int) wc_get_page_id( 'cart' ) ) {
+		return ivs_t( 'Grozs', 'Корзина', 'Cart' );
+	}
+	if ( (int) $id === (int) wc_get_page_id( 'checkout' ) ) {
+		return ivs_t( 'Veikt pasūtījumu', 'Оформление заказа', 'Checkout' );
+	}
+	return '';
+}
+add_filter( 'the_title', function ( $title, $id = 0 ) {
+	$t = ivs_cart_page_title( $id );
+	return '' !== $t ? $t : $title;
+}, 10, 2 );
+add_filter( 'document_title_parts', function ( $parts ) {
+	if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
+		$t = ivs_cart_page_title( get_queried_object_id() );
+		if ( '' !== $t ) {
+			$parts['title'] = $t;
+		}
+	}
+	return $parts;
+} );
+
+/** Кнопка «Перейти к оформлению» в корзине ведёт на оформление на том же языке. */
+add_filter( 'render_block', function ( $html, $block ) {
+	$l = ivs_lang();
+	if ( 'lv' === $l || false === strpos( (string) $html, 'pirkuma-veiksana' ) ) {
+		return $html;
+	}
+	return preg_replace( '~href="(https?://[^"?#]*/pirkuma-veiksana/)"~', 'href="$1?ivl=' . $l . '"', $html );
+}, 20, 2 );
