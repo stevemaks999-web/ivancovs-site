@@ -238,9 +238,9 @@ function ivs_em_order_notes( $order, $kind ) {
 	echo '<p style="margin:26px 0 6px;font-size:17px;font-weight:700;color:' . IVS_EM_INK . '">' . esc_html( ivs_em( $order, 'Svarīgi pirms ierašanās', 'Что важно перед визитом', 'Important details before your visit' ) ) . '</p><ol style="margin:0;padding-left:20px">';
 	echo '<li style="margin:0 0 10px">' . ivs_em_lead( ivs_em(
 		$order,
-		'Ierašanās laiks: mēs sagatavojam un pārbaudām komplektu tieši uz Jūsu norādīto laiku, plkst. ' . $time . '. Ja plāni mainās, kavējaties vai ierašanās iekrīt brīvdienā, lūdzu, uzrakstiet mums WhatsApp. Brīvdienās izsniedzam tikai pēc vienošanās ar Dmitriju.',
-		'К какому времени подходить: мы готовим и проверяем комплект к выбранному вами времени, ' . $time . '. Если планы изменились, вы задерживаетесь или визит выпадает на выходной, напишите нам в WhatsApp. В выходные выдаём только по договорённости с Дмитрием.',
-		'Arrival time: we test and prepare the equipment for your scheduled time, ' . $time . '. If your plans change, you are running late, or your visit falls on a weekend, please message us on WhatsApp. On weekends we hand out equipment only by arrangement with Dmitrijs.'
+		'Ierašanās laiks: mēs sagatavojam un pārbaudām komplektu tieši uz Jūsu norādīto laiku, plkst. ' . $time . '. Ja plāni mainās vai kavējaties, lūdzu, uzrakstiet mums WhatsApp.',
+		'К какому времени подходить: мы готовим и проверяем комплект к выбранному вами времени, ' . $time . '. Если планы изменились или вы задерживаетесь, напишите нам в WhatsApp.',
+		'Arrival time: we test and prepare the equipment for your scheduled time, ' . $time . '. If your plans change or you are running late, please message us on WhatsApp.'
 	) ) . '</li>';
 	echo '<li style="margin:0 0 10px">' . ivs_em_lead( ivs_em(
 		$order,
@@ -250,24 +250,24 @@ function ivs_em_order_notes( $order, $kind ) {
 	) ) . '</li>';
 	echo '<li style="margin:0 0 10px">' . ivs_em_lead( ivs_em(
 		$order,
-		'Atgriešana: instruments jāatgriež līdz plkst. 12:00 atgriešanas dienā, jo to var izsniegt nākamajam klientam jau no 13:00.',
-		'Возврат: прибор нужно вернуть до 12:00 в день возврата, после обеда его уже выдают следующему клиенту.',
-		'Return: please bring the equipment back by 12:00 on the return day, as it goes to the next customer from 13:00.'
+		'Atgriešana: atgrieziet instrumentu līdz 18:00. Atgriežot līdz 12:00, atgriešanas diena netiek skaitīta; pēc 12:00 tā tiek skaitīta kā nomas diena.',
+		'Возврат: вернуть прибор можно до 18:00. При возврате до 12:00 день возврата не считается, после 12:00 считается как сутки аренды.',
+		'Return: bring the equipment back by 18:00. Returned by 12:00, the return day is not counted; after 12:00 it counts as a rental day.'
 	) ) . '</li>';
 
 	if ( 'cod' === $d['kind'] ) {
 		$pay = $d['deposit'] > 0
 			? ivs_em(
 				$order,
-				'Apmaksa un drošības nauda: saņemot jāmaksā ' . $rent . ' (noma) + ' . $dep . ' (drošības nauda). Nomu varat apmaksāt skaidrā naudā vai ar karti (NFC), čeks tiks nosūtīts uz e-pastu; drošības nauda — skaidrā naudā.',
-				'Оплата и залог: к оплате при получении ' . $rent . ' (аренда) + ' . $dep . ' (залог). Аренду можно оплатить наличными или картой (NFC), чек придёт на почту; залог наличными.',
-				'Payment and deposit: due on pickup, ' . $rent . ' (rental) + ' . $dep . ' (deposit). Pay the rental in cash or by card (NFC), the receipt comes by e-mail; the deposit in cash.'
+				'Apmaksa un drošības nauda: saņemot jāmaksā ' . $rent . ' (noma) + ' . $dep . ' (drošības nauda). Nomu varat apmaksāt ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu, čeks vai rēķins tiks nosūtīts uz e-pastu; drošības nauda — skaidrā naudā.',
+				'Оплата и залог: к оплате при получении ' . $rent . ' (аренда) + ' . $dep . ' (залог). Аренду можно оплатить картой (POS-терминал на телефоне) или переводом, чек или счёт придёт на почту; залог наличными.',
+				'Payment and deposit: due on pickup, ' . $rent . ' (rental) + ' . $dep . ' (deposit). Pay the rental by card (phone POS terminal) or bank transfer, the receipt or invoice comes by e-mail; the deposit in cash.'
 			)
 			: ivs_em(
 				$order,
-				'Apmaksa: saņemot jāmaksā ' . $rent . ' (noma). Varat maksāt skaidrā naudā vai ar karti (NFC), čeks tiks nosūtīts uz e-pastu.',
-				'Оплата: к оплате при получении ' . $rent . ' (аренда). Можно наличными или картой (NFC), чек придёт на почту.',
-				'Payment: due on pickup, ' . $rent . ' (rental). Pay in cash or by card (NFC); the receipt comes by e-mail.'
+				'Apmaksa: saņemot jāmaksā ' . $rent . ' (noma). Varat maksāt ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu, čeks vai rēķins tiks nosūtīts uz e-pastu.',
+				'Оплата: к оплате при получении ' . $rent . ' (аренда). Можно картой (POS-терминал на телефоне) или переводом, чек или счёт придёт на почту.',
+				'Payment: due on pickup, ' . $rent . ' (rental). Pay by card (phone POS terminal) or bank transfer; the receipt or invoice comes by e-mail.'
 			);
 	} elseif ( 'paid' === $d['kind'] ) {
 		$pay = $d['deposit'] > 0

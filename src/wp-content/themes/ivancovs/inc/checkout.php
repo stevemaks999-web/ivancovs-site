@@ -65,7 +65,16 @@ add_action( 'wp_enqueue_scripts', function () {
 		'coupon'   => ivs_t( 'Pievienot kuponu', 'Добавить купон', 'Add coupon' ),
 		'total'    => ivs_t( 'Kopā par', 'Всего за', 'Total for' ),
 		'proceed'  => ivs_t( 'Turpināt uz pasūtījumu', 'Перейти к оформлению', 'Proceed to checkout' ),
-		'estimate' => ivs_t( 'Kopā', 'Итого', 'Total' ),
+		'estimate' => ivs_t( 'Kopā bez PVN', 'Итого без PVN', 'Total excl. VAT' ),
+		'vatLbl'   => 'PVN 21%',
+		'incLbl'   => ivs_t( 'Kopā ar PVN', 'Итого с PVN', 'Total incl. VAT' ),
+		'incLine'  => ivs_t( 'ar PVN', 'с PVN', 'incl. VAT' ),
+		'money'    => array(
+			'dec'  => wc_get_price_decimal_separator(),
+			'thou' => wc_get_price_thousand_separator(),
+			'sym'  => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
+			'pos'  => get_option( 'woocommerce_currency_pos', 'right_space' ),
+		),
 		'termsUrl'   => function_exists( 'ivs_terms_url' ) ? esc_url_raw( ivs_terms_url() ) : '',
 		'termsLink'  => ivs_t( 'Lasīt Distances līgumu (lietošanas noteikumus)', 'Читать договор (условия использования)', 'Read the Distance contract (terms of use)' ),
 		'lookupUrl'  => esc_url_raw( rest_url( 'ivancovs/v1/company' ) ),
@@ -87,16 +96,16 @@ function ivs_cod_settings( $o ) {
 	$o['enabled']            = 'yes';
 	$o['enable_for_virtual'] = 'yes';
 	$o['enable_for_methods'] = array();
-	$o['title']              = ivs_t( 'Skaidrā naudā vai ar karti, saņemot', 'Наличными или картой при получении', 'Cash or card on pickup' );
+	$o['title']              = ivs_t( 'Ar karti vai pārskaitījumu, saņemot', 'Картой или переводом при получении', 'Card or bank transfer on pickup' );
 	$o['description']        = ivs_t(
-		'Nomu varat samaksāt skaidrā naudā vai ar karti (NFC no tālruņa uz tālruni), saņemot instrumentu; čeks tiks nosūtīts uz e-pastu. Drošības naudu maksā skaidrā naudā, un to atdod skaidrā naudā pēc instrumenta atgriešanas un pārbaudes.',
-		'Аренду можно оплатить наличными или картой (NFC с телефона на телефон) при получении прибора, чек придёт на почту. Залог вносится наличными и возвращается наличными после возврата и осмотра прибора.',
-		'You can pay the rental in cash or by card (NFC, phone to phone) when you collect the instrument; the receipt is sent by e-mail. The deposit is paid in cash and returned in cash after the instrument is returned and checked.'
+		'Nomu samaksājiet, saņemot instrumentu: ar karti (maksājumu termināls tālrunī) vai ar pārskaitījumu. Čeks vai rēķins automātiski tiks nosūtīts uz e-pastu. Skaidrā naudā nomu nepieņemam. Drošības naudu maksā skaidrā naudā un atdod pēc instrumenta atgriešanas un pārbaudes.',
+		'Аренду оплачиваете при получении прибора: картой (POS-терминал на телефоне) или переводом. Чек или счёт автоматически придёт на почту. Наличные за аренду мы не принимаем. Залог вносится наличными и возвращается после возврата и осмотра прибора.',
+		'Pay the rental when you collect the instrument: by card (phone POS terminal) or bank transfer. The receipt or invoice is sent to your e-mail automatically. We do not accept cash for the rental. The deposit is paid in cash and returned after the instrument is returned and checked.'
 	);
 	$o['instructions'] = ivs_t(
-		'Nomu maksājiet skaidrā naudā vai ar karti, saņemot instrumentu (čeks uz e-pastu); drošības naudu — skaidrā naudā.',
-		'Аренду оплачиваете наличными или картой при получении прибора (чек на почту), залог — наличными.',
-		'Pay the rental in cash or by card when you collect the instrument (receipt by e-mail); the deposit in cash.'
+		'Nomu maksājiet ar karti vai pārskaitījumu, saņemot instrumentu (čeks vai rēķins uz e-pastu).',
+		'Аренду оплачиваете картой или переводом при получении прибора (чек или счёт на почту).',
+		'Pay the rental by card or bank transfer when you collect the instrument (receipt or invoice by e-mail).'
 	);
 	return $o;
 }
@@ -106,9 +115,14 @@ add_filter( 'default_option_woocommerce_cod_settings', 'ivs_cod_settings' );
 
 /* ---------- Юридические лица (необязательные поля) ---------- */
 
-// Название организации: необязательное поле в оформлении.
+// Название организации: необязательное поле (становится обязательным, если заказ на юрлицо, см. проверку ниже).
 add_filter( 'pre_option_woocommerce_checkout_company_field', function () {
 	return 'optional';
+} );
+
+// Телефон обязателен (на случай форс-мажора), адрес не нужен.
+add_filter( 'pre_option_woocommerce_checkout_phone_field', function () {
+	return 'required';
 } );
 
 /** Рег. номер, номер плательщика PVN и юридический адрес. Заполняют только юрлица. */
@@ -117,9 +131,9 @@ add_action( 'woocommerce_init', function () {
 		return;
 	}
 	$fields = array(
-		'reg-nr'        => ivs_t( 'Reģistrācijas Nr. (juridiskai personai)', 'Регистрационный № (для юрлиц)', 'Registration No. (companies)' ),
+		'reg-nr'        => ivs_t( 'Reģistrācijas Nr. (obligāts juridiskai personai)', 'Регистрационный № (обязательно для юрлиц)', 'Registration No. (required for companies)' ),
 		'vat-nr'        => ivs_t( 'PVN Nr. (ja ir)', 'Номер плательщика PVN (если есть)', 'VAT No. (if any)' ),
-		'legal-address' => ivs_t( 'Juridiskā adrese (juridiskai personai)', 'Юридический адрес (для юрлиц)', 'Registered address (companies)' ),
+		'legal-address' => ivs_t( 'Juridiskā adrese (obligāta juridiskai personai)', 'Юридический адрес (обязательно для юрлиц)', 'Registered address (required for companies)' ),
 	);
 	foreach ( $fields as $key => $label ) {
 		woocommerce_register_additional_checkout_field( array(
@@ -131,6 +145,41 @@ add_action( 'woocommerce_init', function () {
 		) );
 	}
 } );
+
+/**
+ * Заказ на юрлицо: если заполнено хотя бы одно из полей «фирма», «рег. номер», «юр. адрес», нужны все три (PVN необязателен).
+ * Частное лицо эти поля не заполняет: ему нужны только имя, телефон и почта.
+ */
+add_action( 'woocommerce_store_api_checkout_update_order_from_request', function ( $order, $request ) {
+	$bill = (array) ( $request['billing_address'] ?? array() );
+	$get  = function ( $k ) use ( $bill ) {
+		$v = $bill[ $k ] ?? '';
+		return is_string( $v ) ? trim( $v ) : '';
+	};
+	$company = $get( 'company' );
+	$reg     = $get( 'ivancovs/reg-nr' );
+	$addr    = $get( 'ivancovs/legal-address' );
+	if ( '' === $company && '' === $reg && '' === $addr ) {
+		return;
+	}
+	$miss = array();
+	if ( '' === $company ) {
+		$miss[] = ivs_t( 'uzņēmuma nosaukumu', 'название фирмы', 'company name' );
+	}
+	if ( '' === $reg ) {
+		$miss[] = ivs_t( 'reģistrācijas numuru', 'регистрационный номер', 'registration number' );
+	}
+	if ( '' === $addr ) {
+		$miss[] = ivs_t( 'juridisko adresi', 'юридический адрес', 'registered address' );
+	}
+	if ( $miss ) {
+		throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
+			'ivs_company_fields',
+			esc_html( ivs_t( 'Pasūtījumam uz juridisko personu norādiet: ', 'Для заказа на юрлицо укажите: ', 'For a company order please enter: ' ) . implode( ', ', $miss ) . '.' ),
+			400
+		);
+	}
+}, 10, 2 );
 
 /** Данные юрлица из заказа: [ reg, vat, address ]. */
 function ivs_order_company_data( $order ) {

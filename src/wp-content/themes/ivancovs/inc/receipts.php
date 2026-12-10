@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
 /** Способы оплаты в чеке. */
 function ivs_receipt_methods() {
 	return array(
-		'cash'   => array( 'Наличные', 'Skaidrā nauda', 'Наличными', 'Cash' ),
+		'cash'   => array( 'Наличные', 'Skaidrā nauda', 'Наличными', 'Cash' ), // старые чеки; новые наличными не выписываем
+		'transfer' => array( 'Перевод', 'Pārskaitījums', 'Переводом', 'Bank transfer' ),
 		'card'   => array( 'Карта (терминал, NFC)', 'Maksājumu karte (terminālis, NFC)', 'Картой (терминал, NFC)', 'Card (terminal, NFC)' ),
 		'online' => array( 'Оплачено онлайн', 'Apmaksāts tiešsaistē (Klix)', 'Оплачено онлайн (Klix)', 'Paid online (Klix)' ),
 	);
@@ -174,7 +175,7 @@ function ivs_receipt_admin_html( $order ) {
 		$h .= '<span class="description">Выписать чек:</span> ';
 	}
 	foreach ( ivs_receipt_methods() as $k => $m ) {
-		if ( $r && $r['method'] === $k ) {
+		if ( 'cash' === $k || ( $r && $r['method'] === $k ) ) {
 			continue;
 		}
 		$h .= '<a class="button" href="' . esc_url( ivs_receipt_action_url( $order, 'issue', $k ) ) . '">' . esc_html( $m[0] ) . '</a> ';

@@ -18,10 +18,21 @@ function ivs_price_next( $product_id ) {
 	return ivs_book_day_price( $product_id );
 }
 
+/** Сумма с PVN 21%. */
+function ivs_with_vat( $amount ) {
+	return round( (float) $amount * 1.21, 2 );
+}
+
+/** Две цены сразу: без PVN и с PVN (разметка для карточек и страницы прибора). */
+function ivs_price_pair_html( $amount, $class = 'pp' ) {
+	return '<span class="' . esc_attr( $class ) . '"><span class="ex">' . wp_kses_post( wc_price( $amount ) ) . ' <em>' . esc_html( ivs_t( 'bez PVN', 'без PVN', 'excl. VAT' ) ) . '</em></span>'
+		. ' <span class="inc">' . wp_kses_post( wc_price( ivs_with_vat( $amount ) ) ) . ' <em>' . esc_html( ivs_t( 'ar PVN', 'с PVN', 'incl. VAT' ) ) . '</em></span></span>';
+}
+
 /** Короткая приписка «цены без PVN» для карточек, цен и описаний. */
 function ivs_vat_note( $long = false ) {
 	if ( $long ) {
-		return ivs_t( 'Cenas norādītas bez PVN; PVN 21% tiek pievienots rēķinam.', 'Цены указаны без PVN; PVN 21% добавляется к счёту.', 'Prices exclude VAT; 21% VAT is added to the invoice.' );
+		return ivs_t( 'Norādītas abas cenas: bez PVN un ar PVN 21%.', 'Указаны обе цены: без PVN и с PVN 21%.', 'Both prices are shown: excl. VAT and incl. 21% VAT.' );
 	}
 	return ivs_t( 'bez PVN', 'без PVN', 'excl. VAT' );
 }
