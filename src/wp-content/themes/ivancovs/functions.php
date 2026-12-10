@@ -12,8 +12,79 @@ const IVS_PHONE         = '+371 25553244';
 const IVS_PHONE_WA      = '37125553244';
 const IVS_EMAIL         = 'dmitrijs@ivancovs.com';
 
+/**
+ * Язык корзины и оформления. Эти страницы одни на все языки (/grozs/, /pirkuma-veiksana/), язык передаёт параметр ?ivl=ru|en
+ * и запоминает cookie ivs_lang (по нему отвечают и запросы корзины Store API). Пусто: не корзина или латышский.
+ */
+function ivs_cart_ctx_lang() {
+	static $r = null;
+	if ( null !== $r ) {
+		return $r;
+	}
+	$r    = '';
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore
+	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+	$page = (bool) preg_match( '~/(grozs|pirkuma-veiksana|cart|checkout)(/|$)~', $path ) && false === strpos( $path, '/wp-json/' );
+	$rest = false !== strpos( $path, '/wc/store/' ) || ( isset( $_GET['rest_route'] ) && false !== strpos( (string) $_GET['rest_route'], '/wc/store/' ) ); // phpcs:ignore
+	if ( ! $page && ! $rest ) {
+		return $r;
+	}
+	$l = '';
+	if ( $page ) {
+		$l = isset( $_GET['ivl'] ) ? (string) $_GET['ivl'] : 'lv'; // phpcs:ignore WordPress.Security.NonceVerification
+	} elseif ( isset( $_GET['ivl'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$l = (string) $_GET['ivl']; // phpcs:ignore WordPress.Security.NonceVerification
+	} elseif ( isset( $_COOKIE['ivs_lang'] ) ) {
+		$l = (string) $_COOKIE['ivs_lang'];
+	}
+	$r = in_array( $l, array( 'ru', 'en' ), true ) ? $l : '';
+	return $r;
+}
+
+// Запоминаем язык корзины для запросов Store API (cookie без срока, только для корзины).
+add_action( 'init', function () {
+	if ( headers_sent() || defined( 'REST_REQUEST' ) || defined( 'DOING_AJAX' ) ) {
+		return;
+	}
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore
+	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+	if ( ! preg_match( '~/(grozs|pirkuma-veiksana|cart|checkout)(/|$)~', $path ) ) {
+		return;
+	}
+	$l = ivs_cart_ctx_lang();
+	$l = '' === $l ? 'lv' : $l;
+	if ( ( $_COOKIE['ivs_lang'] ?? '' ) !== $l ) {
+		setcookie( 'ivs_lang', $l, 0, '/', '', is_ssl(), true );
+		$_COOKIE['ivs_lang'] = $l;
+	}
+}, 1 );
+
+// Тексты WooCommerce и блоков корзины на языке страницы.
+add_filter( 'locale', function ( $loc ) {
+	$c = function_exists( 'ivs_cart_ctx_lang' ) ? ivs_cart_ctx_lang() : '';
+	if ( 'ru' === $c ) {
+		return 'ru_RU';
+	}
+	if ( 'en' === $c ) {
+		return 'en_US';
+	}
+	return $loc;
+}, 99 );
+
+// Ссылки на корзину и оформление несут язык, чтобы страницы открывались на языке сайта.
+foreach ( array( 'woocommerce_get_cart_url', 'woocommerce_get_checkout_url' ) as $ivs_hook ) {
+	add_filter( $ivs_hook, function ( $url ) {
+		$l = function_exists( 'ivs_lang' ) ? ivs_lang() : 'lv';
+		return in_array( $l, array( 'ru', 'en' ), true ) ? add_query_arg( 'ivl', $l, $url ) : $url;
+	} );
+}
+
 /** Текущий язык: lv, ru или en (Polylang, иначе по локали). */
 function ivs_lang() {
+	$ivs_ctx = ivs_cart_ctx_lang();
+	if ( '' !== $ivs_ctx ) {
+		return $ivs_ctx;
+	}
 	// Запросы Store API (корзина, оформление) идут без языка страницы: подписи делаем латышскими.
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST && ! isset( $_GET['ivl'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return 'lv';
