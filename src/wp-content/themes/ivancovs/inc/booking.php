@@ -545,7 +545,7 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 			'ret'      => ivs_t( 'Tagad izvēlieties atgriešanas datumu', 'Теперь выберите дату возврата', 'Now choose the return date' ),
 			'days'     => ivs_t( 'dienas', 'суток', 'days' ),
 			'rent'     => ivs_t( 'Noma', 'Аренда', 'Rental' ),
-			'dep'      => ivs_t( 'Drošības nauda (skaidrā naudā, saņemot)', 'Залог (наличными при получении)', 'Deposit (cash on pickup)' ),
+			'dep'      => ivs_t( 'Drošības nauda (ar karti, saņemot)', 'Залог (картой при получении)', 'Deposit (by card on pickup)' ),
 			'qty'      => ivs_t( 'Skaits', 'Количество', 'Quantity' ),
 			'time_in'  => ivs_t( 'Saņemšanas laiks', 'Время выдачи', 'Pickup time' ),
 			'time_out' => ivs_t( 'Atgriešanas laiks', 'Время возврата', 'Return time' ),

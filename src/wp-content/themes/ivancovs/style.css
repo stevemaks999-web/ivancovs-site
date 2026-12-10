@@ -169,12 +169,12 @@ body.pp main{padding-bottom:70px}
 .ivs-sum .vatnote{margin-top:8px}
 
 /* Две цены сразу: без PVN и с PVN */
-.pp{display:inline-flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-.pp em{font-style:normal;font-weight:400;font-size:12px;color:var(--mut)}
-.pp .inc{font-weight:700}
-.pp.big .ex{font-size:16px;font-weight:600}.pp.big .inc{font-size:22px}
+.ivpp{display:inline-flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.ivpp em{font-style:normal;font-weight:400;font-size:12px;color:var(--mut)}
+.ivpp .inc{font-weight:700}
+.ivpp.big .ex{font-size:16px;font-weight:600}.ivpp.big .inc{font-size:22px}
 .price .pl{margin-top:4px}.price .pl small{font-weight:400;color:var(--mut)}
-.price-line.next .pp.big .ex{font-size:14px}.price-line.next .pp.big .inc{font-size:18px}
+.price-line.next .ivpp.big .ex{font-size:14px}.price-line.next .ivpp.big .inc{font-size:18px}
 .ivs-sum .row.tot{font-weight:700;border-bottom:0}
 .ivs-latenote{flex:0 0 100%;margin:0;font-size:12px}
 

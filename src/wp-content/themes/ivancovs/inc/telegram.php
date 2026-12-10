@@ -1005,9 +1005,9 @@ function ivs_tg_order_text( $order ) {
 	$t .= 'Итого: <b>' . ivs_tg_h( ivs_money( $order->get_total() ) ) . '</b>' . ( $dep > 0 ? ' (залог ' . ivs_tg_h( ivs_money( $dep ) ) . ')' : '' ) . "\n";
 	if ( $cod ) {
 		$rent = (float) $order->get_total() - $dep;
-		$t   .= '💳 На месте: аренда ' . ivs_tg_h( ivs_money( $rent ) ) . ' картой (терминал на телефоне) или переводом, чек на почту' . ( $dep > 0 ? ', залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' только наличными' : '' ) . "\n";
+		$t   .= '💳 На месте: аренда ' . ivs_tg_h( ivs_money( $rent ) ) . ' картой (терминал на телефоне) или переводом, чек на почту' . ( $dep > 0 ? ', залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' картой на терминале' : '' ) . "\n";
 	} elseif ( $order->is_paid() ) {
-		$t .= '💳 Оплачено онлайн' . ( $dep > 0 ? '. Залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' берём наличными при выдаче' : '' ) . "\n";
+		$t .= '💳 Оплачено онлайн' . ( $dep > 0 ? '. Залог ' . ivs_tg_h( ivs_money( $dep ) ) . ' берём картой на терминале при выдаче' : '' ) . "\n";
 	}
 	$t .= '👤 Заберёт: ' . ivs_tg_h( ivs_book_pickup_name( $order ) ) . "\n";
 	$t .= '✉️ ' . ivs_tg_h( $order->get_billing_email() );
