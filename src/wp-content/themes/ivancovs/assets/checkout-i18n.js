@@ -194,4 +194,16 @@
   }
   addVat();
   new MutationObserver(addVat).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  /* Ссылка на оформление из корзины сохраняет язык страницы (?ivl=ru|en). */
+  function fixLinks() {
+    if (!T.lang || T.lang === 'lv') return;
+    var as = document.querySelectorAll('a[href*="/pirkuma-veiksana/"]');
+    for (var i = 0; i < as.length; i++) {
+      var h = as[i].getAttribute('href');
+      if (h.indexOf('ivl=') < 0 && h.indexOf('/order-received/') < 0) as[i].setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + 'ivl=' + T.lang);
+    }
+  }
+  fixLinks();
+  new MutationObserver(fixLinks).observe(document.body, { childList: true, subtree: true });
 })();

@@ -70,6 +70,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'total'    => ivs_t( 'Kopā par', 'Всего за', 'Total for' ),
 		'proceed'  => ivs_t( 'Turpināt uz pasūtījumu', 'Перейти к оформлению', 'Proceed to checkout' ),
 		'estimate' => ivs_t( 'Kopā bez PVN', 'Итого без PVN', 'Total excl. VAT' ),
+		'lang'     => ivs_lang(),
 		'vatLbl'   => 'PVN 21%',
 		'incLbl'   => ivs_t( 'Kopā ar PVN', 'Итого с PVN', 'Total incl. VAT' ),
 		'incLine'  => ivs_t( 'ar PVN', 'с PVN', 'incl. VAT' ),
