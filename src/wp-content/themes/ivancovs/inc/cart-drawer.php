@@ -31,10 +31,17 @@ function ivs_cart_button() {
 /** После добавления в корзину возвращаем клиента на страницу прибора и открываем окно корзины. */
 add_filter( 'woocommerce_add_to_cart_redirect', function ( $url ) {
 	$pid  = isset( $_POST['add-to-cart'] ) ? absint( $_POST['add-to-cart'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
-	$back = $pid ? get_permalink( $pid ) : '';
+	$lang = isset( $_POST['ivs_lang'] ) ? sanitize_key( wp_unslash( $_POST['ivs_lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! in_array( $lang, array( 'lv', 'ru', 'en' ), true ) ) {
+		$lang = function_exists( 'ivs_lang' ) ? ivs_lang() : 'lv';
+	}
+	$back = $pid ? ivs_lang_url( get_permalink( $pid ), $lang ) : '';
+	$post_back = isset( $_POST['ivs_back'] ) ? esc_url_raw( wp_unslash( $_POST['ivs_back'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$ref  = wp_get_referer();
 	if ( $ref && 0 === strpos( $ref, home_url() ) ) {
 		$back = $ref;
+	} elseif ( $post_back && 0 === strpos( $post_back, home_url() ) ) {
+		$back = $post_back;
 	}
 	if ( ! $back ) {
 		return $url;

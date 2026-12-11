@@ -7,6 +7,8 @@
     'Phone': T.phone,
     'Proceed to Checkout': T.proceed,
     'Estimated total': T.estimate,
+    'Предполагаемый итог': T.estimate,
+    'Paredzamā kopsumma': T.estimate,
     'Total': T.estimate
   };
   function fix(s) {

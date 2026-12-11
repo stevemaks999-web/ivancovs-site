@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:04:57Z",
+ "generated_at": "2026-12-11T18:08:29Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
@@ -1120,6 +1120,13 @@
  ],
  "pulls": [
   {
+   "number": 224,
+   "title": "Каталог: сортировка по цене (от высокой к низкой) без ручной позиции",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/224",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
    "number": 223,
    "title": "Корзина: перевод описаний приборов и быстрое добавление доп. товаров",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/223",
@@ -1321,13 +1328,6 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/195",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 194,
-   "title": "Единый вид календаря, бот Telegram: сутки и оплата",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/194",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
@@ -1339,6 +1339,20 @@
   }
  ],
  "commits": [
+  {
+   "sha": "54cfa2d",
+   "message": "Merge pull request #224 from stevemaks999-web/staging",
+   "author": "stevemaks999-web",
+   "date": "2026-12-11T18:05:58Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/54cfa2d45faf487eebf81962fb85ba8cc77d6988"
+  },
+  {
+   "sha": "bb6c575",
+   "message": "Каталог: убрана ручная позиция, сортировка по умолчанию по цене от высокой к низкой",
+   "author": "Никита Максименко",
+   "date": "2026-12-11T18:04:58Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/bb6c575cdb01cff886c06b7f904d85b14aa1de3d"
+  },
   {
    "sha": "3266abf",
    "message": "Merge pull request #223 from stevemaks999-web/staging",
@@ -1429,23 +1443,79 @@
    "author": "stevemaks999-web",
    "date": "2026-12-10T15:32:59Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/93a5f462bef466f87a3e463168f90c4d1e489d02"
-  },
-  {
-   "sha": "a42ba1f",
-   "message": "Корзина: ссылка на оформление сохраняет язык",
-   "author": "Никита Максименко",
-   "date": "2026-12-10T15:32:06Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a42ba1f87dd59409d68f2820449a30465603c64d"
-  },
-  {
-   "sha": "b3e32d6",
-   "message": "Merge pull request #216 from stevemaks999-web/staging",
-   "author": "stevemaks999-web",
-   "date": "2026-12-10T15:30:47Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b3e32d6d5d4cef0da2a171c2b15a17ca56367d18"
   }
  ],
  "runs": [
+  {
+   "name": "Deploy",
+   "title": "Merge pull request #224 from stevemaks999-web/staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-11T18:06:05Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843565393"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #224 from stevemaks999-web/staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-11T18:06:05Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843565322"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T18:06:05Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843565076"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #224 from stevemaks999-web/staging",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-11T18:06:02Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843555553"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Каталог: сортировка по цене (от высокой к низкой) без ручной позиции",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-11T18:05:12Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843402049"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Каталог: убрана ручная позиция, сортировка по умолчанию по цене от вы…",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-11T18:05:02Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843370057"
+  },
+  {
+   "name": "Deploy",
+   "title": "Каталог: убрана ручная позиция, сортировка по умолчанию по цене от вы…",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-11T18:05:02Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48843369176"
+  },
   {
    "name": "Gatekeeper",
    "title": "Merge pull request #223 from stevemaks999-web/staging",
@@ -1495,76 +1565,6 @@
    "event": "pull_request",
    "date": "2026-12-11T18:02:03Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48842815531"
-  },
-  {
-   "name": "Deploy",
-   "title": "Корзина: перевод описаний приборов и быстрое добавление доп. товаров …",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-11T18:01:52Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48842783636"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Корзина: перевод описаний приборов и быстрое добавление доп. товаров …",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-11T18:01:52Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48842783538"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-11T15:32:37Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48814725874"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "failure",
-   "event": "workflow_dispatch",
-   "date": "2026-12-11T15:32:29Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48814699987"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-11T15:07:27Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48809920210"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-11T15:07:19Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48809891899"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-11T14:42:17Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48805225575"
   }
  ]
 }
