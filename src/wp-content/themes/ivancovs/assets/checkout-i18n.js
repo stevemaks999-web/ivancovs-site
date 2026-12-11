@@ -177,11 +177,23 @@
     var foot = document.querySelector('.wc-block-components-totals-footer-item');
     if (!foot) return;
     var val = foot.querySelector('.wc-block-components-totals-item__value');
-    var total = val ? parseMoney(val.textContent) : null;
-    if (total === null) return;
+    if (!val) return;
     var dep = 0;
     var fees = document.querySelectorAll('.wc-block-components-totals-fees .wc-block-components-totals-item__value');
     for (var f = 0; f < fees.length; f++) dep += parseMoney(fees[f].textContent) || 0;
+    var total;
+    if (val.dataset.ivsInc && val.textContent.trim() === val.dataset.ivsInc && val.dataset.ivsDep === String(dep)) {
+      total = parseFloat(val.dataset.ivsRaw);
+    } else {
+      total = parseMoney(val.textContent);
+      if (total === null) return;
+      val.dataset.ivsRaw = String(total);
+      val.dataset.ivsDep = String(dep);
+      var base0 = Math.max(0, total - dep);
+      var vat0 = Math.round(base0 * 21) / 100;
+      val.dataset.ivsInc = fmtMoney(total + vat0);
+      val.textContent = val.dataset.ivsInc;
+    }
     var base = Math.max(0, total - dep);
     var vat = Math.round(base * 21) / 100;
     var host = foot;
@@ -191,7 +203,7 @@
       box.className = 'ivs-vat-total ivs-vatrow';
       host.parentNode.insertBefore(box, host.nextSibling);
     }
-    var txt = T.vatLbl + ': ' + fmtMoney(vat) + ' · ' + T.incLbl + ': ' + fmtMoney(total + vat);
+    var txt = (T.exLbl || 'Без PVN') + ': ' + fmtMoney(total) + ' · ' + T.vatLbl + ': ' + fmtMoney(vat);
     if (box.textContent !== txt) box.textContent = txt;
   }
   addVat();
