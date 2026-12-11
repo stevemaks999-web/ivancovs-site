@@ -588,6 +588,8 @@ add_action( 'ivs_booking_calendar', function ( $product ) {
 	<input type="hidden" name="ivs_from" value="">
 	<input type="hidden" name="ivs_to" value="">
 	<input type="hidden" name="add-to-cart" value="<?php echo (int) $id; ?>">
+	<input type="hidden" name="ivs_lang" value="<?php echo esc_attr( ivs_lang() ); ?>">
+	<input type="hidden" name="ivs_back" value="<?php echo esc_url( ivs_lang_url( get_permalink( $id ) ) ); ?>">
 	<?php wp_nonce_field( 'ivs_book', 'ivs_nonce' ); ?>
 	<button type="submit" class="btn block" disabled><?php ivs_e( 'Rezervēt', 'Забронировать', 'Book' ); ?></button>
 </form>

@@ -30,4 +30,19 @@
       try { history.replaceState(null, '', location.href.replace(/([?&])ivs_cart=open&?/, '$1').replace(/[?&]$/, '')); } catch (e) {}
     }
   }
+  /* Стики-панель на телефоне: «Забронировать» отправляет форму, если даты выбраны, иначе плавно прокручивает к календарю. */
+  var sb = document.querySelector('.stick .btn[href="#booking"]');
+  if (sb) {
+    sb.addEventListener('click', function (e) {
+      e.preventDefault();
+      var form = document.querySelector('form.ivs-book');
+      var sub = form ? form.querySelector('button[type="submit"]') : null;
+      if (form && sub && !sub.disabled) {
+        form.requestSubmit ? form.requestSubmit(sub) : sub.click();
+        return;
+      }
+      var target = document.getElementById('booking');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 })();
