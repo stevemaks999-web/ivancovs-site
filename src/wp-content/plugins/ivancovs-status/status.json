@@ -1,17 +1,18 @@
 {
- "generated_at": "2026-12-10T14:41:44Z",
+ "generated_at": "2026-12-11T18:01:45Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
   "period_days": 28,
-  "clicks": 89,
-  "impressions": 1938,
-  "users": 32,
-  "sessions": 57,
+  "clicks": 93,
+  "impressions": 2043,
+  "users": 34,
+  "sessions": 59,
   "events": {
-   "view_item": 28,
+   "view_item": 29,
    "add_to_cart": 4,
    "click_call": 2,
+   "click_whatsapp": 2,
    "purchase": 1
   }
  },
@@ -779,12 +780,16 @@
      "text": "Исправлена вёрстка: страница прибора «уезжала» влево из-за совпадения имён стилей"
     },
     {
+     "done": true,
+     "text": "Корзина: перевод кратких описаний приборов (RU/EN) и быстрое добавление сопутствующих товаров на те же даты с ценой за период"
+    },
+    {
      "done": false,
      "text": "Поле «номер банковского счёта плательщика» в счёте: уточнить у Дмитрия, где он его видит (в коде счёта такого поля нет)"
     }
    ],
-   "done": 51,
-   "total": 58
+   "done": 52,
+   "total": 59
   },
   {
    "title": "Фаза 7. Telegram и звонки",
@@ -1115,6 +1120,76 @@
  ],
  "pulls": [
   {
+   "number": 222,
+   "title": "Логотип компактнее",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/222",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 221,
+   "title": "Новый логотип IVANCOVS",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/221",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 220,
+   "title": "Телефон: блок правил брони и склонение суток",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/220",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 219,
+   "title": "Телефон: нижняя панель брони",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/219",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 218,
+   "title": "Страница прибора: «Часто берут вместе» под фото",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/218",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 217,
+   "title": "Корзина: ссылка на оформление сохраняет язык",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/217",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 216,
+   "title": "Корзина: название страницы и ссылка оформления на языке сайта",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/216",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 215,
+   "title": "Корзина: язык страницы и дизайн в стиле сайта",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/215",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 214,
+   "title": "Страница прибора: нижний блок по центру",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/214",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 213,
+   "title": "Исправление вёрстки, телефон необязателен, залог картой",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/213",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
    "number": 212,
    "title": "Оформление: подписи полей юрлица и подсказка",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/212",
@@ -1253,76 +1328,6 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/193",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 192,
-   "title": "Сутки календарные, без недели и месяца; оплата на месте картой",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/192",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 191,
-   "title": "Сутки календарные, без недели и месяца; оплата на месте картой",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/191",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 190,
-   "title": "Klix: проба только для администраторов",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/190",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 189,
-   "title": "Klix: оплата картой и через интернет-банк",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/189",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 188,
-   "title": "Презентация: кнопки календаря в админке",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/188",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 187,
-   "title": "Обновлённая презентация: добавлен календарь, короче текст",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/187",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 186,
-   "title": "Админка каталога: календарь и брони приборов, фиксы багов",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/186",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 184,
-   "title": "Презентация по юзабилити админки каталога",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/184",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 183,
-   "title": "Фикс отступов в числовых полях админки",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/183",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 182,
-   "title": "Сжатая таблица админки каталога",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/182",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
@@ -1331,241 +1336,235 @@
    "title": "Админка каталога: календарь и брони приборов + фикс багов",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/issues/185",
    "state": "closed"
-  },
-  {
-   "number": 170,
-   "title": "SEO: H1 на /merinstrumenti/, обогащение 6 хабов блога/обучения и hreflang для одноязычных страниц",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/issues/170",
-   "state": "closed"
   }
  ],
  "commits": [
   {
-   "sha": "9b9a560",
-   "message": "Merge pull request #212 from stevemaks999-web/staging",
+   "sha": "b67363c",
+   "message": "Merge pull request #222 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-10T14:29:15Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/9b9a560f20e26a4e09438a98c6830deebd32109a"
+   "date": "2026-12-10T16:56:53Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b67363c27f58033a49dcd05630ad3b3b8c6904e0"
   },
   {
-   "sha": "66e8444",
-   "message": "Оформление: понятные подписи полей юрлица и подсказка, кто должен их заполнять",
+   "sha": "001e469",
+   "message": "Логотип компактнее, чтобы меню не переносилось",
    "author": "Никита Максименко",
-   "date": "2026-12-10T14:28:27Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/66e84447cac9beaeceb7874339da24aa29289971"
+   "date": "2026-12-10T16:56:05Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/001e469d1553219d37acb9fd5e9514c56c3546fe"
   },
   {
-   "sha": "40f4582",
-   "message": "Merge pull request #211 from stevemaks999-web/staging",
+   "sha": "6297bee",
+   "message": "Merge pull request #221 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-10T14:26:37Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/40f4582f4ba16a6fcf0fbddbb98a296121598700"
+   "date": "2026-12-10T16:54:52Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/6297bee020670b0b2d1bc3822391981701257363"
   },
   {
-   "sha": "c548033",
-   "message": "Правки Дмитрия 10.12: цены с PVN, корзина-окно, возврат до 18:00, выходные, оплата без наличных, позиция в каталоге",
+   "sha": "27d0a10",
+   "message": "Новый логотип IVANCOVS в шапке, подвале и письмах",
    "author": "Никита Максименко",
-   "date": "2026-12-10T14:24:26Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c548033d8d4444d53dee9612a356b6084612d948"
+   "date": "2026-12-10T16:53:56Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/27d0a1070cbad49456c7d3e1ae6a4b2f31db2dda"
   },
   {
-   "sha": "6a7002d",
-   "message": "Merge pull request #210 from stevemaks999-web/staging",
+   "sha": "89e489e",
+   "message": "Merge pull request #220 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-09T17:31:44Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/6a7002dd20423d8409d0214005d5932207e5ed5f"
+   "date": "2026-12-10T16:34:05Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/89e489eb3b726baaeb5b0e7a310dfec5df845251"
   },
   {
-   "sha": "162e6a0",
-   "message": "Merge pull request #209 from stevemaks999-web/docs/presentation-pdf-colors",
-   "author": "stevemaks999-web",
-   "date": "2026-12-09T17:31:01Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/162e6a0df140175268ae9a9ba6d53fa792bd8815"
-  },
-  {
-   "sha": "64d8240",
-   "message": "Презентация: PDF с нормальными цветами (без серого налёта)",
+   "sha": "53c121a",
+   "message": "Календарь на телефоне: строка выдачи/возврата в колонку, склонение «сутки»",
    "author": "Никита Максименко",
-   "date": "2026-12-09T17:30:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/64d8240e4c4548bb6d669643a195cf6c35000b3b"
+   "date": "2026-12-10T16:32:32Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/53c121a71cc60a15acc1d07eb13c51919c808883"
   },
   {
-   "sha": "216170a",
-   "message": "Merge pull request #208 from stevemaks999-web/staging",
+   "sha": "4c3d6bf",
+   "message": "Merge pull request #219 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-09T17:28:41Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/216170af6b2d160317af812009e38bb239d29ca2"
+   "date": "2026-12-10T15:40:33Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4c3d6bf16e0603dde68eb824f36f27b6c4fd448b"
   },
   {
-   "sha": "fa6180e",
-   "message": "Merge pull request #207 from stevemaks999-web/docs/presentation-print",
-   "author": "stevemaks999-web",
-   "date": "2026-12-09T17:27:58Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/fa6180e2a43869b3830dcfa236ddeaabab34c899"
-  },
-  {
-   "sha": "8a15f46",
-   "message": "Презентация: печатная версия без пустой страницы",
+   "sha": "b8543c6",
+   "message": "Телефон: нижняя панель брони не вылезает за экран, цены переносятся аккуратно",
    "author": "Никита Максименко",
-   "date": "2026-12-09T17:27:28Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/8a15f46d467601e44e26cdc06be729687f1b1789"
+   "date": "2026-12-10T15:39:49Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b8543c674edee741e95e48d450335c760b404788"
   },
   {
-   "sha": "4f3ed8f",
-   "message": "Merge pull request #206 from stevemaks999-web/staging",
+   "sha": "a57e629",
+   "message": "Merge pull request #218 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-09T17:22:41Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4f3ed8fdfc3e416311c2edbebfe67df4669aee33"
+   "date": "2026-12-10T15:35:14Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a57e62930e05e76668567f3c00a61deb587ec24c"
   },
   {
-   "sha": "f494018",
-   "message": "Merge pull request #205 from stevemaks999-web/docs/presentation-update",
-   "author": "stevemaks999-web",
-   "date": "2026-12-09T17:21:58Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/f494018bd249b9adfb8835bdc521621872f18a47"
-  },
-  {
-   "sha": "535def8",
-   "message": "Презентация: слайд про счёт вручную, чеки и бота, шпаргалка",
+   "sha": "4ea678b",
+   "message": "Страница прибора: «Часто берут вместе» вернул под фото слева, текст ниже по центру",
    "author": "Никита Максименко",
-   "date": "2026-12-09T17:21:28Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/535def87b2ba3320264bbe4957a2af0c79a64e39"
+   "date": "2026-12-10T15:34:36Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4ea678b9678c109383aadd50961e10b02e6992af"
   },
   {
-   "sha": "3ad6d9e",
-   "message": "Merge pull request #204 from stevemaks999-web/staging",
+   "sha": "93a5f46",
+   "message": "Merge pull request #217 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-09T17:20:03Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/3ad6d9e4ea14d47d0fe56900252cc680f6db84ae"
+   "date": "2026-12-10T15:32:59Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/93a5f462bef466f87a3e463168f90c4d1e489d02"
   },
   {
-   "sha": "7cad456",
-   "message": "Merge pull request #203 from stevemaks999-web/feat/tg-code",
+   "sha": "a42ba1f",
+   "message": "Корзина: ссылка на оформление сохраняет язык",
+   "author": "Никита Максименко",
+   "date": "2026-12-10T15:32:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a42ba1f87dd59409d68f2820449a30465603c64d"
+  },
+  {
+   "sha": "b3e32d6",
+   "message": "Merge pull request #216 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-09T17:19:19Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/7cad4566f60aa5c217faeb79d2480522c4930a4f"
+   "date": "2026-12-10T15:30:47Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b3e32d6d5d4cef0da2a171c2b15a17ca56367d18"
+  },
+  {
+   "sha": "4823d28",
+   "message": "Корзина: название страницы и кнопка оформления на языке сайта",
+   "author": "Никита Максименко",
+   "date": "2026-12-10T15:30:00Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4823d2848724dd09915b97c53ef2e7ce60fdddd1"
+  },
+  {
+   "sha": "8dc1ca6",
+   "message": "Merge pull request #215 from stevemaks999-web/staging",
+   "author": "stevemaks999-web",
+   "date": "2026-12-10T15:28:49Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/8dc1ca605905eb60e8e51f75310343ed91433de8"
   }
  ],
  "runs": [
   {
    "name": "Deploy",
    "title": "Deploy",
-   "branch": "main",
+   "branch": "staging",
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-12-10T14:29:24Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568386245"
+   "date": "2026-12-11T15:32:37Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48814725874"
   },
   {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #212 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:29:23Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568385877"
-  },
-  {
-   "name": "Deploy",
-   "title": "Merge pull request #212 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:29:23Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568385856"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #212 from stevemaks999-web/staging",
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
    "branch": "main",
    "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:29:18Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568368557"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Оформление: подписи полей юрлица и подсказка",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-12-10T14:28:38Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568236260"
-  },
-  {
-   "name": "Deploy",
-   "title": "Оформление: понятные подписи полей юрлица и подсказка, кто должен их …",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:28:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568213098"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Оформление: понятные подписи полей юрлица и подсказка, кто должен их …",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:28:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48568212966"
+   "conclusion": "failure",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T15:32:29Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48814699987"
   },
   {
    "name": "Deploy",
    "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T15:07:27Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48809920210"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
    "branch": "main",
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-12-10T14:26:50Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48567874511"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #211 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:26:50Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48567873015"
+   "date": "2026-12-11T15:07:19Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48809891899"
   },
   {
    "name": "Deploy",
-   "title": "Merge pull request #211 from stevemaks999-web/staging",
+   "title": "Deploy",
    "branch": "staging",
    "status": "completed",
    "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:26:50Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48567872789"
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T14:42:17Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48805225575"
   },
   {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #211 from stevemaks999-web/staging",
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
    "branch": "main",
    "status": "completed",
    "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-10T14:26:40Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48567838863"
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T14:42:00Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48805171414"
   },
   {
-   "name": "Gatekeeper",
-   "title": "Правки Дмитрия 10.12: цены с PVN, корзина-окно, возврат до 18:00, оплата без наличных",
+   "name": "Deploy",
+   "title": "Deploy",
    "branch": "staging",
    "status": "completed",
    "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-12-10T14:26:01Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48567704817"
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T14:16:58Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48800662550"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T14:16:50Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48800637959"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T13:51:48Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48796263889"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T13:51:39Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48796237189"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T13:26:38Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48792052907"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-11T13:26:28Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/48792026752"
   }
  ]
 }

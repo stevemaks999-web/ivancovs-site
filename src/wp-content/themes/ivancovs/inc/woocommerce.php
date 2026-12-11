@@ -74,6 +74,20 @@ add_filter( 'get_the_excerpt', function ( $excerpt, $post ) {
 	return $excerpt;
 }, 20, 2 );
 
+// Корзина и оформление берут краткое описание из товара (Store API), поэтому подменяем и там.
+add_filter( 'woocommerce_product_get_short_description', function ( $desc, $product ) {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST && current_user_can( 'edit_products' ) ) ) {
+		return $desc;
+	}
+	if ( $product ) {
+		$t = ivs_product_meta_text( $product->get_id(), 'short' );
+		if ( '' !== $t ) {
+			return $t;
+		}
+	}
+	return $desc;
+}, 15, 2 );
+
 add_filter( 'the_content', function ( $content ) {
 	$post = get_post();
 	if ( $post && 'product' === $post->post_type && in_the_loop() ) {
