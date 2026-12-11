@@ -18,18 +18,13 @@ add_filter( 'loop_shop_per_page', function () {
 	return 24;
 } );
 
-/** Цена в карточке: первые сутки и каждые следующие, сразу без PVN и с PVN. */
+/** Цена в карточке каталога: первые сутки, сразу без PVN и с PVN. */
 function ivs_price_html( $product ) {
 	$price = $product->get_price();
 	if ( '' === $price ) {
 		return '';
 	}
-	$next = function_exists( 'ivs_price_next' ) ? ivs_price_next( $product->get_id() ) : (float) $price;
-	$out  = '<div class="price"><div class="pl">' . ivs_price_pair_html( $price ) . ' <small>/ ' . esc_html( ivs_t( 'pirmā diena', 'первые сутки', '1st day' ) ) . '</small></div>';
-	if ( abs( $next - (float) $price ) > 0.001 ) {
-		$out .= '<div class="pl">' . ivs_price_pair_html( $next ) . ' <small>/ ' . esc_html( ivs_t( 'katra nākamā', 'каждые следующие', 'each next day' ) ) . '</small></div>';
-	}
-	return $out . '</div>';
+	return '<div class="price"><div class="pl">' . ivs_price_pair_html( $price ) . ' <small>/ ' . esc_html( ivs_t( 'pirmā diena', 'первые сутки', '1st day' ) ) . '</small></div></div>';
 }
 
 /** Скидка за комплект в евро (мета _ivs_kit_discount), 0 если не задана. */
