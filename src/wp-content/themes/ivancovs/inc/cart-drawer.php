@@ -39,6 +39,10 @@ add_filter( 'woocommerce_add_to_cart_redirect', function ( $url ) {
 	if ( ! $back ) {
 		return $url;
 	}
+	$p = (string) wp_parse_url( $back, PHP_URL_PATH );
+	if ( preg_match( '~/(grozs|cart)(/|$)~', $p ) ) {
+		return remove_query_arg( 'ivs_cart', $back );
+	}
 	return add_query_arg( 'ivs_cart', 'open', remove_query_arg( 'ivs_cart', $back ) );
 }, 20 );
 

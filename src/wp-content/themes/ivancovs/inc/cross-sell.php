@@ -102,34 +102,114 @@ function ivs_cross_suggest( $product_ids, $limit_items = 3, $limit_kits = 1 ) {
 	return $out;
 }
 
-function ivs_cross_card( $id ) {
+/** Даты и время брони из первого товара в корзине (для быстрого добавления в корзине). */
+function ivs_cross_cart_ctx() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || ! function_exists( 'ivs_book_days' ) ) {
+		return null;
+	}
+	foreach ( WC()->cart->get_cart() as $row ) {
+		if ( empty( $row['ivs_from'] ) || empty( $row['ivs_to'] ) ) {
+			continue;
+		}
+		$from   = (string) $row['ivs_from'];
+		$to     = (string) $row['ivs_to'];
+		$t_from = ! empty( $row['ivs_t_from'] ) ? (string) $row['ivs_t_from'] : '09:00';
+		$t_to   = ! empty( $row['ivs_t_to'] ) ? (string) $row['ivs_t_to'] : '12:00';
+		$days   = (int) ivs_book_days( $from, $to, $t_to );
+		if ( $days < 1 ) {
+			continue;
+		}
+		return array(
+			'from'   => $from,
+			'to'     => $to,
+			't_from' => $t_from,
+			't_to'   => $t_to,
+			'days'   => $days,
+		);
+	}
+	return null;
+}
+
+/** Блок с теми же датами, ценой за период и кнопкой «Добавить к заказу» (только в корзине). */
+function ivs_cross_period_box( $id, $ctx ) {
+	if ( ! $ctx ) {
+		return '';
+	}
+	$d1    = gmdate( 'd.m', strtotime( $ctx['from'] . ' UTC' ) );
+	$d2    = gmdate( 'd.m', strtotime( $ctx['to'] . ' UTC' ) );
+	$range = $d1 . ' ' . $ctx['t_from'] . ' – ' . $d2 . ' ' . $ctx['t_to'];
+	$days  = (int) $ctx['days'];
+	$lbl   = sprintf(
+		ivs_t( 'Tiem pašiem datumiem (%1$s, %2$d d.):', 'На те же даты (%1$s, %2$d сут.):', 'For the same dates (%1$s, %2$d d.):' ),
+		$range,
+		$days
+	);
+	$sum   = function_exists( 'ivs_book_price' ) ? ivs_book_price( $id, $days ) : 0.0;
+	$price = function_exists( 'ivs_price_pair_html' ) ? ivs_price_pair_html( $sum ) : wp_kses_post( wc_price( $sum ) );
+	$err   = function_exists( 'ivs_book_validate' )
+		? ivs_book_validate( $id, $ctx['from'], $ctx['to'], $ctx['t_from'], $ctx['t_to'], 1 )
+		: '';
+	$out   = '<div class="ivs-cross-period">'
+		. '<div class="ivs-cross-dates">' . esc_html( $lbl ) . '</div>'
+		. '<div class="ivs-cross-total">' . $price . '</div>'; // phpcs:ignore
+	if ( '' === $err ) {
+		$out .= '<form class="ivs-cross-form" method="post" action="">'
+			. wp_nonce_field( 'ivs_book', 'ivs_nonce', false, false )
+			. '<input type="hidden" name="add-to-cart" value="' . (int) $id . '">'
+			. '<input type="hidden" name="quantity" value="1">'
+			. '<input type="hidden" name="ivs_from" value="' . esc_attr( $ctx['from'] ) . '">'
+			. '<input type="hidden" name="ivs_to" value="' . esc_attr( $ctx['to'] ) . '">'
+			. '<input type="hidden" name="ivs_t_from" value="' . esc_attr( $ctx['t_from'] ) . '">'
+			. '<input type="hidden" name="ivs_t_to" value="' . esc_attr( $ctx['t_to'] ) . '">'
+			. '<button type="submit" class="btn ivs-cross-add">' . esc_html( ivs_t( 'Pievienot pasūtījumam', 'Добавить к заказу', 'Add to order' ) ) . '</button>'
+			. '</form>';
+	} else {
+		$out .= '<div class="ivs-cross-unavail">' . esc_html( $err ) . '</div>';
+	}
+	return $out . '</div>';
+}
+
+function ivs_cross_card( $id, $ctx = null ) {
 	$p = wc_get_product( $id );
 	if ( ! $p ) {
 		return '';
 	}
+	$url = ivs_lang_url( get_permalink( $id ) );
 	$img = $p->get_image_id() ? wp_get_attachment_image( $p->get_image_id(), 'medium_large' ) : '';
 	$why = has_excerpt( $id ) ? wp_trim_words( wp_strip_all_tags( get_the_excerpt( $id ) ), 18, '…' ) : '';
-	return '<a class="card" href="' . esc_url( ivs_lang_url( get_permalink( $id ) ) ) . '"><div class="ph">' . $img . '</div><div class="b"><h3>' // phpcs:ignore
-		. esc_html( get_the_title( $id ) ) . '</h3>' . ( $why ? '<p class="mut why">' . esc_html( $why ) . '</p>' : '' ) . ivs_price_html( $p ) . '</div></a>'; // phpcs:ignore
+	if ( ! $ctx ) {
+		return '<a class="card" href="' . esc_url( $url ) . '"><div class="ph">' . $img . '</div><div class="b"><h3>' // phpcs:ignore
+			. esc_html( get_the_title( $id ) ) . '</h3>' . ( $why ? '<p class="mut why">' . esc_html( $why ) . '</p>' : '' ) . ivs_price_html( $p ) . '</div></a>'; // phpcs:ignore
+	}
+	return '<div class="card"><a class="ph" href="' . esc_url( $url ) . '">' . $img . '</a><div class="b"><h3><a href="' . esc_url( $url ) . '">' // phpcs:ignore
+		. esc_html( get_the_title( $id ) ) . '</a></h3>' . ( $why ? '<p class="mut why">' . esc_html( $why ) . '</p>' : '' ) . ivs_price_html( $p ) // phpcs:ignore
+		. ivs_cross_period_box( $id, $ctx ) . '</div></div>'; // phpcs:ignore
 }
 
-function ivs_cross_kit_row( $kid ) {
+function ivs_cross_kit_row( $kid, $ctx = null ) {
 	$p = wc_get_product( $kid );
 	if ( ! $p ) {
 		return '';
 	}
+	$url   = ivs_lang_url( get_permalink( $kid ) );
 	$names = array();
 	foreach ( ivs_cross_kits()[ $kid ] ?? array() as $cid => $n ) {
 		$names[] = ( $n > 1 ? $n . '× ' : '' ) . get_the_title( $cid );
 	}
 	$img = $p->get_image_id() ? wp_get_attachment_image( $p->get_image_id(), 'medium_large' ) : '';
-	return '<a class="card kitrow" href="' . esc_url( ivs_lang_url( get_permalink( $kid ) ) ) . '"><div class="ph">' . $img . '</div><div class="b"><span class="kitb">'
-		. esc_html( ivs_t( 'Gatavs komplekts', 'Готовый комплект', 'Ready-made kit' ) ) . '</span><h3>' . esc_html( get_the_title( $kid ) ) . '</h3>'
-		. '<div class="mut">' . esc_html( implode( ', ', $names ) ) . '</div>' . ivs_price_html( $p ) . ivs_kit_discount_html( $kid ) . '</div></a>'; // phpcs:ignore
+	if ( ! $ctx ) {
+		return '<a class="card kitrow" href="' . esc_url( $url ) . '"><div class="ph">' . $img . '</div><div class="b"><span class="kitb">'
+			. esc_html( ivs_t( 'Gatavs komplekts', 'Готовый комплект', 'Ready-made kit' ) ) . '</span><h3>' . esc_html( get_the_title( $kid ) ) . '</h3>'
+			. '<div class="mut">' . esc_html( implode( ', ', $names ) ) . '</div>' . ivs_price_html( $p ) . ivs_kit_discount_html( $kid ) . '</div></a>'; // phpcs:ignore
+	}
+	return '<div class="card kitrow"><a class="ph" href="' . esc_url( $url ) . '">' . $img . '</a><div class="b"><span class="kitb">'
+		. esc_html( ivs_t( 'Gatavs komplekts', 'Готовый комплект', 'Ready-made kit' ) ) . '</span><h3><a href="' . esc_url( $url ) . '">' . esc_html( get_the_title( $kid ) ) . '</a></h3>'
+		. '<div class="mut">' . esc_html( implode( ', ', $names ) ) . '</div>' . ivs_price_html( $p ) . ivs_kit_discount_html( $kid ) // phpcs:ignore
+		. ivs_cross_period_box( $kid, $ctx ) . '</div></div>'; // phpcs:ignore
 }
 
 /** HTML блока. $heading: заголовок, $sug: результат ivs_cross_suggest. */
-function ivs_cross_html( $heading, $sug ) {
+function ivs_cross_html( $heading, $sug, $ctx = null ) {
 	if ( empty( $sug['items'] ) && empty( $sug['kits'] ) ) {
 		return '';
 	}
@@ -137,12 +217,12 @@ function ivs_cross_html( $heading, $sug ) {
 	if ( ! empty( $sug['items'] ) ) {
 		$h .= '<div class="grid ' . ( count( $sug['items'] ) > 1 ? 'g3' : 'g1' ) . '">';
 		foreach ( $sug['items'] as $id ) {
-			$h .= ivs_cross_card( $id );
+			$h .= ivs_cross_card( $id, $ctx );
 		}
 		$h .= '</div>';
 	}
 	foreach ( $sug['kits'] as $kid ) {
-		$h .= ivs_cross_kit_row( $kid );
+		$h .= ivs_cross_kit_row( $kid, $ctx );
 	}
 	return $h . '</section>';
 }
@@ -164,7 +244,7 @@ add_filter( 'render_block_woocommerce/cart', function ( $content ) {
 	foreach ( WC()->cart->get_cart() as $row ) {
 		$ids[] = (int) $row['product_id'];
 	}
-	$html = ivs_cross_html( ivs_t( 'Pievienot pie pasūtījuma', 'Добавьте к заказу', 'Add to your order' ), ivs_cross_suggest( $ids ) );
+	$html = ivs_cross_html( ivs_t( 'Pievienot pie pasūtījuma', 'Добавьте к заказу', 'Add to your order' ), ivs_cross_suggest( $ids ), ivs_cross_cart_ctx() );
 	if ( '' === $html ) {
 		return $content;
 	}
