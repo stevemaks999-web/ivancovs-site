@@ -166,16 +166,18 @@ add_action( 'pre_get_posts', function ( $q ) {
 } );
 
 
-/**
- * Порядок приборов в каталоге: сначала те, у кого задан приоритет (1 = самый верх), остальные дальше по алфавиту.
- * Приоритет Дмитрий ставит в админке каталога (поле «Позиция в каталоге»).
- */
+/** Порядок приборов в каталоге по умолчанию: от самой высокой цены к самой низкой. */
+add_filter( 'woocommerce_default_catalog_orderby', function () {
+	return 'price-desc';
+} );
+
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() || ! $q->is_main_query() || $q->is_search() || ! ( $q->is_post_type_archive( 'product' ) || $q->is_tax( 'product_cat' ) ) ) {
 		return;
 	}
-	add_filter( 'posts_orderby', function ( $orderby ) {
-		global $wpdb;
-		return "(CASE WHEN {$wpdb->posts}.menu_order > 0 THEN 0 ELSE 1 END) ASC, {$wpdb->posts}.menu_order ASC, {$wpdb->posts}.post_title ASC";
-	}, 99 );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( empty( $_GET['orderby'] ) ) {
+		$q->set( 'meta_key', '_price' );
+		$q->set( 'orderby', array( 'meta_value_num' => 'DESC', 'title' => 'ASC' ) );
+	}
 } );

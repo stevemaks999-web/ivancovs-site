@@ -12,7 +12,7 @@
 		filter: 'all', // all | instruments | kits | publish | draft | nophoto | trash
 		catId: 0,
 		search: '',
-		sort: 'title',
+		sort: 'price_desc',
 		bulkMode: false,
 		dirtyBulk: {}, // id => { price_first, price_next, deposit, units, status }
 		drawer: null, // { data, langTab, dirty, loading, saving, seoOpen, lvHtmlMode, buyPrice }
@@ -175,11 +175,6 @@
 			return true;
 		});
 		list.sort((a, b) => {
-			if (state.sort === 'order') {
-				const ao = num(a.sort_order) > 0 ? num(a.sort_order) : 1e9;
-				const bo = num(b.sort_order) > 0 ? num(b.sort_order) : 1e9;
-				return ao !== bo ? ao - bo : a.title.localeCompare(b.title, 'ru');
-			}
 			if (state.sort === 'sku') return (a.sku || '').localeCompare(b.sku || '', 'ru', { numeric: true });
 			if (state.sort === 'price_desc') return num(b.price_first) - num(a.price_first);
 			if (state.sort === 'price_asc') return num(a.price_first) - num(b.price_first);
@@ -237,11 +232,10 @@
 					${state.categories.map((cat) => `<option value="${cat.id}" ${state.catId === cat.id ? 'selected' : ''}>${cat.is_kit ? 'Комплекты · ' : ''}${esc(cat.ru)}</option>`).join('')}
 				</select>
 				<select class="ic-select" data-act="sort">
-					<option value="order" ${state.sort === 'order' ? 'selected' : ''}>По позиции в каталоге</option>
-					<option value="title" ${state.sort === 'title' ? 'selected' : ''}>По названию А–Я</option>
-					<option value="sku" ${state.sort === 'sku' ? 'selected' : ''}>По артикулу</option>
 					<option value="price_desc" ${state.sort === 'price_desc' ? 'selected' : ''}>Сначала дорогие</option>
 					<option value="price_asc" ${state.sort === 'price_asc' ? 'selected' : ''}>Сначала дешёвые</option>
+					<option value="title" ${state.sort === 'title' ? 'selected' : ''}>По названию А–Я</option>
+					<option value="sku" ${state.sort === 'sku' ? 'selected' : ''}>По артикулу</option>
 					<option value="status" ${state.sort === 'status' ? 'selected' : ''}>Сначала скрытые</option>
 				</select>
 				<label class="ic-toggle-pill ${state.bulkMode ? 'on' : ''}">
@@ -287,7 +281,6 @@
 					<th>След. €</th>
 					<th>Залог €</th>
 					<th>Шт.</th>
-					<th title="1 = самый верх каталога, пусто = в конце по алфавиту">Позиция</th>
 				</tr></thead>
 				<tbody>${rows.map(renderBulkRow).join('')}</tbody>
 			</table>`;
@@ -342,7 +335,7 @@
 				<div class="ic-price-sub">без PVN</div>
 			</td>
 			<td>${p.deposit > 0 ? `<span class="ic-pill">${fmtEur(p.deposit)}</span>` : '<span class="ic-price-sub">нет</span>'}</td>
-			<td>${!p.is_kit && !p.units_set ? '<span class="ic-pill draft" title="Количество не задано, считается 1 шт.">не задано</span>' : `<b>${p.is_kit ? (p.total_units || p.units) : p.units}</b> шт.`}${num(p.sort_order) > 0 ? `<div class="ic-price-sub">позиция ${num(p.sort_order)}</div>` : ''}</td>
+			<td>${!p.is_kit && !p.units_set ? '<span class="ic-pill draft" title="Количество не задано, считается 1 шт.">не задано</span>' : `<b>${p.is_kit ? (p.total_units || p.units) : p.units}</b> шт.`}</td>
 			<td>
 				<div class="ic-actions">
 					${isTrash
@@ -373,7 +366,6 @@
 			<td><input class="ic-num-in" type="number" step="0.5" min="0" data-bulk="price_next" data-id="${p.id}" value="${esc(d.price_next)}"></td>
 			<td><input class="ic-num-in" type="number" step="1" min="0" data-bulk="deposit" data-id="${p.id}" value="${esc(d.deposit)}"></td>
 			<td><input class="ic-num-in" type="number" step="1" min="1" style="width:50px" data-bulk="units" data-id="${p.id}" value="${esc(d.units)}"></td>
-			<td><input class="ic-num-in" type="number" step="1" min="0" style="width:56px" data-bulk="sort_order" data-id="${p.id}" value="${num(d.sort_order) > 0 ? esc(d.sort_order) : ''}" placeholder="—"></td>
 		</tr>`;
 	}
 
@@ -392,7 +384,6 @@
 			price_next: 10,
 			deposit: 0,
 			units: 1,
-			sort_order: 0,
 			cat_ids: [],
 			thumb_id: 0,
 			main_image: null,
@@ -609,11 +600,6 @@
 									   <span class="ic-hint">Для комплекта считается автоматически по входящим приборам</span>`
 									: `<input type="number" min="1" step="1" data-df="units" value="${esc(p.units)}">
 									   <span class="ic-hint">${p.id && !p.units_set ? '⚠ Количество ещё не задано (сейчас считается 1). ' : ''}Сколько штук есть в парке. Если больше 1, у клиента появится выбор «сколько штук»</span>`}
-							</div>
-							<div class="ic-field">
-								<label>Позиция в каталоге</label>
-								<input type="number" min="0" step="1" data-df="sort_order" value="${num(p.sort_order) > 0 ? esc(p.sort_order) : ''}" placeholder="например 1">
-								<span class="ic-hint">1 — самый верх первой страницы. Пусто — в конце, по алфавиту</span>
 							</div>
 						</div>
 					</div>
@@ -1269,7 +1255,6 @@
 				price_next: num(p.price_next),
 				deposit: num(p.deposit),
 				units: Math.max(1, parseInt(p.units, 10) || 1),
-				sort_order: Math.max(0, parseInt(p.sort_order, 10) || 0),
 				cat_ids: p.cat_ids || [],
 				thumb_id: p.main_image ? p.main_image.id : (p.thumb_id || 0),
 				gallery_ids: (p.gallery || []).map((g) => g.id),
@@ -1447,7 +1432,7 @@
 			if (!p) return;
 			const cur = Object.assign({}, state.dirtyBulk[id] || {
 				price_first: p.price_first, price_next: p.price_next,
-				deposit: p.deposit, units: p.units, sort_order: p.sort_order, status: p.status,
+				deposit: p.deposit, units: p.units, status: p.status,
 			});
 			cur[field] = e.target.type === 'checkbox' ? (e.target.checked ? 'publish' : 'draft') : e.target.value;
 			state.dirtyBulk[id] = cur;
@@ -1473,7 +1458,7 @@
 			if (!p) return;
 			const cur = Object.assign({}, state.dirtyBulk[id] || {
 				price_first: p.price_first, price_next: p.price_next,
-				deposit: p.deposit, units: p.units, sort_order: p.sort_order, status: p.status,
+				deposit: p.deposit, units: p.units, status: p.status,
 			});
 			cur.status = e.target.checked ? 'publish' : 'draft';
 			state.dirtyBulk[id] = cur;

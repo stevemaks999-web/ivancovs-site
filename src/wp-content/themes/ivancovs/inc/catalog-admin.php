@@ -194,7 +194,6 @@ function ivs_cat_serialize_product( $post, $booking_counts = array(), $kit_refs 
 		'deposit'      => $dep,
 		'units'        => $units,
 		'units_set'    => '' !== $stock,
-		'sort_order'   => (int) $post->menu_order,
 		'total_units'  => ( $is_kit && function_exists( 'ivs_book_total_units' ) ) ? max( 1, ivs_book_total_units( $id ) ) : $units,
 		'cat_ids'      => $cat_ids,
 		'thumb_id'     => $thumb_id,
@@ -515,9 +514,6 @@ add_action( 'rest_api_init', function () {
 				}
 				if ( isset( $row['units'] ) ) {
 					update_post_meta( $id, '_stock', max( 1, (int) $row['units'] ) );
-				}
-				if ( isset( $row['sort_order'] ) ) {
-					wp_update_post( array( 'ID' => $id, 'menu_order' => max( 0, (int) $row['sort_order'] ) ) );
 				}
 				wc_delete_product_transients( $id );
 				clean_post_cache( $id );
@@ -1060,9 +1056,6 @@ function ivs_cat_handle_save( $id, $data ) {
 	$dep   = max( 0, round( (float) ( $data['deposit'] ?? 0 ), 2 ) );
 	$disc  = max( 0, round( (float) ( $data['kit_discount'] ?? 0 ), 2 ) );
 	$units = max( 1, (int) ( $data['units'] ?? 1 ) );
-	if ( isset( $data['sort_order'] ) ) {
-		wp_update_post( array( 'ID' => $id, 'menu_order' => max( 0, (int) $data['sort_order'] ) ) );
-	}
 
 	if ( '' === $sku ) {
 		$sku = ivs_cat_next_sku( $is_kit ? 'KIT-' : 'IVS-' );
