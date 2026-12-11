@@ -72,6 +72,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'estimate' => ivs_t( 'Kopā', 'Итог', 'Total' ),
 		'lang'     => ivs_lang(),
 		'vatLbl'   => 'PVN 21%',
+		'exLbl'    => ivs_t( 'Bez PVN', 'Без PVN', 'Excl. VAT' ),
 		'incLbl'   => ivs_t( 'Kopā ar PVN', 'Итого с PVN', 'Total incl. VAT' ),
 		'incLine'  => ivs_t( 'ar PVN', 'с PVN', 'incl. VAT' ),
 		'money'    => array(
