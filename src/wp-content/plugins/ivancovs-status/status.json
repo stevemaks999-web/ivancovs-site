@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T17:01:19Z",
+ "generated_at": "2026-12-19T17:03:49Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
@@ -1125,7 +1125,7 @@
      "text": "Английский черновик витрины: 18 страниц, расчёт и поставка тканевых систем Prihoda"
     },
     {
-     "done": false,
+     "done": true,
      "text": "Отдельная тема витрины на тестовом сайте, тема аренды и основной сайт не затронуты"
     },
     {
@@ -1141,7 +1141,7 @@
      "text": "Подключение заявок (WhatsApp и почта уже в форме) и согласия на данные"
     }
    ],
-   "done": 1,
+   "done": 2,
    "total": 5
   }
  ],
@@ -1367,6 +1367,20 @@
  ],
  "commits": [
   {
+   "sha": "0dc7e45",
+   "message": "Merge feat/prihoda-portal into staging",
+   "author": "Никита Максименко",
+   "date": "2026-12-19T17:01:21Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/0dc7e4520523b53c5bc30a8db2379b1c249f17f8"
+  },
+  {
+   "sha": "a352e25",
+   "message": "Витрина Prihoda: отдельная тема prihoda и маршрутизатор для тестового сайта (/fabric-air-ducts/)",
+   "author": "Никита Максименко",
+   "date": "2026-12-19T17:01:21Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a352e252ba9284c11513105e7363b78b9eaccc3a"
+  },
+  {
    "sha": "ad7c7d0",
    "message": "Merge pull request #227 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
@@ -1456,23 +1470,29 @@
    "author": "stevemaks999-web",
    "date": "2026-12-10T16:54:52Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/6297bee020670b0b2d1bc3822391981701257363"
-  },
-  {
-   "sha": "27d0a10",
-   "message": "Новый логотип IVANCOVS в шапке, подвале и письмах",
-   "author": "Никита Максименко",
-   "date": "2026-12-10T16:53:56Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/27d0a1070cbad49456c7d3e1ae6a4b2f31db2dda"
-  },
-  {
-   "sha": "89e489e",
-   "message": "Merge pull request #220 from stevemaks999-web/staging",
-   "author": "stevemaks999-web",
-   "date": "2026-12-10T16:34:05Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/89e489eb3b726baaeb5b0e7a310dfec5df845251"
   }
  ],
  "runs": [
+  {
+   "name": "Gatekeeper",
+   "title": "Merge feat/prihoda-portal into staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-19T17:01:30Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50514557569"
+  },
+  {
+   "name": "Deploy",
+   "title": "Merge feat/prihoda-portal into staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-19T17:01:30Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50514557566"
+  },
   {
    "name": "Deploy",
    "title": "Deploy",
@@ -1572,26 +1592,6 @@
    "event": "workflow_dispatch",
    "date": "2026-12-19T15:08:29Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50502951497"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T15:08:16Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50502930153"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T14:43:15Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50500442504"
   }
  ]
 }
