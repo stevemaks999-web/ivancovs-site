@@ -11,3 +11,6 @@ status.json.local
 src/wp-content/plugins/ivancovs-status/status.json
 .secrets/
 __pycache__/
+
+# PDF-каталоги Prihoda (80 МБ) в публичный репозиторий не кладём: заливаются на сервер отдельно
+src/wp-content/themes/prihoda/assets/docs/
