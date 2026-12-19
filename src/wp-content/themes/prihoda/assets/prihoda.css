@@ -247,3 +247,82 @@ html[data-theme=dark] .tr{background:rgba(148,163,184,.12)}
 .send{display:flex;gap:12px;flex-wrap:wrap}
 .btn.wa{background:linear-gradient(180deg,#2fd06b,#1faa52 55%,#168a42);border-color:#13803d;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 -2px 0 rgba(0,0,0,.15) inset,0 6px 14px -4px rgba(31,170,82,.6)}
 .btn.wa:hover{background:linear-gradient(180deg,#3adb77,#23b659 55%,#1a9a49)}
+
+/* --- Wave 1 additions: lang switcher, AI box, calculator, formulas, membrane --- */
+.lang-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;background:var(--bg);flex-shrink:0}
+.lang-sw a,.lang-sw span{padding:7px 10px;text-decoration:none;color:var(--mut);line-height:1}
+.lang-sw span.cur{background:var(--blue);color:#fff}
+.lang-sw a:hover{color:var(--blue);background:var(--bg2)}
+html[data-theme=dark] .lang-sw{background:#141c28;border-color:#263244}
+html[data-theme=dark] .lang-sw span.cur{background:#0a68b8;color:#fff}
+.ai-box{border-left:4px solid var(--blue);background:#f0f6fc;padding:18px 22px;border-radius:0 10px 10px 0;margin:0 0 24px;font-size:15.5px}
+.ai-box b{color:var(--ink)}
+html[data-theme=dark] .ai-box{background:#122033;border-left-color:#4da3ff}
+.callout{border:1px solid #f59e0b;background:#fffbeb;border-radius:10px;padding:20px 22px;margin:20px 0 0}
+.callout h3{margin:0 0 8px;color:#92400e}
+.callout p,.callout li{color:#78350f}
+html[data-theme=dark] .callout{background:#231b0e;border-color:#92400e}
+html[data-theme=dark] .callout h3{color:#fbbf24}
+html[data-theme=dark] .callout p,html[data-theme=dark] .callout li{color:#fde68a}
+.formula{border:1px solid #c5d8ec;background:#f8fbff;border-radius:10px;padding:18px 22px;margin:0 0 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px}
+.formula strong{color:var(--blue);font-size:18px;display:block;margin-bottom:4px}
+html[data-theme=dark] .formula{background:#111c2b;border-color:#263c58}
+/* --- Membrane diagram --- */
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+.mem-box{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.mem-box h3{padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--blue)}
+.mem-box.heat h3{border-color:#c2410c;color:#c2410c}
+.mem-box.cool h3{border-color:var(--blue);color:var(--blue)}
+.mem-svg{display:block;margin:12px auto;max-width:300px;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+html[data-theme=dark] .mem-box{background:#141c28;border-color:#263244}
+html[data-theme=dark] .mem-box.heat h3{color:#fb923c;border-color:#fb923c}
+@media(max-width:720px){.mem-grid{grid-template-columns:1fr}}
+/* --- Interactive Duct Calculator (#26) --- */
+.dcalc{border:1px solid #cfe0f2;border-radius:14px;background:#fff;box-shadow:0 16px 34px -20px rgba(0,82,155,.35);overflow:hidden}
+html[data-theme=dark] .dcalc{background:#141c28;border-color:#263244}
+.dcalc-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg2)}
+.dcalc-tab{flex:1;padding:14px 18px;font:inherit;font-weight:600;font-size:14.5px;border:0;background:transparent;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.dcalc-tab.on{color:var(--blue);border-bottom-color:var(--blue);background:var(--bg)}
+.dcalc-body{padding:24px}
+.dcalc-pane{display:none}.dcalc-pane.on{display:block}
+.dcalc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.dcalc-form{display:grid;gap:14px}
+.dcalc-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dcalc-form label{display:grid;gap:5px;font-size:13.5px;font-weight:600}
+.dcalc-form input,.dcalc-form select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dcalc-form input:focus,.dcalc-form select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,82,155,.16)}
+.dcalc-res{display:grid;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.dcalc-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dcalc-kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.dcalc-kpi small{display:block;font-size:12px;color:var(--mut)}
+.dcalc-kpi b{display:block;font-size:24px;line-height:1.15;color:var(--blue);margin-top:3px}
+.dcalc-kpi span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.dcalc-badge{padding:10px 14px;border-radius:8px;font-size:13.5px;font-weight:600}
+.dcalc-badge.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.dcalc-badge.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.dcalc-badge.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+html[data-theme=dark] .dcalc-badge.ok{background:#0b261d;color:#6ee7b7;border-color:#065f46}
+html[data-theme=dark] .dcalc-badge.warn{background:#271e0b;color:#fcd34d;border-color:#92400e}
+html[data-theme=dark] .dcalc-badge.bad{background:#2a1215;color:#fca5a5;border-color:#991b1b}
+.dcalc-wcmp{background:var(--bg);border:1px solid #cfe5d6;border-radius:10px;padding:12px 14px;font-size:13.5px}
+.dcalc-wcmp b{color:var(--green)}
+html[data-theme=dark] .dcalc-wcmp{border-color:#1d3a2f}
+.dcalc-list{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.dcalc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dcalc-del{background:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--mut);font-size:12px}
+.dcalc-del:hover{border-color:#dc2626;color:#dc2626}
+@media(max-width:860px){.dcalc-grid{grid-template-columns:1fr}.dcalc-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.dcalc-row2,.dcalc-kpis{grid-template-columns:1fr}.dcalc-tabs{flex-direction:column}}
+/* --- Mini airflow helper on #27 --- */
+.ach-box{border:1px solid #cfe0f2;border-radius:12px;background:#fff;padding:20px 22px;margin:20px 0}
+html[data-theme=dark] .ach-box{background:#141c28;border-color:#263244}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.ach-grid label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.ach-grid input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ach-out{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.ach-out b{font-size:22px;color:var(--blue)}
+@media(max-width:760px){.ach-grid{grid-template-columns:1fr 1fr}}
+/* --- Footer 4-col tweak for richer links --- */
+footer .cols{grid-template-columns:1.35fr 1fr 1fr 1fr 1.15fr}
+@media(max-width:960px){footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){footer .cols{grid-template-columns:1fr}}
