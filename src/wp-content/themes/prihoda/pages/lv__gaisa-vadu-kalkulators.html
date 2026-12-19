@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaisa vadu aprēķina kalkulators: laukums, diametrs, ātrums</title>
+<meta name="description" content="Aprēķiniet apaļo un taisnstūra gaisa vadu laukumu (m²), diametru un gaisa ātrumu. Uzreiz salīdziniet ar Prihoda auduma risinājumu.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/">
+<link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/">
+<link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/">
+<link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/">
+<link rel="stylesheet" href="__A__prihoda.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "__ORIGIN__/#organization", "name": "IVANCOVS — SIA Prihoda.lv / SIA Delumix", "url": "__ORIGIN__/auduma-gaisa-vadi/", "email": "dmitrijs@ivancovs.com", "telephone": "+37125553244", "address": {"@type": "PostalAddress", "streetAddress": "Lastādijas iela 32", "addressLocality": "Rīga", "postalCode": "LV-1050", "addressCountry": "LV"}, "sameAs": ["https://www.prihoda.com", "https://www.facebook.com/Prihoda.lv/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sākums", "item": "__ORIGIN__/auduma-gaisa-vadi/"}, {"@type": "ListItem", "position": 2, "name": "Kalkulators", "item": "__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"}]}, {"@type": "WebApplication", "name": "Gaisa vadu laukuma un diametra kalkulators (online)", "description": "Aprēķiniet apaļo un taisnstūra gaisa vadu laukumu (m²), diametru un gaisa ātrumu. Uzreiz salīdziniet ar Prihoda auduma risinājumu.", "url": "__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kā aprēķina apaļa gaisa vada virsmas laukumu (m²)?", "acceptedAnswer": {"@type": "Answer", "text": "Virsmas laukums A = π × D × L, kur D ir diametrs metros un L ir kopējais garums metros. Piemēram, 30 m garš Ø 500 mm (0,5 m) gaisa vads dod 3,1416 × 0,5 × 30 = 47,1 m²."}}, {"@type": "Question", "name": "Kā aprēķina taisnstūra gaisa vada ekvivalento diametru?", "acceptedAnswer": {"@type": "Answer", "text": "Kalkulators izmanto standarta Hübšera (Huebscher) vienādu berzes zudumu formulu: Deq = 1,30 × (A × B)^0,625 / (A + B)^0,25."}}, {"@type": "Question", "name": "Kāds gaisa ātrums ieteicams auduma gaisa vadā?", "acceptedAnswer": {"@type": "Answer", "text": "Klusai darbībai un zemiem spiediena zudumiem pieplūdes auduma vada ieejā ieteicams 4–6 m/s (lielās maģistrālēs līdz 7–8 m/s). Ātrums virs 9 m/s palielina trokšņa un vibrācijas risku."}}, {"@type": "Question", "name": "Vai šis kalkulators aizstāj Air Tailor 2 aprēķinu?", "acceptedAnswer": {"@type": "Answer", "text": "Nē — tas sniedz tūlītēju sākotnējo laukuma m², ekvivalentā diametra, ātruma un svara novērtējumu. Nospiediet pogu kalkulatorā, lai 24 stundās bez maksas saņemtu pilnu Air Tailor 2 aprēķinu ar perforāciju un sprauslām."}}]}]}</script>
+<script>(function(){var t=localStorage.getItem('pt');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.dataset.theme='dark';document.documentElement.classList.add('js')})()</script>
+</head><body>
+<div class="draft-bar">MELNRAKSTS · 1. vilnis (LV + EN) · nav publicēts Google · oficiālais Prihoda izplatītājs Latvijā</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="__SITE__auduma-gaisa-vadi/"><b>IVANCOVS</b><span>Auduma gaisa vadi · ražotājs Prihoda</span></a>
+<nav class="main" aria-label="Galvenā navigācija"><a href="__SITE__auduma-gaisa-vadi/produkti/">Produkti</a><a href="__SITE__auduma-gaisa-vadi/pielietojums/">Pielietojums</a><a href="__SITE__auduma-gaisa-vadi/cena/">Cena</a><a href="__SITE__auduma-gaisa-vadi/audums-vai-metals/">Audums vai metāls</a><a href="__SITE__auduma-gaisa-vadi/gaisa-vadu-kalkulators/" aria-current="page">Kalkulators</a><a href="__SITE__auduma-gaisa-vadi/projektetajiem/">Projektētājiem</a><a href="__SITE__auduma-gaisa-vadi/prihoda-latvija/">Prihoda Latvijā</a></nav>
+<div class="lang-sw" aria-label="Language"><span class="cur">LV</span><a href="__SITE__en/fabric-air-ducts/duct-size-calculator/" hreflang="en">EN</a></div>
+<button class="theme-btn" type="button" aria-label="Pārslēgt tumšo tēmu" title="Light / dark"><span class="sun">☀</span><span class="moon">☾</span></button>
+<a class="btn" href="__SITE__auduma-gaisa-vadi/pasutit/#request">Pasūtīt aprēķinu</a>
+</div><div class="progress"></div></header>
+<nav class="crumbs" aria-label="Navigācijas ceļš"><div class="wrap"><a href="__SITE__auduma-gaisa-vadi/">Sākums</a> / <span>Kalkulators</span></div></nav>
+<main>
+<section class="hero"><div class="wrap grid2">
+<div><p class="kicker">Interaktīvs OViK inženierijas rīks</p><h1>Gaisa vadu laukuma un diametra kalkulators (online)</h1><p class="lead">Aprēķiniet apaļo un taisnstūra gaisa vadu virsmas laukumu (m²), šķērsgriezumu, ekvivalento diametru, gaisa ātrumu (m/s) un cinkotā tērauda pret Prihoda auduma svaru — un uzreiz nosūtiet specifikāciju 24 h Air Tailor 2 aprēķinam.</p></div>
+<figure><img class="" src="__A__img/prihoda-catalog-31.webp" alt="Apaļi un taisnstūra Prihoda auduma gaisa vadi pēc diametra un plūsmas" loading="lazy"><figcaption>Apaļi un taisnstūra Prihoda auduma gaisa vadi pēc diametra un plūsmas</figcaption></figure></div></section><section class="sec "><div class="wrap"><h2>Tiešsaistes gaisa vadu kalkulators</h2><div class="dcalc" id="dcalc">
+<div class="dcalc-tabs" role="tablist">
+<button type="button" class="dcalc-tab on" data-tab="p1" role="tab" aria-selected="true">1. Gaisa vada laukums (m²), ātrums un svars</button>
+<button type="button" class="dcalc-tab" data-tab="p2" role="tab" aria-selected="false">2. Diametra izvēle pēc gaisa plūsmas (m³/h)</button>
+</div>
+<div class="dcalc-body">
+<div class="dcalc-pane on" id="p1">
+<div class="dcalc-grid">
+<div class="dcalc-form">
+<label>Šķērsgriezuma forma<select id="dc_shape"><option value="round">Apaļš (Ø mm)</option><option value="rect">Taisnstūra (A × B mm)</option></select></label>
+<div id="dc_round_box"><label>Diametrs Ø, mm<input id="dc_d" type="number" min="50" max="2500" step="5" value="500"></label></div>
+<div id="dc_rect_box" class="dcalc-row2" style="display:none"><label>Platums A, mm<input id="dc_a" type="number" min="100" max="2500" step="10" value="600"></label><label>Augstums B, mm<input id="dc_b" type="number" min="100" max="2500" step="10" value="400"></label></div>
+<div class="dcalc-row2">
+<label>Garums L, m<input id="dc_l" type="number" min="0.5" max="1000" step="0.5" value="30"></label>
+<label>Skaits, gab.<input id="dc_qty" type="number" min="1" max="200" step="1" value="2"></label>
+</div>
+<label>Gaisa plūsma Q, m³/h (pēc izvēles)<input id="dc_q" type="number" min="0" max="500000" step="100" value="4000"></label>
+<div class="dcalc-actions">
+<button type="button" class="btn ghost" id="dc_add">+ Pievienot posmu specifikācijai</button>
+<a class="btn" id="dc_send1" href="__SITE__auduma-gaisa-vadi/pasutit/#request">Aprēķināt šo posmu Prihoda audumā (24 h)</a>
+</div>
+</div>
+<div class="dcalc-res">
+<div class="dcalc-kpis">
+<div class="dcalc-kpi"><small>Virsmas laukums</small><b id="dc_area">—</b><span>sienas laukums (izolācijai / tāmei)</span></div>
+<div class="dcalc-kpi"><small>Gaisa ātrums vadā</small><b id="dc_vel">—</b><span>pie norādītās plūsmas Q</span></div>
+<div class="dcalc-kpi"><small>Šķērsgriezuma laukums</small><b id="dc_cs">—</b><span>m²</span></div>
+<div class="dcalc-kpi"><small>Ekvivalentais diametrs</small><b id="dc_deq">—</b><span>mm (Huebscher)</span></div>
+</div>
+<div class="dcalc-badge ok" id="dc_status">—</div>
+<div class="dcalc-wcmp">Svara salīdzinājums šim posmam: cinkots tērauds (0,5–0,8 mm) ≈ <b id="dc_wm">—</b> kg pret Prihoda Classic PMS audumu (215 g/m²) ≈ <b id="dc_wp">—</b> kg.</div>
+</div>
+</div>
+<div class="dcalc-list">
+<h3>Jūsu posmu specifikācija</h3>
+<div id="dc_table_wrap"><p class="note">Nospiediet «+ Pievienot posmu», lai saskaitītu vairākus posmus kopā.</p></div>
+</div>
+</div>
+
+<div class="dcalc-pane" id="p2">
+<div class="dcalc-grid">
+<div class="dcalc-form">
+<label>Gaisa plūsma Q, m³/h<input id="dc2_q" type="number" min="100" max="500000" step="100" value="9000"></label>
+<label>Mērķa gaisa ātrums v, m/s (ieteicams 4–6 m/s)<input id="dc2_v" type="number" min="1" max="15" step="0.5" value="5.0"></label>
+<div class="dcalc-actions"><a class="btn" id="dc_send2" href="__SITE__auduma-gaisa-vadi/pasutit/#request">Nosūtīt šo diametru 24 h Air Tailor 2 aprēķinam</a></div>
+</div>
+<div class="dcalc-res">
+<div class="dcalc-kpis">
+<div class="dcalc-kpi"><small>Teorētiskais diametrs</small><b id="dc2_de">—</b><span>mm</span></div>
+<div class="dcalc-kpi"><small>Tuvākais Prihoda standarta Ø</small><b id="dc2_ds">—</b><span>Prihoda Ø 100–2000 mm</span></div>
+<div class="dcalc-kpi"><small>Faktiskais ātrums ar standarta Ø</small><b id="dc2_vr">—</b><span>m/s</span></div>
+<div class="dcalc-kpi"><small>Virsmas laukums uz 1 m</small><b id="dc2_a1">—</b><span>m² / m</span></div>
+</div>
+<div class="dcalc-badge ok" id="dc2_status">—</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>(function(){
+var C={"ok": "Optimāls ātrums (≤ 6 m/s): klusa darbība un zemi spiediena zudumi.", "warn": "Vidējs ātrums (6–9 m/s): pieļaujams maģistrālei, pārbaudiet troksni un spiedienu.", "bad": "Pārāk liels ātrums (> 9 m/s): trokšņa un vibrācijas risks — palieliniet diametru.", "noq": "Ievadiet gaisa plūsmu Q (m³/h), lai pārbaudītu ātrumu.", "rm": "Dzēst", "empty": "Nospiediet «+ Pievienot posmu», lai saskaitītu vairākus posmus kopā.", "tot": "Kopā specifikācijā:", "prefix": "Aprēķins no gaisa vadu kalkulatora: "};
+var STD=[100,125,160,200,250,315,355,400,450,500,560,630,710,800,900,1000,1120,1250,1400,1600,1800,2000];
+var orderBase=document.getElementById('dc_send1').getAttribute('href').split('#')[0];
+var rows=[];
+document.querySelectorAll('.dcalc-tab').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.dcalc-tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.dcalc-pane').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');b.setAttribute('aria-selected','true');
+    document.getElementById(b.dataset.tab).classList.add('on');
+  };
+});
+var sh=document.getElementById('dc_shape'),rb=document.getElementById('dc_round_box'),rc=document.getElementById('dc_rect_box');
+function g(id){return Math.max(0,parseFloat(document.getElementById(id).value)||0)}
+function badge(el,v){
+  el.className='dcalc-badge '+(v<=0?'ok':v<=6?'ok':v<=9?'warn':'bad');
+  el.textContent=v<=0?C.noq:v<=6?C.ok:v<=9?C.warn:C.bad;
+}
+function steelKgPerM2(deq){return deq<=450?4.0:deq<=800?5.5:6.3;}
+function calc1(){
+  var isR=sh.value==='round';
+  rb.style.display=isR?'block':'none';rc.style.display=isR?'grid':'none';
+  var L=g('dc_l'),qty=Math.max(1,Math.round(g('dc_qty'))),Q=g('dc_q');
+  var perim,cs,deq,label;
+  if(isR){
+    var d=g('dc_d')/1000;
+    perim=Math.PI*d;cs=Math.PI*d*d/4;deq=g('dc_d');
+    label='Ø '+Math.round(deq)+' mm × '+L+' m × '+qty;
+  }else{
+    var a=g('dc_a')/1000,b=g('dc_b')/1000;
+    perim=2*(a+b);cs=a*b;
+    deq=a>0&&b>0?1.3*Math.pow(a*b,0.625)/Math.pow(a+b,0.25)*1000:0;
+    label=Math.round(g('dc_a'))+'×'+Math.round(g('dc_b'))+' mm × '+L+' m × '+qty;
+  }
+  var area=perim*L*qty;
+  var vel=(Q>0&&cs>0)?(Q/3600)/cs:0;
+  var wm=area*steelKgPerM2(deq),wp=area*0.215;
+  document.getElementById('dc_area').textContent=area.toFixed(1)+' m²';
+  document.getElementById('dc_cs').textContent=cs.toFixed(3);
+  document.getElementById('dc_deq').textContent=Math.round(deq)+' mm';
+  document.getElementById('dc_vel').textContent=vel>0?vel.toFixed(2)+' m/s':'—';
+  document.getElementById('dc_wm').textContent=Math.round(wm);
+  document.getElementById('dc_wp').textContent=wp.toFixed(1);
+  badge(document.getElementById('dc_status'),vel);
+  var summary=rows.length?rows.map(function(r){return r.label+' ('+r.area.toFixed(1)+' m²)'}).join('; '):(label+' ('+area.toFixed(1)+' m²'+(Q>0?', Q='+Q+' m³/h':'')+')');
+  document.getElementById('dc_send1').href=orderBase+'?room='+encodeURIComponent(summary)+'&task='+encodeURIComponent(C.prefix+summary)+'#request';
+  return {label:label,len:L*qty,area:area,wm:wm,wp:wp};
+}
+function renderRows(){
+  var wrap=document.getElementById('dc_table_wrap');
+  if(!rows.length){wrap.innerHTML='<p class="note">'+C.empty+'</p>';calc1();return;}
+  var tl=0,ta=0,twm=0,twp=0,trs='';
+  rows.forEach(function(r,i){
+    tl+=r.len;ta+=r.area;twm+=r.wm;twp+=r.wp;
+    trs+='<tr><td>'+r.label+'</td><td class="num">'+r.len.toFixed(1)+' m</td><td class="num">'+r.area.toFixed(1)+' m²</td><td class="num">'+Math.round(r.wm)+' kg</td><td class="num"><b>'+r.wp.toFixed(1)+' kg</b></td><td class="num"><button type="button" class="dcalc-del" data-i="'+i+'">'+C.rm+'</button></td></tr>';
+  });
+  trs+='<tr class="best"><td><b>'+C.tot+'</b></td><td class="num"><b>'+tl.toFixed(1)+' m</b></td><td class="num"><b>'+ta.toFixed(1)+' m²</b></td><td class="num"><b>'+Math.round(twm)+' kg</b></td><td class="num"><b>'+twp.toFixed(1)+' kg</b></td><td></td></tr>';
+  wrap.innerHTML='<div class="tw"><table><thead><tr><th>Posms</th><th class="num">Garums</th><th class="num">Laukums</th><th class="num">Tērauds ~kg</th><th class="num">Prihoda ~kg</th><th></th></tr></thead><tbody>'+trs+'</tbody></table></div><p><button type="button" class="dcalc-del" id="dc_clr">Notīrīt sarakstu</button></p>';
+  wrap.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){rows.splice(+b.dataset.i,1);renderRows()}});
+  document.getElementById('dc_clr').onclick=function(){rows=[];renderRows()};
+  calc1();
+}
+['dc_shape','dc_d','dc_a','dc_b','dc_l','dc_qty','dc_q'].forEach(function(id){document.getElementById(id).addEventListener('input',calc1)});
+document.getElementById('dc_add').onclick=function(){rows.push(calc1());renderRows()};
+function calc2(){
+  var Q=g('dc2_q'),vt=Math.max(0.5,g('dc2_v'));
+  var dExact=Math.sqrt((4*(Q/3600))/(Math.PI*vt))*1000;
+  var dStd=STD[STD.length-1];
+  for(var i=0;i<STD.length;i++){if(STD[i]>=dExact){dStd=STD[i];break;}}
+  var cs=Math.PI*Math.pow(dStd/1000,2)/4;
+  var vr=(Q/3600)/cs;
+  var a1=Math.PI*(dStd/1000);
+  document.getElementById('dc2_de').textContent=Math.round(dExact)+' mm';
+  document.getElementById('dc2_ds').textContent='Ø '+dStd+' mm';
+  document.getElementById('dc2_vr').textContent=vr.toFixed(2)+' m/s';
+  document.getElementById('dc2_a1').textContent=a1.toFixed(2)+' m²';
+  badge(document.getElementById('dc2_status'),vr);
+  var s='Q='+Q+' m³/h, Prihoda Ø '+dStd+' mm ('+vr.toFixed(2)+' m/s)';
+  document.getElementById('dc_send2').href=orderBase+'?room='+encodeURIComponent(s)+'&task='+encodeURIComponent(C.prefix+s)+'#request';
+}
+['dc2_q','dc2_v'].forEach(function(id){document.getElementById(id).addEventListener('input',calc2)});
+calc1();calc2();
+})();</script></div></section><section class="sec alt"><div class="wrap"><h2>Kalkulatorā izmantotās formulas</h2><div class="two"><div class="formula"><strong>Apaļš gaisa vads</strong>Virsmas laukums: A = π · D · L (m²)<br>Šķērsgriezums: S = π · D² / 4 (m²)<br>Gaisa ātrums: v = Q / (3600 · S) (m/s)</div><div class="formula"><strong>Taisnstūra gaisa vads</strong>Virsmas laukums: A = 2 · (a + b) · L (m²)<br>Šķērsgriezums: S = a · b (m²)<br>Ekvivalentais Ø: Deq = 1,30 · (a·b)^0,625 / (a+b)^0,25</div></div><p class="note">Prihoda standarta diametri aptver Ø 100–2000 mm 19 standarta soļos (iespējami arī nestandarta diametri). Tērauda svara aplēse balstīta uz 0,5–0,8 mm cinkotu skārdu (~4,0–6,3 kg/m²) pret Prihoda Classic PMS audumu (0,215 kg/m²).</p></div></section><section class="sec "><div class="wrap"><h2>Biežāk uzdotie jautājumi</h2><details><summary>Kā aprēķina apaļa gaisa vada virsmas laukumu (m²)?</summary><p>Virsmas laukums A = π × D × L, kur D ir diametrs metros un L ir kopējais garums metros. Piemēram, 30 m garš Ø 500 mm (0,5 m) gaisa vads dod 3,1416 × 0,5 × 30 = 47,1 m².</p></details><details><summary>Kā aprēķina taisnstūra gaisa vada ekvivalento diametru?</summary><p>Kalkulators izmanto standarta Hübšera (Huebscher) vienādu berzes zudumu formulu: Deq = 1,30 × (A × B)^0,625 / (A + B)^0,25.</p></details><details><summary>Kāds gaisa ātrums ieteicams auduma gaisa vadā?</summary><p>Klusai darbībai un zemiem spiediena zudumiem pieplūdes auduma vada ieejā ieteicams 4–6 m/s (lielās maģistrālēs līdz 7–8 m/s). Ātrums virs 9 m/s palielina trokšņa un vibrācijas risku.</p></details><details><summary>Vai šis kalkulators aizstāj Air Tailor 2 aprēķinu?</summary><p>Nē — tas sniedz tūlītēju sākotnējo laukuma m², ekvivalentā diametra, ātruma un svara novērtējumu. Nospiediet pogu kalkulatorā, lai 24 stundās bez maksas saņemtu pilnu Air Tailor 2 aprēķinu ar perforāciju un sprauslām.</p></details></div></section><section class="sec alt"><div class="wrap"><h2>Papildiniet sistēmu</h2><ul class="rel"><li><a href="__SITE__auduma-gaisa-vadi/gaisa-apmaina-telpa/">Gaisa apmaiņas ceļvedis</a><span>Nezināt plūsmu Q (m³/h)? Aprēķiniet to šeit</span></li><li><a href="__SITE__auduma-gaisa-vadi/audums-vai-metals/">Audums vai metāls</a><span>Pilna €102 129 pret €32 061 ekonomika</span></li><li><a href="__SITE__auduma-gaisa-vadi/projektetajiem/">Projektētājiem</a><span>Air Tailor 2, CFD un Revit Model Maker</span></li></ul>
+<p class="cta"><a class="btn" href="__SITE__auduma-gaisa-vadi/pasutit/#request">Nosūtīt specifikāciju bezmaksas 24 h aprēķinam</a></p></div></section><section class="trust"><div class="wrap"><p class="kicker">Pieredze un uzticamība</p><ul class="trustgrid"><li><i>25</i><b>gadi ventilācijā</b><span>Mg.sc.ing. Dmitrijs Ivancovs: ieregulēšana, auditi, ekspertīzes. <a href="__SITE__auduma-gaisa-vadi/prihoda-latvija/">Par mums</a></span></li><li><i>2</i><b>būvspeciālista sertifikāti</b><span>Būvekspertīze Nr. 6-00205, būvuzraudzība Nr. 4-06068.</span></li><li><i>6</i><b>auditi un ieregulēšana 2024–2025</b><span>Mākslas muzejs “Rīgas Birža”, RAKUS, Origo, Rīgas Centrāltirgus u.c.</span></li><li><i>B</i><b>ugunsdrošība B-s1, d0</b><span>EN 13501-1 testēti audumi, OEKO-TEX, ISO 14644-1 Class 4. <a href="__SITE__auduma-gaisa-vadi/materiali/sertifikati/">Sertifikāti</a></span></li><li><i>1994</i><b>ražotājs Prihoda</b><span>Čehijas auduma gaisa sadales ražotājs, 70+ valstis, 120 000+ projektu.</span></li></ul></div></section><section class="band"><div class="wrap"><div><h2>Bezmaksas inženiertehniskais aprēķins 24 stundās</h2><p>Atsūtiet telpas rasējumu vai izmērus. 24 stundās saņemsiet Air Tailor 2 2D/3D shēmu, auduma izvēli, gaisa strūklas attālumu un budžeta novērtējumu.</p></div>
+<a class="btn light" href="__SITE__auduma-gaisa-vadi/pasutit/#request">Pieprasīt aprēķinu</a></div></section>
+</main>
+<footer><div class="wrap cols">
+<div><b>IVANCOVS · Prihoda.lv</b><p>SIA “Prihoda.lv” (reģ. nr. 40203017764, oficiālais Prihoda izplatītājs Latvijā) un SIA “Delumix”, Rīga. Aprēķinām auduma gaisa sadales sistēmas un piegādājam gatavas pēc specifikācijas. Ražotājs: Prihoda, Čehija.</p></div>
+<div><b>Produkti</b><a href="__SITE__auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/">Pieplūdes gaisa vadi</a><a href="__SITE__auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/">Difuzori un sprauslas</a><a href="__SITE__auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/">Nosūces un siltinātie</a><a href="__SITE__auduma-gaisa-vadi/produkti/specialie-moduli/">Speciālie moduļi</a><a href="__SITE__auduma-gaisa-vadi/materiali/">Materiāli</a><a href="__SITE__auduma-gaisa-vadi/materiali/sertifikati/">Sertifikāti</a></div>
+<div><b>Pielietojums</b><a href="__SITE__auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/">Noliktavas un loģistika</a><a href="__SITE__auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/">Ražošanas cehi</a><a href="__SITE__auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/">Pārtika un saldētavas</a><a href="__SITE__auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/">Sports, baseini un tirdzniecība</a><a href="__SITE__auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/">Biroji, HoReCa un ISO 4</a></div>
+<div><b>Salīdzinājums un rīki</b><a href="__SITE__auduma-gaisa-vadi/cena/">Cena</a><a href="__SITE__auduma-gaisa-vadi/audums-vai-metals/">Audums vai metāls</a><a href="__SITE__auduma-gaisa-vadi/gaisa-vadu-kalkulators/">Kalkulators</a><a href="__SITE__auduma-gaisa-vadi/gaisa-apmaina-telpa/">Gaisa apmaiņa</a><a href="__SITE__auduma-gaisa-vadi/projektetajiem/">Projektētājiem</a><a href="__SITE__auduma-gaisa-vadi/jautajumi/">Jautājumi</a></div>
+<div><b>Kontakti</b><p>Lastādijas iela 32, Rīga, LV-1050<br>+371 25553244<br>dmitrijs@ivancovs.com<br>prihoda@prihoda.lv</p><a href="__SITE__auduma-gaisa-vadi/prihoda-latvija/">Prihoda Latvijā</a><a href="__SITE__auduma-gaisa-vadi/pasutit/">Kā pasūtīt</a></div>
+</div></footer>
+<div class="sticky-cta" role="complementary"><span><b>Vajadzīgs aprēķins?</b> Atsūtiet telpas parametrus un saņemiet shēmu bez caurvēja 24 h.</span><a class="btn" href="__SITE__auduma-gaisa-vadi/pasutit/#request">Pasūtīt aprēķinu</a><button class="x" type="button" aria-label="Aizvērt">×</button></div>
+<script>
+(function(){var d=document,h=d.querySelector('header.top'),pr=d.querySelector('.progress'),cta=d.querySelector('.sticky-cta'),closed=false;
+d.querySelector('.theme-btn').onclick=function(){var dk=d.documentElement.dataset.theme==='dark';if(dk){delete d.documentElement.dataset.theme;localStorage.setItem('pt','light')}else{d.documentElement.dataset.theme='dark';localStorage.setItem('pt','dark')}};
+cta.querySelector('.x').onclick=function(){closed=true;cta.classList.remove('show')};
+function on(){var y=scrollY,m=d.documentElement.scrollHeight-innerHeight;h.classList.toggle('small',y>60);pr.style.transform='scaleX('+(m>0?y/m:0)+')';var nearEnd=m-y<400;cta.classList.toggle('show',!closed&&y>500&&!nearEnd&&!/(order|pasutit)/.test(location.pathname))}
+addEventListener('scroll',on,{passive:true});on();
+function cnt(e){var to=+e.dataset.count;if(matchMedia('(prefers-reduced-motion: reduce)').matches){e.textContent=to;return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100);e.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+var els=d.querySelectorAll('.sec .wrap>*,.card,.rel li,.steps li,.facts,.chart,.savechart,.cmp>div,.band .wrap,.mod,.exp,.dcalc,.ach-box');
+els.forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',(i%4*.07)+'s')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-count]').forEach(cnt);io.unobserve(x.target)}})},{threshold:0,rootMargin:"0px 0px -6% 0px"});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body></html>
