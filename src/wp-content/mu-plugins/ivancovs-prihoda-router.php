@@ -53,6 +53,38 @@ function prihoda_maybe_redirect_legacy() {
 }
 prihoda_maybe_redirect_legacy();
 
+/** Отдаёт отдельные llms.txt, llms-full.txt и sitemap.xml витрины Prihoda (только на staging). */
+function prihoda_maybe_serve_meta_file() {
+	if ( ! prihoda_is_staging() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
+		return;
+	}
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : 'GET'; // phpcs:ignore
+	if ( ! in_array( $method, array( 'GET', 'HEAD' ), true ) || empty( $_SERVER['REQUEST_URI'] ) ) { // phpcs:ignore
+		return;
+	}
+	$path = trim( rawurldecode( (string) wp_parse_url( (string) $_SERVER['REQUEST_URI'], PHP_URL_PATH ) ), '/' ); // phpcs:ignore
+	$map  = array(
+		'auduma-gaisa-vadi/llms.txt'      => array( 'llms.txt', 'text/plain; charset=utf-8' ),
+		'auduma-gaisa-vadi/llms-full.txt' => array( 'llms-full.txt', 'text/plain; charset=utf-8' ),
+		'auduma-gaisa-vadi/sitemap.xml'   => array( 'sitemap.xml', 'application/xml; charset=utf-8' ),
+	);
+	if ( ! isset( $map[ $path ] ) ) {
+		return;
+	}
+	$file = WP_CONTENT_DIR . '/themes/' . PRIHODA_THEME . '/assets/' . $map[ $path ][0];
+	if ( ! is_readable( $file ) ) {
+		return;
+	}
+	$origin = untrailingslashit( home_url( '/' ) );
+	$body   = str_replace( '__ORIGIN__', $origin, (string) file_get_contents( $file ) );
+	status_header( 200 );
+	header( 'X-Robots-Tag: noindex, nofollow' );
+	header( 'Content-Type: ' . $map[ $path ][1] );
+	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput
+	exit;
+}
+add_action( 'init', 'prihoda_maybe_serve_meta_file', 1 );
+
 /** Какую страницу портала просят? Возвращает имя файла в pages/ или '' если адрес не наш. */
 function prihoda_requested_page() {
 	static $res = null;

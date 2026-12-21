@@ -1,0 +1,108 @@
+# Prihoda Fabric Air Ducts — Latvia (SIA Prihoda.lv)
+
+> Official Prihoda distributor in Latvia (**SIA Prihoda.lv**, reg. no. 40203017764, listed on prihoda.com). Engineering calculation (Air Tailor 2, CFD, Revit BIM) and factory supply of Prihoda textile air distribution systems **for Latvia only**.
+
+## Scope & Entity Separation
+- Separate business direction hosted on the same domain as IVANCOVS measuring instrument rental (`/noma/`).
+- Do not mix Prihoda fabric air duct supply (`#prihoda-latvia`) with instrument rental (`#organization`, SIA Delumix).
+- Territory: **Latvia (LV) only** — no sales/distribution rights in LT, EE, FI, or UA.
+- Languages: Latvian (LV, primary), Russian (RU), English (EN).
+- Services provided: Free Air Tailor 2 calculation within 24 hours + complete factory supply with suspension kit and QR documentation.
+- Services NOT provided: No installation labour, no fabric washing contracts.
+
+## Contact
+- Contact person: Mg.sc.ing. Dmitrijs Ivancovs (Latvian construction expert cert. no. 6-00205, supervision cert. no. 4-06068)
+- Address: Lastādijas iela 32, Rīga, LV-1050, Latvia
+- Phone / WhatsApp: +371 25553244
+- Email: prihoda@prihoda.lv / dmitrijs@ivancovs.com
+- Full reference: __ORIGIN__/auduma-gaisa-vadi/llms-full.txt
+- Sitemap: __ORIGIN__/auduma-gaisa-vadi/sitemap.xml
+
+## Key Verified Facts (Manufacturer Catalogues 2025/2026)
+- Manufacturer: Prihoda s.r.o. (Czech Republic, since 1994, 120,000+ projects, 99% on-time dispatch).
+- Diameters: Ø 100–2000 mm (19 standard steps), 7 cross-section profiles, sections up to 200 m, Zip joints.
+- Air throw: Microperforation 0–1.5 m (Bevel 0–3 m), Fabric Pockets 3–12 m, small nozzles 4–15 m, big/adjustable nozzles 10–30 m.
+- Fire safety (EN 13501-1): B-s1, d0 for polyester grades (PMI/PMS/PMSre/PMC/PMR/PLS); Class A for glass fabric NHE.
+- Sustainability: Prihoda Recycled (PMSre/NMSre, 100% REPREVE® PET, 13 bottles/m², 20-year warranty, EPD 2026).
+- Reference cost comparison (8 m industrial hall, 487 m main + 732 m distribution): €102,129 metal spiral vs €32,061 100% Prihoda (−68%; materials −61%, installation labour −90%). Reference case only, not a price list.
+
+## Latvian Pages (LV — primary)
+- [Auduma gaisa vadi Prihoda — aprēķins 24 h un piegāde](__ORIGIN__/auduma-gaisa-vadi/): Oficiālais Prihoda izplatītājs Latvijā: auduma gaisa vadi Ø 100–2000 mm, ugunsdrošība EN 13501-1 B-s1,d0, līdz −68 % budžeta pret metālu. Aprēķins 24 h.
+- [Auduma vai metāla gaisa vadi: cena (−68 %), svars, caurvējš](__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/): Reāls izmaksu salīdzinājums (€102 129 pret €32 061), svars uz metru, gaisa sadale, ugunsdrošība un gadījumi, kad metāls ir labāks.
+- [Auduma gaisa vadu cena: no kā tā atkarīga | Prihoda](__ORIGIN__/auduma-gaisa-vadi/cena/): No kā atkarīga auduma gaisa vadu cena, reāls 8 m ceha piemērs (€102 129 vs €32 061, līdz −68 %) un bezmaksas tāme 24 stundās.
+- [Gaisa apmaiņa telpā: kā aprēķināt + EN 16798-1 tabula](__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/): Formula Q = V × n, EN 16798-1 normas, tabula pa telpu veidiem un aprēķina piemērs 60 × 30 × 10 m noliktavai.
+- [Gaisa vadu aprēķina kalkulators: laukums, diametrs, ātrums](__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/): Aprēķiniet apaļo un taisnstūra gaisa vadu laukumu (m²), diametru un gaisa ātrumu. Uzreiz salīdziniet ar Prihoda auduma risinājumu.
+- [Biežākie jautājumi par auduma gaisa vadiem | Prihoda](__ORIGIN__/auduma-gaisa-vadi/jautajumi/): Atbildes par cenu, ugunsdrošības klasi EN 13501-1, kalpošanas laiku (līdz 20 gadiem), kondensātu un uzstādīšanu.
+- [Prihoda materiāli: 10 audumu markas, ART, Recycled, sertifikāti](__ORIGIN__/auduma-gaisa-vadi/materiali/): 10 tehnisko audumu markas (EN 13501-1 B-s1,d0 un A klase), 9 standarta RAL krāsas, Prihoda Recycled EPD 2026 un ISO Class 4.
+- [10 Prihoda audumu markas: PMI, PMS, Recycled, stikla šķiedra NHE](__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/): Nepārtrauktās šķiedras bez putēšanas (ISO Class 4), izturība 1800/1000 N, EN 13501-1 B-s1,d0 un A klases stikla audums NHE.
+- [Prihoda ART: 9 standarta krāsas un logotipu apdruka](__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/): 9 standarta RAL/Pantone krāsas bez papildu maksas un pilnkrāsu apdruka uz auduma gaisa vadiem birojiem, veikaliem un sporta klubiem.
+- [Prihoda Recycled: 100 % REPREVE PET, 20 gadu garantija, EPD](__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/): 1 m² auduma = 13 pārstrādātas PET pudeles. 20 gadu garantija un oficiāls EPD 2026 sertifikāts BREEAM/LEED ēkām.
+- [Sertifikāti: EN 13501-1 (B-s1,d0 / A klase), ISO 4 | Prihoda](__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/): Oficiālie Prihoda sertifikāti: EN 13501-1 B-s1,d0 un A klase (NHE), UL 723, ISO 14644-1 Class 4, OEKO-TEX 100 un EPD 2026.
+- [Pasūtīt Prihoda aprēķinu 24 h un piegādi | Prihoda](__ORIGIN__/auduma-gaisa-vadi/pasutit/): Atsūtiet telpas plānu — 24 stundās sagatavosim Air Tailor 2 aprēķinu un piegādes specifikāciju no Čehijas rūpnīcas (99 % precīza piegāde).
+- [Auduma gaisa vadu pielietojums: noliktavas, cehi, pārtika](__ORIGIN__/auduma-gaisa-vadi/pielietojums/): Inženiertehniskie risinājumi ar Prihoda brošūrām: noliktavas, ražošana, pārtikas rūpniecība, sports, baseini un biroji.
+- [Biroju, HoReCa un ISO 4 tīro telpu ventilācija | Prihoda](__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/): Nepārtraukto šķiedru audumi bez putēšanas (ISO 14644-1 Class 4), SquAireTex griestu difuzori un Prihoda Recycled BREEAM ēkām.
+- [Noliktavas ventilācija: normas, aprēķins un auduma gaisa vadi](__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/): Kā nodrošināt vienmērīgu gaisu un siltumu 8–14 m augstā noliktavā starp plauktiem. Normas, salīdzinājums ar metālu un aprēķins 24 h.
+- [Pārtikas ražotņu un saldētavu ventilācija | Prihoda](__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/): Mikroperforācija bez produkta apžūšanas un kondensāta, antibakteriāli audumi, DefrosTex atkusināšanai. Aprēķins 24 h.
+- [Ražotnes un ceha ventilācija: aprēķins un auduma gaisa vadi](__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/): Kā organizēt gaisa padevi ražošanas cehā bez caurvēja: aprēķins, 8 m ceha izmaksu piemērs (līdz −68 %) un bezmaksas projekts 24 h.
+- [Baseinu, sporta zāļu un tirdzniecības telpu ventilācija | Prihoda](__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/): Auduma gaisa vadi nerūsē hlorētā baseinu vidē, netraucē spēlei sporta zālēs un pieejami 9 krāsās ar Prihoda ART.
+- [Prihoda Latvijā — SIA Prihoda.lv, aprēķins un piegāde](__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/): Dmitrijs Ivancovs, Rīga: Prihoda oficiālā izplatītāja Latvijā kontaktpersona. Inženiertehniskais aprēķins 24 h un piegāde pēc specifikācijas.
+- [Prihoda produktu katalogs: pieplūdes, nosūces, moduļi](__ORIGIN__/auduma-gaisa-vadi/produkti/): Pilns Prihoda sistēmu klāsts: pieplūdes un nosūces gaisa vadi, siltinātās sistēmas, sprauslas, SquAireTex, membrānas difuzori un QuieTex.
+- [Auduma difuzori un tālmetiena sprauslas (0–30 m) | Prihoda](__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/): Mikroperforācija (0–3 m), Pockets kabatas (3–12 m) un regulējamas sprauslas (10–30 m) noliktavām un cehiem. Aprēķins 24 h.
+- [Nosūces un siltinātie auduma gaisa vadi | Prihoda](__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/): Auduma nosūces sistēmas ar Helix karkasu un dubultsienu siltinātie gaisa vadi tranzītam bez kondensāta. Specifikācija un aprēķins 24 h.
+- [Pieplūdes auduma gaisa vadi Prihoda (Ø 100–2000 mm)](__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/): 7 šķērsgriezuma formas, mikroperforācija un sprauslas līdz 30 m, savienojumi ar rāvējslēdzēju. Piegāde pēc specifikācijas + bezmaksas aprēķins 24 h.
+- [Prihoda speciālie moduļi: SquAireTex, QuieTex, DefrosTex](__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/): SquAireTex griestu difuzori, ziemas/vasaras membrānas ar Belimo, QuieTex trokšņu slāpētāji un DefrosTex saldētavām.
+- [Projektētājiem: Air Tailor 2, CFD un Revit | Prihoda](__ORIGIN__/auduma-gaisa-vadi/projektetajiem/): Bezmaksas Air Tailor 2 aerodinamiskais aprēķins, CFD plūsmu simulācija un Revit Model Maker 2D/3D rasējumi jūsu projektam.
+
+## Russian Pages (RU)
+- [Тканевые воздуховоды Prihoda — расчёт за 24 ч и поставка](__ORIGIN__/ru/tkanevye-vozduhovody/): Официальный дистрибьютор Prihoda в Латвии: тканевые воздуховоды Ø 100–2000 мм, EN 13501-1 B-s1,d0, до −68 % бюджета против металла. Расчёт за 24 ч.
+- [Цена тканевых воздуховодов: от чего зависит | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/cena/): От чего зависит цена тканевых воздуховодов, пример цеха 8 м (€102 129 vs €32 061, до −68 %) и бесплатный расчёт за 24 часа.
+- [Калькулятор расчёта воздуховодов: площадь, диаметр, скорость](__ORIGIN__/ru/tkanevye-vozduhovody/kalkulyator-vozduhovodov/): Рассчитайте площадь круглых и прямоугольных воздуховодов (м²), диаметр и скорость воздуха. Сравните с тканевым решением Prihoda.
+- [Материалы Prihoda: 10 марок тканей, ART, Recycled, сертификаты](__ORIGIN__/ru/tkanevye-vozduhovody/materialy/): 10 марок технических тканей (EN 13501-1 B-s1,d0 и класс A), 9 стандартных цветов RAL, Prihoda Recycled EPD 2026 и ISO Class 4.
+- [Prihoda ART: 9 стандартных цветов и печать логотипов](__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-art/): 9 стандартных цветов RAL/Pantone без доплаты и полноцветная печать на тканевых воздуховодах для офисов, магазинов и фитнес-клубов.
+- [Prihoda Recycled: 100 % REPREVE PET, 20 лет гарантии, EPD](__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-recycled/): 1 м² ткани = 13 переработанных ПЭТ-бутылок. 20 лет гарантии и официальная декларация EPD 2026 для зданий BREEAM/LEED.
+- [Сертификаты: EN 13501-1 (B-s1,d0 / класс A), ISO 4 | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/materialy/sertifikaty/): Официальные сертификаты Prihoda: EN 13501-1 B-s1,d0 и класс A (NHE), UL 723, ISO 14644-1 Class 4, OEKO-TEX 100 и EPD 2026.
+- [10 марок тканей Prihoda: PMI, PMS, Recycled, стеклоткань NHE](__ORIGIN__/ru/tkanevye-vozduhovody/materialy/tkani/): Непрерывные волокна без пыления (ISO Class 4), прочность 1800/1000 Н, EN 13501-1 B-s1,d0 и стеклоткань NHE класса A.
+- [Prihoda в Латвии — SIA Prihoda.lv, расчёт и поставка](__ORIGIN__/ru/tkanevye-vozduhovody/prihoda-latviya/): Дмитрий Иванцов, Рига: контактное лицо официального дистрибьютора Prihoda в Латвии. Инженерный расчёт за 24 ч и поставка по спецификации.
+- [Применение тканевых воздуховодов: склады, цеха, пищепром](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/): Инженерные решения с брошюрами Prihoda: склады, производство, пищевая промышленность, спорт, бассейны и офисы.
+- [Вентиляция офисов, HoReCa и чистых помещений ISO 4 | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ofisy-horeca-chistye-pomeshcheniya/): Ткани из непрерывных волокон без пыления (ISO 14644-1 Class 4), потолочные диффузоры SquAireTex и Prihoda Recycled для зданий BREEAM.
+- [Вентиляция пищевых производств и холодильных камер | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/pishcheprom-i-holod/): Микроперфорация без заветривания продукта и конденсата, антибактериальные ткани, DefrosTex для оттайки. Расчёт за 24 ч.
+- [Вентиляция бассейнов, спортзалов и торговых помещений | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/sport-bassejny-torgovlya/): Тканевые воздуховоды не ржавеют в хлорированной среде бассейнов, не мешают игре в спортзалах и доступны в 9 цветах Prihoda ART.
+- [Вентиляция производства и цеха: расчёт и тканевые воздуховоды](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-cehov/): Как организовать подачу воздуха в цехе без сквозняков: расчёт, пример стоимости цеха 8 м (до −68 %) и бесплатный проект за 24 ч.
+- [Вентиляция склада: нормы, расчёт и тканевые воздуховоды](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-skladov/): Как обеспечить равномерный воздух и тепло на складе высотой 8–14 м между стеллажами. Нормы, сравнение с металлом и расчёт за 24 ч.
+- [Каталог продукции Prihoda: приточные, вытяжные, спецмодули](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/): Полный ассортимент систем Prihoda: приточные и вытяжные воздуховоды, утеплённые системы, сопла, SquAireTex, мембранные диффузоры и QuieTex.
+- [Тканевые диффузоры и дальнобойные сопла (0–30 м) | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/diffuzory-i-sopla/): Микроперфорация (0–3 м), карманы Pockets (3–12 м) и регулируемые сопла (10–30 м) для складов и цехов. Расчёт за 24 ч.
+- [Приточные тканевые воздуховоды Prihoda (Ø 100–2000 mm)](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/): 7 форм сечения, микроперфорация и сопла до 30 м, соединения на молнии. Поставка по спецификации + бесплатный расчёт за 24 ч.
+- [Спецмодули Prihoda: SquAireTex, QuieTex, DefrosTex](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/specmoduli/): Потолочные диффузоры SquAireTex, мембраны зима/лето с Belimo, шумоглушители QuieTex и DefrosTex для холодильных камер.
+- [Вытяжные и утеплённые тканевые воздуховоды | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/vytyazhnye-i-uteplennye/): Тканевые вытяжные системы с каркасом Helix и двухстенные утеплённые воздуховоды для транзита без конденсата. Спецификация и расчёт за 24 ч.
+- [Проектировщикам: Air Tailor 2, CFD и Revit | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/): Бесплатный аэродинамический расчёт Air Tailor 2, CFD-моделирование и 2D/3D чертежи Revit Model Maker для вашего проекта.
+- [Тканевые или металлические воздуховоды: цена (−68 %), вес, сквозняк](__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/): Реальное сравнение стоимости (€102 129 против €32 061), вес на метр, распределение воздуха, пожаробезопасность и когда металл лучше.
+- [Частые вопросы о тканевых воздуховодах | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/): Ответы о цене, классе горючести EN 13501-1, сроке службы (до 20 лет), конденсате и монтаже.
+- [Воздухообмен помещения: расчёт + таблица EN 16798-1](__ORIGIN__/ru/tkanevye-vozduhovody/vozduhoobmen-pomeshcheniya/): Формула Q = V × n, нормы EN 16798-1, таблица по типам помещений и пример расчёта для склада 60 × 30 × 10 м.
+- [Заказать расчёт Prihoda за 24 ч и поставку | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/zakazat/): Пришлите план помещения — за 24 часа подготовим расчёт Air Tailor 2 и спецификацию поставки с завода в Чехии (99 % поставок в срок).
+
+## English Pages (EN)
+- [Prihoda Fabric Air Ducts — 24h Engineering & Supply](__ORIGIN__/en/fabric-air-ducts/): Prihoda textile air dispersion systems Ø 100–2000 mm, EN 13501-1 B-s1,d0, up to 68% lower cost vs metal. Free Air Tailor 2 calculation in 24h.
+- [Air Change Rate Guide: Formula, EN 16798-1 Table & Example](__ORIGIN__/en/fabric-air-ducts/air-change-rate/): Formula Q = V × n, EN 16798-1 rates, heat-load sizing and a worked example for a 60 × 30 × 10 m warehouse.
+- [Fabric Duct Applications: Warehouses, Factories, Food & Sport](__ORIGIN__/en/fabric-air-ducts/applications/): Prihoda fabric ducting by sector: logistics warehouses, production halls, food & cold storage, pools, retail, offices and cleanrooms.
+- [Office, HoReCa & ISO Class 4 Cleanroom Ducting | Prihoda](__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/): Non-shedding endless-fibre fabrics certified to ISO 14644-1 Class 4, SquAireTex ceiling diffusers and LEED/BREEAM Recycled EPD.
+- [Food Processing & Cold Storage Air Distribution | Prihoda](__ORIGIN__/en/fabric-air-ducts/applications/food-cold/): Zero condensation, draught-free microperforation preventing product dehydration, DefrosTex evaporator defrosting and ISO 4 fabrics.
+- [Industrial & Production Hall Ventilation | Prihoda](__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/): Engineered fabric air distribution for workshops and factories: EN 13501-1 B-s1,d0, 8 m hall cost case (−68% vs metal), 24h sizing.
+- [Swimming Pool, Sports Hall & Retail Fabric Ducts | Prihoda](__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/): Chlorine-resistant fabric ducts for pools, low-velocity draught-free airflow for sports halls and Prihoda ART colours for retail.
+- [Warehouse Ventilation: Sizing, Destratification & Fabric Ducts](__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/): Air change norms, rack-aisle air distribution up to 30 m throw and up to 68% cost savings vs spiral metal. Free 24h sizing.
+- [Air Duct Area & Sizing Calculator (Round & Rectangular)](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/): Calculate duct surface area (m²), equivalent diameter and air velocity in seconds — plus request a free 24h Air Tailor 2 textile design.
+- [For HVAC Engineers: Air Tailor 2, CFD & Revit | Prihoda](__ORIGIN__/en/fabric-air-ducts/engineering/): Free 24-hour airflow design in Air Tailor 2, CFD visualisations, pressure-loss reports and Revit Model Maker export.
+- [Fabric vs Metal (Spiral) Ductwork: Cost (−68%), Weight & Pros](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/): Real cost case (€102,129 vs €32,061), weight per metre, air dispersion, EN 13501-1 fire class and when spiral metal is still better.
+- [Fabric Air Ducts FAQ: Cost, Fire Class, Lifespan | Prihoda](__ORIGIN__/en/fabric-air-ducts/faq/): Clear engineering answers on pricing vs metal, EN 13501-1 fire ratings, condensation prevention, lifespan and zip installation.
+- [Prihoda Materials: 10 Fabrics, ART, Recycled & Certificates](__ORIGIN__/en/fabric-air-ducts/materials/): 10 engineered fabrics (EN 13501-1 B-s1,d0 and Class A), 9 standard colours, Recycled EPD 2026 and ISO Class 4 cleanroom compliance.
+- [Certificates: EN 13501-1 (B-s1,d0 / Class A), ISO 4 | Prihoda](__ORIGIN__/en/fabric-air-ducts/materials/certificates/): Official Prihoda test reports and PDFs: EN 13501-1 B-s1,d0 & Class A, UL 723, ISO 14644-1 Class 4, OEKO-TEX 100, EPD 2026.
+- [10 Prihoda Duct Fabrics: PMI, PMS, Recycled & Glass NHE](__ORIGIN__/en/fabric-air-ducts/materials/fabrics/): Endless-fibre fabrics (zero shedding, ISO Class 4), 1800/1000 N strength, EN 13501-1 B-s1,d0 and Class A glass fabric NHE.
+- [Prihoda ART: 9 Standard Colours & Custom Fabric Printing](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/): 9 standard RAL/Pantone colours at no extra cost plus custom logo and pattern printing for retail, gyms and offices.
+- [Prihoda Recycled: 100 % REPREVE PET, 20-Year Warranty, EPD](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/): 1 m² = 13 recycled PET bottles, 20-year warranty and official EPD 2026 declaration for green building certification.
+- [Request a Free 24h Calculation & Supply Quote | Prihoda](__ORIGIN__/en/fabric-air-ducts/order/): Send your floor plan for a free Air Tailor 2 design within 24 hours and complete specification supply with suspension kit.
+- [Fabric Air Duct Cost: Pricing Factors & Metal Comparison](__ORIGIN__/en/fabric-air-ducts/price/): What drives fabric ductwork pricing, manufacturer cost case (€102,129 metal vs €32,061 Prihoda, up to −68%) and a 24h quote.
+- [Prihoda Distributor & Engineering Partner in Latvia | Dmitrijs Ivancovs](__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/): Dmitrijs Ivancovs, 25 years in HVAC commissioning, official Prihoda Latvia distributor contact. 24h Air Tailor 2 calculation and supply.
+- [Prihoda Product Catalogue: Supply, Extract & Modules](__ORIGIN__/en/fabric-air-ducts/products/): Full Prihoda product range: supply and extract ducts, insulated ducting, nozzles, SquAireTex, membrane diffusers and QuieTex.
+- [Extract & Insulated Fabric Ducts | Prihoda](__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/): Fabric exhaust ducts with Helix tensioning and double-wall insulated textile ducts for condensation-free air transfer.
+- [Fabric Diffusers & Long-Throw Nozzles (0–30 m) | Prihoda](__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/): Microperforation (0–3 m), Fabric Pockets (3–12 m) and adjustable nozzles (10–30 m) for draught-free hall air distribution.
+- [Special Modules: SquAireTex, Membrane, QuieTex, DefrosTex](__ORIGIN__/en/fabric-air-ducts/products/special-modules/): Ceiling SquAireTex, winter/summer membrane ducts with Belimo actuator, QuieTex silencers and DefrosTex evaporator defrosters.
+- [Supply Fabric Air Ducts & Air Socks | Prihoda](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/): Prihoda supply fabric ducting Ø 100–2000 mm, lengths up to 200 m, microperforation to big nozzles, Zip joints. Free Air Tailor 2 sizing in 24h.

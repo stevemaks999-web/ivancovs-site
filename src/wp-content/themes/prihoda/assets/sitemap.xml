@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/air-change-rate/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/vozduhoobmen-pomeshcheniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/air-change-rate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ofisy-horeca-chistye-pomeshcheniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/food-cold/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/pishcheprom-i-holod/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/food-cold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-cehov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/sport-bassejny-torgovlya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-skladov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/kalkulyator-vozduhovodov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/engineering/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/projektetajiem/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/engineering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/projektetajiem/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/jautajumi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/jautajumi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/materials/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/materials/certificates/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/sertifikaty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/materials/fabrics/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/tkani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/fabrics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/order/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pasutit/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/zakazat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/order/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pasutit/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/price/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/cena/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/cena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/price/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/cena/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/prihoda-latviya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/products/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/vytyazhnye-i-uteplennye/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/diffuzory-i-sopla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/products/special-modules/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/specmoduli/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/special-modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/cena/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/cena/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/cena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/price/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/cena/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/vozduhoobmen-pomeshcheniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/air-change-rate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/kalkulyator-vozduhovodov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/jautajumi/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/jautajumi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/jautajumi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/materiali/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/tkani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/fabrics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/sertifikaty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pasutit/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pasutit/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/zakazat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/order/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pasutit/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ofisy-horeca-chistye-pomeshcheniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-skladov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/pishcheprom-i-holod/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/food-cold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-cehov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/sport-bassejny-torgovlya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/prihoda-latviya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/produkti/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/diffuzory-i-sopla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/vytyazhnye-i-uteplennye/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/specmoduli/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/special-modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/projektetajiem/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/projektetajiem/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/engineering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/projektetajiem/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/cena/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/cena/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/cena/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/price/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/cena/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/kalkulyator-vozduhovodov/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/kalkulyator-vozduhovodov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/materialy/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-art/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-art/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-recycled/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/materialy/sertifikaty/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/sertifikaty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/materialy/tkani/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/materialy/tkani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/materials/fabrics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/prihoda-latviya/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/prihoda-latviya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/prihoda-latvija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ofisy-horeca-chistye-pomeshcheniya/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ofisy-horeca-chistye-pomeshcheniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/pishcheprom-i-holod/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/pishcheprom-i-holod/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/food-cold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/sport-bassejny-torgovlya/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/sport-bassejny-torgovlya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-cehov/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-cehov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-skladov/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-skladov/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/diffuzory-i-sopla/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/diffuzory-i-sopla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/specmoduli/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/specmoduli/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/special-modules/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/vytyazhnye-i-uteplennye/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/vytyazhnye-i-uteplennye/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/produkti/nosuces-un-siltinatie/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/projektetajiem/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/engineering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/projektetajiem/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/jautajumi/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/jautajumi/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/vozduhoobmen-pomeshcheniya/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/vozduhoobmen-pomeshcheniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/air-change-rate/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/"/>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/zakazat/</loc>
+    <xhtml:link rel="alternate" hreflang="lv-LV" href="__ORIGIN__/auduma-gaisa-vadi/pasutit/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/zakazat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/order/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pasutit/"/>
+  </url>
+</urlset>
