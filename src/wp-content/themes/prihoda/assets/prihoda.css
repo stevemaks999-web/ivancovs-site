@@ -78,6 +78,9 @@ tr.best td{background:#f0f6fc}
 .mod{padding:22px 0;border-bottom:1px solid var(--line)}.mod:last-child{border:0}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin:10px 0 0;max-width:70ch}
 .form{display:grid;gap:14px;max-width:640px}.form label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.form label.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;line-height:1.45;cursor:pointer}
+.form label.consent input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
+.form label.consent a{color:var(--blue);text-decoration:underline}
 .form input,.form select,.form textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:2px}
 footer{background:#111827;color:#d1d5db;padding:40px 0;font-size:14px}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
