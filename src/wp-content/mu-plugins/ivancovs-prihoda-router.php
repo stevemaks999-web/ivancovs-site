@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Ivancovs: портал Prihoda (третья тема, Волна 1 LV + EN)
- * Description: Адреса /auduma-gaisa-vadi/... (LV) и /en/fabric-air-ducts/... (EN) показываются темой prihoda (50 страниц Волны 1). Прежние адреса /fabric-air-ducts/... перенаправляются 301 на /en/fabric-air-ducts/... Работает только на тестовом сайте dev.ivancovs.com, на боевом ничего не делает. Тему аренды (ivancovs) и Hazel не меняет.
+ * Plugin Name: Ivancovs: портал Prihoda (третья тема, Волна 1 LV + RU + EN)
+ * Description: Адреса /auduma-gaisa-vadi/... (LV), /ru/tkanevye-vozduhovody/... (RU) и /en/fabric-air-ducts/... (EN) показываются темой prihoda (75 страниц Волны 1). Прежние адреса /fabric-air-ducts/... перенаправляются 301 на /en/fabric-air-ducts/... Работает только на тестовом сайте dev.ivancovs.com, на боевом ничего не делает. Тему аренды (ivancovs) и Hazel не меняет.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,8 +18,9 @@ function prihoda_is_staging() {
 /** Префиксы языковых веток портала: префикс URL => префикс файла в pages/. */
 function prihoda_lang_roots() {
 	return array(
-		'auduma-gaisa-vadi'   => 'lv',
-		'en/fabric-air-ducts' => 'en',
+		'auduma-gaisa-vadi'       => 'lv',
+		'ru/tkanevye-vozduhovody' => 'ru',
+		'en/fabric-air-ducts'     => 'en',
 	);
 }
 
