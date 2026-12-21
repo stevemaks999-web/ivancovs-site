@@ -876,6 +876,11 @@ add_action( 'ivs_book_release_unpaid', function () {
 	foreach ( $ids as $oid ) {
 		$order = wc_get_order( $oid );
 		if ( $order && 'pending' === $order->get_status() ) {
+			// Оплату Klix сначала сверяем у банка: обратный вызов может не дойти, а покупатель
+			// мог закрыть вкладку сразу после оплаты. Оплаченный заказ не отменяем.
+			if ( function_exists( 'ivs_klix_confirm' ) && ivs_klix_confirm( $order ) ) {
+				continue;
+			}
 			$order->update_status( 'cancelled', 'Не оплачен 30 минут, даты освобождены.' );
 		}
 	}

@@ -181,9 +181,11 @@ if ( class_exists( 'WC_Payment_Gateway' ) && ! class_exists( 'IVS_Gateway_Klix' 
 				'success_redirect' => $this->get_return_url( $order ),
 				'failure_redirect' => add_query_arg( 'fail', 1, $ret ),
 				'cancel_redirect'  => add_query_arg( 'cancel', 1, $ret ),
-				'due'              => time() + 3600,
+				// Неоплаченный заказ отменяется через 30 минут (ivs_book_release_unpaid), поэтому
+				// страница Klix перестаёт принимать оплату раньше: через 25 минут.
+				'due'              => time() + 25 * MINUTE_IN_SECONDS,
 				'purchase'         => array(
-					'language'   => 'lv',
+					'language'   => function_exists( 'ivs_order_lang' ) ? ivs_order_lang( $order ) : 'lv',
 					'due_strict' => true,
 					'currency'   => 'EUR',
 					'products'   => array( array(
@@ -201,9 +203,9 @@ if ( class_exists( 'WC_Payment_Gateway' ) && ! class_exists( 'IVS_Gateway_Klix' 
 			if ( is_wp_error( $r ) || ! in_array( $r[0], array( 200, 201 ), true ) || empty( $r[1]['checkout_url'] ) ) {
 				$order->add_order_note( 'Klix: не удалось создать покупку. ' . ( is_wp_error( $r ) ? $r->get_error_message() : $r[0] . ' ' . wp_json_encode( $r[1] ) ) );
 				throw new Exception( ivs_t(
-					'Neizdevās izveidot maksājumu. Mēģiniet vēlreiz vai izvēlieties apmaksu skaidrā naudā.',
-					'Не удалось создать платёж. Попробуйте ещё раз или выберите оплату наличными.',
-					'Could not create the payment. Please try again or choose cash on pickup.'
+					'Neizdevās izveidot maksājumu. Mēģiniet vēlreiz vai izvēlieties apmaksu saņemšanas brīdī.',
+					'Не удалось создать платёж. Попробуйте ещё раз или выберите оплату при получении.',
+					'Could not create the payment. Please try again or choose payment on pickup.'
 				) );
 			}
 			$order->update_meta_data( '_ivs_klix_id', $r[1]['id'] );
