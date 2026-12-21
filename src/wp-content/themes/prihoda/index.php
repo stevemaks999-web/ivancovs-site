@@ -15,13 +15,16 @@ if ( ! preg_match( '/^[a-z0-9_-]+$/i', $slug ) || ! is_readable( $file ) ) {
 	echo 'Not found';
 	return;
 }
-$origin = untrailingslashit( home_url( '/' ) );
-$site   = trailingslashit( home_url( '/' ) );
-$assets = trailingslashit( get_template_directory_uri() ) . 'assets/';
+// Всегда текущий домен БЕЗ Polylang-префиксов (/ru/glavnaya/, /en/home-en/).
+$origin = function_exists( 'prihoda_origin' ) ? prihoda_origin() : untrailingslashit( (string) get_option( 'home' ) );
+$site   = $origin . '/';
+$assets = $origin . '/wp-content/themes/prihoda/assets/';
+$css_f  = get_template_directory() . '/assets/prihoda.css';
+$css_v  = is_readable( $css_f ) ? (string) filemtime( $css_f ) : '1';
 $html   = (string) file_get_contents( $file );
 $html   = str_replace(
-	array( '__ORIGIN__', '__SITE__', '__A__', '__D__' ),
-	array( $origin, $site, $assets, $assets . 'docs/' ),
+	array( '__ORIGIN__', '__SITE__', '__A__prihoda.css', '__A__', '__D__' ),
+	array( $origin, $site, $assets . 'prihoda.css?v=' . $css_v, $assets, $assets . 'docs/' ),
 	$html
 );
 header( 'X-Robots-Tag: noindex, nofollow' );

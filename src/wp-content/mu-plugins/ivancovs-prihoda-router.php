@@ -53,6 +53,18 @@ function prihoda_maybe_redirect_legacy() {
 }
 prihoda_maybe_redirect_legacy();
 
+/** Корень текущего домена без Polylang-префиксов (/ru/glavnaya/, /en/home-en/). */
+function prihoda_origin() {
+	if ( ! empty( $_SERVER['HTTP_HOST'] ) ) { // phpcs:ignore
+		$host   = strtolower( preg_replace( '/[^a-z0-9.\-:]/i', '', (string) $_SERVER['HTTP_HOST'] ) ); // phpcs:ignore
+		$scheme = ( ! empty( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) || ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $_SERVER['HTTP_X_FORWARDED_PROTO'] ) ? 'https' : 'https'; // phpcs:ignore
+		if ( '' !== $host ) {
+			return $scheme . '://' . $host;
+		}
+	}
+	return untrailingslashit( (string) get_option( 'home' ) );
+}
+
 /** Отдаёт отдельные llms.txt, llms-full.txt и sitemap.xml витрины Prihoda (только на staging). */
 function prihoda_maybe_serve_meta_file() {
 	if ( ! prihoda_is_staging() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
@@ -75,7 +87,7 @@ function prihoda_maybe_serve_meta_file() {
 	if ( ! is_readable( $file ) ) {
 		return;
 	}
-	$origin = untrailingslashit( home_url( '/' ) );
+	$origin = prihoda_origin();
 	$body   = str_replace( '__ORIGIN__', $origin, (string) file_get_contents( $file ) );
 	status_header( 200 );
 	header( 'X-Robots-Tag: noindex, nofollow' );

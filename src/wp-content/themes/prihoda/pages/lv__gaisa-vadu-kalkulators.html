@@ -123,7 +123,7 @@ function calc1(){
   var wm=area*steelKgPerM2(deq),wp=area*0.215;
   document.getElementById('dc_area').textContent=area.toFixed(1)+' m²';
   document.getElementById('dc_cs').textContent=cs.toFixed(3);
-  document.getElementById('dc_deq').textContent=Math.round(deq)+' mm';
+  document.getElementById('dc_deq').textContent=Math.round(deq);
   document.getElementById('dc_vel').textContent=vel>0?vel.toFixed(2)+' m/s':'—';
   document.getElementById('dc_wm').textContent=Math.round(wm);
   document.getElementById('dc_wp').textContent=wp.toFixed(1);
@@ -156,10 +156,10 @@ function calc2(){
   var cs=Math.PI*Math.pow(dStd/1000,2)/4;
   var vr=(Q/3600)/cs;
   var a1=Math.PI*(dStd/1000);
-  document.getElementById('dc2_de').textContent=Math.round(dExact)+' mm';
+  document.getElementById('dc2_de').textContent=Math.round(dExact);
   document.getElementById('dc2_ds').textContent='Ø '+dStd+' mm';
-  document.getElementById('dc2_vr').textContent=vr.toFixed(2)+' m/s';
-  document.getElementById('dc2_a1').textContent=a1.toFixed(2)+' m²';
+  document.getElementById('dc2_vr').textContent=vr.toFixed(2);
+  document.getElementById('dc2_a1').textContent=a1.toFixed(2);
   badge(document.getElementById('dc2_status'),vr);
   var s='Q='+Q+' m³/h, Prihoda Ø '+dStd+' mm ('+vr.toFixed(2)+' m/s)';
   document.getElementById('dc_send2').href=orderBase+'?room='+encodeURIComponent(s)+'&task='+encodeURIComponent(C.prefix+s)+'#request';

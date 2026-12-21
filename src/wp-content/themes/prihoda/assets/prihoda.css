@@ -6,13 +6,15 @@ a{color:var(--blue)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .draft-bar{background:#111827;color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.02em}
 header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
-header.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.1}
-.brand b{font-size:26px;letter-spacing:-.02em;color:var(--blue)}
-.brand span{font-size:11px;color:var(--mut)}
-nav.main{display:flex;gap:16px;flex:1;flex-wrap:nowrap;white-space:nowrap}
-nav.main a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;max-width:1320px}
+.brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.1;flex-shrink:0}
+.brand b{font-size:24px;letter-spacing:-.02em;color:var(--blue)}
+.brand span{font-size:11px;color:var(--mut);white-space:nowrap}
+nav.main{display:flex;gap:14px;flex:1;flex-wrap:nowrap;white-space:nowrap;min-width:0}
+nav.main a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
 nav.main a:hover,nav.main a[aria-current]{border-color:var(--blue)}
+header.top .btn{padding:9px 14px;font-size:13px;white-space:nowrap;flex-shrink:0}
+@media(min-width:1080px){header.top .wrap{flex-wrap:nowrap}}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border:1px solid var(--blue);border-radius:2px;cursor:pointer;font-family:inherit}
 .btn:hover{background:#003f77}
 .btn.ghost{background:#fff;color:var(--blue)}
@@ -78,8 +80,8 @@ tr.best td{background:#f0f6fc}
 .mod{padding:22px 0;border-bottom:1px solid var(--line)}.mod:last-child{border:0}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin:10px 0 0;max-width:70ch}
 .form{display:grid;gap:14px;max-width:640px}.form label{display:grid;gap:5px;font-size:14px;font-weight:600}
-.form label.consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;line-height:1.45;cursor:pointer}
-.form label.consent input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
+.form label.consent{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;line-height:1.45;cursor:pointer;text-align:left}
+.form label.consent input[type=checkbox]{width:18px;height:18px;min-width:18px;margin:2px 0 0;padding:0;flex:0 0 18px;display:inline-block}
 .form label.consent a{color:var(--blue);text-decoration:underline}
 .form input,.form select,.form textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:2px}
 footer{background:#111827;color:#d1d5db;padding:40px 0;font-size:14px}
@@ -252,8 +254,9 @@ html[data-theme=dark] .tr{background:rgba(148,163,184,.12)}
 .btn.wa:hover{background:linear-gradient(180deg,#3adb77,#23b659 55%,#1a9a49)}
 
 /* --- Wave 1 additions: lang switcher, AI box, calculator, formulas, membrane --- */
-.lang-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;background:var(--bg);flex-shrink:0}
-.lang-sw a,.lang-sw span{padding:7px 10px;text-decoration:none;color:var(--mut);line-height:1}
+.lang-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;background:var(--bg);flex-shrink:0;white-space:nowrap}
+.lang-sw a,.lang-sw span{padding:7px 9px;text-decoration:none;color:var(--mut);line-height:1;border-right:1px solid var(--line)}
+.lang-sw a:last-child,.lang-sw span:last-child{border-right:0}
 .lang-sw span.cur{background:var(--blue);color:#fff}
 .lang-sw a:hover{color:var(--blue);background:var(--bg2)}
 html[data-theme=dark] .lang-sw{background:#141c28;border-color:#263244}
