@@ -49,8 +49,11 @@ function ivs_klix_api( $method, $path, $body = null ) {
 	return array( (int) wp_remote_retrieve_response_code( $res ), is_array( $j ) ? $j : array() );
 }
 
-/** Сверяем покупку с заказом у Klix и, если всё совпало, отмечаем заказ оплаченным. */
-function ivs_klix_confirm( $order ) {
+/**
+ * Сверяем покупку с заказом у Klix и, если всё совпало, отмечаем заказ оплаченным.
+ * $via пишется в заметку заказа: видно, каким путём пришло подтверждение.
+ */
+function ivs_klix_confirm( $order, $via = '' ) {
 	if ( ! $order instanceof WC_Order || 'klix' !== $order->get_payment_method() ) {
 		return false;
 	}
@@ -76,7 +79,7 @@ function ivs_klix_confirm( $order ) {
 		return false;
 	}
 	$order->payment_complete( $pid );
-	$order->add_order_note( 'Klix: оплата подтверждена, покупка ' . $pid );
+	$order->add_order_note( 'Klix: оплата подтверждена' . ( $via ? ' (' . $via . ')' : '' ) . ', покупка ' . $pid );
 	return true;
 }
 
@@ -89,7 +92,13 @@ add_action( 'rest_api_init', function () {
 		'callback'            => function ( WP_REST_Request $req ) {
 			$order = wc_get_order( absint( $req->get_param( 'order' ) ) );
 			if ( $order && hash_equals( (string) $order->get_order_key(), (string) $req->get_param( 'key' ) ) ) {
-				ivs_klix_confirm( $order );
+				// Один раз отмечаем, что уведомление Klix дошло до сайта (даже если заказ уже оплачен).
+				if ( ! $order->get_meta( '_ivs_klix_cb' ) ) {
+					$order->update_meta_data( '_ivs_klix_cb', time() );
+					$order->add_order_note( 'Klix: уведомление о платеже дошло до сайта' );
+					$order->save();
+				}
+				ivs_klix_confirm( $order, 'уведомление Klix' );
 			}
 			return new WP_REST_Response( array( 'ok' => true ), 200 );
 		},
@@ -100,7 +109,7 @@ add_action( 'rest_api_init', function () {
 add_action( 'woocommerce_before_thankyou', function ( $order_id ) {
 	$order = wc_get_order( $order_id );
 	if ( $order && 'klix' === $order->get_payment_method() && ! $order->is_paid() ) {
-		ivs_klix_confirm( $order );
+		ivs_klix_confirm( $order, 'покупатель вернулся на сайт' );
 	}
 } );
 
@@ -113,7 +122,7 @@ add_action( 'template_redirect', function () {
 	if ( ! $order || ! hash_equals( (string) $order->get_order_key(), (string) ( $_GET['key'] ?? '' ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return;
 	}
-	if ( ivs_klix_confirm( $order ) ) {
+	if ( ivs_klix_confirm( $order, 'покупатель вернулся на сайт' ) ) {
 		wp_safe_redirect( $order->get_checkout_order_received_url() );
 		exit;
 	}
