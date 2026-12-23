@@ -330,5 +330,9 @@ add_action( 'parse_request', function () {
 		header( 'X-Robots-Tag: noindex, nofollow', true );
 	}
 	readfile( $file ); // собирается scripts/build_llms.py
+	if ( function_exists( 'prihoda_is_enabled' ) && prihoda_is_enabled() ) {
+		// Витрина Prihoda: отдельное направление и отдельная компания, здесь только указатель на её файл.
+		echo "\n## Separate business direction\n\n- [Prihoda fabric air ducts, Latvia (SIA Prihoda.lv)](" . esc_url_raw( prihoda_origin() . '/auduma-gaisa-vadi/llms.txt' ) . "): Calculation and supply of textile air ducts. Separate company and offer, not part of the instrument rental above.\n";
+	}
 	exit;
 }, 0 );

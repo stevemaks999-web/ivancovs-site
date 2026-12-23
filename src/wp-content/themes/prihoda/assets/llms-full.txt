@@ -204,7 +204,7 @@ FAQs:
 - **Q:** How much does the Air Tailor 2 calculation cost?
   **A:** €0. We prepare the 2D/3D Air Tailor 2 layout, fabric choice, throw calculation and budget estimate free of charge within 24 hours.
 
-### Prihoda Distributor & Engineering Partner in Latvia | Dmitrijs Ivancovs
+### Prihoda Distributor in Latvia | Dmitrijs Ivancovs
 URL: __ORIGIN__/en/fabric-air-ducts/prihoda-distributor/
 Summary: Dmitrijs Ivancovs, 25 years in HVAC commissioning, official Prihoda Latvia distributor contact. 24h Air Tailor 2 calculation and supply.
 
@@ -626,7 +626,7 @@ FAQs:
 
 Documents: __ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf, __ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Adjustable-Nozzles-EN.pdf, __ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/BevelM-EN.pdf, __ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Pockets-EN.pdf
 
-### Приточные тканевые воздуховоды Prihoda (Ø 100–2000 mm)
+### Приточные тканевые воздуховоды Prihoda (Ø 100–2000 мм)
 URL: __ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/
 Summary: 7 форм сечения, микроперфорация и сопла до 30 м, соединения на молнии. Поставка по спецификации + бесплатный расчёт за 24 ч.
 
@@ -656,7 +656,7 @@ Documents: __ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Do
 URL: __ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/
 Summary: Бесплатный аэродинамический расчёт Air Tailor 2, CFD-моделирование и 2D/3D чертежи Revit Model Maker для вашего проекта.
 
-### Тканевые или металлические воздуховоды: цена (−68 %), вес, сквозняк
+### Тканевые или металлические воздуховоды: цена −68 % и вес
 URL: __ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/
 Summary: Реальное сравнение стоимости (€102 129 против €32 061), вес на метр, распределение воздуха, пожаробезопасность и когда металл лучше.
 
@@ -666,7 +666,7 @@ FAQs:
 - **Q:** Во сколько раз тканевый воздуховод легче металлического?
   **A:** На участке 100 м Ø 500 мм (площадь поверхности 157 м²) оцинковка 0,6 мм весит около 740 кг (без кронштейнов), а ткань Prihoda Classic PMS (215 г/м²) — всего около 34 кг.
 - **Q:** В каких случаях металлический воздуховод лучше ткани?
-  **A:** Metāls ir pareizā izvēle āra trasēm, augstspiediena stāvvadiem (> 500–800 Pa), karstu tauku tvaiku nosūcei virtuvēs, slēgtām šahtām bez gaisa sadales un vietām ar tiešu mehānisku triecienu risku.
+  **A:** Металл правильно выбирать для наружных трасс, стояков высокого давления (> 500–800 Па), вытяжки горячих жировых паров на кухнях, закрытых шахт без раздачи воздуха и мест с риском прямых механических ударов.
 - **Q:** Не шумнее ли тканевые воздуховоды металлических?
   **A:** При правильной скорости воздуха (4–6 м/с) тканевые воздуховоды часто тише, потому что текстиль не дребезжит и гасит высокие частоты; для особо тихих помещений добавляют шумоглушитель QuieTex.
 

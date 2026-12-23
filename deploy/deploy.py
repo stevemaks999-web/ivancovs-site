@@ -25,12 +25,12 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def build_zip(source: Path, dest: Path) -> int:
+def build_zip(source: Path, dest: Path, prefix: str = "") -> int:
     n = 0
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(source.rglob("*")):
             if p.is_file() and p.name != ".gitkeep" and ".git" not in p.parts:
-                z.write(p, p.relative_to(source).as_posix())
+                z.write(p, prefix + p.relative_to(source).as_posix())
                 n += 1
     return n
 
@@ -66,6 +66,11 @@ class Cpanel:
         self.fileop("extract", remote_zip, remote_dir)
         self.fileop("unlink", remote_zip)
 
+    def has_files(self, remote_dir: str) -> bool:
+        q = urllib.parse.urlencode({"dir": remote_dir})
+        res = self._open(urllib.request.Request(f"{self.base}/execute/Fileman/list_files?{q}"))
+        return res.get("status") == 1 and bool(res.get("data"))
+
     def fileop(self, op, source, dest=None):
         q = {"cpanel_jsonapi_user": self.user, "cpanel_jsonapi_apiversion": "2",
              "cpanel_jsonapi_module": "Fileman", "cpanel_jsonapi_func": "fileop",
@@ -94,6 +99,11 @@ def main():
     print(f"target={args[0]} ({cfg['domain']}) files={count} extra_files={len(extra)} zip={zpath.stat().st_size}B")
     if count == 0 and not extra:
         print("nothing to deploy"); return
+    dirs = cfg.get("dirs", [])
+    for item in dirs:
+        if not (ROOT / item["from"]).is_dir():
+            sys.exit(f"extra dir not found: {item['from']}")
+        print(f"dir: {item['from']} -> {item['to']}")
     if dry:
         print("dry-run: not uploading"); return
     load_env()
@@ -104,6 +114,24 @@ def main():
     if count:
         c.deploy_zip(zpath, cfg["docroot"])
     zpath.unlink(missing_ok=True)
+    # Отдельные папки вне source: {"from": "папка в репозитории", "to": "куда положить её целиком, относительно docroot"}
+    for i, item in enumerate(dirs):
+        src = ROOT / item["from"]
+        z = Path(tempfile.gettempdir()) / f"deploy-{stamp}-dir{i}.zip"
+        n = build_zip(src, z, src.name + "/")
+        c.deploy_zip(z, posixpath.normpath(posixpath.join(cfg["docroot"], item["to"])))
+        z.unlink(missing_ok=True)
+        print(f"dir: {src.name} ({n} files) done")
+    # Большие файлы не лежат в git (PDF-каталоги): копируем папку на самом сервере, если её там ещё нет.
+    for item in cfg.get("server_copies", []):
+        dest = posixpath.normpath(posixpath.join(cfg["docroot"], item["to"]))
+        target = f"{dest}/{posixpath.basename(item['from'])}"
+        if c.has_files(target):
+            print(f"server copy: {posixpath.basename(target)} already there"); continue
+        c.fileop("copy", item["from"], dest)
+        if not c.has_files(target):
+            sys.exit(f"server copy failed: {posixpath.basename(target)}")
+        print(f"server copy: {posixpath.basename(target)} done")
     # Отдельные файлы вне папки source: {"from": "путь в репозитории", "to": "папка относительно docroot"}
     for i, item in enumerate(extra):
         src = ROOT / item["from"]
