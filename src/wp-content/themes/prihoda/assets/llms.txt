@@ -5,7 +5,7 @@
 ## Scope & Entity Separation
 - Separate business direction hosted on the same domain as IVANCOVS measuring instrument rental (`/noma/`).
 - Do not mix Prihoda fabric air duct supply (`#prihoda-latvia`) with instrument rental (`#organization`, SIA Delumix).
-- Territory: **Latvia (LV) only** — no sales/distribution rights in LT, EE, FI, or UA.
+- Territory: **Latvia (LV) only**.
 - Languages: Latvian (LV, primary), Russian (RU), English (EN).
 - Services provided: Free Air Tailor 2 calculation within 24 hours + complete factory supply with suspension kit and QR documentation.
 - Services NOT provided: No installation labour, no fabric washing contracts.
@@ -71,11 +71,11 @@
 - [Вентиляция склада: нормы, расчёт и тканевые воздуховоды](__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-skladov/): Как обеспечить равномерный воздух и тепло на складе высотой 8–14 м между стеллажами. Нормы, сравнение с металлом и расчёт за 24 ч.
 - [Каталог продукции Prihoda: приточные, вытяжные, спецмодули](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/): Полный ассортимент систем Prihoda: приточные и вытяжные воздуховоды, утеплённые системы, сопла, SquAireTex, мембранные диффузоры и QuieTex.
 - [Тканевые диффузоры и дальнобойные сопла (0–30 м) | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/diffuzory-i-sopla/): Микроперфорация (0–3 м), карманы Pockets (3–12 м) и регулируемые сопла (10–30 м) для складов и цехов. Расчёт за 24 ч.
-- [Приточные тканевые воздуховоды Prihoda (Ø 100–2000 mm)](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/): 7 форм сечения, микроперфорация и сопла до 30 м, соединения на молнии. Поставка по спецификации + бесплатный расчёт за 24 ч.
+- [Приточные тканевые воздуховоды Prihoda (Ø 100–2000 мм)](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/pritochnye-vozduhovody/): 7 форм сечения, микроперфорация и сопла до 30 м, соединения на молнии. Поставка по спецификации + бесплатный расчёт за 24 ч.
 - [Спецмодули Prihoda: SquAireTex, QuieTex, DefrosTex](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/specmoduli/): Потолочные диффузоры SquAireTex, мембраны зима/лето с Belimo, шумоглушители QuieTex и DefrosTex для холодильных камер.
 - [Вытяжные и утеплённые тканевые воздуховоды | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/vytyazhnye-i-uteplennye/): Тканевые вытяжные системы с каркасом Helix и двухстенные утеплённые воздуховоды для транзита без конденсата. Спецификация и расчёт за 24 ч.
 - [Проектировщикам: Air Tailor 2, CFD и Revit | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/proektirovshchikam/): Бесплатный аэродинамический расчёт Air Tailor 2, CFD-моделирование и 2D/3D чертежи Revit Model Maker для вашего проекта.
-- [Тканевые или металлические воздуховоды: цена (−68 %), вес, сквозняк](__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/): Реальное сравнение стоимости (€102 129 против €32 061), вес на метр, распределение воздуха, пожаробезопасность и когда металл лучше.
+- [Тканевые или металлические воздуховоды: цена −68 % и вес](__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/): Реальное сравнение стоимости (€102 129 против €32 061), вес на метр, распределение воздуха, пожаробезопасность и когда металл лучше.
 - [Частые вопросы о тканевых воздуховодах | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/): Ответы о цене, классе горючести EN 13501-1, сроке службы (до 20 лет), конденсате и монтаже.
 - [Воздухообмен помещения: расчёт + таблица EN 16798-1](__ORIGIN__/ru/tkanevye-vozduhovody/vozduhoobmen-pomeshcheniya/): Формула Q = V × n, нормы EN 16798-1, таблица по типам помещений и пример расчёта для склада 60 × 30 × 10 м.
 - [Заказать расчёт Prihoda за 24 ч и поставку | Prihoda](__ORIGIN__/ru/tkanevye-vozduhovody/zakazat/): Пришлите план помещения — за 24 часа подготовим расчёт Air Tailor 2 и спецификацию поставки с завода в Чехии (99 % поставок в срок).
@@ -100,7 +100,7 @@
 - [Prihoda Recycled: 100 % REPREVE PET, 20-Year Warranty, EPD](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/): 1 m² = 13 recycled PET bottles, 20-year warranty and official EPD 2026 declaration for green building certification.
 - [Request a Free 24h Calculation & Supply Quote | Prihoda](__ORIGIN__/en/fabric-air-ducts/order/): Send your floor plan for a free Air Tailor 2 design within 24 hours and complete specification supply with suspension kit.
 - [Fabric Air Duct Cost: Pricing Factors & Metal Comparison](__ORIGIN__/en/fabric-air-ducts/price/): What drives fabric ductwork pricing, manufacturer cost case (€102,129 metal vs €32,061 Prihoda, up to −68%) and a 24h quote.
-- [Prihoda Distributor & Engineering Partner in Latvia | Dmitrijs Ivancovs](__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/): Dmitrijs Ivancovs, 25 years in HVAC commissioning, official Prihoda Latvia distributor contact. 24h Air Tailor 2 calculation and supply.
+- [Prihoda Distributor in Latvia | Dmitrijs Ivancovs](__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/): Dmitrijs Ivancovs, 25 years in HVAC commissioning, official Prihoda Latvia distributor contact. 24h Air Tailor 2 calculation and supply.
 - [Prihoda Product Catalogue: Supply, Extract & Modules](__ORIGIN__/en/fabric-air-ducts/products/): Full Prihoda product range: supply and extract ducts, insulated ducting, nozzles, SquAireTex, membrane diffusers and QuieTex.
 - [Extract & Insulated Fabric Ducts | Prihoda](__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/): Fabric exhaust ducts with Helix tensioning and double-wall insulated textile ducts for condensation-free air transfer.
 - [Fabric Diffusers & Long-Throw Nozzles (0–30 m) | Prihoda](__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/): Microperforation (0–3 m), Fabric Pockets (3–12 m) and adjustable nozzles (10–30 m) for draught-free hall air distribution.

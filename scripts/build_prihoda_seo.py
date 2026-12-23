@@ -90,7 +90,7 @@ def build_llms(pages: list[dict]) -> str:
         "## Scope & Entity Separation",
         "- Separate business direction hosted on the same domain as IVANCOVS measuring instrument rental (`/noma/`).",
         "- Do not mix Prihoda fabric air duct supply (`#prihoda-latvia`) with instrument rental (`#organization`, SIA Delumix).",
-        "- Territory: **Latvia (LV) only** — no sales/distribution rights in LT, EE, FI, or UA.",
+        "- Territory: **Latvia (LV) only**.",
         "- Languages: Latvian (LV, primary), Russian (RU), English (EN).",
         "- Services provided: Free Air Tailor 2 calculation within 24 hours + complete factory supply with suspension kit and QR documentation.",
         "- Services NOT provided: No installation labour, no fabric washing contracts.",

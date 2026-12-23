@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Ivancovs: портал Prihoda (третья тема, Волна 1 LV + RU + EN)
- * Description: Адреса /auduma-gaisa-vadi/... (LV), /ru/tkanevye-vozduhovody/... (RU) и /en/fabric-air-ducts/... (EN) показываются темой prihoda (75 страниц Волны 1). Прежние адреса /fabric-air-ducts/... перенаправляются 301 на /en/fabric-air-ducts/... Работает только на тестовом сайте dev.ivancovs.com, на боевом ничего не делает. Тему аренды (ivancovs) и Hazel не меняет.
+ * Description: Адреса /auduma-gaisa-vadi/... (LV), /ru/tkanevye-vozduhovody/... (RU) и /en/fabric-air-ducts/... (EN) показываются темой prihoda (75 страниц Волны 1). Прежние адреса /fabric-air-ducts/... перенаправляются 301 на /en/fabric-air-ducts/... На тестовом сайте dev.ivancovs.com работает всегда, на боевом только когда включён PRIHODA_PRODUCTION. Тему аренды (ivancovs) и Hazel не меняет.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,9 +10,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const PRIHODA_THEME = 'prihoda';
 
+/** Главный выключатель витрины на ivancovs.com: false = на боевом сайте витрины нет, true = открыта посетителям и Google. */
+const PRIHODA_PRODUCTION = false;
+
 /** Только тестовая установка: узнаём по папке, как в ivancovs-dev-activate-theme.php. */
 function prihoda_is_staging() {
 	return false !== strpos( wp_normalize_path( ABSPATH ), '/dev.ivancovs.com/' );
+}
+
+/** Витрина доступна: на тесте всегда, на боевом сайте по выключателю. */
+function prihoda_is_enabled() {
+	return prihoda_is_staging() || PRIHODA_PRODUCTION;
+}
+
+/** Вид для посетителей (без плашки черновика, с cookie-баннером). На тесте его показывает параметр ?final=1. */
+function prihoda_is_final_look() {
+	return ! prihoda_is_staging() || isset( $_GET['final'] ); // phpcs:ignore WordPress.Security.NonceVerification
 }
 
 /** Префиксы языковых веток портала: префикс URL => префикс файла в pages/. */
@@ -26,7 +39,7 @@ function prihoda_lang_roots() {
 
 /** 301-редирект со старого тестового адреса /fabric-air-ducts/... на /en/fabric-air-ducts/... */
 function prihoda_maybe_redirect_legacy() {
-	if ( ! prihoda_is_staging() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
+	if ( ! prihoda_is_enabled() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
 		return;
 	}
 	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : 'GET'; // phpcs:ignore
@@ -55,6 +68,9 @@ prihoda_maybe_redirect_legacy();
 
 /** Корень текущего домена без Polylang-префиксов (/ru/glavnaya/, /en/home-en/). */
 function prihoda_origin() {
+	if ( ! prihoda_is_staging() ) {
+		return 'https://ivancovs.com';
+	}
 	if ( ! empty( $_SERVER['HTTP_HOST'] ) ) { // phpcs:ignore
 		$host   = strtolower( preg_replace( '/[^a-z0-9.\-:]/i', '', (string) $_SERVER['HTTP_HOST'] ) ); // phpcs:ignore
 		$scheme = ( ! empty( $_SERVER['HTTPS'] ) && 'off' !== $_SERVER['HTTPS'] ) || ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $_SERVER['HTTP_X_FORWARDED_PROTO'] ) ? 'https' : 'https'; // phpcs:ignore
@@ -65,9 +81,9 @@ function prihoda_origin() {
 	return untrailingslashit( (string) get_option( 'home' ) );
 }
 
-/** Отдаёт отдельные llms.txt, llms-full.txt и sitemap.xml витрины Prihoda (только на staging). */
+/** Отдаёт отдельные llms.txt, llms-full.txt и sitemap.xml витрины Prihoda. */
 function prihoda_maybe_serve_meta_file() {
-	if ( ! prihoda_is_staging() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
+	if ( ! prihoda_is_enabled() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
 		return;
 	}
 	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : 'GET'; // phpcs:ignore
@@ -90,7 +106,9 @@ function prihoda_maybe_serve_meta_file() {
 	$origin = prihoda_origin();
 	$body   = str_replace( '__ORIGIN__', $origin, (string) file_get_contents( $file ) );
 	status_header( 200 );
-	header( 'X-Robots-Tag: noindex, nofollow' );
+	if ( prihoda_is_staging() ) {
+		header( 'X-Robots-Tag: noindex, nofollow' );
+	}
 	header( 'Content-Type: ' . $map[ $path ][1] );
 	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput
 	exit;
@@ -104,7 +122,7 @@ function prihoda_requested_page() {
 		return $res;
 	}
 	$res = '';
-	if ( ! prihoda_is_staging() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
+	if ( ! prihoda_is_enabled() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
 		return $res;
 	}
 	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : 'GET'; // phpcs:ignore
@@ -139,4 +157,37 @@ if ( '' !== prihoda_requested_page() ) {
 	add_action( 'template_redirect', static function () {
 		status_header( 200 );
 	}, 0 );
+	// В общей базе адрес сайта бывает dev.ivancovs.com: на боевом сайте меняем на основной (cookie-баннер, Tag Manager, учёт кликов).
+	if ( ! prihoda_is_staging() ) {
+		$prihoda_host = static function ( $url ) {
+			return is_string( $url ) ? str_replace( '//dev.ivancovs.com', '//ivancovs.com', $url ) : $url;
+		};
+		add_filter( 'home_url', $prihoda_host, 99 );
+		add_filter( 'site_url', $prihoda_host, 99 );
+	}
 }
+
+/**
+ * Страницы витрины готовые и не вызывают wp_head/wp_footer: иначе туда попали бы SEO-метки и скрипты аренды.
+ * Берём из этих мест только нужные общие части по имени файла: согласие на cookie, Tag Manager, учёт кликов.
+ */
+function prihoda_hook_part( $hook, array $files ) {
+	global $wp_filter;
+	if ( empty( $wp_filter[ $hook ] ) ) {
+		return '';
+	}
+	ob_start();
+	foreach ( $wp_filter[ $hook ]->callbacks as $list ) {
+		foreach ( $list as $cb ) {
+			if ( $cb['function'] instanceof Closure && in_array( basename( (string) ( new ReflectionFunction( $cb['function'] ) )->getFileName() ), $files, true ) ) {
+				call_user_func( $cb['function'] );
+			}
+		}
+	}
+	return (string) ob_get_clean();
+}
+
+/** Карта сайта витрины в общем индексе Yoast. */
+add_filter( 'wpseo_sitemap_index', static function ( $xml ) {
+	return prihoda_is_enabled() ? $xml . '<sitemap><loc>' . esc_url( prihoda_origin() . '/auduma-gaisa-vadi/sitemap.xml' ) . '</loc></sitemap>' : $xml;
+} );
