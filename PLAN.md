@@ -281,7 +281,8 @@
 - [x] Отдельный `llms.txt` / `llms-full.txt`, `sitemap.xml` и раздельная `Schema.org` (`#prihoda-latvia` отдельно от `#organization`) для Prihoda на том же домене; в корневой `llms.txt` добавить ссылку только при выходе с `dev` на основной сайт
 - [x] Соцсети Prihoda Latvija: тексты профилей на латышском, аватар и обложки
 - [x] Соцсети Prihoda Latvija: YouTube-канал @prihodalv создан и оформлен
-- [ ] Соцсети Prihoda Latvija: завести Instagram и TikTok, обновить действующую страницу Facebook
+- [x] Соцсети Prihoda Latvija: Instagram @prihodalv (бизнес-профиль) и TikTok @prihoda.lv созданы и оформлены
+- [ ] Соцсети Prihoda Latvija: получить доступ к действующей странице Facebook и обновить её
 - [ ] Продажа в других странах не ведётся (только Латвия) — при получении прав вернуться к расширению территорий
 
 ## Правила аренды
