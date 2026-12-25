@@ -903,8 +903,11 @@ function ivs_tg_screen_calls( $per = 'w' ) {
 	$t                   .= 'Нажатий «Позвонить»: <b>' . $c['call'] . "</b>\n";
 	$t                   .= 'Нажатий WhatsApp: <b>' . $c['wa'] . "</b>\n";
 	$t                   .= 'Оплаченных заказов: <b>' . $n . "</b>\n";
+	if ( array_sum( $c['prihoda'] ) || ( function_exists( 'prihoda_is_enabled' ) && prihoda_is_enabled() ) ) {
+		$t .= "\n🌀 <b>Prihoda</b> (отдельно от аренды)\n«Позвонить»: <b>" . $c['prihoda']['call'] . '</b> · WhatsApp: <b>' . $c['prihoda']['wa'] . '</b> · Почта: <b>' . $c['prihoda']['mail'] . "</b>\n";
+	}
 	if ( $c['src'] ) {
-		$t .= "\n<b>Откуда нажимали:</b>\n";
+		$t .= "\n<b>Откуда нажимали (аренда):</b>\n";
 		foreach ( array_slice( $c['src'], 0, 8, true ) as $s => $k ) {
 			$t .= '• ' . ivs_tg_h( $s ) . ': ' . $k . "\n";
 		}

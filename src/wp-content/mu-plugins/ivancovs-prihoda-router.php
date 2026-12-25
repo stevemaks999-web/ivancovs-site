@@ -191,3 +191,35 @@ function prihoda_hook_part( $hook, array $files ) {
 add_filter( 'wpseo_sitemap_index', static function ( $xml ) {
 	return prihoda_is_enabled() ? $xml . '<sitemap><loc>' . esc_url( prihoda_origin() . '/auduma-gaisa-vadi/sitemap.xml' ) . '</loc></sitemap>' : $xml;
 } );
+
+/** Ссылка на витрину для шапки ivancovs на языке страницы. Пустая строка, пока витрина на сайте выключена. */
+function prihoda_nav_link( $class = '' ) {
+	if ( ! prihoda_is_enabled() ) {
+		return '';
+	}
+	$lang = function_exists( 'ivs_lang' ) ? ivs_lang() : 'lv';
+	$root = array_search( $lang, prihoda_lang_roots(), true );
+	$hint = array( 'lv' => 'Prihoda auduma gaisa vadi', 'ru' => 'Тканевые воздуховоды Prihoda', 'en' => 'Prihoda fabric air ducts' );
+	return sprintf( '<a href="%s" title="%s"%s>Prihoda</a>', esc_url( prihoda_origin() . '/' . ( $root ? $root : 'auduma-gaisa-vadi' ) . '/' ), esc_attr( $hint[ $lang ] ?? $hint['lv'] ), $class ? ' class="' . esc_attr( $class ) . '"' : '' );
+}
+
+/** Пункт для меню прежней темы Hazel (главная, обучение, блог): десктопное и мобильное меню выводятся из одного места. */
+function prihoda_hazel_nav_item() {
+	$a = prihoda_nav_link( 'menu-link main-menu-link' );
+	return $a ? '<li class="main-menu-item menu-item-even menu-item-depth-0 menu-item menu-item-type-custom">' . $a . '</li>' : '';
+}
+add_filter( 'wp_nav_menu_items', static function ( $items, $args ) {
+	return 'PrimaryNavigation' === ( $args->theme_location ?? '' ) ? $items . prihoda_hazel_nav_item() : $items;
+}, 20, 2 );
+// На RU и EN меню в прежней теме не назначено, и шапка пустая: показываем там хотя бы этот пункт.
+add_filter( 'pre_wp_nav_menu', static function ( $out, $args ) {
+	if ( null !== $out || 'PrimaryNavigation' !== ( $args->theme_location ?? '' ) ) {
+		return $out;
+	}
+	$loc  = get_nav_menu_locations();
+	$item = empty( $loc['PrimaryNavigation'] ) || ! wp_get_nav_menu_object( $loc['PrimaryNavigation'] ) ? prihoda_hazel_nav_item() : '';
+	if ( '' === $item ) {
+		return $out;
+	}
+	return '<ul class="' . esc_attr( $args->menu_class ) . '">' . $item . '</ul>'; // WordPress сам выведет эту строку
+}, 20, 2 );
