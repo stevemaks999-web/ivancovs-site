@@ -2653,13 +2653,13 @@
         "Farmācijas, pārtikas noliktavu un aukstumkameru temperatūras kartēšana (GDP)",
         "Serveru telpu, arhīvu un muzeju ilgtermiņa temperatūras/mitruma kontrole",
         "Automātisku šifrētu PDF un CSV pārskatu ģenerēšana caur T-keeper lietotni",
-        "Noliktavu kartēšanas komplekts ar visiem 20 reģistratoriem + 6 Xiaomi sensoriem"
+        "Līdz 20 vienādiem Bluetooth reģistratoriem ar kalibrēšanas sertifikātu noliktavas kartēšanai"
       ],
       "field_notes": "Bāzē pieejami 20 reģistratori vienlaicīgai vairāku zonu un augstumu kartēšanai. Komplektā ietilpst kalibrēšanas sertifikāts; ieraksta intervāls no 1 līdz 99 minūtēm. Bez drošības naudas.",
       "faqs": [
         [
           "Cik reģistratoru var iznomāt vienam noliktavas auditam?",
-          "Noliktavā ir 20 gab. Freshliance BlueTag TH20 (plus 6 Xiaomi sensori), un tie pieejami arī izdevīgā nedēļas komplektā."
+          "Noliktavā ir 20 gab. Freshliance BlueTag TH20 ar kalibrēšanas sertifikātiem — iespējams iznomāt gan pa vienam, gan visus kopā pilnai noliktavas kartēšanai."
         ],
         [
           "Kādā formātā tiek sagatavota atskaite?",
@@ -2718,7 +2718,7 @@
         "Long-term environmental logging in server rooms, archives, and galleries",
         "Wireless PDF/CSV report export without cables or proprietary readers"
       ],
-      "field_notes": "Twenty units are kept in stock with calibration certificates—ideal for full 3D warehouse mapping or renting in the 26-sensor Warehouse Mapping Kit. No deposit required.",
+      "field_notes": "Twenty units are kept in stock with calibration certificates—ideal for full 3D warehouse mapping. No deposit required.",
       "faqs": [
         [
           "How do I download reports from the Freshliance loggers?",
@@ -2726,7 +2726,7 @@
         ],
         [
           "How many units are available for a warehouse audit?",
-          "We stock 20 Freshliance BlueTag TH20 loggers (plus 6 Xiaomi sensors), available individually or as a discounted weekly kit."
+          "We stock 20 Freshliance BlueTag TH20 loggers with calibration certificates, available individually or together for multi-zone warehouse mapping."
         ]
       ]
     },

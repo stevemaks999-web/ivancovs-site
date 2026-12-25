@@ -326,6 +326,10 @@ def person(lang: str, urls: dict) -> dict:
         "email": "dmitrijs@ivancovs.com",
         "telephone": "+37125553244",
         "knowsAbout": ["ventilation", "air balancing", "fabric air ducts", "HVAC audits"],
+        "sameAs": [
+            "https://www.linkedin.com/in/dmitrijs-ivancovs-099863181/",
+            "https://www.youtube.com/@dmitrijsivancovs7397",
+        ],
         "hasCredential": [
             cred("Latvian construction expert certificate", "6-00205"),
             cred("Construction supervision certificate", "4-06068"),
@@ -342,6 +346,8 @@ def build_graph(p: dict, date: str, about_urls: dict) -> list[dict]:
     page_type = next((t for t in PAGE_TYPES if t in old), "WebPage")
     if p["slug"].split("__", 1)[1] == ABOUT[p["lang"]]:
         page_type = "AboutPage"
+    crumbs_items = old.get("BreadcrumbList", {}).get("itemListElement", [])
+    has_crumbs = len(crumbs_items) >= 2
     page = {
         "@type": page_type,
         "@id": url + "#webpage",
@@ -350,10 +356,11 @@ def build_graph(p: dict, date: str, about_urls: dict) -> list[dict]:
         "description": p["desc"],
         "inLanguage": p["lang"],
         "dateModified": date,
-        "breadcrumb": {"@id": url + "#breadcrumb"},
         "primaryImageOfPage": {"@type": "ImageObject", "url": image, "width": w, "height": h},
         "publisher": {"@id": ORG_ID},
     }
+    if has_crumbs:
+        page["breadcrumb"] = {"@id": url + "#breadcrumb"}
     entities = []
     for t in ("Service", "ProductModel", "Product", "WebApplication", "Article"):
         if t not in old:
@@ -373,8 +380,10 @@ def build_graph(p: dict, date: str, about_urls: dict) -> list[dict]:
         page["mainEntity"] = {"@id": entities[0]["@id"]}
     elif page_type == "AboutPage":
         page["mainEntity"] = {"@id": ORG_ID}
-    crumbs = {**old["BreadcrumbList"], "@id": url + "#breadcrumb"}
-    graph = [organization(), person(p["lang"], about_urls), page, crumbs, *entities]
+    graph = [organization(), person(p["lang"], about_urls), page]
+    if has_crumbs:
+        graph.append({**old["BreadcrumbList"], "@id": url + "#breadcrumb"})
+    graph.extend(entities)
     if p["faqs"]:
         graph.append(
             {
@@ -551,7 +560,7 @@ def check(by: dict, files: dict):
                 errors.append(f"{p['slug']}: {field} повторяет {other}")
     for p in by.values():
         s, raw = p["slug"], p["raw"]
-        if not 30 <= len(p["title"]) <= 62:
+        if not 30 <= len(p["title"]) <= 60:
             errors.append(f"{s}: title {len(p['title'])} знаков")
         if not 90 <= len(p["desc"]) <= 160:
             errors.append(f"{s}: description {len(p['desc'])} знаков")

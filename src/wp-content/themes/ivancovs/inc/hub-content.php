@@ -103,7 +103,7 @@ function ivs_hub_merinstrumenti_html() {
 	$kits = ivs_hub_cat_url( 'komplekti', 'lv' );
 	return '<div class="ivs-mer-head">'
 		. '<h1>Mērinstrumenti — profesionālais darba aprīkojums</h1>'
-		. '<p>Šeit apkopoti profesionālie mērinstrumenti (Testo, Fluke, Swema, PCE, Tooltop u.c.), ko ikdienā izmantojam ventilācijas regulēšanā, energoauditos un ēku diagnostikā. Tagad visi 42 instrumenti un 18 gatavi komplekti uzdevumiem ir pieejami tiešsaistes rezervācijai Rīgā ar dienas, nedēļas un mēneša tarifiem.</p>'
+		. '<p>Šeit apkopoti profesionālie mērinstrumenti (Testo, Fluke, Swema, PCE, Tooltop u.c.), ko ikdienā izmantojam ventilācijas regulēšanā, energoauditos un ēku diagnostikā. Tagad visi 42 instrumenti un 18 gatavi komplekti uzdevumiem ir pieejami tiešsaistes rezervācijai Rīgā ar skaidru cenu par pirmo un katru nākamo dienu (bez PVN un ar PVN) un tiešsaistes apmaksu caur Klix.</p>'
 		. '<div class="ivs-hub-actions" style="justify-content:center">'
 		. '<a class="ivs-btn-primary" href="' . esc_url( $shop ) . '">Atvērt nomas katalogu un rezervēt →</a>'
 		. '<a class="ivs-btn-ghost" href="' . esc_url( $kits ) . '">Gatavi komplekti uzdevumiem</a>'
