@@ -15,7 +15,7 @@ remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
 add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 
 add_filter( 'loop_shop_per_page', function () {
-	return 24;
+	return 100;
 } );
 
 /** Цена в карточке каталога: первые сутки, сразу без PVN и с PVN. */

@@ -227,10 +227,13 @@ function ivs_seo_fit_title( $name, $tail, $price, $brand, $alt_name = '' ) {
 	return ivs_seo_cut( $name, 60 - mb_strlen( $tail ) ) . $tail;
 }
 
-/** Title: приборы, категории, каталог, главная. Лимит 60 знаков. */
+/** Title: приборы, категории, каталог, главная, 404. Лимит 60 знаков. */
 add_filter( 'wpseo_title', function ( $title ) {
 	$brand = ' | IVANCOVS';
 	$l     = ivs_lang();
+	if ( is_404() ) {
+		return ivs_t( 'Lapa nav atrasta', 'Страница не найдена', 'Page not found' ) . $brand;
+	}
 	if ( ivs_is_any_home() ) {
 		return ivs_home_title();
 	}
@@ -420,6 +423,56 @@ add_filter( 'wpseo_schema_graph', function ( $graph ) {
 	return $graph;
 }, 99 );
 
+/** Реальный бренд производителя прибора для Schema.org Product (для комплектов — IVANCOVS). */
+function ivs_seo_product_brand( $slug, $name ) {
+	$hay = strtolower( $slug . ' ' . $name );
+	$map = array(
+		'testo'       => 'Testo',
+		'fluke'       => 'Fluke',
+		'swema'       => 'Swema',
+		'tooltop'     => 'Tooltop',
+		'pce'         => 'PCE Instruments',
+		'holdpeak'    => 'HoldPeak',
+		'hp-5000t'    => 'HoldPeak',
+		'hanmatek'    => 'Hanmatek',
+		'fnirsi'      => 'FNIRSI',
+		'nohawk'      => 'Nohawk',
+		'nk-200'      => 'Nohawk',
+		'al-nk-200'   => 'Handpi',
+		'anesok'      => 'Anesok',
+		'peakmeter'   => 'Peakmeter',
+		'pm2019'      => 'Peakmeter',
+		'eurolite'    => 'Eurolite',
+		'nsf-150'     => 'Eurolite',
+		'telesin'     => 'Telesin',
+		'bosean'      => 'Bosean',
+		'benetech'    => 'Benetech',
+		'gt5101'      => 'Benetech',
+		'gm100'       => 'Benetech',
+		'btmeter'     => 'BTMETER',
+		'bt-8806'     => 'BTMETER',
+		'meokon'      => 'Meokon',
+		'dr-s220'     => 'Meokon',
+		'hantek'      => 'Hantek',
+		'htm208'      => 'Hantek',
+		'tasi'        => 'TASI',
+		'ta612'       => 'TASI',
+		'freshliance' => 'Freshliance',
+		'landtek'     => 'Landtek',
+		'vm6370'      => 'Landtek',
+		'sisco'       => 'SISCO',
+		'hz-011'      => 'SISCO',
+		'snakol'      => 'Snakol',
+		'sk8202'      => 'Snakol',
+	);
+	foreach ( $map as $needle => $brand ) {
+		if ( false !== strpos( $hay, $needle ) ) {
+			return $brand;
+		}
+	}
+	return 'IVANCOVS';
+}
+
 /** Разметка Product + Offer (цена за сутки) на странице прибора и LocalBusiness на главной. */
 add_action( 'wp_head', function () {
 	$data = null;
@@ -435,6 +488,8 @@ add_action( 'wp_head', function () {
 		$name  = ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) );
 		$rich  = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
 		$pdesc = ! empty( $rich['overview'] ) ? $rich['overview'] : ( get_the_excerpt() ? get_the_excerpt() : $name );
+		$is_kit = has_term( 'komplekti', 'product_cat', get_the_ID() ) || ( function_exists( 'ivs_kits_term' ) && ivs_kits_term() && has_term( get_term_children( ivs_kits_term()->term_id, 'product_cat' ), 'product_cat', get_the_ID() ) );
+		$brand  = $is_kit ? 'IVANCOVS' : ivs_seo_product_brand( $slug, $name );
 		$data  = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'Product',
@@ -442,7 +497,7 @@ add_action( 'wp_head', function () {
 			'description' => ivs_seo_cut( $pdesc, 300 ),
 			'url'         => $url,
 			'inLanguage'  => ivs_lang(),
-			'brand'       => array( '@type' => 'Brand', 'name' => 'IVANCOVS' ),
+			'brand'       => array( '@type' => 'Brand', 'name' => $brand ),
 			'offers'      => array(
 				'@type'              => 'Offer',
 				'url'                => $url,
@@ -489,7 +544,7 @@ add_action( 'wp_head', function () {
 			),
 			'openingHoursSpecification' => array(
 				'@type'     => 'OpeningHoursSpecification',
-				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ),
+				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
 				'opens'     => '09:00',
 				'closes'    => '18:00',
 			),
@@ -507,7 +562,7 @@ add_action( 'wp_head', function () {
 	}
 }, 20 );
 
-/** Постоянные редиректы (301) со старых адресов на новые. Ключ: путь в нижнем регистре без слэшей по краям. */
+/** Постоянные редиректы (301) со старых адресов, снятых приборов и пагинации на актуальные URL. */
 add_action( 'template_redirect', function () {
 	$map  = array(
 		'en/blog-3'                                       => '/en/the-blog/',
@@ -522,6 +577,32 @@ add_action( 'template_redirect', function () {
 	$path = strtolower( trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) ); // phpcs:ignore
 	if ( isset( $map[ $path ] ) ) {
 		wp_safe_redirect( home_url( $map[ $path ] ), 301 );
+		exit;
+	}
+	// Снятые 04.12 приборы и комплекты: 301 на релевантную категорию на том же языке (ivs_router_pretty_langs уже привёл путь к product/... и выставил ivs_lang()).
+	$retired = array(
+		'product/cgp22c'                           => '/product-category/co2-un-gaisa-kvalitate/',
+		'product/dm502'                            => '/product-category/co2-un-gaisa-kvalitate/',
+		'product/st-b168dl'                        => '/product-category/spiediens/',
+		'product/f-gazu-nopluzu-spiediena-tests'   => '/product-category/spiediens/',
+		'product/xiaomi'                           => '/product-category/temperatura-un-mitrums/',
+		'product/noliktavu-temperaturas-kartesana' => '/product-category/temperatura-un-mitrums/',
+	);
+	if ( isset( $retired[ $path ] ) ) {
+		$dst = home_url( $retired[ $path ] );
+		if ( function_exists( 'ivs_lang_url' ) ) {
+			$dst = ivs_lang_url( $dst, ivs_lang() );
+		}
+		wp_safe_redirect( ivs_seo_fix_host( $dst ), 301 );
+		exit;
+	}
+	// Пагинация каталога аренды больше не нужна (все приборы на 1-й странице): 301 с /noma/page/N/ на /noma/ (с учётом языка).
+	if ( preg_match( '#^(noma|product-category/.+)/page/\d+$#', $path, $pm ) ) {
+		$dst = home_url( '/' . $pm[1] . '/' );
+		if ( function_exists( 'ivs_lang_url' ) ) {
+			$dst = ivs_lang_url( $dst, ivs_lang() );
+		}
+		wp_safe_redirect( ivs_seo_fix_host( $dst ), 301 );
 		exit;
 	}
 }, 1 );

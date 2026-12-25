@@ -265,17 +265,136 @@ add_action( 'ivs_after_content', function ( $product ) {
 	}
 } );
 
-/** Разметка FAQPage: те же вопросы и ответы, что видны на странице. */
-add_action( 'wp_head', function () {
-	if ( ! is_singular( 'product' ) ) {
+/** Разметка FAQPage: те же вопросы и ответы, что видны на странице (товары и категории аренды). */
+function ivs_category_seo_data( $term ) {
+	if ( ! ( $term instanceof WP_Term ) ) {
+		return array();
+	}
+	$slug = $term->slug;
+	if ( $term->parent ) {
+		$p = get_term( $term->parent, 'product_cat' );
+		if ( $p && ! is_wp_error( $p ) && 'komplekti' === $p->slug ) {
+			$slug = 'komplekti';
+		}
+	}
+	$lang  = ivs_lang();
+	$usage = ivs_category_usage();
+	$intro = isset( $usage[ $slug ][ $lang ] ) ? $usage[ $slug ][ $lang ] : '';
+	if ( '' === $intro ) {
+		return array();
+	}
+	$extra = array(
+		'termokameras-un-endoskopi'    => array(
+			'lv' => array(
+				'lead' => 'Termokameras noma Rīgā ļauj ātri atrast siltuma zudumus ēkas norobežojošajās konstrukcijās, siltās grīdas cauruļu kontūras, mitruma zonas un pārkarsētus elektrosavienojumus sadales skapjos. Endoskops ar 180° grozāmu kameru palīdz pārbaudīt dzinēja cilindrus, caurules un slēptas šahtas bez demontāžas.',
+				'faqs' => array(
+					array( 'Cik maksā termokameras noma Rīgā un vai nepieciešama drošības nauda?', 'Termokamera TOOLTOP maksā no 15 € bez PVN (18,15 € ar PVN) par pirmo dienu un 9 € bez PVN (10,89 € ar PVN) par katru nākamo dienu. Drošības nauda nav nepieciešama.' ),
+					array( 'Kur un kad var saņemt termokameru vai endoskopu?', 'Izsniegšana un atgriešana notiek Rīgā, Lastādijas ielā 32, katru dienu no 9:00 līdz 18:00. Atgriežot līdz 12:00, atgriešanas diena netiek skaitīta.' ),
+					array( 'Kā var samaksāt par instrumenta nomu?', 'Apmaksa pieejama tiešsaistē ar Klix (maksājumu karte, Apple Pay, Google Pay, internetbankas) vai ar karti / pārskaitījumu saņemot. Skaidrā naudā nomu nepieņemam.' ),
+				),
+			),
+			'ru' => array(
+				'lead' => 'Аренда тепловизора в Риге помогает быстро найти теплопотери в стенах и окнах, контуры тёплого пола, скрытую влагу и перегретые контакты в электрощитах. Видеоэндоскоп с поворотной 180° камерой позволяет осмотреть цилиндры двигателя, трубы и шахты без разборки.',
+				'faqs' => array(
+					array( 'Сколько стоит аренда тепловизора в Риге и нужен ли залог?', 'Тепловизор TOOLTOP стоит от 15 € без PVN (18,15 € с PVN) за первые сутки и 9 € без PVN (10,89 € с PVN) за каждые следующие сутки. Залог не требуется.' ),
+					array( 'Где и когда можно забрать тепловизор или эндоскоп?', 'Выдача и возврат в Риге, Lastādijas iela 32, ежедневно с 9:00 до 18:00. При возврате до 12:00 день возврата не считается.' ),
+					array( 'Как оплатить аренду прибора?', 'Онлайн через Klix (карта, Apple Pay, Google Pay, интернет-банки) или картой / переводом на месте. Наличные не принимаются.' ),
+				),
+			),
+			'en' => array(
+				'lead' => 'Thermal camera rental in Riga lets you locate building heat loss, underfloor heating pipes, damp spots and overheated electrical connections in minutes. An articulating 180° borescope inspects engine cylinders, pipes and hidden shafts without disassembly.',
+				'faqs' => array(
+					array( 'How much is thermal camera rental in Riga and is a deposit needed?', 'The TOOLTOP thermal camera starts at €15 excl. VAT (€18.15 incl. VAT) for the 1st day and €9 excl. VAT (€10.89 incl. VAT) for each next day. No security deposit is required.' ),
+					array( 'Where and when can I pick up a thermal camera or borescope?', 'Pick-up and return at Lastādijas iela 32, Riga, every day 09:00–18:00. Returning by 12:00 does not count as an extra rental day.' ),
+					array( 'What payment methods are accepted?', 'Pay online via Klix (card, Apple Pay, Google Pay, Baltic internet banks) or by card / bank transfer at pick-up. Cash is not accepted.' ),
+				),
+			),
+		),
+		'gaisa-plusma-un-ventilacija'  => array(
+			'lv' => array(
+				'lead' => 'Anemometru un gaisa plūsmas mērītāju noma Rīgā (Testo 420, Testo 417, Fluke 922, Swema 03+, Testo 405i/410i) ventilācijas regulēšanai, nodošanai ekspluatācijā un caurvēja pārbaudēm atbilstoši LVS EN 12599.',
+			),
+			'ru' => array(
+				'lead' => 'Аренда анемометров и балометров в Риге (Testo 420, Testo 417, Fluke 922, Swema 03+, Testo 405i/410i) для пусконаладки, балансировки вентиляции и проверки сквозняков по стандарту EN 12599.',
+			),
+			'en' => array(
+				'lead' => 'Anemometer and airflow hood rental in Riga (Testo 420, Testo 417, Fluke 922, Swema 03+, Testo 405i/410i) for ventilation balancing, commissioning and draught checks under EN 12599.',
+			),
+		),
+		'co2-un-gaisa-kvalitate'       => array(
+			'lv' => array(
+				'lead' => 'CO₂ mērītāju un daļiņu skaitītāju noma Rīgā (Testo 535, SISCO PC-HZ011C, Nohawk NK800) biroju, skolu, dzīvokļu gaisa kvalitātes pārbaudei un tīrtelpu sertificēšanai pēc ISO 14644.',
+			),
+			'ru' => array(
+				'lead' => 'Аренда измерителей CO₂ и счётчиков частиц в Риге (Testo 535, SISCO PC-HZ011C, Nohawk NK800) для проверки качества воздуха в офисах, школах, квартирах и чистых помещениях ISO 14644.',
+			),
+			'en' => array(
+				'lead' => 'CO₂ meter and airborne particle counter rental in Riga (Testo 535, SISCO PC-HZ011C, Nohawk NK800) for indoor air quality checks in offices, schools, homes and ISO 14644 cleanrooms.',
+			),
+		),
+	);
+	$default_faqs = array(
+		'lv' => array(
+			array( 'Kā tiek aprēķināta nomas cena?', 'Cena tiek rēķināta par kalendārajām diennaktīm: pirmā diena + katra nākamā diena (lētāk). Atgriežot instrumentu līdz 12:00, atgriešanas diena netiek skaitīta. Rēķins ar PVN 21%.' ),
+			array( 'Kur un kādos laikos notiek instrumentu saņemšana Rīgā?', 'Lastādijas ielā 32, Rīgā, katru dienu no 9:00 līdz 18:00 (ieskaitot brīvdienas). Saņemot nepieciešams personu apliecinošs dokuments.' ),
+			array( 'Kā darbojas apmaksa un drošības nauda?', 'Nomu apmaksā tiešsaistē ar Klix (karte, Apple Pay, Google Pay, internetbankas) vai uz vietas ar karti / pārskaitījumu; skaidrā naudā nepieņemam. Drošības nauda attiecas tikai uz instrumentiem no 500 € vērtības (maks. 200 €, ar karti uz vietas).' ),
+		),
+		'ru' => array(
+			array( 'Как рассчитывается стоимость аренды?', 'Аренда считается по календарным суткам: первые сутки + каждые следующие дешевле. При возврате до 12:00 день возврата не считается. Счёт выставляется с PVN 21%.' ),
+			array( 'Где и когда выдаются приборы в Риге?', 'Lastādijas iela 32, Рига, ежедневно с 9:00 до 18:00 (включая выходные). При выдаче нужен паспорт, права или ID-карта.' ),
+			array( 'Как оплатить аренду и внести залог?', 'Онлайн через Klix (карта, Apple Pay, Google Pay, интернет-банки) или на месте картой / переводом; наличные не принимаются. Залог нужен только для приборов от 500 € (макс. 200 €, картой при выдаче с возвратом на карту).' ),
+		),
+		'en' => array(
+			array( 'How is the rental price calculated?', 'Rates are counted per calendar day: first day plus a lower rate for each next day. If you return the instrument by 12:00, the return day is not charged. Invoices include 21% VAT.' ),
+			array( 'Where and when can I collect instruments in Riga?', 'At Lastādijas iela 32, Riga, every day from 09:00 to 18:00 (weekends included). Bring a passport, driving licence or national ID card.' ),
+			array( 'How do payment and deposit work?', 'Pay online via Klix (card, Apple Pay, Google Pay, Baltic banks) or by card / bank transfer at pick-up; cash is not accepted. A card deposit (max €200) applies only to instruments worth €500+.' ),
+		),
+	);
+	$cfg  = $extra[ $slug ][ $lang ] ?? array();
+	$faqs = ! empty( $cfg['faqs'] ) ? $cfg['faqs'] : ( $default_faqs[ $lang ] ?? $default_faqs['lv'] );
+	return array(
+		'intro' => $intro,
+		'lead'  => $cfg['lead'] ?? '',
+		'faqs'  => $faqs,
+	);
+}
+
+function ivs_render_category_seo( $term ) {
+	$data = ivs_category_seo_data( $term );
+	if ( ! $data ) {
 		return;
 	}
-	$product = wc_get_product( get_the_ID() );
-	if ( ! $product ) {
+	echo '<section class="card" style="margin-top:28px;padding:24px">';
+	echo '<h2 style="margin-top:0">' . esc_html( $term->name . ' — ' . ivs_t( 'noma Rīgā bez liekiem zvaniem', 'аренда в Риге без лишних звонков', 'rental in Riga with online booking' ) ) . '</h2>';
+	if ( ! empty( $data['lead'] ) ) {
+		echo '<p>' . esc_html( $data['lead'] ) . '</p>';
+	}
+	echo '<p class="mut">' . esc_html( $data['intro'] ) . '</p>';
+	if ( ! empty( $data['faqs'] ) ) {
+		echo '<h2 style="margin-top:20px">' . esc_html( ivs_t( 'Biežākie jautājumi par nomu', 'Частые вопросы об аренде', 'Rental FAQ' ) ) . '</h2>';
+		foreach ( $data['faqs'] as $qa ) {
+			echo '<h3 style="margin:14px 0 4px;font-size:17px">' . esc_html( $qa[0] ) . '</h3><p class="mut" style="margin:0">' . esc_html( $qa[1] ) . '</p>';
+		}
+	}
+	echo '</section>';
+}
+
+add_action( 'wp_head', function () {
+	$faq_pairs = array();
+	if ( is_singular( 'product' ) ) {
+		$product = wc_get_product( get_the_ID() );
+		if ( $product ) {
+			$faq_pairs = ivs_product_faq( $product );
+		}
+	} elseif ( is_tax( 'product_cat' ) ) {
+		$data      = ivs_category_seo_data( get_queried_object() );
+		$faq_pairs = $data['faqs'] ?? array();
+	}
+	if ( ! $faq_pairs ) {
 		return;
 	}
 	$items = array();
-	foreach ( ivs_product_faq( $product ) as $qa ) {
+	foreach ( $faq_pairs as $qa ) {
 		$items[] = array(
 			'@type'          => 'Question',
 			'name'           => $qa[0],

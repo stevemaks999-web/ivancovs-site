@@ -8,7 +8,7 @@
 
 URL: __ORIGIN__/en/fabric-air-ducts/
 
-Prihoda textile air distribution replaces heavy metal spiral ducting in warehouses, factories, food plants, pools and offices: uniform airflow from 0 to 30 m without draughts, EN 13501-1 B-s1,d0 / Class A fabrics, and up to 68% lower total system cost in the manufacturer reference case. Free Air Tailor 2 calculation in 24 hours.
+Prihoda fabric and textile air ducts (air socks) replace heavy metal spiral ducting in warehouses, factories, food plants, pools and offices: uniform airflow from 0 to 30 m without draughts, EN 13501-1 B-s1,d0 / Class A fabrics, and up to 68% lower total system cost in the manufacturer reference case. Free Air Tailor 2 calculation in 24 hours.
 
 ### What is a fabric air duct?
 A sleeve of engineered technical fabric hung under the ceiling instead of a metal pipe. A fan pushes air in, and air leaves evenly through microperforation or nozzles along the entire length — delivering fresh or warm air without draughts.
@@ -174,6 +174,17 @@ __ORIGIN__/en/fabric-air-ducts/applications/sport-retail/
 SquAireTex ceiling diffusers, quiet microperforation and ISO Class 4 fabrics.
 __ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/
 
+### Frequently asked questions
+
+**Which buildings benefit most from fabric air ducts?**
+Warehouses, production halls, food plants, cold rooms, swimming pools, sports arenas, retail spaces, offices and ISO Class 4 cleanrooms with exposed ceilings.
+
+**Can one fabric duct handle both winter heating and summer cooling?**
+Yes — a Prihoda membrane diffuser with a Belimo actuator switches between downward nozzles in winter (3–12 m throw) and draught-free microperforation in summer (0–1.5 m).
+
+**Where should metal ductwork be used instead?**
+Outdoor runs exposed to weather, commercial kitchen grease exhaust, high-pressure risers (>600–800 Pa), closed shafts and low zones exposed to forklift impact.
+
 ---
 
 ## Office, restaurant and ISO Class 4 cleanroom ventilation
@@ -206,6 +217,17 @@ Ventilation audits and commissioning by Dmitrijs Ivancovs in 2024–2025 include
 - [SquAireTex diffusers](__ORIGIN__/en/fabric-air-ducts/products/special-modules/#squairetex) For suspended cassette ceilings
 - [Prihoda Recycled (EPD)](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/) BREEAM & LEED documentation
 - [Revit Model Maker](__ORIGIN__/en/fabric-air-ducts/engineering/) Direct BIM coordination
+
+### Frequently asked questions
+
+**Which Prihoda fabrics are certified for cleanrooms?**
+Prihoda Premium (PMI/NMI), Classic (PMS/NMS), Recycled and Rigid are certified to ISO 14644-1 Class 4 because endless filaments shed no fibres.
+
+**Can textile diffusers fit standard suspended office ceilings?**
+Yes — SquAireTex fabric ceiling diffusers fit 600 × 600 mm grid ceilings and deliver quiet, draught-free air over workstations.
+
+**How do you avoid draughts in restaurants and low-ceiling offices?**
+By combining 200/400 µm microperforation (0–1.5 m throw) with half-round or quarter-round duct profiles mounted flush to the ceiling.
 
 ---
 
@@ -621,6 +643,17 @@ __ORIGIN__/en/fabric-air-ducts/materials/certificates/
 - BC Black Pantone 419 · RAL 9017
 Nine standard colours on Prihoda Premium and Classic at no extra charge (Economy: four). RAL and Pantone shades are approximate — choose an exact shade from a physical swatch book. Source: Prihoda Company Brochure, p. 36.
 
+### Frequently asked questions
+
+**How many fabric grades and standard colours does Prihoda offer?**
+Prihoda offers 10 engineered fabric grades (from Light and Economy up to Premium, Recycled and non-combustible Glass NHE) and 9 standard RAL/Pantone colours at no surcharge.
+
+**What fire reaction class do Prihoda fabrics achieve?**
+Premium, Classic, Recycled, Economy, Rigid and Light are rated EN 13501-1 B-s1, d0; Prihoda Glass (NHE) achieves non-combustible Class A.
+
+**How long is the warranty on Prihoda fabrics?**
+20 years on Premium, Classic, Recycled and Rigid; 10 years on Economy; 5 years on Light and Plastic; 2 years on Glass and Translucent; 1 year on DefrosTex.
+
 ---
 
 ## Fabric air duct certificates: fire safety, cleanroom, EPD
@@ -744,6 +777,17 @@ Nine standard colours on Prihoda Premium and Classic at no extra charge (Economy
 - [Sport, pools & retail](__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/) Exposed-ceiling architectural applications
 - [Pricing factors](__ORIGIN__/en/fabric-air-ducts/price/) Standard colours vs custom print
 
+### Frequently asked questions
+
+**Is there a surcharge for the 9 standard colours?**
+No — 9 standard Prihoda colours come at no extra charge; Prihoda ART adds custom Pantone tones, full-surface graphics or company logos.
+
+**Does Prihoda ART printing affect permeability or fire class?**
+No — dye-sublimation bonds pigment into the yarn without clogging microperforation, preserving airflow performance and EN 13501-1 B-s1, d0 rating.
+
+**Where is Prihoda ART most commonly used?**
+Gyms, retail stores, car showrooms, restaurants, open-ceiling offices and schools where ductwork is visible and matches brand identity.
+
 ---
 
 ## Prihoda Recycled fabric ducts for BREEAM & LEED projects
@@ -769,6 +813,17 @@ Modern Grade-A logistics centres, offices, retail and public buildings pursuing 
 - [Certificates](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) EPD 2026 + EN 13501-1 test reports
 - [Offices & clean zones](__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/) Typical BREEAM/LEED buildings
 - [Logistics centres](__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/) Green-certified high-bay halls
+
+### Frequently asked questions
+
+**How many plastic bottles go into 1 m² of Prihoda Recycled fabric?**
+Each 1 m² of Prihoda Recycled (PMSre/NMSre, REPREVE® fibre) reuses 13 post-consumer PET bottles without sacrificing strength or airflow precision.
+
+**Does Prihoda Recycled support BREEAM and LEED documentation?**
+Yes — it carries a verified EPD 2026 environmental product declaration and OEKO-TEX Standard 100 certification for green-building credits.
+
+**What warranty and fire rating apply to Prihoda Recycled?**
+It carries a 20-year warranty (Prihoda 2025 catalogue), EN 13501-1 B-s1, d0 fire reaction class and ISO 14644-1 Class 4 cleanroom compliance.
 
 ---
 
@@ -872,7 +927,7 @@ Ventilation engineer with 25 years of field practice in airflow balancing, HVAC 
 ### Why working with a commissioning engineer changes the outcome
 - Real field diagnostics: 25 years of measuring real velocities, pressure drops and draughts in hospitals, museums, markets and shopping centres.
 - Inspector-ready documentation: Every offer comes with exact EN 13501-1 (B-s1,d0 / Class A), ISO 14644-1 Class 4 and EPD 2026 PDFs.
-- Single point of contact: [+371 25553244](tel:+37125553244) · dmitrijs@ivancovs.com · prihoda@prihoda.lv.
+- Single point of contact: [+371 25553244](tel:+37125553244)[WhatsApp](https://wa.me/37125553244) · dmitrijs@ivancovs.com · prihoda@prihoda.lv.
 
 ### More from Ivancovs
 Measuring instrument rental in Riga, ventilation balancing, energy audits and professional HVAC training: [open the Ivancovs rental catalogue](https://ivancovs.com/en/rent/).
@@ -928,6 +983,17 @@ __ORIGIN__/en/fabric-air-ducts/products/special-modules/#quietex
 #### DefrosTex defrosters
 Evaporator defrosting sleeves for cold and freezer rooms.
 __ORIGIN__/en/fabric-air-ducts/products/special-modules/#defrostex
+
+### Frequently asked questions
+
+**Which diameters and shapes of Prihoda fabric ducts are available?**
+Prihoda manufactures 19 standard diameters from Ø 100 to Ø 2000 mm and 7 cross-section profiles (circular, half-round, quarter-round, segment, sector, square, compound), in zipped sections from 1 to 200 m.
+
+**How do microperforation, Fabric Pockets and nozzles differ?**
+Microperforation (200/400 µm) covers 0–1.5 m (Bevel up to 3 m), perforation with Fabric Pockets 3–12 m, small nozzles 4–15 m, and big or adjustable nozzles 10–30 m for high-bay halls.
+
+**Do you provide installation or duct washing in Latvia?**
+No. SIA Prihoda.lv provides free 24-hour Air Tailor 2 engineering calculation and factory supply with suspension kits and QR instructions across Latvia; installation is carried out by your contractor.
 
 ---
 

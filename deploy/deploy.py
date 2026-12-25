@@ -144,6 +144,18 @@ def main():
         c.deploy_zip(z, remote_dir)
         z.unlink(missing_ok=True)
         print(f"extra: {src.name} -> {item['to']}")
+    if args[0] == "production" and os.environ.get("CF_API_TOKEN") and os.environ.get("CF_ZONE_ID"):
+        try:
+            req = urllib.request.Request(
+                f"https://api.cloudflare.com/client/v4/zones/{os.environ['CF_ZONE_ID']}/purge_cache",
+                data=json.dumps({"purge_everything": True}).encode(),
+                method="POST",
+                headers={"Authorization": f"Bearer {os.environ['CF_API_TOKEN']}", "Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as r:
+                print(f"cloudflare purge: {r.status}")
+        except Exception as e:  # noqa: BLE001
+            print(f"cloudflare purge skipped: {e}")
     print("deployed OK")
 
 

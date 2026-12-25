@@ -95,6 +95,10 @@ function ivs_router_is_legacy() {
 		return $res;
 	}
 	$res = false;
+	// Страницы витрины Prihoda обслуживает тема prihoda: не грузим на них стек Hazel и seo.php аренды.
+	if ( function_exists( 'prihoda_requested_page' ) && '' !== prihoda_requested_page() ) {
+		return $res;
+	}
 	if ( defined( 'IVS_FORCE_NEW_THEME' ) && IVS_FORCE_NEW_THEME ) {
 		return $res;
 	}

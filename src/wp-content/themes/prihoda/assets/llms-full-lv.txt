@@ -8,7 +8,7 @@
 
 URL: __ORIGIN__/auduma-gaisa-vadi/
 
-Prihoda auduma gaisa sadales sistēmas aizstāj smagos metāla Spiro gaisa vadus noliktavās, ražotnēs, pārtikas cehos, baseinos un birojos: vienmērīga gaisa padeve no 0 līdz 30 m bez caurvēja, ugunsreakcija EN 13501-1 B-s1,d0 / A klase un līdz 68 % zemākas sistēmas izmaksas ražotāja atsauces projektā. Bezmaksas Air Tailor 2 aprēķins 24 stundās.
+Prihoda auduma (tekstila) gaisa vadi un gaisa sadales sistēmas aizstāj smagos metāla Spiro gaisa vadus noliktavās, ražotnēs, pārtikas cehos, baseinos un birojos: vienmērīga gaisa padeve no 0 līdz 30 m bez caurvēja, ugunsreakcija EN 13501-1 B-s1,d0 / A klase un līdz 68 % zemākas sistēmas izmaksas ražotāja atsauces projektā. Bezmaksas Air Tailor 2 aprēķins 24 stundās.
 
 ### Kas ir auduma gaisa vads?
 Tehniska auduma caurule, ko piekar pie griestiem metāla gaisa vada vietā. Ventilators padod gaisu, un gaiss vienmērīgi izplūst pa visu vada garumu caur mikroperforāciju vai sprauslām — telpā ir svaigs vai silts gaiss bez caurvēja.
@@ -375,6 +375,17 @@ __ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/
 - BC Melna Pantone 419 · RAL 9017
 Deviņas standarta krāsas audumiem Prihoda Premium un Classic bez papildu maksas (Economy: četras). RAL un Pantone toņi ir aptuveni — precīzu toni izvēlas no fiziskā paraugu kataloga. Avots: Prihoda Company Brochure, 36. lpp.
 
+### Biežāk uzdotie jautājumi
+
+**Cik audumu markas un krāsas piedāvā Prihoda?**
+Ir 10 tehnisko audumu markas (no vieglā Light un Economy līdz Premium, Recycled un nedegošajam stikla audumam Glass NHE) un 9 standarta RAL/Pantone krāsas bez piemaksas.
+
+**Kāda ir Prihoda audumu ugunsdrošības klase?**
+Galvenajām sērijām (Premium, Classic, Recycled, Economy, Rigid, Light) — EN 13501-1 B-s1, d0; stikla audumam Prihoda Glass (NHE) — nedegošā A klase.
+
+**Cik ilga ir garantija Prihoda audumiem?**
+20 gadi Premium, Classic, Recycled un Rigid audumiem; 10 gadi Economy; 5 gadi Light un Plastic; 2 gadi Glass un Translucent; 1 gads DefrosTex.
+
 ---
 
 ## Gaisa vadu audumi: 10 markas, svars, ugunsdrošība un garantija
@@ -460,6 +471,17 @@ Deviņas standarta krāsas audumiem Prihoda Premium un Classic bez papildu maksa
 - [Sports, baseini un tirdzniecība](__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/) Atvērtu griestu interjeri
 - [Cenas faktori](__ORIGIN__/auduma-gaisa-vadi/cena/) Standarta krāsas pret apdruku
 
+### Biežāk uzdotie jautājumi
+
+**Vai par 9 standarta krāsām ir jāpiemaksā?**
+Nē — 9 standarta Prihoda krāsas (balta, pelēka, melna, zila, sarkana u.c.) ir pieejamas bez papildu maksas; Prihoda ART ļauj apdrukāt jebkuru Pantone toni, rakstu vai uzņēmuma logotipu.
+
+**Vai Prihoda ART apdruka neietekmē gaisa caurlaidību un ugunsdrošību?**
+Nē — krāsa tiek fiksēta šķiedrā bez poru aizsprostošanas, tāpēc gaisa sadale un EN 13501-1 B-s1, d0 ugunsdrošības rādītāji saglabājas.
+
+**Kādās telpās visbiežāk izmanto Prihoda ART?**
+Sporta klubos, veikalos, auto salonos, restorānos, birojos ar atvērtiem griestiem un bērnu telpās, kur gaisa vads kļūst par interjera elementu.
+
 ---
 
 ## Prihoda Recycled auduma gaisa vadi (BREEAM / LEED)
@@ -485,6 +507,17 @@ A klases loģistikas centri, biroji, tirdzniecības un sabiedriskās ēkas ar BR
 - [Sertifikāti](__ORIGIN__/auduma-gaisa-vadi/materiali/sertifikati/) EPD 2026 un EN 13501-1 protokoli
 - [Biroji un tīrās telpas](__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/) BREEAM un LEED biroju ēkas
 - [Loģistikas centri](__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/) Ilgtspējīgas augstās noliktavas
+
+### Biežāk uzdotie jautājumi
+
+**Cik PET pudeļu tiek pārstrādāts Prihoda Recycled audumā?**
+Katram 1 m² Prihoda Recycled (PMSre/NMSre, REPREVE® šķiedra) tiek pārstrādātas 13 plastmasas PET pudeles, saglabājot 100 % tehnisko izturību.
+
+**Vai Prihoda Recycled der BREEAM un LEED projektiem?**
+Jā — audumam ir spēkā esoša vides deklarācija EPD 2026 un OEKO-TEX Standard 100 sertifikāts, kas dod punktus BREEAM un LEED sertificēšanā.
+
+**Kāda ir Prihoda Recycled garantija un ugunsdrošība?**
+Garantija ir 20 gadi (saskaņā ar Prihoda 2025. gada katalogu), ugunsreakcijas klase EN 13501-1 B-s1, d0 un tīro telpu atbilstība ISO 14644-1 Class 4.
 
 ---
 
@@ -580,6 +613,17 @@ __ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/
 SquAireTex kasešu griestiem, klusa mikroperforācija un ISO Class 4.
 __ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/
 
+### Biežāk uzdotie jautājumi
+
+**Kurām ēkām auduma gaisa vadi dod vislielāko ieguvumu?**
+Noliktavām, ražošanas cehiem, pārtikas ražotnēm, saldētavām, baseiniem, sporta zālēm, tirdzniecības centriem, birojiem un ISO Class 4 tīrajām telpām ar atvērtiem griestiem.
+
+**Vai vienu auduma vadu var izmantot gan apkurei ziemā, gan dzesēšanai vasarā?**
+Jā — membrānas difuzors ar Belimo pievadu automātiski pārslēdz gaisa padevi no sprauslām (3–12 m ziemā) uz mikroperforāciju (0–1,5 m vasarā bez auksta caurvēja).
+
+**Kur auduma gaisa vadi nav piemēroti?**
+Āra trasēm zem saules un lietus, komerciālo virtuvju tauku nosūcei, augsta spiediena stāvvadiem (>600–800 Pa) un slēgtām šahtām bez gaisa padeves telpā.
+
 ---
 
 ## Biroju, restorānu un ISO Class 4 tīro telpu ventilācija
@@ -612,6 +656,17 @@ Dmitrijs Ivancovs 2024.–2025. gadā veicis ventilācijas auditus un ieregulē�
 - [SquAireTex difuzori](__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/#squairetex) Piekārtajiem kasešu griestiem
 - [Prihoda Recycled (EPD)](__ORIGIN__/auduma-gaisa-vadi/materiali/prihoda-recycled/) BREEAM un LEED dokumentācija
 - [Revit Model Maker](__ORIGIN__/auduma-gaisa-vadi/projektetajiem/) Tieša BIM koordinācija
+
+### Biežāk uzdotie jautājumi
+
+**Kādi Prihoda audumi ir sertificēti tīrajām telpām?**
+Prihoda Premium (PMI/NMI), Classic (PMS/NMS), Recycled un Rigid ir sertificēti ISO 14644-1 Class 4 tīrajām telpām, jo bezgalīgās šķiedras neizdala putekļus.
+
+**Vai auduma difuzorus var iebūvēt piekārtajos biroju griestos?**
+Jā — SquAireTex tekstila griestu difuzori der standarta 600 × 600 mm piekārtajiem griestiem un nodrošina klusu padevi bez caurvēja virs darba vietām.
+
+**Kā izvairīties no caurvēja restorānā vai birojā ar zemiem griestiem?**
+Izmanto 200/400 µm mikroperforāciju ar 0–1,5 m strūklas tālumu un pusapaļus vai ceturtdaļapaļus profilus pie griestiem un sienām.
 
 ---
 
@@ -808,7 +863,7 @@ Ventilācijas inženieris ar 25 gadu praktisku pieredzi sistēmu ieregulēšanā
 ### Ko projektam dod 25 gadi reālā ventilācijas ieregulēšanā
 - Prakse objektos, ne tikai katalogs: 25 gadus mērām reālos gaisa ātrumus, spiediena zudumus un caurvējus slimnīcās, muzejos, tirdzniecības centros un ražotnēs.
 - Dokumenti būvvaldei un inspektoram: Katram piedāvājumam pievienojam EN 13501-1 (B-s1,d0 / A klase), ISO 14644-1 Class 4 un EPD 2026 PDF sertifikātus.
-- Viens kontakts no aprēķina līdz piegādei: [+371 25553244](tel:+37125553244) · dmitrijs@ivancovs.com · prihoda@prihoda.lv.
+- Viens kontakts no aprēķina līdz piegādei: [+371 25553244](tel:+37125553244)[WhatsApp](https://wa.me/37125553244) · dmitrijs@ivancovs.com · prihoda@prihoda.lv.
 
 ### Citi IVANCOVS pakalpojumi
 Ventilācijas mērinstrumentu noma Rīgā, sistēmu ieregulēšana, energoauditi un mācības: [atvērt nomas katalogu](https://ivancovs.com/noma/).
@@ -826,7 +881,7 @@ Nē. Aprēķinām un piegādājam sistēmas visā Latvijā. Birojs ir Rīgā, La
 
 ---
 
-## Auduma gaisa vadu un difuzoru sistēmas
+## Auduma (tekstila) gaisa vadu un difuzoru sistēmas
 
 URL: __ORIGIN__/auduma-gaisa-vadi/produkti/
 
@@ -864,6 +919,17 @@ __ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/#quietex
 #### DefrosTex atkusinātāji
 Iztvaicētāju atkusināšana saldētavu kamerās.
 __ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/#defrostex
+
+### Biežāk uzdotie jautājumi
+
+**Kādi auduma un tekstila gaisa vadu diametri ir pieejami?**
+Prihoda ražo 19 standarta diametrus no Ø 100 līdz Ø 2000 mm un 7 šķērsgriezuma formas (apaļi, pusapaļi, ceturtdaļapaļi, segmenta u.c.), sekciju garums 1–200 m ar rāvējslēdzēju savienojumiem.
+
+**Kā izvēlēties starp mikroperforāciju, Pockets kabatām un sprauslām?**
+Mikroperforācija (200/400 µm) der maigai padevei līdz 1,5–3 m, Pockets kabatas 3–12 m attālumam, mazās sprauslas 4–15 m, bet lielās vai regulējamās sprauslas 10–30 m augstām noliktavām un cehiem.
+
+**Vai SIA Prihoda.lv veic arī montāžu vai mazgāšanu?**
+Nē. Mēs veicam bezmaksas Air Tailor 2 inženiertehnisko aprēķinu 24 stundās un piegādājam gatavu sistēmu ar piekares komplektu un QR instrukcijām visā Latvijā; montāžu veic jūsu uzņēmējs.
 
 ---
 
