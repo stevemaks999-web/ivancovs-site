@@ -16,6 +16,22 @@
       {
         "from": "src/wp-content/mu-plugins/ivancovs-theme-router.php",
         "to": "../../mu-plugins"
+      },
+      {
+        "from": "src/wp-content/mu-plugins/ivancovs-prihoda-router.php",
+        "to": "../../mu-plugins"
+      }
+    ],
+    "dirs": [
+      {
+        "from": "src/wp-content/themes/prihoda",
+        "to": ".."
+      }
+    ],
+    "server_copies": [
+      {
+        "from": "/home/ivancovs/dev.ivancovs.com/wp-content/themes/prihoda/assets/docs",
+        "to": "../prihoda/assets"
       }
     ]
   }

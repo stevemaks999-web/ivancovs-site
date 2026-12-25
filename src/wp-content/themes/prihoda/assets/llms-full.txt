@@ -1,0 +1,1158 @@
+# Prihoda fabric air ducts in Latvia: full text
+
+> Official Prihoda distributor in Latvia: SIA Prihoda.lv, reg. no. 40203017764. Free calculation in 24 hours and supply across Latvia, without installation. Contact: Dmitrijs Ivancovs, +371 25553244, prihoda@prihoda.lv.
+
+---
+
+## Prihoda fabric air ducts: engineered airflow without draughts
+
+URL: __ORIGIN__/en/fabric-air-ducts/
+
+Prihoda textile air distribution replaces heavy metal spiral ducting in warehouses, factories, food plants, pools and offices: uniform airflow from 0 to 30 m without draughts, EN 13501-1 B-s1,d0 / Class A fabrics, and up to 68% lower total system cost in the manufacturer reference case. Free Air Tailor 2 calculation in 24 hours.
+
+### What is a fabric air duct?
+A sleeve of engineered technical fabric hung under the ceiling instead of a metal pipe. A fan pushes air in, and air leaves evenly through microperforation or nozzles along the entire length — delivering fresh or warm air without draughts.
+
+#### Metal spiral duct
+- Heavy, needs dense fixings and lifting gear
+- Air exits at discrete grilles, creating draughts
+- Can corrode in pools and humid rooms
+- Cost in our reference project: €102,129
+
+#### Prihoda fabric duct
+- Light (PMS 215 g/m²), custom-made to project dimensions
+- Air leaves evenly along the whole length (0–30 m)
+- Zero corrosion, 10 fabric grades, EN 13501-1 B-s1,d0 / Class A
+- Cost in the same project: €32,061 (−68%)
+
+### How we work with you
+- You send a drawing or room size and your requirements.
+- We calculate the system free in 24 hours: Air Tailor 2 layout, fabric, air throw, budget.
+- We supply the ready system with fixings and QR documents. Your contractor hangs it.
+
+### Key terms
+- Air sock: Another name for a fabric supply duct.
+- Diffuser: The element that spreads air into the room — here the fabric itself.
+- Air throw: How far the air jet reaches from the duct, in metres.
+- Microperforation: Tiny laser holes (0.2 or 0.4 mm) for soft, low-velocity air.
+- Nozzle: A fabric outlet that throws air further, up to 30 m.
+- EN 13501-1: European fire class of a material. B-s1, d0 and Class A (NHE) cover strict standards.
+- 30+ years: Prihoda manufacturing since 1994, 120,000+ projects, 99% on-time dispatch
+- Ø 100–2000: 19 standard diameters, 7 profiles, throw from 0 to 30 m
+- −68%: lower system cost vs metal in the 8 m hall reference case
+- 25 years: Dmitrijs Ivancovs in HVAC balancing, audits and commissioning
+
+### Choose your sector or engineering tool
+Start from your building type, compare costs against metal spiral ducts, or run a quick sizing check in our online calculator.
+
+#### Warehouses & logistics
+High bays 8–14 m, rack-aisle nozzles and roof-heat destratification.
+__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/
+
+#### Production halls & factories
+Draught-free fresh air and heat removal; 8 m hall −68% cost case.
+__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/
+
+#### Food processing & cold rooms
+Zero condensation, zero corrosion, ISO Class 4 fabrics and DefrosTex.
+__ORIGIN__/en/fabric-air-ducts/applications/food-cold/
+
+#### Pools, sport & retail
+Chlorine-proof fabric ducts, quiet operation and Prihoda ART colours.
+__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/
+
+#### How much do fabric ducts cost?
+Pricing drivers, €102,129 vs €32,061 metal comparison and 24h budget.
+__ORIGIN__/en/fabric-air-ducts/price/
+
+#### Online duct area & sizing calculator
+Calculate surface area (m²), diameter, velocity and steel vs fabric weight.
+__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/
+
+### Two clear offers — no installation, no maintenance lock-in
+
+#### 1. Free engineering calculation in 24 hours
+Send a floor plan or room dimensions. You receive an Air Tailor 2 2D/3D layout, fabric recommendation, air throw profile, noise and static pressure loss, plus a budget estimate.
+
+#### 2. Complete factory supply to specification
+Custom-made by Prihoda in the Czech Republic (99% on-time dispatch) and delivered with the full suspension kit and QR-coded installation instructions. Your own contractor hangs the system.
+We handle engineering calculation and specification supply only — we do not offer installation or fabric washing services.
+
+### Who calculates and supplies
+
+#### Mg.sc.ing. Dmitrijs Ivancovs
+Ventilation engineer with 25 years of field practice in airflow balancing, HVAC audits, expert assessments and training. Contact person of the official Prihoda distributor in Latvia, SIA “Prihoda.lv” (reg. no. 40203017764, listed on prihoda.com); engineering practice and measurement office operated by SIA “Delumix”, Riga.
+- Latvian construction expert certificate no. 6-00205
+- Construction supervision certificate no. 4-06068
+- Ventilation audits and commissioning, 2024–2025: Art Museum “Rīgas Birža”, Riga East Clinical University Hospital, Riga Central Market pavilions, Origo Shopping Centre and Origo One, Olaine Training Centre, Vidzeme Hospital Rehabilitation Centre
+
+### Frequently asked questions
+
+**How much do Prihoda fabric ducts cost?**
+There is no flat price per metre: diameter, fabric, air distribution method and suspension all change it. In the manufacturer’s 8 m hall case the full system cost €32,061 against €102,129 in spiral metal. We prepare a budget for your building free of charge within 24 hours. See [what drives the price](__ORIGIN__/en/fabric-air-ducts/price/).
+
+**Who supplies Prihoda fabric ducts in Latvia?**
+SIA Prihoda.lv (reg. no. 40203017764) is the official Prihoda distributor in Latvia. Your contact is ventilation engineer Dmitrijs Ivancovs, +371 25553244. More [about us](__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/).
+
+**Which buildings suit fabric air ducts?**
+Rooms with an open ceiling: warehouses, production halls, food plants, cold rooms, pools, sports halls, shops and offices. For outdoor runs, kitchen grease exhaust and closed shafts, [metal is the better choice](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/).
+
+---
+
+## How to calculate air change rate for halls, warehouses & offices
+
+URL: __ORIGIN__/en/fabric-air-ducts/air-change-rate/
+
+How to calculate required ventilation airflow (m³/h) for warehouses, factories, offices and sports halls using air changes per hour (Q = V × n), EN 16798-1 occupancy rates and sensible heat load — with a worked 60 × 30 × 10 m warehouse example.
+
+### Three core ventilation sizing formulas
+Quick rule: Always check all three criteria — room air changes (Q = V × n), occupancy per EN 16798-1, and heat removal (Q = P / (0.34 × ΔT)) — and design the duct system for the governing (largest) airflow.
+1. By air changes. Q = V × n V = L×W×H (m³), n = changes/h
+2. By EN 16798-1. Q = N·qp + A·qB Cat II: 7 l/s·pers + 0.7 l/s·m²
+3. By heat load. Q = P / (0.34 × ΔT) P = heat (W), ΔT = temp rise (K)
+
+### Typical B2B air change rates & EN 16798-1 benchmarks
+
+| Building / Room type | Typical n (h⁻¹) | Key design driver | Recommended Prihoda solution |
+|---|---|---|---|
+| Logistics warehouse (storage) | 0.5 – 1.5 | Destratification & winter heating | Adjustable nozzles (10–30 m) / Membrane |
+| Active picking / packing warehouse | 1.5 – 3.0 | Occupancy + forklift emissions | Big nozzles + balanced extract |
+| Production hall / workshop | 3.0 – 6.0+ | Heat removal & draught-free supply | Fabric Pockets (3–12 m) / Microperforation |
+| Food processing (chilled) | 4.0 – 8.0 | Hygiene, zero condensation, no product drying | Microperforation 200 µm + Premium PMI |
+| Sports hall / fitness | 3.0 – 6.0 | Low noise, zero trajectory disturbance | Microperforation / Pockets + QuieTex |
+| Swimming pool hall | 4.0 – 6.0 | Dehumidification, chlorine resistance | Corrosion-free PMS/PMI + stainless rails |
+| Open-plan office | EN 16798-1 Cat II | 7 l/s per person + 0.7 l/(s·m²) | SquAireTex ceiling / Microperforation 200 µm |
+
+### Worked example: 60 × 30 × 10 m logistics warehouse
+- Step 1 — Room volume & airflow: V = 60 × 30 × 10 = 18,000 m³. At n = 1.0 h⁻¹ for general logistics storage, required supply airflow Q = 18,000 × 1.0 = 18,000 m³/h.
+- Step 2 — Split into parallel runs: Two parallel 54 m Prihoda ducts along the length carry 9,000 m³/h each. At a target inlet velocity of 5.0 m/s, our [calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) recommends standard Prihoda Ø 800 mm (actual velocity 4.97 m/s, surface area 2.51 m²/m → 271 m² total).
+- Step 3 — Throw & fabric choice: Mounting height 9 m → big adjustable nozzles (10–30 m throw) or winter/summer membrane in Prihoda Classic PMS (215 g/m², EN 13501-1 B-s1, d0). Total fabric mass ≈ 58 kg versus ~1,500 kg in 0.7 mm galvanised spiral steel.
+
+### Frequently asked questions
+
+**What is the basic formula for air change rate ventilation?**
+Q = V × n, where Q is airflow in m³/h, V is room volume (length × width × height in m³), and n is the required air change rate per hour (h⁻¹).
+
+**How much fresh air per person does EN 16798-1 Category II specify?**
+EN 16798-1 Category II (normal expectation for new and renovated buildings) sets 7 l/s per person (25.2 m³/h per person) plus a building emission component (e.g., 0.7 l/(s·m²) for low-polluting buildings).
+
+**When should I size by heat load instead of air changes per hour?**
+Whenever internal heat gains (machinery, ovens, lighting, solar gain) are high — calculate Q = P / (0.34 × ΔT) and take the larger of the occupancy/ACH value and the heat-removal airflow.
+
+### Complete the system
+- [Online duct sizing calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Turn your Q (m³/h) into standard Ø & m²
+- [Warehouse ventilation](__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/) Full logistics hall guide & brochure
+- [Production hall ventilation](__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/) Heat removal & 8 m hall −68% case
+
+---
+
+## Fabric air duct applications by industry
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/
+
+Engineered Prihoda air distribution solutions organised by building type — with airflow norms, typical configurations and official manufacturer application brochures.
+
+### Select your building type
+
+#### Warehouses & logistics centres
+High bays 8–14 m, rack-aisle nozzles, destratification and air change sizing.
+__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/
+
+#### Production halls & factories
+Heat removal, draught-free work zones and the 8 m hall −68% cost case.
+__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/
+
+#### Food processing & cold storage
+Meat, dairy, bakeries, chilled storage: zero condensation, zero corrosion, DefrosTex.
+__ORIGIN__/en/fabric-air-ducts/applications/food-cold/
+
+#### Sport, pools & retail
+Chlorine-proof pool ducts, quiet gyms and Prihoda ART interiors.
+__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/
+
+#### Offices, HoReCa & ISO 4 cleanrooms
+SquAireTex ceiling diffusers, quiet microperforation and ISO Class 4 fabrics.
+__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/
+
+---
+
+## Office, restaurant and ISO Class 4 cleanroom ventilation
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/
+
+Offices, restaurants, schools, hospitals, laboratories and data centres: whisper-quiet microperforation, SquAireTex ceiling diffusers, ISO 14644-1 Class 4 non-shedding fabrics and BREEAM/LEED Recycled EPD.
+
+### Quiet comfort & certified air cleanliness
+Occupied offices, classrooms and restaurants cannot tolerate cold drafts or grille noise. Laboratories, hospitals and data centres add strict particulate cleanliness (ISO 14644-1) and fire-safety certification.
+
+### Typical specification
+- SquAireTex ceiling diffusers: Fit straight into standard suspended cassette grids with zero condensation.
+- Microperforation 200 µm: Ultra-quiet, draught-free supply for open-plan offices and hospitality.
+- ISO Class 4 endless-fibre fabrics: Zero lint shedding, paired with EN 13501-1 B-s1, d0 certificates.
+- Prihoda Recycled + Revit Model Maker: EPD 2026 for green building certification and direct BIM integration.
+
+### Our local field experience
+Ventilation audits and commissioning by Dmitrijs Ivancovs in 2024–2025 include Riga East Clinical University Hospital, Art Museum “Rīgas Birža”, Origo One, Olaine Training Centre and Vidzeme Hospital Rehabilitation Centre.
+
+### Official brochures
+- [Offices & workspaces PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_OfficesWorkspaces-EN.pdf)
+- [Restaurants & kitchens PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Restaurants-Kitchens-EN.pdf)
+- [Schools & classrooms PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Schools-Classrooms-EN.pdf)
+- [Hospitals PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Hospital-EN.pdf)
+- [Laboratories & cleanrooms PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Laboratories-Cleanrooms-EN.pdf)
+- [Data centres PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Data-Centres-EN.pdf)
+
+### Complete the system
+- [SquAireTex diffusers](__ORIGIN__/en/fabric-air-ducts/products/special-modules/#squairetex) For suspended cassette ceilings
+- [Prihoda Recycled (EPD)](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/) BREEAM & LEED documentation
+- [Revit Model Maker](__ORIGIN__/en/fabric-air-ducts/engineering/) Direct BIM coordination
+
+---
+
+## Food plant and cold room ventilation with hygienic fabric ducts
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/food-cold/
+
+Meat, dairy, cheese ageing, bakeries, chilled processing and freezer rooms: zero condensation, zero corrosion, zero product dehydration from draughts, plus DefrosTex evaporator defrosting.
+
+### The hygiene & thermal challenge
+Chilled food processing halls operate at high humidity and low temperatures (+2 °C to +12 °C). Metal ducts sweat, corrode under washdown chemicals and blow harsh jets that dry out exposed products and chill staff. Prihoda permeable and microperforated fabrics maintain uniform low-velocity air across the entire ceiling without dripping condensation.
+
+### Typical food & cold-room specification
+- Microperforation 200 / 400 µm: Ultra-low exit velocity (0–1.5 m) — zero draught on operators or open product.
+- Prihoda Premium (PMI / NMI): Continuous filaments (no dust/lint), antistatic + antibacterial, ISO Class 4.
+- Insulated double-wall ducts: Condensation-free air transport across warm technical corridors.
+- DefrosTex (NLD 75 g/m²): Targeted evaporator defrosting inside freezer rooms.
+
+### Official brochures
+- [Food manufacturing PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Food-Manufacturing-EN.pdf)
+- [DefrosTex PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/DefrosTex-EN.pdf)
+- [Insulated ducting PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Insulated-Ducting-EN.pdf)
+
+### Frequently asked questions
+
+**Why do food plants prefer permeable or microperforated fabric ducts over metal?**
+Permeable fabric prevents surface condensation because air passes gently through the weave, eliminates metal rust over open food lines, and microperforation avoids drying out unpackaged meat, cheese or bakery products.
+
+**Are Prihoda fabrics safe for hygiene-critical food rooms?**
+Yes. Prihoda Premium (PMI / NMI) is woven from continuous non-shedding filaments certified to ISO 14644-1 Class 4, with antistatic and antibacterial properties and OEKO-TEX certification.
+
+### Complete the system
+- [Supply fabric ducts](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/) Microperforation 200/400 µm details
+- [Insulated ducts](__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/) Condensation-free cold routes
+- [Hygiene & fire certificates](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) ISO Class 4, OEKO-TEX, EN 13501-1
+
+---
+
+## Industrial and factory ventilation without draughts
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/
+
+Uniform fresh-air supply and heat-load removal for workshops, CNC halls, assembly lines and manufacturing plants — engineered without draught complaints and backed by an 8 m hall cost case (−68% vs metal).
+
+### Engineering production hall ventilation without draughts
+Quick guide summary: Production halls combine high internal heat gains (machinery, ovens, lighting) with operators standing in fixed workstations. Blowing cold make-up air from a few metal grilles creates immediate draught complaints. Continuous textile distribution spreads the same airflow across the entire duct surface, keeping working-zone velocity comfortable (≤ 0.25 m/s).
+Q = P / (0.34 × ΔT). Heat-removal airflow formula: Q = airflow (m³/h), P = sensible heat load (W), ΔT = difference between exhaust and supply air temperature (K), 0.34 = volumetric heat capacity of air (Wh/m³·K).
+- CNC, assembly, electronics & print halls: Microperforation (0–3 m) or Fabric Pockets (3–12 m) for draught-free workstation comfort.
+- High-ceiling heavy workshops (8–12 m): Small or adjustable nozzles (4–30 m) + winter/summer membrane diffusers for heating and cooling.
+- Strict fire zones: EN 13501-1 B-s1, d0 standard polyester, or Class A glass fabric NHE.
+- Extract side: Negative-pressure fabric extract ducts with Helix spiral for balanced supply/exhaust.
+
+### Documented 8 m industrial hall cost case
+Reference case: industrial hall, 8 m high, 487 m main + 732 m distribution Cost of materials and installation in a Prihoda comparison. Installation is shown only to explain the difference; we supply the system without installation.
+
+| System | Materials | Installation* | Total | Saving |
+|---|---|---|---|---|
+| 1. 100% metal spiral duct (supply + extract) | €74,042 | €28,087 | €102,129 | — |
+| 2. Metal transport + Prihoda diffusers | €54,435 | €17,593 | €72,028 | −29% |
+| 3. Prihoda supply + metal extract | €29,980 | €5,744 | €35,724 | −65% |
+| 4. 100% Prihoda (supply + distribution + extract) | €29,147 | €2,914 | €32,061 | −68% |
+
+Difference between option 1 and 4: €70,068. Source: Prihoda Economic Comparison. One reference project, not a price list: your figure comes from your own calculation.
+
+### Official documentation
+- [Manufacturing facilities brochure PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Manufacturing-Facilities-EN.pdf)
+- [Company brochure 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+
+### Frequently asked questions
+
+**How do you remove process heat from a production hall without creating cold draughts?**
+Calculate required airflow from heat load Q = P / (0.34 × ΔT), then supply cooled or outside air along the entire hall length through microperforation or Fabric Pockets so exit velocity decays before reaching workers.
+
+**How much cheaper is Prihoda than metal in an industrial workshop?**
+In Prihoda’s documented 8 m industrial hall comparison (487 m main + 732 m distribution), a 100% metal spiral system cost €102,129 versus €32,061 for 100% Prihoda — a 68% reduction (€70,068).
+
+**Can fabric ducts meet industrial fire safety rules?**
+Yes. Prihoda polyester fabrics carry EN 13501-1 B-s1, d0 certificates, and where non-combustible Class A material is mandated, Prihoda Glass (NHE) provides EN 13501-1 Class A.
+
+### Complete the system
+- [Fabric vs metal (Spiro)](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) Full comparison + when metal is better
+- [Fabric duct pricing](__ORIGIN__/en/fabric-air-ducts/price/) Cost drivers and 24h budget estimate
+- [Air change rate & norms](__ORIGIN__/en/fabric-air-ducts/air-change-rate/) EN 16798-1 and room calculation
+
+---
+
+## Pool, sports hall and retail ventilation without corrosion
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/sport-retail/
+
+Swimming pools, indoor arenas, fitness clubs, shopping centres and supermarkets: corrosion-free textile ducts that stay quiet and match architectural colours via Prihoda ART.
+
+### The challenge in wet & public halls
+Chlorinated pool atmospheres attack galvanised metal ducts and diffusers. Sports arenas require silent, draught-free air so trajectories are never disturbed, while modern gyms and supermarkets expose the ceiling as part of the interior design.
+
+### What we specify
+- Corrosion-free polyester (PMS / PMI): Impervious to pool humidity and chlorine vapour.
+- Prihoda ART: 9 standard RAL/Pantone colours or custom brand printing on exposed ceilings.
+- Helix / tension rings: Crisp round or half-round geometry even when fans throttle down.
+- QuieTex inline silencer: Low acoustic profile for arenas, fitness studios and retail.
+
+### Our experience in Latvia
+Dmitrijs Ivancovs completed ventilation audits and technical surveys at Origo Shopping Centre & Origo One and Riga Central Market pavilions (2024–2025) — bringing real field measurement experience to every retail and public-hall layout.
+
+### Official brochures
+- [Swimming pools PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Swimming-Pools-EN.pdf)
+- [Sports facilities PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Sports-Facilities-EN-1.pdf)
+- [Gyms & fitness PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_GymsFitness-EN.pdf)
+- [Retail spaces PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Retail-Spaces-EN.pdf)
+
+### Frequently asked questions
+
+**Do Prihoda fabric ducts corrode in chlorinated swimming pool halls?**
+No. 100% polyester Prihoda fabrics (PMS / PMI) are immune to humid chlorinated air that rapidly corrodes galvanised metal ducts, paired with stainless-steel suspension hardware.
+
+**Will air jets disturb badminton or table tennis in a sports hall?**
+Air Tailor 2 models exit velocity down to the playing zone so microperforation or Fabric Pockets deliver fresh air without deflecting shuttlecocks or balls.
+
+### Complete the system
+- [Prihoda ART colours](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/) 9 standard RAL colours & printing
+- [QuieTex silencers](__ORIGIN__/en/fabric-air-ducts/products/special-modules/#quietex) Acoustic control inside the duct
+- [Pricing & metal comparison](__ORIGIN__/en/fabric-air-ducts/price/) Budget overview and 24h quote
+
+---
+
+## Warehouse and logistics centre ventilation without hot ceilings
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/
+
+How to ventilate and heat 8–14 m logistics halls and high-bay warehouses evenly between racks — without trapping heat under the roof or overloading lightweight trusses with heavy spiral steel.
+
+### The core challenge in 8–14 m warehouses
+Quick guide summary: High-bay warehouses (8–14 m) suffer from two costly issues: thermal stratification (warm air collecting 4–8 °C hotter at the roof than at floor level) and heavy steel ductwork loads on long-span trusses. Prihoda fabric ducts with adjustable nozzles (10–30 m) or winter/summer membranes push conditioned air directly down rack aisles at up to 68% lower system cost.
+
+#### Typical sizing benchmarks
+- General storage hall: 0.5–1.5 h⁻¹ air change rate (see [Air Change Rate guide](__ORIGIN__/en/fabric-air-ducts/air-change-rate/)).
+- Active logistics / picking / packing: 1.5–3.0 h⁻¹ plus occupancy allowance per EN 16798-1.
+- Mounting height 8–14 m: Big or adjustable nozzles Ø 80 mm+ (10–30 m throw) aimed between racking rows.
+- Heating + summer cooling: Membrane diffusers with Belimo actuator switch downward/upward automatically.
+
+#### Why fabric beats spiral steel in logistics
+- Fraction of roof load: 215 g/m² (PMS) vs ~4–6 kg/m² galvanised steel — ideal for light trusses.
+- Fast assembly: Zipped sections on cable/rail suspensions need far fewer lift hours.
+- BREEAM / LEED ready: Specify [Prihoda Recycled](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/) with EPD 2026 & 20-year warranty.
+- EN 13501-1 B-s1, d0: Certified fire behaviour with zero flaming droplets.
+
+### Recommended system configuration
+
+| Warehouse zone | Recommended Prihoda element | Fabric grade | Air throw |
+|---|---|---|---|
+| High-bay rack aisles (8–14 m) | Big / adjustable nozzles Ø 80 mm+ | Classic PMS / Recycled PMSre | 10–30 m |
+| Dual-season logistics hall | Membrane diffuser + Belimo actuator | Classic PMS | Winter 3–12 m / Summer 0–1.5 m |
+| Packing & dispatch (low ceiling) | Microperforation / Fabric Pockets | Classic PMS | 1.5–8 m |
+| Loading bay doorways | Prihoda Textile Air Curtain | Non-permeable NMS | Doorway barrier |
+
+### Official brochure & sizing tools
+- [Warehouses & logistics brochure PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Warehouses-Logistics-EN.pdf)
+- [Adjustable nozzles PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Adjustable-Nozzles-EN.pdf)
+- [Company brochure 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+
+### Frequently asked questions
+
+**What air change rate is typical for a logistics warehouse?**
+Storage warehouses typically operate at 0.5–1.5 air changes per hour (h⁻¹), rising to 1.5–3.0 h⁻¹ in active picking, packing or forklift-charging zones depending on occupancy and internal heat.
+
+**How do fabric ducts stop heat from pooling under a 12 m warehouse roof?**
+High-momentum adjustable nozzles (10–30 m throw) or winter/summer membrane diffusers push warm air down into the rack aisles, breaking vertical temperature stratification.
+
+**How much lighter is a fabric duct than spiral metal on a warehouse roof truss?**
+Prihoda Classic PMS weighs 215 g/m² versus roughly 4.0–6.3 kg/m² for 0.5–0.8 mm galvanised steel — cutting roof load dramatically on lightweight steel trusses.
+
+### Complete the system
+- [Air change rate guide](__ORIGIN__/en/fabric-air-ducts/air-change-rate/) Worked 60 × 30 × 10 m warehouse example
+- [Online duct calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Size diameter, m² area and weight
+- [Long-throw nozzles (0–30 m)](__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/) Nozzles & destratification details
+
+---
+
+## Free online air duct area, diameter and velocity calculator
+
+URL: __ORIGIN__/en/fabric-air-ducts/duct-size-calculator/
+
+Calculate surface area (m²), cross-section, equivalent diameter (Huebscher), air velocity (m/s) and galvanised steel vs Prihoda fabric weight for round and rectangular ducts — then send your run for a free 24-hour Air Tailor 2 design.
+
+### Formulas used in this calculator
+Round duct. Surface area: A = π · D · L (m²) Cross-section: S = π · D² / 4 (m²) Velocity: v = Q / (3600 · S) (m/s)
+Rectangular duct. Surface area: A = 2 · (a + b) · L (m²) Cross-section: S = a · b (m²) Equivalent Ø: Deq = 1.30 · (a·b)^0.625 / (a+b)^0.25
+Standard Prihoda diameters range from Ø 100 mm to Ø 2000 mm in 19 standard steps (custom diameters available on request). Steel weight estimate uses 0.5–0.8 mm galvanised sheet (~4.0–6.3 kg/m²) vs Prihoda Classic PMS fabric (0.215 kg/m²).
+
+### Frequently asked questions
+
+**How is the surface area of a round air duct calculated?**
+Surface area A = π × D × L, where D is diameter in metres and L is total length in metres. For example, 30 m of Ø 500 mm (0.5 m) duct equals 3.1416 × 0.5 × 30 = 47.1 m².
+
+**How is the equivalent diameter of a rectangular duct calculated?**
+This calculator uses the standard Huebscher formula for equal friction loss: Deq = 1.30 × (A × B)^0.625 / (A + B)^0.25.
+
+**What air velocity is recommended inside a fabric air duct?**
+For quiet, stable operation and low static pressure loss, target 4–6 m/s at the inlet of a supply fabric duct (up to 7–8 m/s in large industrial mains). Velocities above 9 m/s increase noise and vibration risk.
+
+**Does this calculator replace an Air Tailor 2 aerodynamic calculation?**
+No — it gives instant preliminary m² area, equivalent diameter, velocity and steel-vs-fabric weight. Send your specification via the button inside the calculator to get a full free Air Tailor 2 calculation (perforation, nozzles, throw, pressure) in 24 hours.
+
+### Complete the system
+- [Air change rate guide](__ORIGIN__/en/fabric-air-ducts/air-change-rate/) Not sure about Q (m³/h)? Calculate it here first
+- [Fabric vs Metal comparison](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) Full €102,129 vs €32,061 project economics
+- [For HVAC engineers](__ORIGIN__/en/fabric-air-ducts/engineering/) Air Tailor 2, CFD and Revit Model Maker
+
+---
+
+## Fabric duct design support: Air Tailor 2, CFD and Revit BIM
+
+URL: __ORIGIN__/en/fabric-air-ducts/engineering/
+
+Full Prihoda engineering software support for HVAC designers in Latvia: send a DWG/PDF plan and get a calculated layout in 24 hours.
+
+### Design & BIM tools included free
+
+#### Air Tailor 2 + CFD simulation
+Complete aerodynamic sizing: 2D/3D duct geometry, static pressure balance along every metre, exit velocity profiles, air throw in heating and cooling modes, noise prediction and CFD visualisation for complex halls.
+
+#### Revit Model Maker (BIM) & DWG
+Generates native Prihoda duct assemblies directly inside Autodesk Revit (plus 2D/3D DWG) so you can run clash detection with cranes, sprinklers and luminaires before tender.
+
+### Engineering comparison: Metal vs Budget fabric vs Prihoda
+Reference case: industrial hall, 8 m high, 487 m main + 732 m distribution Cost of materials and installation in a Prihoda comparison. Installation is shown only to explain the difference; we supply the system without installation.
+
+| System | Materials | Installation* | Total | Saving |
+|---|---|---|---|---|
+| 1. 100% metal spiral duct (supply + extract) | €74,042 | €28,087 | €102,129 | — |
+| 2. Metal transport + Prihoda diffusers | €54,435 | €17,593 | €72,028 | −29% |
+| 3. Prihoda supply + metal extract | €29,980 | €5,744 | €35,724 | −65% |
+| 4. 100% Prihoda (supply + distribution + extract) | €29,147 | €2,914 | €32,061 | −68% |
+
+Difference between option 1 and 4: €70,068. Source: Prihoda Economic Comparison. One reference project, not a price list: your figure comes from your own calculation.
+
+| Engineering criterion | Metal spiral (Spiro) | Unverified budget fabric | Prihoda (via Ivancovs) |
+|---|---|---|---|
+| Total project cost | Highest (€102,129 ref.) | Low initial | −68% (€32,061 ref.) |
+| Fire safety documentation | Non-combustible | Often vague or mistranslated | EN 13501-1 per grade (B-s1,d0 / Class A) PDF |
+| Aerodynamic sizing | Manual by designer | Rarely supplied | Air Tailor 2 + CFD free in 24 h |
+| BIM / Revit support | Standard families | Usually unavailable | Revit Model Maker + 2D/3D DWG |
+
+### Air throw reference (0–30 m)
+Air throw by distribution method Different distribution methods can be combined on sections of the same fabric duct.
+
+| Method | Throw |
+|---|---|
+| Microperforation (uniform) Holes 200 / 400 µm, low velocity | 0–1.5 m |
+| Microperforation (bevel) Directional laser cut 200 / 400 µm | 0–3 m |
+| Perforation + fabric pockets Holes ≥ 4 mm, undeflected air jet | 3–12 m |
+| Small fabric nozzles Ø 20, 30, 40, 60 mm, +25% throw | 4–15 m |
+| Big / adjustable nozzles Ø 80 mm+, high halls and warehouses | 10–30 m |
+
+Source: Prihoda Company Brochure 2025. Real throw depends on static pressure and ΔT, which is why every system is calculated in Air Tailor 2.
+
+### Frequently asked questions
+
+**What static pressure do fabric ducts need?**
+Most supply systems run at 50–150 Pa at the inlet; the exact value comes from the Air Tailor 2 calculation. The manufacturer tests its fabrics up to 3000 Pa.
+
+**Which diameters can I put in a project?**
+19 standard diameters from Ø 100 to 2000 mm. Helix reinforcement is available for Ø 250–1200 mm in 5 m sections, insulated ducts start at Ø 250 mm.
+
+**What can I send for a calculation?**
+A DWG or PDF plan, or room dimensions with the required airflow. For a quick check first, use the [online calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/).
+
+### Complete the system
+- [Online duct sizing calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Quick m², Deq and velocity pre-check
+- [Air change rate & EN 16798-1](__ORIGIN__/en/fabric-air-ducts/air-change-rate/) Formulas and worked warehouse sizing
+- [Certificates (PDF)](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) EN 13501-1, ISO Class 4, EPD 2026
+
+---
+
+## Fabric or metal air ducts: an honest engineering comparison
+
+URL: __ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/
+
+An honest, data-backed comparison of Prihoda textile air ducts versus galvanised spiral metal (Spiro): real cost (−68%), transparent weight math, draught control, fire safety — plus the cases where metal is still the right choice.
+
+### Executive summary for decision-makers & engineers
+Bottom line: For open-ceiling halls, warehouses, production plants, food rooms and swimming pools, Prihoda fabric air ducts cut total system cost by up to 68%, reduce duct wall weight by ~18–25× (215 g/m² vs ~4–6 kg/m² steel), eliminate corrosion and condensation, and deliver even airflow along the entire length. Spiral metal remains preferable for outdoor runs, grease exhaust and high-pressure concealed risers.
+
+| Criterion | Galvanised spiral metal (Spiro) | Prihoda fabric air duct |
+|---|---|---|
+| System cost (8 m hall ref.) | €102,129 (€74,042 mat. + €28,087 inst.) | €32,061 (−68%, €70,068 saved) |
+| Wall weight per m² | ~4.0–6.3 kg/m² (0.5–0.8 mm steel) | 0.215 kg/m² (Classic PMS) |
+| 100 m Ø 500 mm run (157 m²) | ~630–860 kg sheet metal + heavy hangers | ~34 kg fabric + light cable/rail |
+| Air distribution | Discrete grilles/diffusers → risk of draughts & hot/cold spots | Continuous along full length (0–30 m), calculated in Air Tailor 2 |
+| Condensation & corrosion | Needs external insulation in humid rooms; rusts in pools | Permeable weave stops condensation; 100% corrosion-free |
+| Fire safety | Non-combustible (Class A1) | EN 13501-1 B-s1, d0 (polyester) or Class A (Glass NHE) |
+| Assembly & logistics | Bulky transport, cranes/lifts, sheet cutting & sealing | Compact boxes, zipped sections (~90% faster hanging) |
+| Hygiene & cleanrooms | Hard to inspect/clean inside; metal seams collect dust | ISO 14644-1 Class 4 non-shedding endless filaments |
+
+### Real project cost breakdown (4 scenarios)
+Reference case: industrial hall, 8 m high, 487 m main + 732 m distribution Cost of materials and installation in a Prihoda comparison. Installation is shown only to explain the difference; we supply the system without installation.
+
+| System | Materials | Installation* | Total | Saving |
+|---|---|---|---|---|
+| 1. 100% metal spiral duct (supply + extract) | €74,042 | €28,087 | €102,129 | — |
+| 2. Metal transport + Prihoda diffusers | €54,435 | €17,593 | €72,028 | −29% |
+| 3. Prihoda supply + metal extract | €29,980 | €5,744 | €35,724 | −65% |
+| 4. 100% Prihoda (supply + distribution + extract) | €29,147 | €2,914 | €32,061 | −68% |
+
+Difference between option 1 and 4: €70,068. Source: Prihoda Economic Comparison. One reference project, not a price list: your figure comes from your own calculation.
+
+### Transparent weight calculation (check your own run)
+Weight = Surface Area (m²) × Specific Mass (kg/m²). Galvanised steel density = 7,850 kg/m³ → 0.5 mm ≈ 3.93 kg/m² · 0.6 mm ≈ 4.71 kg/m² · 0.8 mm ≈ 6.28 kg/m² (before flanges & brackets). Prihoda Classic PMS = 0.215 kg/m² · Prihoda Premium PMI = 0.229 kg/m² · Prihoda Economy PMC = 0.170 kg/m².
+Want to compute exact surface area (m²) and steel-vs-fabric weight for your own project? [Open the online air duct calculator →](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/)
+
+### When metal ductwork IS the better choice (honest engineering limits)
+
+#### Do not use fabric ducts in these five cases
+- Exposed outdoor installation: UV, wind and rain demand rigid weatherproof metal or insulated outdoor cladding.
+- Commercial kitchen grease exhaust hoods: Grease-laden high-temperature exhaust requires welded steel ductwork.
+- Very high static pressure risers (> 600–800 Pa): Use spiral metal for high-pressure vertical mains, then transition to Prihoda for room distribution (still saves ~29% in Scenario 2!).
+- Concealed closed shafts & risers: Where no air is distributed into a room and aesthetics/condensation are not an issue.
+- Direct mechanical impact zones: Low mounting heights where forklifts or sharp loads could physically strike the duct.
+
+### Frequently asked questions
+
+**Is fabric ducting really cheaper than galvanised spiral metal?**
+Yes. In the documented 8 m hall case (1,219 m total ducting), spiral metal totalled €102,129 (€74,042 material + €28,087 installation) vs €32,061 for Prihoda (€29,147 material + €2,914 installation) — saving €70,068 (−68%).
+
+**How much lighter is a fabric duct than a spiral steel pipe?**
+On a 100 m run of Ø 500 mm duct (surface area 157 m²), 0.6 mm galvanised steel weighs roughly 740 kg (plus heavy brackets), whereas Prihoda Classic PMS fabric (215 g/m²) weighs only ~34 kg of fabric.
+
+**When is metal ductwork better than fabric?**
+Metal is better for exposed outdoor routes, high-pressure risers (> 600–800 Pa), heavy kitchen grease exhaust, concealed shafts with zero room air distribution, or zones with direct mechanical impact risk.
+
+**Are fabric air ducts noisier than metal?**
+Properly sized at 4–6 m/s, fabric ducts are often quieter because textile walls absorb mid-to-high frequencies instead of ringing like sheet metal; QuieTex silencers can be added inline where needed.
+
+### Complete the system
+- [Pricing & cost drivers](__ORIGIN__/en/fabric-air-ducts/price/) All 6 price drivers and 24h budget
+- [Online duct calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Compare steel vs fabric weight on your m²
+- [Prihoda supply ducts](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/) 7 profiles & 5 dispersion methods
+
+---
+
+## Frequently asked questions about Prihoda fabric ducting
+
+URL: __ORIGIN__/en/fabric-air-ducts/faq/
+
+Straightforward engineering answers verified against official Prihoda 2025/2026 catalogues and European test certificates.
+
+### Frequently asked questions
+
+**Do you offer installation or fabric washing?**
+No. We strictly provide engineering calculation (Air Tailor 2 / CFD) and supply of the complete Prihoda system with suspension kit and QR installation instructions. Your contractor handles installation.
+
+**How much cheaper are Prihoda fabric ducts compared to spiral metal?**
+In Prihoda’s documented 8 m industrial hall case (487 m main + 732 m distribution), the 100% Prihoda system cost €32,061 versus €102,129 for spiral metal — up to 68% lower total budget. Actual savings depend on room geometry and layout.
+
+**What is the lifespan and warranty of Prihoda fabric ducts?**
+The manufacturer’s fabric warranty depends on the grade: 20 years for Premium, Classic, Recycled and Rigid, 10 years for Economy, 5 years for Light and Plastic, 2 years for Glass and Translucent, and 1 year for DefrosTex. The full table is on the [fabrics page](__ORIGIN__/en/fabric-air-ducts/materials/fabrics/).
+
+**What fire safety class do the fabrics have?**
+Most polyester grades (Premium, Classic, Recycled, Economy, Rigid, Light) are certified to EN 13501-1 B-s1, d0 (no flaming droplets). Where non-combustible Class A is required, Prihoda Glass (NHE) meets EN 13501-1 Class A.
+
+**Do fabric ducts suffer from condensation?**
+No, when correctly specified. Permeable fabrics prevent moisture build-up because a small fraction of air passes evenly through the weave; for unconditioned transit routes, double-wall insulated Prihoda ducts prevent surface condensation.
+
+**How far can fabric ducts throw air in high buildings?**
+From 0 to 30 m depending on the engineered dispersion method: microperforation 0–1.5 m (Bevel 0–3 m), Fabric Pockets 3–12 m, small nozzles 4–15 m, and big/adjustable nozzles 10–30 m.
+
+**How fast is a fabric duct system installed?**
+Because sections weigh a fraction of steel and join via heavy-duty zippers onto rail or cable suspensions, installation labour dropped by ~90% in Prihoda’s reference case compared to spiral metal.
+
+**Which countries do you serve?**
+We are the official Prihoda distributor in Latvia (SIA Prihoda.lv) and provide engineering calculation and supply across Latvia.
+
+### Complete the system
+- [Pricing & cost drivers](__ORIGIN__/en/fabric-air-ducts/price/) Real 8 m hall comparison & 24h budget
+- [Fabric vs Metal](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) Full side-by-side comparison + limitations
+- [Certificates (PDF)](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) EN 13501-1, ISO 4, OEKO-TEX, EPD
+
+---
+
+## Fabric air duct materials, colours and certificates
+
+URL: __ORIGIN__/en/fabric-air-ducts/materials/
+
+Ten engineered fabric grades made from continuous non-shedding filaments, nine standard RAL/Pantone colours at no extra charge, Prihoda ART printing and verified EN 13501-1 / ISO 14644-1 documentation.
+
+### Explore materials & documentation
+
+#### Fabric catalogue (10 grades)
+Weight, composition, warranty and EN 13501-1 class.
+__ORIGIN__/en/fabric-air-ducts/materials/fabrics/
+
+#### Colours & Prihoda ART
+9 standard RAL/Pantone colours and custom logo/pattern printing.
+__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/
+
+#### Prihoda Recycled (EPD 2026)
+100% recycled PET (13 bottles/m²), 20-year warranty for BREEAM/LEED.
+__ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/
+
+#### Certificates & fire safety
+EN 13501-1 B-s1,d0 & Class A, ISO Class 4, OEKO-TEX, EPD 2026.
+__ORIGIN__/en/fabric-air-ducts/materials/certificates/
+
+### Nine standard colours (no surcharge)
+- WH White RAL 9016
+- YE Yellow Pantone 135 · RAL 1017
+- LG Light grey Pantone 420 · RAL 7035
+- DG Dark grey Pantone 424 · RAL 7037
+- GR Green Pantone 341 · RAL 6024
+- RE Red Pantone 187 · RAL 3001
+- LB Light blue Pantone 2915 · RAL 5012
+- BL Blue Pantone 7462 · RAL 5005
+- BC Black Pantone 419 · RAL 9017
+Nine standard colours on Prihoda Premium and Classic at no extra charge (Economy: four). RAL and Pantone shades are approximate — choose an exact shade from a physical swatch book. Source: Prihoda Company Brochure, p. 36.
+
+---
+
+## Fabric air duct certificates: fire safety, cleanroom, EPD
+
+URL: __ORIGIN__/en/fabric-air-ducts/materials/certificates/
+
+Full European fire-reaction certificates (EN 13501-1), cleanroom approval (ISO 14644-1 Class 4), OEKO-TEX 100 and EPD 2026 available directly as PDFs — stated transparently per fabric grade.
+
+### Download official certificates
+
+| Document | Scope / Standard | File |
+|---|---|---|
+| EN 13501-1 · PMI / NMI | Reaction to fire: B-s1, d0 (no flaming droplets) | Download PDF |
+| EN 13501-1 · PMS / NMS | Reaction to fire: B-s1, d0 (no flaming droplets) | Download PDF |
+| Cleanroom certificate | ISO 14644-1 Class 4 (zero fibre shedding) | Download PDF |
+| OEKO-TEX Standard 100 | Textile hygiene & safety | Download PDF |
+| EPD 2026 | Environmental Product Declaration (BREEAM / LEED) | Download PDF |
+| Declaration of Conformity 2026 | Official Prihoda manufacturer declaration | Download PDF |
+
+### Why exact EN 13501-1 documentation matters for inspection
+Budget textile duct sellers frequently publish vague or mistranslated flammability claims that fail building inspection. We specify the exact EN 13501-1 rating for each fabric grade — B-s1, d0 for polyester grades and Class A for glass fabric NHE — and include the matching test report with every offer so designers and fire inspectors see the same verified document.
+
+### Frequently asked questions
+
+**What does fire class B-s1, d0 mean?**
+It is a reaction-to-fire class under EN 13501-1. B means a very limited contribution to fire, s1 is the lowest smoke level, and d0 means no flaming droplets.
+
+**Which Prihoda fabric is Class A?**
+Prihoda Glass (NHE), a glass fabric with polyurethane coating, 460 g/m². Premium, Classic, Recycled, Economy, Rigid and Light are B-s1, d0.
+
+**How long is the OEKO-TEX certificate valid?**
+OEKO-TEX Standard 100 certificate PG025 124101 is valid until 30 November 2027. It covers polyester ducts and diffusers together with their accessories, product class II.
+
+### Complete the system
+- [Fabric catalogue](__ORIGIN__/en/fabric-air-ducts/materials/fabrics/) Fire class for all 10 grades
+- [For HVAC engineers](__ORIGIN__/en/fabric-air-ducts/engineering/) Air Tailor 2, CFD and BIM
+- [Official Latvia distributor](__ORIGIN__/en/fabric-air-ducts/prihoda-distributor/) SIA Prihoda.lv & credentials
+
+---
+
+## Air duct fabrics: 10 grades, weight, fire class and warranty
+
+URL: __ORIGIN__/en/fabric-air-ducts/materials/fabrics/
+
+Prihoda polyester fabrics are woven from endless filaments that do not shed fibres. Premium, Classic, Economy, Recycled and Rigid are rated ISO 14644-1 Class 4 for cleanrooms. Classic fabric strength: 1810 / 1090 N (EN ISO 13934-1).
+
+### Ten fabric grades specification table
+
+| Grade | Code | Weight, g/m² | Composition | EN 13501-1 | Warranty, years | Key property |
+|---|---|---|---|---|---|---|
+| Prihoda Premium | PMI / NMI | 229 / 205 | 100% PES | B-s1, d0 | 20 | Antistatic + antibacterial, ISO Class 4 |
+| Prihoda Classic | PMS / NMS | 215 / 241 | 100% PES | B-s1, d0 | 20 | Base fabric, 9 standard colours |
+| Prihoda Recycled | PMSre / NMSre | 215 / 236 | 100% recycled PES (REPREVE®) | B-s1, d0 | 20 | EPD 2026, 4 standard colours |
+| Prihoda Economy | PMC / NMC | 170 / 200 | 100% PES | B-s1, d0 | 10 | Best price, 4 standard colours |
+| Prihoda Rigid | PMR / NMR | 320 / 352 | 100% PES | B-s1, d0 | 20 | Higher stiffness and density |
+| Prihoda Glass | NHE | 460 | 100% glass + 2× PUR | A | 2 | Highest fire resistance (non-combustible class A) |
+| Prihoda Light | PLS / NLS | 77 / 95 | 100% PES | B-s1, d0 | 5 | Lightweight fabric |
+| Prihoda Plastic | NMF | 300 | 100% PES + 2× PVC | B-s2, d0 | 5 | PVC-coated fabric |
+| Prihoda Translucent | NMT | 385 | 90% PVC / 10% PES | C | 2 | Translucent ducting |
+| Prihoda DefrosTex | NLD | 75 | 100% nylon | F | 1 | Evaporator defrosting in freezers |
+
+Source: Prihoda Company Brochure 2025, pp. 35–41. Fire rating varies by fabric grade — always match the certificate to building fire requirements.
+
+### How engineers select the grade
+- Food plants, cleanrooms, healthcare: Prihoda Premium (PMI / NMI) — antistatic + antibacterial, ISO Class 4.
+- Warehouses, production halls, sports: Prihoda Classic (PMS / NMS) — 215/241 g/m², 9 standard colours, EN 13501-1 B-s1, d0.
+- BREEAM / LEED / ESG buildings: Prihoda Recycled (PMSre / NMSre) — 100% REPREVE® PET, EPD 2026, 20-year warranty.
+- Non-combustible Class A mandate: Prihoda Glass (NHE) — 100% fibreglass with 2× PUR coating, EN 13501-1 Class A.
+- Cost-focused projects: Prihoda Economy (PMC / NMC) — 170/200 g/m², 4 standard colours, B-s1, d0.
+
+### Technical papers
+- [The role of fabric weight PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/The-Role-of-Fabric-Weight-EN.pdf)
+- [Material strength in context PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Material-Strength-in-Context-EN.pdf)
+
+### Frequently asked questions
+
+**Which Prihoda fabrics have a 20-year warranty?**
+Premium, Classic, Recycled and Rigid. Economy has 10 years, Light and Plastic 5, Glass and Translucent 2, DefrosTex 1. Source: Prihoda company brochure 2025.
+
+**Which fabrics are suitable for cleanrooms?**
+Premium, Classic, Economy, Recycled and Rigid: the manufacturer rates them ISO 14644-1 Class 4. Light, Plastic, Glass, Translucent and DefrosTex do not have this rating.
+
+**What is the difference between permeable and non-permeable fabric?**
+The first letter of the code shows it: P is permeable, N is not. Permeable fabric lets a little air through the weave, so no condensation forms on the surface. Non-permeable fabric is used to transport air and for double and insulated ducts.
+
+### Complete the system
+- [Certificates (PDF)](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) Download EN 13501-1 & ISO 4 reports
+- [Prihoda ART](__ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/) Colours and printing on exposed ceilings
+- [Fabric vs metal](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) Weight 215 g/m² vs galvanised steel
+
+---
+
+## Prihoda ART: turn air ducts into architectural design
+
+URL: __ORIGIN__/en/fabric-air-ducts/materials/prihoda-art/
+
+Nine standard RAL/Pantone colours at no extra cost, any custom shade on request, and full-colour logo, graphic or pattern printing so exposed ductwork complements your interior.
+
+### Design capabilities
+- 9 standard RAL/Pantone colours on Premium & Classic with zero surcharge.
+- Custom RAL or Pantone matching for corporate architecture.
+- Photographic patterns, brand logos and textures printed directly into the fabric via Prihoda ART.
+
+### Nine standard colours
+- WH White RAL 9016
+- YE Yellow Pantone 135 · RAL 1017
+- LG Light grey Pantone 420 · RAL 7035
+- DG Dark grey Pantone 424 · RAL 7037
+- GR Green Pantone 341 · RAL 6024
+- RE Red Pantone 187 · RAL 3001
+- LB Light blue Pantone 2915 · RAL 5012
+- BL Blue Pantone 7462 · RAL 5005
+- BC Black Pantone 419 · RAL 9017
+Nine standard colours on Prihoda Premium and Classic at no extra charge (Economy: four). RAL and Pantone shades are approximate — choose an exact shade from a physical swatch book. Source: Prihoda Company Brochure, p. 36.
+
+### Brochure
+- [Prihoda ART PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Prihoda-ART-EN.pdf)
+
+### Complete the system
+- [Supply ducts with Helix](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/) Crisp cylindrical shape even with fans off
+- [Sport, pools & retail](__ORIGIN__/en/fabric-air-ducts/applications/sport-retail/) Exposed-ceiling architectural applications
+- [Pricing factors](__ORIGIN__/en/fabric-air-ducts/price/) Standard colours vs custom print
+
+---
+
+## Prihoda Recycled fabric ducts for BREEAM & LEED projects
+
+URL: __ORIGIN__/en/fabric-air-ducts/materials/prihoda-recycled/
+
+Woven from 100% post-consumer recycled PET (REPREVE®). Every square metre reuses 13 PET bottles, backed by a 20-year fabric warranty and an official EPD 2026 environmental declaration for BREEAM and LEED points.
+
+### Verified sustainability numbers
+- 13 bottles: recycled PET per 1 m² of fabric
+- 100%: REPREVE® post-consumer polyester
+- 20 years: manufacturer fabric warranty
+- EPD 2026: verified Environmental Product Declaration
+
+### Where Prihoda Recycled is specified
+Modern Grade-A logistics centres, offices, retail and public buildings pursuing BREEAM, LEED or corporate ESG carbon reductions. Available as permeable PMSre (215 g/m²) and non-permeable NMSre (236 g/m²), fire class EN 13501-1 B-s1, d0.
+
+### Official documents
+- [Prihoda Recycled brochure PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Prihoda-Recycled-EN.pdf)
+- [EPD 2026 Declaration PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/certificates/EPD-2026.pdf)
+
+### Complete the system
+- [Certificates](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) EPD 2026 + EN 13501-1 test reports
+- [Offices & clean zones](__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/) Typical BREEAM/LEED buildings
+- [Logistics centres](__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/) Green-certified high-bay halls
+
+---
+
+## How to order: 24h engineering calculation and factory supply
+
+URL: __ORIGIN__/en/fabric-air-ducts/order/
+
+Two straightforward steps: free Air Tailor 2 engineering calculation in 24 hours, followed by factory-made Prihoda supply with suspension kit and QR instructions. No installation, no washing contracts.
+
+### Step 1 · Free calculation in 24 hours
+Send a floor plan, DWG/PDF drawing, room dimensions or an existing metal-duct specification. Within 24 hours you receive an Air Tailor 2 2D/3D layout, fabric recommendation, air throw & velocity check, fire certificates and a transparent supply budget.
+
+### Step 2 · Complete factory supply to specification
+Once approved, Prihoda manufactures your system to exact dimensions in the Czech Republic (99% on-time dispatch across 7,000+ orders/year) and delivers it complete with suspension rails/cables and QR-coded installation manuals. Your own HVAC contractor hangs it rapidly using zipped sections.
+Strict scope: Ivancovs provides engineering calculation and equipment supply only. We do not perform installation or fabric washing.
+
+### Frequently asked questions
+
+**What do I need to send for a calculation?**
+Room length, width and height, the building type, the airflow if you know it, and a DWG or PDF drawing if you have one. An existing metal-duct quote also works.
+
+**What do I get within 24 hours?**
+An Air Tailor 2 layout in 2D and 3D, a recommended fabric, a check of air throw and velocity, fire certificates and a supply budget. It is free of charge.
+
+**Who installs the system?**
+Your own ventilation contractor. We supply the ducts with a suspension kit and QR instructions, and do not install them.
+
+---
+
+## How much do fabric air ducts cost?
+
+URL: __ORIGIN__/en/fabric-air-ducts/price/
+
+What actually drives the cost of a Prihoda fabric air duct system, how it compares to spiral metal on a real 8 m industrial hall (€102,129 vs €32,061, up to −68%), and how to get an exact figure for your building in 24 hours.
+
+### Direct answer: what a fabric duct system costs
+Short answer: Fabric ducting has no fixed off-the-shelf price per metre because every line is laser-cut to your room’s airflow and pressure. Across commercial halls, replacing metal distribution with Prihoda typically lowers total system budget by 29% (distribution only) up to 68% (full supply + extract system, €32,061 vs €102,129 in the manufacturer’s 8 m hall reference case).
+Reference case: industrial hall, 8 m high, 487 m main + 732 m distribution Cost of materials and installation in a Prihoda comparison. Installation is shown only to explain the difference; we supply the system without installation.
+
+| System | Materials | Installation* | Total | Saving |
+|---|---|---|---|---|
+| 1. 100% metal spiral duct (supply + extract) | €74,042 | €28,087 | €102,129 | — |
+| 2. Metal transport + Prihoda diffusers | €54,435 | €17,593 | €72,028 | −29% |
+| 3. Prihoda supply + metal extract | €29,980 | €5,744 | €35,724 | −65% |
+| 4. 100% Prihoda (supply + distribution + extract) | €29,147 | €2,914 | €32,061 | −68% |
+
+Difference between option 1 and 4: €70,068. Source: Prihoda Economic Comparison. One reference project, not a price list: your figure comes from your own calculation.
+
+### Six factors that determine your exact price
+
+| Cost factor | Impact on budget | How to optimise |
+|---|---|---|
+| 1. Diameter & length | Ø 100–2000 mm directly drives fabric m² | Use our online calculator to check m² & velocity (4–6 m/s) |
+| 2. Fabric grade | Economy (PMC) → Classic (PMS) → Premium (PMI) / Recycled → Glass (NHE Class A) | Match fire & hygiene class accurately — do not over-specify |
+| 3. Air distribution method | Microperforation vs Pockets vs adjustable long-throw nozzles | Combine nozzles only where ceiling height (> 6 m) requires throw |
+| 4. Profile & shape retention | Round vs flat profiles; optional Helix spiral / rings / arcs | Use Helix only where fans shut off and aesthetics matter |
+| 5. Suspension system | Single/double cable vs aluminium profile rail | Cable suspension lowers hardware cost in warehouses |
+| 6. Colour & Prihoda ART | 9 standard RAL/Pantone colours = €0 extra; custom print priced per m² | Choose from the 9 standard colours for zero surcharge |
+
+### Why we do not publish guessed €/m tables
+
+#### Transparent pricing approach
+A Ø 315 mm Economy duct on a cable and a Ø 1000 mm Class A Glass duct with Helix spiral and adjustable nozzles differ several-fold per metre. Instead of misleading placeholder numbers, we calculate your actual room in Air Tailor 2 free within 24 hours — or compare directly against your existing metal-duct tender quote.
+
+### Frequently asked questions
+
+**How much do fabric air ducts cost per metre?**
+Because every Prihoda system is custom-engineered for diameter (Ø 100–2000 mm), fabric grade, perforation/nozzles and suspension type, there is no single flat price per metre. Send your dimensions or metal quote and we provide a project-specific Air Tailor 2 calculation and budget within 24 hours free of charge.
+
+**Are fabric air ducts cheaper than metal spiral ducts?**
+Yes. In Prihoda’s documented 8 m industrial hall comparison (487 m main + 732 m distribution), the complete metal system totalled €102,129 versus €32,061 for 100% Prihoda — 68% lower overall (61% lower on materials and 90% lower on installation labour).
+
+**What is included in the supplied system price?**
+Custom-manufactured Prihoda ducts with zipped sections, the complete specified suspension kit (rail or cable), project specification and QR-coded installation guide. Installation labour and washing are not included.
+
+**How much does the Air Tailor 2 calculation cost?**
+€0. We prepare the 2D/3D Air Tailor 2 layout, fabric choice, throw calculation and budget estimate free of charge within 24 hours.
+
+### Complete the system
+- [Fabric vs Metal (Spiro)](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) Detailed engineering & weight comparison
+- [Online duct calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Estimate m² surface area & send for 24h pricing
+- [How to order](__ORIGIN__/en/fabric-air-ducts/order/) 2-step process: 24h calculation → factory supply
+
+---
+
+## Official Prihoda distributor & engineering partner in Latvia
+
+URL: __ORIGIN__/en/fabric-air-ducts/prihoda-distributor/
+
+Dmitrijs Ivancovs (Mg.sc.ing., Riga) combines 25 years of hands-on ventilation balancing and HVAC audits with official Prihoda distribution in Latvia (SIA Prihoda.lv) for engineered textile air distribution projects in Latvia.
+
+### Engineer & legal entity transparency
+Entity clarity for clients & inspectors: SIA “Prihoda.lv” (reg. no. 40203017764, contact prihoda@prihoda.lv) is listed on prihoda.com as an official Prihoda distributor in Latvia, represented by Dmitrijs Ivancovs. Engineering calculations, balancing, HVAC audits and instrument rental operate under SIA “Delumix” (ivancovs.com, Lastādijas iela 32, Rīga). One engineer handles your project from Air Tailor 2 calculation to factory delivery.
+
+#### Mg.sc.ing. Dmitrijs Ivancovs
+Ventilation engineer with 25 years of field practice in airflow balancing, HVAC audits, expert assessments and training. Contact person of the official Prihoda distributor in Latvia, SIA “Prihoda.lv” (reg. no. 40203017764, listed on prihoda.com); engineering practice and measurement office operated by SIA “Delumix”, Riga.
+- Latvian construction expert certificate no. 6-00205
+- Construction supervision certificate no. 4-06068
+- Ventilation audits and commissioning, 2024–2025: Art Museum “Rīgas Birža”, Riga East Clinical University Hospital, Riga Central Market pavilions, Origo Shopping Centre and Origo One, Olaine Training Centre, Vidzeme Hospital Rehabilitation Centre
+
+### Why working with a commissioning engineer changes the outcome
+- Real field diagnostics: 25 years of measuring real velocities, pressure drops and draughts in hospitals, museums, markets and shopping centres.
+- Inspector-ready documentation: Every offer comes with exact EN 13501-1 (B-s1,d0 / Class A), ISO 14644-1 Class 4 and EPD 2026 PDFs.
+- Single point of contact: [+371 25553244](tel:+37125553244) · dmitrijs@ivancovs.com · prihoda@prihoda.lv.
+
+### More from Ivancovs
+Measuring instrument rental in Riga, ventilation balancing, energy audits and professional HVAC training: [open the Ivancovs rental catalogue](https://ivancovs.com/en/rent/).
+
+### Frequently asked questions
+
+**Is SIA Prihoda.lv an official Prihoda distributor?**
+Yes. The manufacturer lists Prihoda.lv as its contact in Latvia on [prihoda.com](https://www.prihoda.com/lv/contact/). The company is registered in Latvia under no. 40203017764.
+
+**How are Prihoda.lv and IVANCOVS related?**
+SIA Prihoda.lv supplies Prihoda systems. SIA Delumix, working as IVANCOVS, does ventilation balancing, audits and instrument rental. Dmitrijs Ivancovs is your contact at both companies.
+
+**Do you work only in Riga?**
+No. We calculate and supply systems across all of Latvia. The office is at Lastādijas iela 32, Riga.
+
+---
+
+## Fabric air duct systems and dispersion modules
+
+URL: __ORIGIN__/en/fabric-air-ducts/products/
+
+Complete Prihoda textile air dispersion range: supply ducts, long-throw diffusers and nozzles, negative-pressure extract and insulated ducts, plus specialist modules specified by an engineer.
+
+### Main duct systems
+
+#### Supply fabric ducts (air socks)
+Ø 100–2000 mm, lengths up to 200 m, 7 profiles, zipped sections.
+__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/
+
+#### Fabric diffusers & long-throw nozzles
+Microperforation (0–3 m), Pockets (3–12 m) and adjustable nozzles (10–30 m).
+__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/
+
+#### Extract & insulated fabric ducts
+Negative-pressure Helix/frame exhaust and double-wall condensation-free transfer.
+__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/
+
+### Special modules
+Special modules are combined with main systems during Air Tailor 2 design when the building needs them.
+
+#### SquAireTex ceiling diffusers
+Fabric diffusers built into suspended cassette ceilings.
+__ORIGIN__/en/fabric-air-ducts/products/special-modules/#squairetex
+
+#### Membrane diffusers
+One duct for winter heating downward and summer cooling upward.
+__ORIGIN__/en/fabric-air-ducts/products/special-modules/#membrane
+
+#### QuieTex silencers
+Integrated textile sound attenuation inside the duct line.
+__ORIGIN__/en/fabric-air-ducts/products/special-modules/#quietex
+
+#### DefrosTex defrosters
+Evaporator defrosting sleeves for cold and freezer rooms.
+__ORIGIN__/en/fabric-air-ducts/products/special-modules/#defrostex
+
+---
+
+## Negative-pressure extract and insulated fabric ducting
+
+URL: __ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/
+
+Negative-pressure fabric extract ducts that hold their full cross-section under suction, plus double-wall insulated textile ducts for condensation-free air transfer across unconditioned zones.
+
+### Negative-pressure extract ducts
+Round extract ducts with an internal Helix spiral and square ducts on a light tensioning frame maintain full cross-section under negative pressure. They pair directly with Prihoda supply ducts in food processing halls, commercial kitchens and production workshops — delivering the same corrosion resistance and low weight on both sides of the AHU.
+
+### Insulated, double-wall and air-transfer ducts
+A fire-resistant non-woven polyester insulation core sandwiched between inner and outer technical fabric walls cuts thermal loss and eliminates surface condensation on cold supply runs passing through warm spaces. Non-perforated air-transfer sections transport air cleanly between zones before distribution begins.
+
+### Official documentation
+- [Insulated ducting PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Insulated-Ducting-EN.pdf)
+- [Double ducting PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Double-Ducting-EN.pdf)
+- [Helix spiral PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Helix-EN.pdf)
+
+### Frequently asked questions
+
+**How thick is the insulation in a fabric duct?**
+10, 20 or 30 mm of fire-resistant non-woven polyester between two layers of Prihoda fabric. System pressure compresses it: at 200 Pa a 30 mm layer works as 23 mm. Diameters start at Ø 250 mm.
+
+**What is the difference between insulated and double ducts?**
+An insulated duct has a 10–30 mm insulation layer. A double duct has an air gap instead, held open by about 0.1% of the airflow. It is lighter and cheaper, for Ø 200–1500 mm, with a heat transfer coefficient of up to 3.5 W/(m²·K).
+
+**Does a fabric extract duct collapse under suction?**
+No, because it has a frame. Round extract ducts are held open by an internal Helix spiral, square ones by a tensioning frame.
+
+### Complete the system
+- [Supply fabric ducts](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/) Pair extract with draught-free supply
+- [Food & cold storage](__ORIGIN__/en/fabric-air-ducts/applications/food-cold/) Condensation-free system kit
+- [Fabric vs metal](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) Full 100% Prihoda supply + extract savings (−68%)
+
+---
+
+## Fabric diffusers and adjustable nozzles for high ceilings
+
+URL: __ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/
+
+Industrial textile air diffusers and long-throw nozzles engineered for high ceilings, warehouses and production halls. Control air throw precisely from 0.5 m to 30 m without cold draughts or roof-level heat stratification.
+
+### Engineered air throw without cold spots
+Short engineering answer: Prihoda fabric diffusers replace discrete metal grilles and jet nozzles with continuous laser-cut microperforation (0–3 m), directional Fabric Pockets (3–12 m), small nozzles (4–15 m) and large adjustable nozzles (10–30 m). Every outlet pattern is calculated in Air Tailor 2 for your exact ceiling height, ΔT and static pressure.
+Air throw by distribution method Different distribution methods can be combined on sections of the same fabric duct.
+
+| Method | Throw |
+|---|---|
+| Microperforation (uniform) Holes 200 / 400 µm, low velocity | 0–1.5 m |
+| Microperforation (bevel) Directional laser cut 200 / 400 µm | 0–3 m |
+| Perforation + fabric pockets Holes ≥ 4 mm, undeflected air jet | 3–12 m |
+| Small fabric nozzles Ø 20, 30, 40, 60 mm, +25% throw | 4–15 m |
+| Big / adjustable nozzles Ø 80 mm+, high halls and warehouses | 10–30 m |
+
+Source: Prihoda Company Brochure 2025. Real throw depends on static pressure and ΔT, which is why every system is calculated in Air Tailor 2.
+
+### Choosing the right dispersion element by ceiling height
+
+| Dispersion element | Hole / nozzle size | Throw range | Best ceiling height & task |
+|---|---|---|---|
+| Microperforation | 200 / 400 µm laser holes | 0–1.5 m (Bevel 0–3 m) | 2.5–4.5 m: food prep, offices, cleanrooms, zero draught |
+| Fabric Pockets | Perforation ≥ 4 mm + sewn pocket | 3–12 m | 4–9 m: production halls, sports arenas, straight vertical jet |
+| Small fabric nozzles | Ø 20, 30, 40, 60 mm | 4–15 m (+25% vs plain holes) | 6–12 m: workshops, retail, higher mixing momentum |
+| Big & adjustable nozzles | Ø 80 mm+ (aimable on site) | 10–30 m | 8–14+ m: high-bay warehouses, logistics, destratification |
+| Membrane diffuser | Dual upper/lower outlet + Belimo | Winter 3–12 m / Summer 0–1.5 m | Halls heated in winter and cooled in summer in one duct |
+
+### Solving roof heat stratification (destratification)
+
+#### Why high halls waste heating energy
+In 8–14 m warehouses and factories, warm supply air naturally rises and traps a 4–8 °C warmer layer under the roof while operators at floor level feel cold. Conventional ceiling diffusers lack the momentum to push warm air down without blasting people during summer cooling.
+Prihoda combines adjustable long-throw nozzles or switchable winter/summer membranes so warm air reaches the occupied zone (0–2 m above floor) smoothly, cutting roof-level heat loss.
+
+### Winter vs Summer membrane switching
+
+#### Mode 1: Heating (winter)
+The membrane seals the upper half. Warm air exits downward through perforation and reaches the occupied zone.
+- Eliminates roof-level heat stratification
+- Downward air throw: 3–12 m
+
+#### Mode 2: Cooling (summer)
+The membrane closes the lower half. Cool air exits upward through microperforation — no cold draughts on people.
+- Gentle ceiling-level cooling (0–1.5 m)
+- One duct instead of two separate systems (Belimo actuator)
+
+### Technical brochures
+- [Adjustable nozzles PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Adjustable-Nozzles-EN.pdf)
+- [Fabric Pockets PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Pockets-EN.pdf)
+- [Bevel microperforation PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/BevelM-EN.pdf)
+- [Company brochure 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+
+### Frequently asked questions
+
+**How far can fabric nozzles throw air in a high warehouse or factory?**
+Small Prihoda nozzles (Ø 20–60 mm) reach 4–15 m (+25% over plain holes), while big and adjustable nozzles (Ø 80 mm+) achieve 10–30 m throw for halls up to 14 m high.
+
+**What is the difference between microperforation and Fabric Pockets?**
+Microperforation (200/400 µm laser holes) creates a low-velocity curtain within 0–3 m for draught-sensitive rooms. Fabric Pockets (≥ 4 mm holes with directional textile pockets) straighten the jet to 3–12 m without deflecting sideways.
+
+**Can one fabric duct deliver both heating in winter and cooling in summer?**
+Yes. A Prihoda membrane diffuser with a Fabric Flap and Belimo actuator sends warm air downward through nozzles/perforation in winter and cool air gently upward through microperforation in summer.
+
+### Complete the system
+- [Warehouse ventilation guide](__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/) Rack aisles and 8–14 m hall sizing
+- [Production hall ventilation](__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/) Heat-load and draught-free zoning
+- [Online duct sizing calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Check diameter and air velocity now
+
+---
+
+## Prihoda special modules for acoustic, winter/summer & cold rooms
+
+URL: __ORIGIN__/en/fabric-air-ducts/products/special-modules/
+
+Engineered textile modules integrated directly into the duct system when a room needs seasonal heating/cooling switching, ceiling integration, sound attenuation or freezer defrosting.
+
+### All five special modules
+
+#### SquAireTex ceiling diffusers
+Textile diffusers (swirl, flow, perfo) built directly into standard suspended cassette ceilings. Zero condensation, lightweight handling, fire class EN 13501-1 B-s1, d0.
+- [SquAireTex catalogue PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/SquAireTex-EN.pdf)
+
+#### Membrane diffusers (Fabric Flap + Belimo)
+An internal switchable membrane with a Fabric Flap and Belimo actuator shifts airflow between downward heating in winter (3–12 m throw) and gentle upward cooling in summer (0–1.5 m microperforation).
+- [Company brochure 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+
+#### QuieTex textile silencers
+Sound attenuation integrated inline inside the fabric duct without bulky galvanised steel acoustic boxes.
+- [QuieTex PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/QuieTex-EN.pdf)
+
+#### DefrosTex evaporator defrosters
+Dedicated NLD nylon sleeves (75 g/m²) that wrap freezer evaporators during defrost cycles to cut defrost energy and prevent warm air spilling into the cold room.
+- [DefrosTex PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/DefrosTex-EN.pdf)
+
+#### Fabric Air Curtains & Lantern
+Textile air curtains separate chilled and warm zones at loading doorways; Lantern modules provide vertical 360° air distribution.
+- [Air curtain PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Air-Curtain-EN.pdf)
+- [Lantern PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Lantern-EN.pdf)
+
+### How the Winter / Summer membrane diffuser works
+
+#### Mode 1: Heating (winter)
+The membrane seals the upper half. Warm air exits downward through perforation and reaches the occupied zone.
+- Eliminates roof-level heat stratification
+- Downward air throw: 3–12 m
+
+#### Mode 2: Cooling (summer)
+The membrane closes the lower half. Cool air exits upward through microperforation — no cold draughts on people.
+- Gentle ceiling-level cooling (0–1.5 m)
+- One duct instead of two separate systems (Belimo actuator)
+
+### Frequently asked questions
+
+**How much noise does a QuieTex silencer remove?**
+The Ø 400 mm model attenuates 23 dB at 500 Hz and 29 dB at 1 kHz. Its walls contain 100 mm of rock wool, and it fits both textile and metal ducts.
+
+**How does DefrosTex speed up defrosting?**
+When the fan stops, the fabric drops over it and blocks air movement through the cooler. The evaporator defrosts faster and uses less energy.
+
+**Which air patterns does SquAireTex offer?**
+Swirl, one-way, two-way, corner and perforated. The diffusers fit into suspended ceilings, and the plenum box can be insulated against condensation and noise.
+
+---
+
+## Supply fabric air ducts: 7 profiles, throw up to 30 m
+
+URL: __ORIGIN__/en/fabric-air-ducts/products/supply-ducts/
+
+The core Prihoda product: a custom-engineered fabric duct that transports and distributes air evenly along its full length on rails or cables — replacing metal ductwork, grilles and balancing dampers in one component.
+
+### Key technical parameters
+- Ø 100–2000 mm: 19 standard diameters
+- 1–200 m: continuous section length
+- Zip joints: fast tool-free assembly
+- 7 profiles: round, half-round, quarter, square & more
+
+### Seven cross-section profiles & shape retention
+Circular Half-round Quarter-round Segment Sector Square Compound semicircle
+Flat profiles (half-round, quarter-round, segment) mount flush against ceilings or walls in low-clearance rooms. Where visual rigidity is required even when fans stop, internal Helix spirals (5 m sections), tension rings or arcs preserve the exact geometry.
+
+### Five air distribution methods (0–30 m)
+Air throw by distribution method Different distribution methods can be combined on sections of the same fabric duct.
+
+| Method | Throw |
+|---|---|
+| Microperforation (uniform) Holes 200 / 400 µm, low velocity | 0–1.5 m |
+| Microperforation (bevel) Directional laser cut 200 / 400 µm | 0–3 m |
+| Perforation + fabric pockets Holes ≥ 4 mm, undeflected air jet | 3–12 m |
+| Small fabric nozzles Ø 20, 30, 40, 60 mm, +25% throw | 4–15 m |
+| Big / adjustable nozzles Ø 80 mm+, high halls and warehouses | 10–30 m |
+
+Source: Prihoda Company Brochure 2025. Real throw depends on static pressure and ΔT, which is why every system is calculated in Air Tailor 2.
+
+| Method | Air throw | Typical application |
+|---|---|---|
+| Permeable fabric | draught-free, anti-condensation | Humid and chilled food rooms |
+| Microperforation 200 / 400 µm | 0–1.5 m (Bevel 0–3 m) | Food plants, offices, low ceilings |
+| Perforation + Fabric Pockets | 3–12 m | Production halls, sports arenas |
+| Small nozzles Ø 20–60 mm | 4–15 m (+25% throw) | Workshops, supermarkets, retail |
+| Big / adjustable nozzles Ø 80 mm+ | 10–30 m | High warehouses (8–14 m), logistics |
+
+### 3D model slot & suspension preview
+
+#### Ready for interactive 3D / BIM
+Every supplied system comes with an Air Tailor 2 3D layout and optional Revit Model Maker BIM export so your designer can check clearances against cranes, lighting and sprinklers before production.
+
+### Official Prihoda documentation
+- [Company brochure 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+- [Bevel microperforation PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/BevelM-EN.pdf)
+- [Adjustable nozzles PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Adjustable-Nozzles-EN.pdf)
+- [Fabric Pockets PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Pockets-EN.pdf)
+- [Helix spiral PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Helix-EN.pdf)
+
+### Frequently asked questions
+
+**What diameters and lengths are available for Prihoda supply ducts?**
+Prihoda manufactures 19 standard diameters from Ø 100 mm to Ø 2000 mm, with single sections up to 200 m long joined by heavy-duty zippers.
+
+**Do fabric ducts deflate when the fan stops?**
+Standard ducts flatten slightly when off unless specified with a Helix internal spiral (5 m sections), tension rings or arcs that keep the full shape even without air pressure.
+
+**What static pressure is needed for a supply fabric duct?**
+Most textile supply systems operate cleanly at 50–150 Pa static pressure at the inlet, sized precisely in Air Tailor 2 to match your AHU fan curve.
+
+### Complete the system
+- [Diffusers & long-throw nozzles](__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/) Deep dive into 0–30 m air dispersion
+- [Fabrics PMI / PMS / NHE](__ORIGIN__/en/fabric-air-ducts/materials/fabrics/) Choose fire class, weight and colour
+- [Pricing & cost comparison](__ORIGIN__/en/fabric-air-ducts/price/) What drives price and −68% metal case

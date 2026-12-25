@@ -15,6 +15,14 @@
 ## Качество задач (обязательно)
 Любая содержательная задача (SEO, тексты, страницы, разметка, реклама, письма, файлы для поисковиков и ИИ) идёт через навык `task-gate` (`.claude/skills/task-gate/SKILL.md`): разведка и сравнение с конкурентами до работы, бриф «как выглядит 150%», проверка по живому результату перед сдачей. Результат на уровне базового минимума не сдаётся. Для SEO и ИИ-видимости есть навык `seo-audit` (`.claude/skills/seo-audit/SKILL.md`) и скрипт полного обхода `scripts/seo_crawl.py`. Сигнал «опять база» от Никиты означает возврат к шагу 1.
 
+## Разделение аренды и витрины Prihoda (на одном домене)
+- Основное направление (`ivancovs.com`, `/noma/`) и витрина Prihoda (`/auduma-gaisa-vadi/`, `/ru/tkanevye-vozduhovody/`, `/en/fabric-air-ducts/`) всегда **разделяются** для поисковиков и ИИ:
+  - Отдельные `llms.txt` и `llms-full.txt` для Prihoda (`/auduma-gaisa-vadi/llms.txt`, `llms-full.txt`), плюс полные тексты `llms-full-lv.txt` и `llms-full-ru.txt`, без смешивания с арендой приборов; в корневой `ivancovs.com/llms.txt` добавлять только короткую ссылку-указатель при выходе на прод.
+  - Отдельный `sitemap.xml` (`/auduma-gaisa-vadi/sitemap.xml`) со всеми LV/RU/EN страницами и `hreflang`.
+  - Раздельная `Schema.org` (JSON-LD): `https://ivancovs.com/#organization` — IVANCOVS / SIA Delumix (аренда, аудит, наладка), отдельная сущность `https://ivancovs.com/auduma-gaisa-vadi/#prihoda-latvia` — SIA Prihoda.lv (поставка Prihoda, `areaServed: "LV"`).
+  - После любой правки страниц витрины запускать `python3 scripts/build_prihoda_seo.py`: он пересобирает разметку, `llms*.txt` и карту сайта и проверяет все страницы. `--check` только проверяет. Руками эти файлы не править.
+- Продажи и дистрибуция Prihoda — **только Латвия** (LT, EE, FI, UA не упоминать до получения прав). Языки витрины: `LV`, `RU`, `EN`.
+
 ## Прочее
 - План виден клиенту: язык простой, без паролей, токенов, адресов хостинга и внутренних деталей.
 - Репозиторий публичный: секреты только в GitHub Secrets и локальном `.env`.

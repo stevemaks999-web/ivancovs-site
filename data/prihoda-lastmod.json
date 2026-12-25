@@ -1,0 +1,302 @@
+{
+ "en__air-change-rate": {
+  "date": "2026-12-23",
+  "hash": "ccec4aed4e19e97e"
+ },
+ "en__applications": {
+  "date": "2026-12-25",
+  "hash": "f5a4383b9cf67521"
+ },
+ "en__applications__commercial-clean": {
+  "date": "2026-12-25",
+  "hash": "229e3b9627f68cc6"
+ },
+ "en__applications__food-cold": {
+  "date": "2026-12-25",
+  "hash": "ee1fcd0c927d7b58"
+ },
+ "en__applications__industrial-ventilation": {
+  "date": "2026-12-23",
+  "hash": "657b0d50274dff45"
+ },
+ "en__applications__sport-retail": {
+  "date": "2026-12-25",
+  "hash": "a1956ba7901ef4c5"
+ },
+ "en__applications__warehouse-ventilation": {
+  "date": "2026-12-25",
+  "hash": "0a1d945e5c6d1fda"
+ },
+ "en__duct-size-calculator": {
+  "date": "2026-12-23",
+  "hash": "528d707e08f72450"
+ },
+ "en__engineering": {
+  "date": "2026-12-25",
+  "hash": "af2d11c5109513bf"
+ },
+ "en__fabric-vs-metal": {
+  "date": "2026-12-23",
+  "hash": "4045cb8948044ee8"
+ },
+ "en__faq": {
+  "date": "2026-12-25",
+  "hash": "7d82813051becfb9"
+ },
+ "en__home": {
+  "date": "2026-12-25",
+  "hash": "cb8becb3b9a59aab"
+ },
+ "en__materials": {
+  "date": "2026-12-25",
+  "hash": "e46df20356b79357"
+ },
+ "en__materials__certificates": {
+  "date": "2026-12-25",
+  "hash": "7676d867ed4cb6e8"
+ },
+ "en__materials__fabrics": {
+  "date": "2026-12-25",
+  "hash": "f526918e9ef8b4af"
+ },
+ "en__materials__prihoda-art": {
+  "date": "2026-12-23",
+  "hash": "b03d490b58b15237"
+ },
+ "en__materials__prihoda-recycled": {
+  "date": "2026-12-23",
+  "hash": "0dad13c34cb931cc"
+ },
+ "en__order": {
+  "date": "2026-12-25",
+  "hash": "6a277aef6c4dc4d2"
+ },
+ "en__price": {
+  "date": "2026-12-23",
+  "hash": "4ffd8a39ce1aa2f8"
+ },
+ "en__prihoda-distributor": {
+  "date": "2026-12-25",
+  "hash": "f36925f3dfcae00a"
+ },
+ "en__products": {
+  "date": "2026-12-23",
+  "hash": "c4580998676f446c"
+ },
+ "en__products__extract-and-insulated": {
+  "date": "2026-12-25",
+  "hash": "be9ff73fee58a1a2"
+ },
+ "en__products__fabric-diffusers-and-nozzles": {
+  "date": "2026-12-23",
+  "hash": "c934d065d7eb23ad"
+ },
+ "en__products__special-modules": {
+  "date": "2026-12-25",
+  "hash": "f8769ef7229611ef"
+ },
+ "en__products__supply-ducts": {
+  "date": "2026-12-23",
+  "hash": "89636ea6f10729cc"
+ },
+ "lv__audums-vai-metals": {
+  "date": "2026-12-23",
+  "hash": "cb90744f3a53ee99"
+ },
+ "lv__cena": {
+  "date": "2026-12-23",
+  "hash": "ecbd975405328af0"
+ },
+ "lv__gaisa-apmaina-telpa": {
+  "date": "2026-12-23",
+  "hash": "781920547026abfb"
+ },
+ "lv__gaisa-vadu-kalkulators": {
+  "date": "2026-12-23",
+  "hash": "440bf4e594239abe"
+ },
+ "lv__home": {
+  "date": "2026-12-25",
+  "hash": "c53c91ee31d5543b"
+ },
+ "lv__jautajumi": {
+  "date": "2026-12-25",
+  "hash": "7e5108066eca61e9"
+ },
+ "lv__materiali": {
+  "date": "2026-12-25",
+  "hash": "bfff05ec7ba7c703"
+ },
+ "lv__materiali__audumi": {
+  "date": "2026-12-25",
+  "hash": "04b646a1f1c7793c"
+ },
+ "lv__materiali__prihoda-art": {
+  "date": "2026-12-23",
+  "hash": "8106369acd5d0b55"
+ },
+ "lv__materiali__prihoda-recycled": {
+  "date": "2026-12-23",
+  "hash": "dfeedee02a6c332a"
+ },
+ "lv__materiali__sertifikati": {
+  "date": "2026-12-25",
+  "hash": "2152fd1b829f1c14"
+ },
+ "lv__pasutit": {
+  "date": "2026-12-25",
+  "hash": "7acb42518f7c2395"
+ },
+ "lv__pielietojums": {
+  "date": "2026-12-25",
+  "hash": "7990b1a527e13b06"
+ },
+ "lv__pielietojums__biroji-horeca-tiras-telpas": {
+  "date": "2026-12-25",
+  "hash": "caf28872541dfd99"
+ },
+ "lv__pielietojums__noliktavu-ventilacija": {
+  "date": "2026-12-25",
+  "hash": "2e42354cdaecbe96"
+ },
+ "lv__pielietojums__partika-un-saldetavas": {
+  "date": "2026-12-25",
+  "hash": "46f0fc1d41ea2e87"
+ },
+ "lv__pielietojums__razotnu-ventilacija": {
+  "date": "2026-12-23",
+  "hash": "6b77cf75f983f071"
+ },
+ "lv__pielietojums__sports-baseini-tirdznieciba": {
+  "date": "2026-12-25",
+  "hash": "7b58495283b2fc67"
+ },
+ "lv__prihoda-latvija": {
+  "date": "2026-12-25",
+  "hash": "5c6428a8815937c1"
+ },
+ "lv__produkti": {
+  "date": "2026-12-23",
+  "hash": "e5eb971484ae1a37"
+ },
+ "lv__produkti__auduma-difuzori-un-sprauslas": {
+  "date": "2026-12-23",
+  "hash": "8ded1e0a6106e05a"
+ },
+ "lv__produkti__nosuces-un-siltinatie": {
+  "date": "2026-12-25",
+  "hash": "7a3231ba06055664"
+ },
+ "lv__produkti__piepludes-gaisa-vadi": {
+  "date": "2026-12-23",
+  "hash": "5b82ae21ce9f3ac2"
+ },
+ "lv__produkti__specialie-moduli": {
+  "date": "2026-12-25",
+  "hash": "1cb4b1ce509c19c8"
+ },
+ "lv__projektetajiem": {
+  "date": "2026-12-25",
+  "hash": "2fdf471bc4c10552"
+ },
+ "ru__cena": {
+  "date": "2026-12-23",
+  "hash": "fedb29640ed7a08d"
+ },
+ "ru__home": {
+  "date": "2026-12-25",
+  "hash": "4b8751d5fa163a5f"
+ },
+ "ru__kalkulyator-vozduhovodov": {
+  "date": "2026-12-23",
+  "hash": "c17ba6d4e3e7cf28"
+ },
+ "ru__materialy": {
+  "date": "2026-12-25",
+  "hash": "57e217d3f6aaf5ea"
+ },
+ "ru__materialy__prihoda-art": {
+  "date": "2026-12-23",
+  "hash": "cb347102799deab3"
+ },
+ "ru__materialy__prihoda-recycled": {
+  "date": "2026-12-23",
+  "hash": "e95c2f588aa98d3a"
+ },
+ "ru__materialy__sertifikaty": {
+  "date": "2026-12-25",
+  "hash": "71f7bdca2e2e2f81"
+ },
+ "ru__materialy__tkani": {
+  "date": "2026-12-25",
+  "hash": "8a87edf9115b9c3c"
+ },
+ "ru__prihoda-latviya": {
+  "date": "2026-12-25",
+  "hash": "351c20cc0c624a2a"
+ },
+ "ru__primenenie": {
+  "date": "2026-12-25",
+  "hash": "5ad523ddead8c2a2"
+ },
+ "ru__primenenie__ofisy-horeca-chistye-pomeshcheniya": {
+  "date": "2026-12-25",
+  "hash": "197e77beab4f639b"
+ },
+ "ru__primenenie__pishcheprom-i-holod": {
+  "date": "2026-12-25",
+  "hash": "5fc07c0491653b25"
+ },
+ "ru__primenenie__sport-bassejny-torgovlya": {
+  "date": "2026-12-25",
+  "hash": "d9455d78f986b68a"
+ },
+ "ru__primenenie__ventilyaciya-cehov": {
+  "date": "2026-12-23",
+  "hash": "1a7cff9b19c9c7d1"
+ },
+ "ru__primenenie__ventilyaciya-skladov": {
+  "date": "2026-12-25",
+  "hash": "e88f1b0163d346a8"
+ },
+ "ru__produkciya": {
+  "date": "2026-12-23",
+  "hash": "bc9594d5eddfd390"
+ },
+ "ru__produkciya__diffuzory-i-sopla": {
+  "date": "2026-12-23",
+  "hash": "832d93c9c57fab8a"
+ },
+ "ru__produkciya__pritochnye-vozduhovody": {
+  "date": "2026-12-23",
+  "hash": "008825535caf534a"
+ },
+ "ru__produkciya__specmoduli": {
+  "date": "2026-12-25",
+  "hash": "d57c8cb251aa7a53"
+ },
+ "ru__produkciya__vytyazhnye-i-uteplennye": {
+  "date": "2026-12-25",
+  "hash": "84876759b36f33fe"
+ },
+ "ru__proektirovshchikam": {
+  "date": "2026-12-25",
+  "hash": "1156c0543f137935"
+ },
+ "ru__tkan-ili-metall": {
+  "date": "2026-12-23",
+  "hash": "34485f5d331b0e83"
+ },
+ "ru__voprosy": {
+  "date": "2026-12-25",
+  "hash": "f225b50514287c23"
+ },
+ "ru__vozduhoobmen-pomeshcheniya": {
+  "date": "2026-12-23",
+  "hash": "9a0d5fed7b0eb231"
+ },
+ "ru__zakazat": {
+  "date": "2026-12-25",
+  "hash": "4cbf7c38c5961c59"
+ }
+}
