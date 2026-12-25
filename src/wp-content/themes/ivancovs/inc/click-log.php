@@ -1,6 +1,6 @@
 <?php
 /**
- * Учёт кликов по телефону и WhatsApp с источником.
+ * Учёт кликов по телефону и WhatsApp с источником. На витрине Prihoda ещё и клики по почте; её лиды идут отдельно от аренды с пометкой PRIHODA.
  * Счётчики по дням хранятся без IP и личных данных. Случайный id посетителя (для «уже обращался») создаётся в браузере
  * только если в cookie-баннере разрешена аналитика; без согласия его нет, и повторы ловятся лишь по номеру клиента.
  */
@@ -8,20 +8,32 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'IVS_CLICKS_OPT', 'ivs_click_counts' );
 
+/** Направление по адресу страницы: 'prihoda' для витрины тканевых воздуховодов, '' для аренды и остального сайта. */
+function ivs_click_dir( $page ) {
+	$p = trim( (string) $page, '/' );
+	foreach ( function_exists( 'prihoda_lang_roots' ) ? array_keys( prihoda_lang_roots() ) : array() as $root ) {
+		if ( $p === $root || 0 === strpos( $p, $root . '/' ) ) {
+			return 'prihoda';
+		}
+	}
+	return '';
+}
+
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'ivs/v1', '/click', array(
 		'methods'             => 'POST',
 		'permission_callback' => '__return_true',
 		'callback'            => function ( WP_REST_Request $req ) {
 			$p = $req->get_json_params();
-			$t = isset( $p['t'] ) && 'wa' === $p['t'] ? 'wa' : ( isset( $p['t'] ) && 'call' === $p['t'] ? 'call' : '' );
+			$pg  = ivs_click_clean( $p['p'] ?? '', 80, '/[^a-z0-9\/._\-]/i' );
+			$dir = ivs_click_dir( $pg );
+			$t   = in_array( $p['t'] ?? '', $dir ? array( 'wa', 'call', 'mail' ) : array( 'wa', 'call' ), true ) ? $p['t'] : '';
 			if ( ! $t ) {
 				return new WP_REST_Response( array( 'ok' => false ), 400 );
 			}
 			$s = strtolower( preg_replace( '/[^a-z0-9._\-]/i', '', substr( (string) ( $p['s'] ?? '' ), 0, 40 ) ) );
 			$s = $s ? $s : 'direct';
-			ivs_click_add( $t, $s );
-			$pg = ivs_click_clean( $p['p'] ?? '', 80, '/[^a-z0-9\/._\-]/i' );
+			ivs_click_add( ( $dir ? 'p_' : '' ) . $t, $s ); // p_ = клики витрины Prihoda, в статистике отдельно
 			$x  = array(
 				'title' => trim( preg_replace( '/\s*[|\x{2013}\x{2014}\-]\s*IVANCOVS\s*$/iu', '', sanitize_text_field( mb_substr( (string) ( $p['ti'] ?? '' ), 0, 80 ) ) ) ),
 				'land'  => ivs_click_clean( $p['land'] ?? '', 80, '/[^a-z0-9\/._\-]/i' ),
@@ -83,9 +95,22 @@ function ivs_lead_statuses() {
 	);
 }
 
-/** Название статуса: короткое (таблица) или длинное (карточка). */
-function ivs_lead_label( $key, $long = false ) {
+/** Лид с витрины Prihoda? */
+function ivs_lead_is_prihoda( $l ) {
+	return is_array( $l ) && 'prihoda' === ( $l['dir'] ?? '' );
+}
+
+/** Название статуса: короткое (таблица) или длинное (карточка). Для лида Prihoda вместо прибора и брони заказ и расчёт. */
+function ivs_lead_label( $key, $long = false, $l = null ) {
 	$st = ivs_lead_statuses();
+	if ( ivs_lead_is_prihoda( $l ) ) {
+		$st['won']    = array( '🟢 Заказал', '🟢 ЗАКАЗАЛ (сделка закрыта)' );
+		$st['book']   = array( '📐 Расчёт', '📐 ДЕЛАЕМ РАСЧЁТ' );
+		$st['nohelp'] = array( '🚫 Не поможем', '🚫 НЕВОЗМОЖНО ПОМОЧЬ' );
+		if ( 'mail' === $l['type'] ) {
+			$st['nowa'] = array( '📭 Не написал', '📭 НЕ НАПИСАЛ НА ПОЧТУ' );
+		}
+	}
 	return isset( $st[ $key ] ) ? $st[ $key ][ $long ? 1 : 0 ] : '';
 }
 
@@ -95,30 +120,35 @@ function ivs_lead_keyboard( $l ) {
 	$b  = function ( $text, $key ) use ( $id ) {
 		return array( 'text' => $text, 'callback_data' => 'ld|' . $id . '|' . $key );
 	};
-	$ph   = array( 'text' => ! empty( $l['phone'] ) ? '✏️ Изменить номер' : ( 'wa' === $l['type'] ? '✏️ Вписать номер из WhatsApp' : '✏️ Вписать номер телефона' ), 'callback_data' => 'lp|' . $id );
+	$pr   = ivs_lead_is_prihoda( $l );
+	$won  = $pr ? '🟢 Заказал' : '🟢 Забрал прибор';
+	$book = $pr ? '📐 Делаем расчёт' : '📅 Забронировал';
+	$from = array( 'wa' => '✏️ Вписать номер из WhatsApp', 'mail' => '✏️ Вписать номер из письма' );
+	$ph   = array( 'text' => ! empty( $l['phone'] ) ? '✏️ Изменить номер' : ( $from[ $l['type'] ] ?? '✏️ Вписать номер телефона' ), 'callback_data' => 'lp|' . $id );
 	$menu = array( 'text' => '🔄 Сменить статус', 'callback_data' => 'lm|' . $id );
 	switch ( $l['status'] ) {
 		case 'won':
 			return array( array( array( 'text' => '✅ СДЕЛКА ЗАКРЫТА', 'callback_data' => 'lm|' . $id ) ), array( $ph, $menu ) );
 		case 'book':
-			return array( array( $b( '🟢 Клиент забрал прибор', 'won' ) ), array( $b( '❌ Отменил бронь', 'bad' ), $ph ) );
+			return array( array( $b( $pr ? $won : '🟢 Клиент забрал прибор', 'won' ) ), array( $b( $pr ? '❌ Отказался' : '❌ Отменил бронь', 'bad' ), $ph ) );
 		case 'consult':
-			return array( array( $b( '📅 Забронировал', 'book' ), $b( '🟢 Забрал прибор', 'won' ) ), array( $b( '💬 Думает', 'talk' ), $b( '💰 Дорого', 'price' ) ), array( $b( '🚫 Не поможем', 'nohelp' ), $ph ) );
+			return array( array( $b( $book, 'book' ), $b( $won, 'won' ) ), array( $b( '💬 Думает', 'talk' ), $b( '💰 Дорого', 'price' ) ), array( $b( '🚫 Не поможем', 'nohelp' ), $ph ) );
 		case 'nohelp':
-			return array( array( $b( '🔄 Вернуть в работу', 'talk' ), $b( '🟢 Забрал прибор', 'won' ) ), array( $ph ) );
+			return array( array( $b( '🔄 Вернуть в работу', 'talk' ), $b( $won, 'won' ) ), array( $ph ) );
 		case 'nocall':
 		case 'nowa':
 			return array( array( array( 'text' => 'nowa' === $l['status'] ? '✏️ Клиент всё-таки написал (вписать номер)' : '✏️ Клиент всё-таки позвонил (вписать номер)', 'callback_data' => 'lp|' . $id ) ), array( $menu ) );
 		case 'bad':
 		case 'price':
-			return array( array( $b( '🔄 Вернуть в работу', 'talk' ) ), array( $b( '🟢 Забрал прибор', 'won' ) ) );
+			return array( array( $b( '🔄 Вернуть в работу', 'talk' ) ), array( $b( $won, 'won' ) ) );
 	}
-	$nocontact = 'wa' === $l['type'] && empty( $l['phone'] ) ? $b( '📭 Не написал в WhatsApp', 'nowa' ) : ( empty( $l['phone'] ) ? $b( '📵 Звонок не прошёл / сброс', 'nocall' ) : $menu );
+	$nowrite   = array( 'wa' => '📭 Не написал в WhatsApp', 'mail' => '📭 Не написал на почту' );
+	$nocontact = isset( $nowrite[ $l['type'] ] ) && empty( $l['phone'] ) ? $b( $nowrite[ $l['type'] ], 'nowa' ) : ( empty( $l['phone'] ) ? $b( '📵 Звонок не прошёл / сброс', 'nocall' ) : $menu );
 	return array(
 		array( $ph ),
 		array( $nocontact ),
-		array( $b( '🟢 Забрал прибор', 'won' ) ),
-		array( $b( '📅 Забронировал', 'book' ), $b( '💡 Консультация', 'consult' ) ),
+		array( $b( $won, 'won' ) ),
+		array( $b( $book, 'book' ), $b( '💡 Консультация', 'consult' ) ),
 		array( $b( '💬 Думает', 'talk' ), $b( '💰 Дорого', 'price' ) ),
 		array( $b( '🚫 Не поможем', 'nohelp' ), $b( '❌ Не целевой', 'bad' ) ),
 	);
@@ -191,7 +221,9 @@ function ivs_lead_text( $l ) {
 	$dev = array( 'mobile' => 'телефон', 'tablet' => 'планшет', 'desktop' => 'компьютер' );
 	$dv  = trim( ( isset( $dev[ $l['dv'] ?? '' ] ) ? $dev[ $l['dv'] ] : '' ) . ( ! empty( $l['lg'] ) ? ' · ' . strtoupper( $l['lg'] ) : '' ), ' ·' );
 	$wa  = 'wa' === $l['type'];
-	$t   = ( $wa ? '💬 <b>ПЕРЕХОД В WHATSAPP!</b>' : '📞 <b>КЛИК ПО НОМЕРУ ТЕЛЕФОНА!</b>' ) . ' · лид №' . (int) $l['id'] . "\n\n";
+	$ml  = 'mail' === $l['type'];
+	$t   = ivs_lead_is_prihoda( $l ) ? "🌀 <b>PRIHODA</b> · тканевые воздуховоды\n" : '';
+	$t  .= ( $wa ? '💬 <b>ПЕРЕХОД В WHATSAPP!</b>' : ( $ml ? '✉️ <b>КЛИК ПО ПОЧТЕ!</b>' : '📞 <b>КЛИК ПО НОМЕРУ ТЕЛЕФОНА!</b>' ) ) . ' · лид №' . (int) $l['id'] . "\n\n";
 	$t  .= '⏱ <b>Время клика:</b> <code>' . wp_date( 'H:i:s (d.m.Y)', $l['ts'] ) . "</code>\n";
 	$t  .= '🌐 <b>Источник:</b> <b>' . $e( ivs_lead_source_label( $l ) ) . "</b>\n";
 	if ( ! empty( $l['phone'] ) ) {
@@ -202,7 +234,7 @@ function ivs_lead_text( $l ) {
 		$t   .= '🔁 <b>Нажимал снова:</b> ' . count( $l['rep'] ) . ' раз(а), последний ' . wp_date( 'd.m H:i', $last['ts'] ) . "\n";
 	}
 	foreach ( ivs_lead_repeats( $l ) as $r ) {
-		$t .= '🔁 <b>Уже обращался:</b> лид №' . (int) $r['id'] . ' (' . wp_date( 'd.m', $r['ts'] ) . ', ' . $e( ivs_lead_label( $r['status'] ) ) . ")\n";
+		$t .= '🔁 <b>Уже обращался:</b> лид №' . (int) $r['id'] . ' (' . ( ivs_lead_is_prihoda( $r ) ? 'Prihoda, ' : '' ) . wp_date( 'd.m', $r['ts'] ) . ', ' . $e( ivs_lead_label( $r['status'], false, $r ) ) . ")\n";
 	}
 	if ( ! empty( $l['cmp'] ) ) {
 		$t .= '🎯 <b>Кампания:</b> <code>' . $e( $l['cmp'] ) . "</code>\n";
@@ -226,11 +258,13 @@ function ivs_lead_text( $l ) {
 			$t .= "\n👇 <b>Выберите статус лида:</b>";
 		} elseif ( $wa ) {
 			$t .= "\n👇 <b>Вам написали в WhatsApp? Впишите номер написавшего или выберите статус:</b>";
+		} elseif ( $ml ) {
+			$t .= "\n👇 <b>Вам написали на почту? Впишите номер из письма или выберите статус:</b>";
 		} else {
 			$t .= "\n👇 <b>Вам сейчас звонят? Впишите номер звонящего или выберите статус:</b>";
 		}
 	} else {
-		$t .= "\n📊 <b>Статус:</b> " . $e( ivs_lead_label( $l['status'], true ) );
+		$t .= "\n📊 <b>Статус:</b> " . $e( ivs_lead_label( $l['status'], true, $l ) );
 	}
 	return $t;
 }
@@ -266,7 +300,7 @@ function ivs_leads_save( $a ) {
 	update_option( IVS_LEADS_OPT, $a, false );
 }
 
-/** Новый лид: запись, карточка в Telegram, строка в таблице. Не чаще одного лида на тип в минуту. */
+/** Новый лид: запись, карточка в Telegram, строка в таблице. Не чаще одного лида на тип в минуту, аренда и Prihoda считаются отдельно. */
 function ivs_click_notify( $type, $src, $page, $x = array() ) {
 	if ( ! function_exists( 'ivs_tg_call' ) || ! ivs_tg_token() ) {
 		return;
@@ -275,7 +309,8 @@ function ivs_click_notify( $type, $src, $page, $x = array() ) {
 	if ( empty( $o['chats'] ) ) {
 		return;
 	}
-	$key = 'ivs_clk_' . $type;
+	$dir = ivs_click_dir( $page );
+	$key = 'ivs_clk_' . ( $dir ? 'p_' : '' ) . $type;
 	if ( get_transient( $key ) ) {
 		return;
 	}
@@ -284,7 +319,7 @@ function ivs_click_notify( $type, $src, $page, $x = array() ) {
 	$vid = substr( preg_replace( '/[^a-f0-9]/', '', strtolower( (string) ( $x['vid'] ?? '' ) ) ), 0, 32 );
 	if ( '' !== $vid ) {
 		foreach ( array_reverse( $all, true ) as $old ) {
-			if ( ( $old['vid'] ?? '' ) === $vid && time() - (int) $old['ts'] < IVS_LEAD_MERGE_SEC ) {
+			if ( ( $old['vid'] ?? '' ) === $vid && ( $old['dir'] ?? '' ) === $dir && time() - (int) $old['ts'] < IVS_LEAD_MERGE_SEC ) {
 				ivs_lead_add_repeat( $all, $old, $type, $page );
 				return;
 			}
@@ -292,7 +327,7 @@ function ivs_click_notify( $type, $src, $page, $x = array() ) {
 	}
 	$id  = (int) get_option( 'ivs_lead_seq', 0 ) + 1;
 	update_option( 'ivs_lead_seq', $id, false );
-	$l = array_merge( array( 'title' => '', 'land' => '', 'ref' => '', 'med' => '', 'cmp' => '', 'kw' => '', 'gc' => 0, 'gid' => '', 'dv' => '', 'lg' => '', 'phone' => '', 'vid' => '' ), $x, array( 'id' => $id, 'ts' => time(), 'type' => $type, 'src' => $src, 'page' => $page, 'status' => 'new', 'hist' => '', 'by' => '', 'row' => 0, 'mids' => array() ) );
+	$l = array_merge( array( 'title' => '', 'land' => '', 'ref' => '', 'med' => '', 'cmp' => '', 'kw' => '', 'gc' => 0, 'gid' => '', 'dv' => '', 'lg' => '', 'phone' => '', 'vid' => '' ), $x, array( 'id' => $id, 'ts' => time(), 'type' => $type, 'dir' => $dir, 'src' => $src, 'page' => $page, 'status' => 'new', 'hist' => '', 'by' => '', 'row' => 0, 'mids' => array() ) );
 	foreach ( $o['chats'] as $chat ) {
 		$r = ivs_tg_call( 'sendMessage', array(
 			'chat_id'      => $chat,
@@ -315,12 +350,12 @@ function ivs_lead_add_repeat( $all, $l, $type, $page ) {
 	$l['rep']     = array_slice( array_merge( (array) ( $l['rep'] ?? array() ), array( array( 'ts' => time(), 'type' => $type ) ) ), -20 );
 	$all[ $id ]   = $l;
 	ivs_leads_save( $all );
-	$what = 'wa' === $type ? '💬 WhatsApp' : '📞 Звонок';
-	$t    = '🔁 <b>ТОТ ЖЕ ПОСЕТИТЕЛЬ СНОВА НАЖАЛ</b> · лид №' . $id . "\n\n";
+	$what = array( 'wa' => '💬 WhatsApp', 'mail' => '✉️ Почта' )[ $type ] ?? '📞 Звонок';
+	$t    = ( ivs_lead_is_prihoda( $l ) ? "🌀 <b>PRIHODA</b> · тканевые воздуховоды\n" : '' ) . '🔁 <b>ТОТ ЖЕ ПОСЕТИТЕЛЬ СНОВА НАЖАЛ</b> · лид №' . $id . "\n\n";
 	$t   .= '⏱ <b>Время:</b> <code>' . wp_date( 'H:i:s (d.m.Y)' ) . "</code>\n";
 	$t   .= '👆 <b>Нажал:</b> ' . $what . ( $page ? ' <code>' . esc_html( $page ) . '</code>' : '' ) . "\n";
 	$t   .= '🕒 <b>Первое обращение:</b> ' . wp_date( 'd.m H:i', $l['ts'] ) . ' · всего нажатий: ' . ( count( $l['rep'] ) + 1 ) . "\n";
-	$t   .= '⚡ <b>Статус:</b> ' . esc_html( ivs_lead_label( $l['status'], true ) ) . "\n";
+	$t   .= '⚡ <b>Статус:</b> ' . esc_html( ivs_lead_label( $l['status'], true, $l ) ) . "\n";
 	$t   .= '<i>Кнопки и статус в первой карточке (ответ на неё).</i>';
 	foreach ( (array) $l['mids'] as $chat => $mid ) {
 		ivs_tg_call( 'sendMessage', array(
@@ -359,14 +394,14 @@ function ivs_lead_set_status( $id, $key, $actor, $chat, $mid ) {
 	if ( $old === $key ) {
 		return 'Этот статус уже стоит';
 	}
-	$l['hist']   = trim( $l['hist'] . "\n" . ivs_lead_label( $old ) . ' → ' . ivs_lead_label( $key ) . ' [' . wp_date( 'd.m H:i' ) . ', ' . $actor . ', Telegram]' );
+	$l['hist']   = trim( $l['hist'] . "\n" . ivs_lead_label( $old, false, $l ) . ' → ' . ivs_lead_label( $key, false, $l ) . ' [' . wp_date( 'd.m H:i' ) . ', ' . $actor . ', Telegram]' );
 	$l['status'] = $key;
 	$l['by']     = $actor;
 	$l['chg']    = wp_date( 'Y-m-d H:i' );
 	$all[ $id ]  = $l;
 	ivs_leads_save( $all );
 	ivs_lead_refresh( $l );
-	return ivs_lead_label( $key );
+	return ivs_lead_label( $key, false, $l );
 }
 
 /** «🔄 Сменить статус»: показать полный набор кнопок. */
@@ -454,10 +489,10 @@ function ivs_lead_sheet_row( $l ) {
 	return array(
 		$l['id'],
 		wp_date( 'Y-m-d H:i', $l['ts'] ),
-		'wa' === $l['type'] ? 'WhatsApp' : 'Звонок',
+		( ivs_lead_is_prihoda( $l ) ? 'Prihoda · ' : '' ) . ( array( 'wa' => 'WhatsApp', 'mail' => 'Почта' )[ $l['type'] ] ?? 'Звонок' ),
 		ivs_lead_source_label( $l ),
 		$l['page'],
-		ivs_lead_label( $l['status'] ),
+		ivs_lead_label( $l['status'], false, $l ),
 		isset( $l['chg'] ) ? $l['chg'] : '',
 		$l['hist'],
 		$l['by'],
@@ -513,16 +548,20 @@ function ivs_lead_sheet_update( $l ) {
 	) );
 }
 
-/** Сумма кликов за период: array( 'call' => n, 'wa' => n, 'src' => array( 'google' => n ) ) */
+/** Сумма кликов за период: array( 'call' => n, 'wa' => n, 'src' => array( 'google' => n ), 'prihoda' => array( 'call' => n, 'wa' => n, 'mail' => n ) ) */
 function ivs_click_stats( $from, $to ) {
 	$all = get_option( IVS_CLICKS_OPT, array() );
-	$r   = array( 'call' => 0, 'wa' => 0, 'src' => array() );
+	$r   = array( 'call' => 0, 'wa' => 0, 'src' => array(), 'prihoda' => array( 'call' => 0, 'wa' => 0, 'mail' => 0 ) );
 	foreach ( (array) $all as $d => $rows ) {
 		if ( $d < $from || $d > $to ) {
 			continue;
 		}
 		foreach ( $rows as $key => $n ) {
 			list( $t, $s ) = explode( '|', $key, 2 );
+			if ( 0 === strpos( $t, 'p_' ) ) {
+				$r['prihoda'][ substr( $t, 2 ) ] += $n;
+				continue;
+			}
 			$r[ $t ]      += $n;
 			$r['src'][ $s ] = ( $r['src'][ $s ] ?? 0 ) + $n;
 		}
@@ -535,11 +574,13 @@ add_action( 'wp_footer', function () {
 	if ( is_admin() || is_user_logged_in() ) {
 		return;
 	}
-	$url = esc_url_raw( rest_url( 'ivs/v1/click' ) );
+	// Витрина Prihoda: адрес без языковых приставок Polylang, плюс клики по почте и события для Tag Manager.
+	$pr  = ! empty( $GLOBALS['prihoda_page'] ) && function_exists( 'prihoda_origin' );
+	$url = $pr ? prihoda_origin() . '/wp-json/ivs/v1/click' : esc_url_raw( rest_url( 'ivs/v1/click' ) );
 	?>
 <script>
 (function(){
-  var u=<?php echo wp_json_encode( $url ); ?>,S=null,q=new URLSearchParams(location.search);
+  var u=<?php echo wp_json_encode( $url ); ?>,P=<?php echo $pr ? 1 : 0; ?>,S=null,q=new URLSearchParams(location.search);
   try{S=JSON.parse(sessionStorage.getItem('ivs_s')||'null');}catch(e){}
   if(!S){
     S={land:location.pathname,ref:'',src:'',med:'',cmp:'',kw:'',gc:0};
@@ -557,8 +598,9 @@ add_action( 'wp_footer', function () {
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a)return;
     var h=a.getAttribute('href')||'';
-    var t=h.indexOf('tel:')===0?'call':(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)?'wa':'';
+    var t=h.indexOf('tel:')===0?'call':(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)?'wa':(P&&h.indexOf('mailto:')===0)?'mail':'';
     if(!t)return;
+    if(P)(window.dataLayer=window.dataLayer||[]).push({event:{call:'click_call',wa:'click_whatsapp',mail:'click_email'}[t],link_location:'prihoda',page_path:location.pathname,page_lang:document.documentElement.lang||''});
     var b=JSON.stringify({t:t,s:S.src||'direct',p:location.pathname,ti:document.title,land:S.land,ref:S.ref,med:S.med,cmp:S.cmp,kw:S.kw,gc:S.gc,gid:S.gid||'',v:V||'',dv:dv,lg:(document.documentElement.lang||'').slice(0,2)});
     try{if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'application/json'}));return;}}catch(x){}
     try{fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(x){}
