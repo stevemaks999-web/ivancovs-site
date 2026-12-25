@@ -50,6 +50,7 @@ foreach ( $og as $k => $v ) {
 	$head .= '<meta property="' . $k . '" content="' . $v . '">' . "\n"; // значения уже экранированы в самих страницах
 }
 $head .= '<meta name="twitter:card" content="summary_large_image">' . "\n";
+$head .= '<link rel="alternate" type="text/plain" href="' . $origin . '/auduma-gaisa-vadi/llms.txt" title="LLM Context: Prihoda">' . "\n";
 $icon  = get_site_icon_url( 192 );
 if ( $icon ) {
 	$head .= '<link rel="icon" href="' . esc_url( $icon ) . '">' . "\n";
