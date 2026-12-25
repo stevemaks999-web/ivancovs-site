@@ -512,7 +512,7 @@ add_filter( 'wpseo_schema_graph', function ( $graph ) {
 	$lang_tag   = array( 'lv' => 'lv-LV', 'ru' => 'ru-RU', 'en' => 'en-GB' )[ $l ] ?? 'lv-LV';
 	$home_label = ivs_t( 'Sākums', 'Главная', 'Home' );
 	$shop_label = ivs_t( 'Mērinstrumentu noma', 'Аренда приборов', 'Instrument rental' );
-	$shop_url   = ivs_seo_fix_host( ivs_lang_url( ivs_shop_url(), $l ) );
+	$shop_url   = ivs_seo_fix_host( function_exists( 'ivs_lang_url' ) ? ivs_lang_url( ivs_shop_url(), $l ) : ivs_shop_url() );
 	$is_shop    = function_exists( 'is_post_type_archive' ) && is_post_type_archive( 'product' ) && ! is_tax();
 	$is_home    = ivs_is_any_home();
 	$clean_url  = $is_shop ? $shop_url : ( ivs_is_catalog_page() ? ivs_seo_fix_host( ivs_catalog_lang_url( $l ) ) : '' );
