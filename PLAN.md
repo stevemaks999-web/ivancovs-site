@@ -299,9 +299,12 @@
 - [x] Витрина: сроки гарантии, прочность и класс чистоты тканей сверены с каталогом Prihoda 2025
 - [x] Витрина запущена на ivancovs.com 26.12.2026: 75 страниц открываются и доступны для Google
 - [x] Политика конфиденциальности: SIA Prihoda.lv названа рядом с SIA Delumix (заявки с витрины), LV, RU, EN
+- [x] Адрес витрины указан в YouTube и TikTok Prihoda Latvija
+- [ ] Добавить адрес витрины в Instagram Prihoda Latvija (только в приложении на телефоне)
 - [x] Переадресация prihoda.lv и www.prihoda.lv (301) на витрину /auduma-gaisa-vadi/
 - [x] Витрина Prihoda: синонимы «tekstila gaisa vadi», «текстильные воздуховоды» и «air socks», все заголовки ≤ 60 знаков, FAQPage на всех 75 страницах, чистая разметка крошек и WhatsApp в подвале, отдельная строка карты в robots.txt и изоляция роутера от аренды
-- [ ] После запуска: обновить ссылку на витрину в соцсетях и отправить карту /auduma-gaisa-vadi/sitemap.xml в Search Console
+- [ ] Отправить карту /auduma-gaisa-vadi/sitemap.xml в Search Console и удалить хвост dev.ivancovs.com через Removals
+- [ ] Переключить валюту GA4 с USD на EUR, отметить ключевые события и проверить теги click_email / prihoda_request в GTM
 - [ ] Попросить Prihoda обновить адрес SIA Prihoda.lv на prihoda.com и поставить ссылку на витрину
 - [ ] Заменить старый PDF о ткани Recycled: в нём гарантия 10 лет, в каталоге 2025 уже 20
 - [ ] Витрина, волна 2: страницы про теплицы, охлаждение цеха летом, ткань или пластик
