@@ -254,3 +254,5 @@ table.wc-block-cart-items td{border-top:1px solid var(--line)}
 .logo img{height:15px}
 @media(max-width:1100px){.logo img{height:13px}}
 @media(max-width:860px){.logo img{height:14px}}
+/* Планшеты и узкие ноутбуки: пять пунктов меню в одну строку */
+@media(min-width:861px) and (max-width:1160px){header.site .wrap{gap:10px}header.site nav{gap:11px}header.site nav a,header.site .lang{font-size:13px;white-space:nowrap}header.site .btn.wa{padding-left:11px;padding-right:11px;font-size:13px}}
