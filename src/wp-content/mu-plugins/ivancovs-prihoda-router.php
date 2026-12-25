@@ -81,7 +81,7 @@ function prihoda_origin() {
 	return untrailingslashit( (string) get_option( 'home' ) );
 }
 
-/** Отдаёт отдельные llms.txt, llms-full.txt и sitemap.xml витрины Prihoda. */
+/** Отдаёт llms.txt, полные тексты на трёх языках и sitemap.xml витрины Prihoda (собирает scripts/build_prihoda_seo.py). */
 function prihoda_maybe_serve_meta_file() {
 	if ( ! prihoda_is_enabled() || defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) ) {
 		return;
@@ -94,6 +94,8 @@ function prihoda_maybe_serve_meta_file() {
 	$map  = array(
 		'auduma-gaisa-vadi/llms.txt'      => array( 'llms.txt', 'text/plain; charset=utf-8' ),
 		'auduma-gaisa-vadi/llms-full.txt' => array( 'llms-full.txt', 'text/plain; charset=utf-8' ),
+		'auduma-gaisa-vadi/llms-full-lv.txt' => array( 'llms-full-lv.txt', 'text/plain; charset=utf-8' ),
+		'auduma-gaisa-vadi/llms-full-ru.txt' => array( 'llms-full-ru.txt', 'text/plain; charset=utf-8' ),
 		'auduma-gaisa-vadi/sitemap.xml'   => array( 'sitemap.xml', 'application/xml; charset=utf-8' ),
 	);
 	if ( ! isset( $map[ $path ] ) ) {
