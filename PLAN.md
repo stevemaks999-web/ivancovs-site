@@ -305,7 +305,10 @@
 - [x] Переадресация prihoda.lv и www.prihoda.lv (301) на витрину /auduma-gaisa-vadi/
 - [x] Витрина Prihoda: синонимы «tekstila gaisa vadi», «текстильные воздуховоды» и «air socks», все заголовки ≤ 60 знаков, FAQPage на всех 75 страницах, чистая разметка крошек и WhatsApp в подвале, отдельная строка карты в robots.txt и изоляция роутера от аренды
 - [x] Витрина Prihoda GEO/семантика (26.12): добавлены `ventilācijas difuzori`/`gaisa difuzors`, `tekstila gaisa vadi`, `Spiro`/`спиро`, `кратность воздухообмена`, `расчёт воздуховода`, `price`, `LBN 231-15`, сужены заголовки хабов, закрыты страницы-сироты, убран дубль RU FAQ, добавлена пометка про 20 лет гарантии к старому PDF Recycled, `subjectOf` на профиль дистрибьютора и `type="text/markdown"` для `llms*.txt`
-- [ ] Отправить карту /auduma-gaisa-vadi/sitemap.xml в Search Console и удалить хвост dev.ivancovs.com через Removals
+- [x] Карта витрины /auduma-gaisa-vadi/sitemap.xml отправлена в Search Console 26.12: Google прочитал 75 страниц, ошибок 0
+- [x] Запрошена индексация 11 главных страниц витрины (LV, RU, EN), дневной лимит Google исчерпан
+- [ ] Проверить, что страницы витрины появились в Google, и запросить индексацию оставшихся важных страниц
+- [ ] Удалить хвост dev.ivancovs.com из Google через Removals
 - [ ] Переключить валюту GA4 с USD на EUR, отметить ключевые события и проверить теги click_email / prihoda_request в GTM
 - [ ] Попросить Prihoda обновить адрес SIA Prihoda.lv на prihoda.com и поставить ссылку на витрину
 - [ ] Заменить старый PDF о ткани Recycled: в нём гарантия 10 лет, в каталоге 2025 уже 20
