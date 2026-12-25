@@ -62,7 +62,7 @@ function ivs_em_date( $ymd ) {
 
 /* ---------- Данные заказа для писем ---------- */
 
-/** Залог по приборам заказа: вносится только наличными при получении. */
+/** Залог по приборам заказа: вносится картой при получении. */
 function ivs_order_cash_deposit( $order ) {
 	$sum = 0.0;
 	foreach ( $order->get_items() as $item ) {
@@ -93,7 +93,7 @@ function ivs_em_data( $order ) {
 
 function ivs_em_pay_label( $order, $kind ) {
 	if ( 'cod' === $kind ) {
-		return ivs_em( $order, 'Skaidrā naudā vai ar karti saņemot', 'Наличными или картой при получении', 'Cash or card on pickup' );
+		return ivs_em( $order, 'Ar karti vai pārskaitījumu saņemot', 'Картой или переводом при получении', 'Card or bank transfer on pickup' );
 	}
 	if ( 'paid' === $kind ) {
 		return ivs_em( $order, 'Apmaksāts tiešsaistē', 'Оплачено онлайн', 'Paid online' );

@@ -103,7 +103,7 @@ Telpām ar atvērtiem griestiem: noliktavām, ražošanas cehiem, pārtikas raž
 
 URL: __ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/
 
-Godīgs, ciparos pamatots salīdzinājums starp Prihoda auduma gaisa vadiem un cinkotā metāla (Spiro) caurulēm: izmaksas (−68 %), precīzs svara aprēķins, caurvējš, ugunsdrošība — un gadījumi, kad metāls ir labāks.
+Godīgs, ciparos pamatots salīdzinājums starp Prihoda auduma (tekstila) gaisa vadiem un cinkotā skārda ventilācijas caurulēm (Spiro): izmaksas (−68 %), precīzs svara aprēķins, caurvējš, ugunsdrošība — un gadījumi, kad metāls ir labāks.
 
 ### Kopsavilkums lēmuma pieņemšanai
 Galvenais secinājums: Atvērtu griestu hallēs, noliktavās, ražotnēs, pārtikas cehos un baseinos Prihoda auduma gaisa vadi samazina kopējās izmaksas līdz 68 %, samazina sienas svaru ~18–25 reizes (215 g/m² pret ~4–6 kg/m² tēraudam), nerūsē, nekondensējas un sadala gaisu vienmērīgi bez caurvēja. Metāla Spiro joprojām ir labāks āra trasēs, virtuves tauku nosūcē un slēgtās augstspiediena šahtās.
@@ -500,7 +500,7 @@ Ražots no 100 % pārstrādāta PET (REPREVE®). Katrs kvadrātmetrs auduma izma
 A klases loģistikas centri, biroji, tirdzniecības un sabiedriskās ēkas ar BREEAM, LEED vai ESG mērķiem. Pieejams caurlaidīgā PMSre (215 g/m²) un necaurlaidīgā NMSre (236 g/m²) versijā, ugunsreakcijas klase EN 13501-1 B-s1, d0.
 
 ### Oficiālie dokumenti
-- [Prihoda Recycled brošūra PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Prihoda-Recycled-EN.pdf)
+- [Prihoda Recycled brošūra (iepr. red., garantija tagad 20 gadi — sk. 2025. g. katalogu) PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Prihoda-Recycled-EN.pdf)
 - [EPD 2026 deklarācija PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/certificates/EPD-2026.pdf)
 
 ### Papildiniet sistēmu
@@ -933,7 +933,7 @@ Nē. Mēs veicam bezmaksas Air Tailor 2 inženiertehnisko aprēķinu 24 stundās
 
 ---
 
-## Auduma difuzori un sprauslas augstām telpām bez caurvēja
+## Ventilācijas difuzori: auduma difuzors un sprauslas
 
 URL: __ORIGIN__/auduma-gaisa-vadi/produkti/auduma-difuzori-un-sprauslas/
 
@@ -953,7 +953,7 @@ Gaisa strūklas attālums pēc sadales veida Dažādus sadales veidus var apvien
 
 Avots: Prihoda Company Brochure 2025. Reālais attālums atkarīgs no statiskā spiediena un ΔT, tāpēc katru sistēmu aprēķina Air Tailor 2.
 
-### Sadales elementa izvēle pēc telpas augstuma
+### Gaisa difuzora un sadales elementa izvēle pēc telpas augstuma
 
 | Sadales elements | Atveres / sprauslas izmērs | Strūklas tālums | Piemērotais augstums un uzdevums |
 |---|---|---|---|
@@ -1040,7 +1040,7 @@ Nē, jo tam ir karkass. Apaļos nosūces vadus atvērtus tur iekšējā Helix sp
 
 ---
 
-## Pieplūdes auduma gaisa vadi un gaisa zeķes
+## Pieplūdes auduma (tekstila) gaisa vadi un gaisa zeķes
 
 URL: __ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/
 

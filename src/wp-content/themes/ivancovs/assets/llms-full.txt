@@ -25,6 +25,27 @@
 - [Katalogs, latviešu](https://ivancovs.com/noma/): Visi mērinstrumenti un komplekti ar cenām Rīgā.
 - [Каталог, русский](https://ivancovs.com/ru/arenda/): Аренда измерительных приборов и комплектов в Риге.
 - [Full Technical Specs & FAQ (llms-full.txt)](https://ivancovs.com/llms-full.txt): Complete technical data, rental set contents, usage scenarios, and FAQs.
+- [Latvian version (llms-lv.txt)](https://ivancovs.com/llms-lv.txt): Mērinstrumentu noma Rīgā — cenas, kategorijas un biežākie jautājumi latviski.
+- [Russian version (llms-ru.txt)](https://ivancovs.com/llms-ru.txt): Аренда и прокат приборов в Риге — цены, категории и ответы по-русски.
+
+## Quick Answers & Multilingual Terms (EN / LV / RU)
+
+- **How much is thermal camera rental in Riga?** TOOLTOP thermal camera: 15 EUR 1st day (18.15 EUR incl. VAT), 9 EUR each next day (10.89 EUR incl. VAT), no deposit. Pick-up: Lastādijas iela 32, Rīga, daily 09:00–18:00.
+- **How much is anemometer / airflow hood rental in Riga?** From 8 EUR / 5 EUR (BTMETER BT-8806) and 12 EUR / 7 EUR (testo 410i); Testo 417: 25 EUR / 20 EUR; Fluke 922: 32 EUR / 20 EUR; Testo 420 flow hood: 65 EUR / 40 EUR excl. VAT.
+- **How much is CO₂ meter rental in Riga?** Testo 535: 22 EUR 1st day (26.62 EUR incl. VAT), 14 EUR each next day (16.94 EUR incl. VAT), refundable card deposit 75 EUR.
+- **How to book and pay?** Instant online booking without double bookings; online payment via Klix (card, Apple Pay, Google Pay, LV/LT/EE banks) or card/transfer at pick-up. Cash is not accepted.
+
+| English | Latviešu | Русский |
+|---|---|---|
+| measuring instrument rental | mērinstrumentu noma, instrumentu īre | аренда и прокат измерительных приборов |
+| thermal camera | termokamera, termovizors | тепловизор |
+| anemometer, flow hood | anemometrs, balometrs | анемометр, балометр |
+| CO₂ meter | CO₂ (CO2) mērītājs, gaisa kvalitātes mērītājs | измеритель CO₂, анализатор воздуха |
+| borescope, inspection camera | endoskops, inspekcijas kamera | видеоэндоскоп, эндоскоп |
+| moisture meter | mitruma mērītājs, termohigrometrs | влагомер, термогигрометр |
+| gas detector, smoke machine | gāzes detektors, dūmu ģenerators | газоанализатор, генератор дыма / дым-машина |
+| sound level meter, lux meter | trokšņu / decibelu mērītājs, luksmetrs | шумомер, люксметр |
+| paint thickness gauge, vibrometer | krāsas biezuma mērītājs, vibrometrs | толщиномер краски, виброметр |
 
 ## Instrument Categories & Use Cases
 
@@ -74,7 +95,7 @@
 
 #### Fluke 922 (IVS-13)
 - **URL:** https://ivancovs.com/en/instrument/fluke922/
-- **Rates:** 32 EUR 1st day (38.72 EUR incl. VAT), then 20 EUR each next day (24.2 EUR incl. VAT); card deposit 165 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 32 EUR 1st day (38.72 EUR incl. VAT), then 20 EUR each next day (24.20 EUR incl. VAT); card deposit 165 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Fluke 922 is a rugged industrial micromanometer and Pitot airflow meter built for high-velocity ducts (1 to 80 m/s) and harsh plant-room environments. Colour-coded hoses prevent hookup errors, while built-in duct shape entry and 99-point memory speed up multi-point traverses.
 - **Technical Data & Included Items:**
   - Differential & static pressure: ±4,000 Pa (±40 mbar), accuracy ±(1% + 1 Pa)
@@ -100,7 +121,7 @@
 
 #### Swema 03+ (IVS-38)
 - **URL:** https://ivancovs.com/en/instrument/swema-03/
-- **Rates:** 50 EUR 1st day (60.5 EUR incl. VAT), then 30 EUR each next day (36.3 EUR incl. VAT); card deposit 120 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 50 EUR 1st day (60.50 EUR incl. VAT), then 30 EUR each next day (36.30 EUR incl. VAT); card deposit 120 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Swedish-made Swema 03+ is a laboratory-grade omnidirectional spherical thermal probe built for low air velocities (0.05 to 3.00 m/s) and Draught Rate (DR) comfort audits. Compliant with EN ISO 7730 and EN 13182, it captures turbulent room airflow accurately regardless of direction.
 - **Technical Data & Included Items:**
   - Velocity range: 0.05 to 3.00 m/s (10 to 40 °C)
@@ -178,7 +199,7 @@
 
 #### Testo 417 (IVS-02)
 - **URL:** https://ivancovs.com/en/instrument/testo-417/
-- **Rates:** 25 EUR 1st day (30.25 EUR incl. VAT), then 20 EUR each next day (24.2 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 25 EUR 1st day (30.25 EUR incl. VAT), then 20 EUR each next day (24.20 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Testo 417 is a 100 mm vane anemometer engineered for fast, accurate air velocity, volume flow, and temperature checks at supply and extract grilles. Its wide 100 mm impeller averages out turbulence across outlets and automatically computes timed and multi-point means.
 - **Technical Data & Included Items:**
   - Air velocity: 0.3 to 20 m/s, resolution 0.01 m/s, accuracy ±(0.1 m/s + 1.5% of reading)
@@ -204,7 +225,7 @@
 
 #### Testo 420 (IVS-01)
 - **URL:** https://ivancovs.com/en/instrument/testo-420/
-- **Rates:** 65 EUR 1st day (78.65 EUR incl. VAT), then 40 EUR each next day (48.4 EUR incl. VAT); card deposit 200 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 65 EUR 1st day (78.65 EUR incl. VAT), then 40 EUR each next day (48.40 EUR incl. VAT); card deposit 200 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Testo 420 is a professional capture hood (balometer) with a 610×610 mm hood for fast, direct air volume measurements at supply and extract grilles. Its integrated flow straightener prevents swirl-induced errors on ceiling diffusers, making it ideal for HVAC balancing and building commissioning.
 - **Technical Data & Included Items:**
   - Volume flow: 40 to 4,000 m³/h, accuracy ±(3% of reading + 12 m³/h)
@@ -233,7 +254,7 @@
 
 #### Nohawk NK800 (IVS-21)
 - **URL:** https://ivancovs.com/en/instrument/nohawk-nk800/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); card deposit 150 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); card deposit 150 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Nohawk NK800 is a 6-channel laser airborne particle counter (0.3 to 10.0 µm) with a regulated 2.83 L/min (0.1 cfm) pump. It is designed to verify HEPA filter efficiency, monitor cleanrooms, and measure fine dust alongside ambient temperature and humidity.
 - **Technical Data & Included Items:**
   - 6 particle size channels: 0.3 / 0.5 / 1.0 / 2.5 / 5.0 / 10.0 µm
@@ -314,7 +335,7 @@
 
 #### NSF-150ADMX (IVS-15)
 - **URL:** https://ivancovs.com/en/instrument/nsf-150admx/
-- **Rates:** 18 EUR 1st day (21.78 EUR incl. VAT), then 10 EUR each next day (12.1 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 18 EUR 1st day (21.78 EUR incl. VAT), then 10 EUR each next day (12.10 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Eurolite NSF-150ADMX is a high-output 1,500 W smoke machine with a 2.5-litre tank designed to visualise airflow and locate leaks in large ducts and commercial spaces. Its dense plume and 4–5 m throw quickly reveal bypasses, loose joints, and exhaust hood capture performance.
 - **Technical Data & Included Items:**
   - Heater power: 1,500 W (230 V mains), warm-up time 3–4 minutes
@@ -394,7 +415,7 @@
 
 #### DR-S220 (IVS-24)
 - **URL:** https://ivancovs.com/en/instrument/dr-s220/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Meokon DR-S220 (MD-S220) is a digital micro-differential pressure gauge featuring a large 4-digit LCD display and an IP65 dust- and moisture-resistant housing. It is built for checking filter pressure drop, cleanroom airlock cascades, and boiler room pressure balance.
 - **Technical Data & Included Items:**
   - Pressure ranges: ±100 Pa, ±500 Pa, ±1 kPa, 0–2 kPa (calibration-dependent)
@@ -446,7 +467,7 @@
 
 #### Testo 440 dP (IVS-04)
 - **URL:** https://ivancovs.com/en/instrument/testo-440-dp/
-- **Rates:** 35 EUR 1st day (42.35 EUR incl. VAT), then 20 EUR each next day (24.2 EUR incl. VAT); card deposit 90 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 35 EUR 1st day (42.35 EUR incl. VAT), then 20 EUR each next day (24.20 EUR incl. VAT); card deposit 90 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Testo 440 dP is a flagship HVAC and indoor air quality instrument featuring an integrated differential pressure sensor (−150 to +150 hPa). Built-in guided menus handle duct traverses, K-factor volume calculations, and EN ISO 7730 comfort evaluations with storage for 7,500 logs.
 - **Technical Data & Included Items:**
   - Differential pressure (built-in): −150 to +150 hPa (−15,000 to +15,000 Pa)
@@ -552,7 +573,7 @@
 
 #### AL-NK-200 (IVS-19)
 - **URL:** https://ivancovs.com/en/instrument/al-nk-200/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The AL-NK-200 is a rugged mechanical push-pull force gauge (dynamometer) rated up to 200 N (~20 kgf). Requiring no batteries or charging, it offers live Track and Peak Hold modes along with five interchangeable tips for testing springs, latches, dampers, and doors.
 - **Technical Data & Included Items:**
   - Maximum load: 200 N (20 kgf / 45 lbf)
@@ -578,7 +599,7 @@
 
 #### FNIRSI ERD-10 (IVS-26)
 - **URL:** https://ivancovs.com/en/instrument/fnirsi-erd-10/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The FNIRSI ERD-10 is a pocket 3-band EMF detector measuring electric fields (1–1,999 V/m), magnetic fields (0.01–99.99 µT), and radio-frequency power density across 50 Hz to 3.5 GHz. Its colour TFT bar-graph display flags elevated zones with visual and audible alerts.
 - **Technical Data & Included Items:**
   - Electric field (EF): 1 to 1,999 V/m (alarm threshold >40 V/m)
@@ -630,7 +651,7 @@
 
 #### HoldPeak (IVS-16)
 - **URL:** https://ivancovs.com/en/instrument/holdpeak/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The HoldPeak HP-DT-10S is a handheld LED stroboscope for non-contact rotation speed measurement from 60 to 99,999 RPM. By matching flash frequency to rotation, it visually freezes moving fan blades, pulleys, and belts so you can measure RPM and inspect parts without stopping the machine.
 - **Technical Data & Included Items:**
   - Measuring range: 60 to 99,999 RPM (1 to 1,666 Hz), 0.001% quartz accuracy
@@ -682,7 +703,7 @@
 
 #### PCE 318 (IVS-14)
 - **URL:** https://ivancovs.com/en/instrument/pce-318/
-- **Rates:** 18 EUR 1st day (21.78 EUR incl. VAT), then 10 EUR each next day (12.1 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 18 EUR 1st day (21.78 EUR incl. VAT), then 10 EUR each next day (12.10 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The PCE 318 is a Class 2 sound level meter and data logger (26 to 130 dB) compliant with IEC 61672-1. It is suited for checking noise emissions from ventilation units, heat pumps, and industrial equipment, as well as workplace acoustic assessments with PC data export.
 - **Technical Data & Included Items:**
   - Measuring range: 26 to 130 dB across 6 sub-ranges, accuracy ±1.4 dB (Class 2)
@@ -866,7 +887,7 @@
 
 #### TASI TA612A (IVS-22)
 - **URL:** https://ivancovs.com/en/instrument/tasi-ta612a/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The TASI TA612A is a 4-channel K/J-type thermocouple thermometer with a 5,000-point data logger and direct T1−T2 / T3−T4 differential readout. It lets you track all four airflow paths of a heat-recovery unit or two heating circuits simultaneously and download results via USB.
 - **Technical Data & Included Items:**
   - Channels: 4 independent K and J thermocouple inputs
@@ -892,7 +913,7 @@
 
 #### testo 115i (IVS-11)
 - **URL:** https://ivancovs.com/en/instrument/testo-115i/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The testo 115i is a Bluetooth clamp thermometer for measuring surface temperature on pipes from 6 to 35 mm without opening the circuit. Its high-tension spring grip ensures solid thermal contact, and together with the testo 549i it automatically computes superheat and subcooling.
 - **Technical Data & Included Items:**
   - Temperature range: −40 to +150 °C
@@ -944,7 +965,7 @@
 
 #### Testo 915i (IVS-09)
 - **URL:** https://ivancovs.com/en/instrument/testo-915i/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 6 EUR each next day (7.26 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Testo 915i is a wireless smart thermometer equipped with a fast-response K-type thermocouple probe covering −50 to +400 °C. Its locking handle accepts all standard K-type probes and streams live temperature curves to your smartphone from up to 100 m away.
 - **Technical Data & Included Items:**
   - Measuring range (K-type thermocouple): −50 to +400 °C
@@ -972,7 +993,7 @@
 
 #### Endoskops (IVS-36)
 - **URL:** https://ivancovs.com/en/instrument/endoskops/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** This Anesok two-way articulating borescope features a mechanically steerable 180° camera head in 1080P Full HD with IP67 water and oil resistance. Unlike straight fixed probes, the articulating tip turns inside cylinders, pipes, heat exchangers, and wall cavities so you can inspect hidden surfaces without disassembly.
 - **Technical Data & Included Items:**
   - Camera head: 2-way 180° mechanical articulation with rotation lock
@@ -1053,7 +1074,7 @@
 
 #### NK-200 (IVS-17)
 - **URL:** https://ivancovs.com/en/instrument/nk-200/
-- **Rates:** 10 EUR 1st day (12.1 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 10 EUR 1st day (12.10 EUR incl. VAT), then 5 EUR each next day (6.05 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The Nohawk NK-200 is a digital coating thickness gauge (0 to 2,000 µm) that automatically identifies steel (Fe) and aluminium (NFe) substrates. Essential when inspecting a used car before purchase, it reveals hidden resprays, clearcoat blends, and body filler in seconds.
 - **Technical Data & Included Items:**
   - Measuring range: 0 to 2,000 µm (0 to 78.7 mils)
@@ -1079,7 +1100,7 @@
 
 #### TUF-3000L Heat Water Flowmeter (IVS-43)
 - **URL:** https://ivancovs.com/en/instrument/tuf-3000l-heat-water-flowmeter/
-- **Rates:** 20 EUR 1st day (24.2 EUR incl. VAT), then 10 EUR each next day (12.1 EUR incl. VAT); card deposit 75 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 20 EUR 1st day (24.20 EUR incl. VAT), then 10 EUR each next day (12.10 EUR incl. VAT); card deposit 75 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The TUF-3000L (TUF-2000H) is a handheld clamp-on ultrasonic flowmeter that measures liquid flow through existing pipes without cutting, drilling, or draining the system. Supporting steel, copper, cast iron, and PVC pipes from DN15 to DN6000 mm, it runs up to 24 hours on battery with built-in logging.
 - **Technical Data & Included Items:**
   - Pipe diameters: DN15 to DN6000 mm (TS-2 sensors DN15–100 mm; TM-1 DN50–700 mm)
@@ -1105,7 +1126,7 @@
 
 #### Ultrasonic Transducer (IVS-44)
 - **URL:** https://ivancovs.com/en/instrument/ultrasonic-transducer/
-- **Rates:** 20 EUR 1st day (24.2 EUR incl. VAT), then 10 EUR each next day (12.1 EUR incl. VAT); card deposit 75 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 20 EUR 1st day (24.20 EUR incl. VAT), then 10 EUR each next day (12.10 EUR incl. VAT); card deposit 75 EUR. Prices shown excl. and incl. 21% VAT.
 - **Summary:** The TUF-2000B (Ultrasonic Transducer) is a clamp-on ultrasonic flow and thermal energy (BTU/MWh) meter paired with dual PT100 supply/return temperature sensors. Compliant with EN 1434 and housed in an IP67 enclosure, it audits heating and cooling output on DN15–DN6000 mm pipes without cutting in.
 - **Technical Data & Included Items:**
   - Application: volumetric flowmeter + heating/cooling BTU/MWh energy meter
@@ -1161,7 +1182,7 @@
 - **URL:** https://ivancovs.com/en/instrument/katlu-majas-hidrauliska-balansesana/
 - **Included Instruments:** Meokon MD-S220 + Hantek HTM208B + Refractometer RHA-503ATC
 - **Task Description:** Differential pressure, temperature and antifreeze check.
-- **Rates:** 49.5 EUR 1st day (59.89 EUR incl. VAT), then 29 EUR each next day (35.09 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 49.50 EUR 1st day (59.89 EUR incl. VAT), then 29 EUR each next day (35.09 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Heating system balancing.
   - Included
@@ -1189,7 +1210,7 @@
 - **URL:** https://ivancovs.com/en/instrument/auto-pirceja-super-check/
 - **Included Instruments:** Nohawk NK-200 + Anesok borescope + Refractometer RHA-503ATC
 - **Task Description:** Paint thickness, borescope inspection, antifreeze check.
-- **Rates:** 36 EUR 1st day (43.56 EUR incl. VAT), then 22.5 EUR each next day (27.22 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 36 EUR 1st day (43.56 EUR incl. VAT), then 22.50 EUR each next day (27.22 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Checking a car before purchase.
   - Included
@@ -1245,7 +1266,7 @@
 - **URL:** https://ivancovs.com/en/instrument/komforta-mikroklimats-un-caurvejs/
 - **Included Instruments:** Swema 03+ + Testo 535 + Testo 605i
 - **Task Description:** Air velocity, CO₂, temperature and humidity.
-- **Rates:** 135 EUR 1st day (163.35 EUR incl. VAT), then 76.5 EUR each next day (92.56 EUR incl. VAT); card deposit 195 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 135 EUR 1st day (163.35 EUR incl. VAT), then 76.50 EUR each next day (92.56 EUR incl. VAT); card deposit 195 EUR. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Draught audit in offices.
   - Included
@@ -1301,7 +1322,7 @@
 - **URL:** https://ivancovs.com/en/instrument/elektromotoru-gultnu-veselibas-tests/
 - **Included Instruments:** Landtek VM-6370 + HoldPeak HP-DT-10S + Tooltop T3/T7 thermal imager
 - **Task Description:** Vibration, rotation speed and heat.
-- **Rates:** 76.5 EUR 1st day (92.56 EUR incl. VAT), then 45 EUR each next day (54.45 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 76.50 EUR 1st day (92.56 EUR incl. VAT), then 45 EUR each next day (54.45 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Vibration monitoring.
   - Included
@@ -1329,7 +1350,7 @@
 - **URL:** https://ivancovs.com/en/instrument/dzineja-turbinas-padzilinata-diagnostika/
 - **Included Instruments:** Anesok borescope + Tooltop T3/T7 thermal imager + Peakmeter PM2019A
 - **Task Description:** Borescope inspection, heat and current.
-- **Rates:** 45 EUR 1st day (54.45 EUR incl. VAT), then 22.5 EUR each next day (27.22 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 45 EUR 1st day (54.45 EUR incl. VAT), then 22.50 EUR each next day (27.22 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Engine and turbocharger.
   - Included
@@ -1357,7 +1378,7 @@
 - **URL:** https://ivancovs.com/en/instrument/gridas-ieklasanas-mitruma-drosiba/
 - **Included Instruments:** HoldPeak HP-5000T + Testo 605i
 - **Task Description:** Material moisture, air temperature and humidity.
-- **Rates:** 31.5 EUR 1st day (38.12 EUR incl. VAT), then 18 EUR each next day (21.78 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 31.50 EUR 1st day (38.12 EUR incl. VAT), then 18 EUR each next day (21.78 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Parquet, laminate, epoxy.
   - Included
@@ -1384,7 +1405,7 @@
 - **URL:** https://ivancovs.com/en/instrument/majas-siltuma-zudumu-pilnais-audits/
 - **Included Instruments:** Tooltop T3/T7 thermal imager + HoldPeak HP-5000T + Testo 605i
 - **Task Description:** Thermal imaging, material moisture, temperature and humidity.
-- **Rates:** 58.5 EUR 1st day (70.78 EUR incl. VAT), then 31.5 EUR each next day (38.12 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 58.50 EUR 1st day (70.78 EUR incl. VAT), then 31.50 EUR each next day (38.12 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Heat and cold leaks.
   - Included
@@ -1441,7 +1462,7 @@
 - **URL:** https://ivancovs.com/en/instrument/siltumsuknu-chiller-master-kit/
 - **Included Instruments:** 2× Testo 549i + 2× Testo 115i + Testo 510i
 - **Task Description:** Pressure and temperature in heating and refrigeration systems.
-- **Rates:** 72 EUR 1st day (87.12 EUR incl. VAT), then 39.5 EUR each next day (47.8 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 72 EUR 1st day (87.12 EUR incl. VAT), then 39.50 EUR each next day (47.80 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Heat pumps and refrigeration.
   - Included
@@ -1496,7 +1517,7 @@
 - **URL:** https://ivancovs.com/en/instrument/caurulu-ultraskanas-plusmas-siltuma-audits/
 - **Included Instruments:** TUF-3000L + Benetech GM100
 - **Task Description:** Pipe flow without cutting in, and wall thickness.
-- **Rates:** 49.5 EUR 1st day (59.89 EUR incl. VAT), then 24.5 EUR each next day (29.64 EUR incl. VAT); card deposit 75 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 49.50 EUR 1st day (59.89 EUR incl. VAT), then 24.50 EUR each next day (29.64 EUR incl. VAT); card deposit 75 EUR. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Clamp-on heat meter.
   - Included
@@ -1523,7 +1544,7 @@
 - **URL:** https://ivancovs.com/en/instrument/ventilacijas-atra-parbaude-duo/
 - **Included Instruments:** Testo 405i + Testo 410i
 - **Task Description:** Air velocity and temperature.
-- **Rates:** 31.5 EUR 1st day (38.12 EUR incl. VAT), then 18 EUR each next day (21.78 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 31.50 EUR 1st day (38.12 EUR incl. VAT), then 18 EUR each next day (21.78 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Quick draught check.
   - Included
@@ -1550,7 +1571,7 @@
 - **URL:** https://ivancovs.com/en/instrument/dumu-parbaude-blower-door-trace/
 - **Included Instruments:** Telesin C40 smoke generator + Benetech GT5101
 - **Task Description:** Smoke and pressure: airtightness of rooms and ducts.
-- **Rates:** 36 EUR 1st day (43.56 EUR incl. VAT), then 22.5 EUR each next day (27.22 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 36 EUR 1st day (43.56 EUR incl. VAT), then 22.50 EUR each next day (27.22 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Airtightness of timber-frame houses.
   - Included
@@ -1577,7 +1598,7 @@
 - **URL:** https://ivancovs.com/en/instrument/elektrosadales-jaudas-parametru-audits/
 - **Included Instruments:** Hanmatek CO601 + Tooltop T3/T7 thermal imager
 - **Task Description:** Current, waveform and heat.
-- **Rates:** 40.5 EUR 1st day (49 EUR incl. VAT), then 20 EUR each next day (24.2 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 40.50 EUR 1st day (49 EUR incl. VAT), then 20 EUR each next day (24.20 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Switchboard electrical audit.
   - Included
@@ -1604,7 +1625,7 @@
 - **URL:** https://ivancovs.com/en/instrument/ventilacijas-nodosana-ekspluatacija-pro/
 - **Included Instruments:** Testo 420 + Testo 417 + Telesin C40 smoke generator
 - **Task Description:** Airflow and air velocity, smoke to visualise air movement.
-- **Rates:** 112.5 EUR 1st day (136.12 EUR incl. VAT), then 65 EUR each next day (78.65 EUR incl. VAT); card deposit 200 EUR. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 112.50 EUR 1st day (136.12 EUR incl. VAT), then 65 EUR each next day (78.65 EUR incl. VAT); card deposit 200 EUR. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Ventilation commissioning for the building authority (Būvvalde).
   - Included
@@ -1632,7 +1653,7 @@
 - **URL:** https://ivancovs.com/en/instrument/aku-tvertnu-un-sahtu-drosibas-komplekts/
 - **Included Instruments:** Bosean BH-4S gas detector + FNIRSI ERD-10
 - **Task Description:** Gas detection (O₂, CO, H₂S, combustible) and electromagnetic fields.
-- **Rates:** 27 EUR 1st day (32.67 EUR incl. VAT), then 15.5 EUR each next day (18.75 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
+- **Rates:** 27 EUR 1st day (32.67 EUR incl. VAT), then 15.50 EUR each next day (18.75 EUR incl. VAT); no deposit. Prices shown excl. and incl. 21% VAT.
 - **Set Details:**
   - Wells and tanks.
   - Included

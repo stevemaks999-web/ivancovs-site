@@ -27,12 +27,14 @@ $cat_terms = is_wp_error( $cat_terms ) ? array() : $cat_terms;
 	<div class="crumbs"><a href="<?php echo esc_url( home_url( 'lv' === ivs_lang() ? '/' : '/' . ivs_lang() . '/' ) ); ?>"><?php ivs_e( 'Sākums', 'Главная', 'Home' ); ?></a> › <?php ivs_e( 'Noma', 'Аренда', 'Rental' ); ?></div>
 	<h1 style="margin:0 0 16px;font-size:32px"><?php
 	if ( $current instanceof WP_Term ) {
-		echo esc_html( $current->name ) . ' ';
-		ivs_e( 'noma Rīgā', 'аренда в Риге', 'rental in Riga' );
+		echo esc_html( function_exists( 'ivs_category_h1' ) ? ivs_category_h1( $current ) : ( $current->name . ' ' . ivs_t( 'noma Rīgā', 'аренда в Риге', 'rental in Riga' ) ) );
 	} else {
 		ivs_e( 'Mērinstrumentu noma Rīgā', 'Аренда измерительных приборов в Риге', 'Measuring instrument rental in Riga' );
 	}
 ?></h1>
+	<?php if ( ! ( $current instanceof WP_Term ) ) : ?>
+	<p class="mut" style="margin:-8px 0 18px;max-width:780px"><?php ivs_e( 'Profesionālu mērinstrumentu noma un instrumentu īre Rīgā (Lastādijas iela 32) katru dienu no 9:00 līdz 18:00. Cenas redzamas bez PVN un ar PVN 21 %, tiešsaistes rezervācija un apmaksa ar Klix.', 'Прокат и аренда профессионального измерительного инструмента и приборов в Риге (Lastādijas iela 32) ежедневно с 9:00 до 18:00. Цены указаны без PVN и с PVN 21 %, онлайн-бронь и оплата через Klix.', 'Professional measuring instrument rental in Riga (Lastādijas iela 32), every day 09:00–18:00. Prices shown excl. and incl. 21% VAT, instant online booking and payment via Klix.' ); ?></p>
+	<?php endif; ?>
 
 	<form class="bar" role="search" method="get" action="<?php echo esc_url( ivs_lang_url( $shop ) ); ?>">
 		<label class="sr" for="ivs-s"><?php ivs_e( 'Meklēt', 'Поиск', 'Search' ); ?></label>
@@ -94,6 +96,8 @@ $cat_terms = is_wp_error( $cat_terms ) ? array() : $cat_terms;
 
 	<?php if ( $current instanceof WP_Term && function_exists( 'ivs_render_category_seo' ) ) : ?>
 		<?php ivs_render_category_seo( $current ); ?>
+	<?php elseif ( ! ( $current instanceof WP_Term ) && function_exists( 'ivs_render_catalog_seo' ) ) : ?>
+		<?php ivs_render_catalog_seo(); ?>
 	<?php endif; ?>
 </div>
 <?php

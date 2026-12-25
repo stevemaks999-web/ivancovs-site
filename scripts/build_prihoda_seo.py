@@ -298,7 +298,10 @@ def organization() -> dict:
             "https://www.instagram.com/prihodalv/",
             "https://www.tiktok.com/@prihoda.lv",
         ],
-        "subjectOf": {"@type": "WebPage", "url": "https://www.prihoda.com/lv/contact/", "name": "Prihoda: contact in Latvia"},
+        "subjectOf": [
+            {"@type": "WebPage", "url": "https://www.prihoda.com/lv/contact/", "name": "Prihoda: contact in Latvia"},
+            {"@type": "WebPage", "url": "https://www.prihoda.com/en/distributor/ltd-prihoda-lv/", "name": "Prihoda: Ltd Prihoda.lv distributor profile"},
+        ],
         "brand": {"@type": "Brand", "name": "Prihoda", "url": "https://www.prihoda.com"},
         "employee": {"@id": PERSON_ID},
         "contactPoint": {
