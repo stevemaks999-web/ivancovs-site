@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 const PRIHODA_THEME = 'prihoda';
 
 /** Главный выключатель витрины на ivancovs.com: false = на боевом сайте витрины нет, true = открыта посетителям и Google. */
-const PRIHODA_PRODUCTION = false;
+const PRIHODA_PRODUCTION = true;
 
 /** Только тестовая установка: узнаём по папке, как в ivancovs-dev-activate-theme.php. */
 function prihoda_is_staging() {
