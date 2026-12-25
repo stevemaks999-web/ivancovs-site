@@ -84,21 +84,39 @@ def parse_category_usage():
 
 
 def parse_book_pricing(page: str):
-    m = re.search(r'<div class="card book"[^>]*>(.*?)</ul>', page, re.S)
+    day_val = ""
+    nxt_val = ""
+    for raw_ld in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page, re.S):
+        if '"Product"' not in raw_ld:
+            continue
+        try:
+            obj = json.loads(raw_ld)
+            offers = obj.get("offers", {})
+            if isinstance(offers, dict):
+                day_val = fmt_num(offers.get("price", ""))
+                spec_desc = (offers.get("priceSpecification") or {}).get("description", "")
+                m_nxt = re.search(r"next day from EUR\s*([\d.,]+)", spec_desc, re.I)
+                if m_nxt:
+                    nxt_val = fmt_num(m_nxt.group(1))
+        except Exception:
+            pass
+    m = re.search(r'<div class="card book"[^>]*>(.*?)</form>', page, re.S)
     blk = strip_html(m.group(1)) if m else ""
-    day = re.search(r"([\d.,]+)\s*€\s*/\s*(?:1st day|day)", blk, re.I)
-    nxt = re.search(r"([\d.,]+)\s*€\s*/\s*each next day", blk, re.I)
-    week = re.search(r"Week\s*\(7 days\)\s*([\d.,]+)\s*€", blk, re.I)
-    month = re.search(r"Month\s*([\d.,]+)\s*€", blk, re.I)
-    dep = re.search(r"Deposit\s*(?:([\d.,]+)\s*€|not required)", blk, re.I)
-    dep_val = ""
-    if dep:
-        dep_val = fmt_num(dep.group(1)) if dep.group(1) else "0"
+    if not day_val:
+        day_m = re.search(r"([\d.,]+)\s*€\s*(?:excl\.\s*VAT\s*)?.*?(?:/\s*(?:1st day|day))", blk, re.I)
+        day_val = fmt_num(day_m.group(1)) if day_m else ""
+    if not nxt_val:
+        nxt_m = re.search(r"1st day\s*([\d.,]+)\s*€", blk, re.I)
+        nxt_val = fmt_num(nxt_m.group(1)) if nxt_m else day_val
+    dep = re.search(r"Deposit\s*(?:([\d.,]+)\s*€|not required)|No deposit", blk, re.I)
+    dep_val = "0"
+    if dep and dep.group(1):
+        dep_val = fmt_num(dep.group(1))
     return {
-        "day": fmt_num(day.group(1)) if day else "",
-        "next": fmt_num(nxt.group(1)) if nxt else (fmt_num(day.group(1)) if day else ""),
-        "week": fmt_num(week.group(1)) if week else "",
-        "month": fmt_num(month.group(1)) if month else "",
+        "day": day_val,
+        "next": nxt_val or day_val,
+        "week": "",
+        "month": "",
         "deposit": dep_val,
     }
 
@@ -133,18 +151,22 @@ def parse_product_sections(page: str):
 
 
 def pricing_line(day: str, nxt: str, week: str, month: str, deposit: str) -> str:
-    """Цены без PVN: первый день, каждый следующий, залог. Сутки календарные."""
+    """Цены без PVN и с PVN 21%: первый день, каждый следующий, залог. Сутки календарные."""
+    def with_vat(v: str) -> str:
+        try:
+            f = round(float(v) * 1.21, 2)
+            return f"{f:.2f}".rstrip("0").rstrip(".")
+        except Exception:
+            return ""
     if nxt and nxt != day:
-        head = f"{day} EUR for the 1st day, then {nxt} EUR for each next day"
+        head = f"{day} EUR 1st day ({with_vat(day)} EUR incl. VAT), then {nxt} EUR each next day ({with_vat(nxt)} EUR incl. VAT)"
     else:
-        head = f"{day} EUR/day"
-    parts = [head]
-    tier_str = ""  # недель и месяцев нет: сутки календарные (решение Дмитрия 9.12.2026)
+        head = f"{day} EUR/day ({with_vat(day)} EUR incl. VAT)"
     if deposit and deposit != "0":
-        dep_str = f"deposit {deposit} EUR"
+        dep_str = f"card deposit {deposit} EUR"
     else:
         dep_str = "no deposit"
-    return f"{parts[0]}{tier_str}, {dep_str}. Prices exclude VAT (21% VAT is added to the invoice)."
+    return f"{head}; {dep_str}. Prices shown excl. and incl. 21% VAT."
 
 
 def main():
@@ -205,12 +227,11 @@ def main():
         if not row:
             continue
         cat = row["Categories"].replace("\\,", ",")
-        day_val = fmt_num(row.get("Regular price", "")) or day
-        next_val = fmt_num(row.get("Meta: _ivs_price_next", "")) or book["next"]
-        week_val = fmt_num(row.get("Meta: _ivs_price_week", "")) or book["week"]
-        month_val = fmt_num(row.get("Meta: _ivs_price_month", "")) or book["month"]
-        dep_raw = row.get("Meta: _ivs_deposit", "")
-        dep_val = fmt_num(dep_raw) if dep_raw and fmt_num(dep_raw) else (book["deposit"] or "0")
+        day_val = day or fmt_num(row.get("Regular price", ""))
+        next_val = book["next"] or fmt_num(row.get("Meta: _ivs_price_next", ""))
+        week_val = ""
+        month_val = ""
+        dep_val = book["deposit"] if book["deposit"] != "" else (fmt_num(row.get("Meta: _ivs_deposit", "")) or "0")
 
         cats.setdefault(cat, []).append({
             "sku": row.get("SKU", ""),
@@ -270,23 +291,24 @@ def main():
     # 4. Build compact llms.txt
     L = [
         "# IVANCOVS: measuring instrument rental in Riga, Latvia\n",
-        "> IVANCOVS (SIA \"Delumix\") rents professional measuring instruments and task-specific kits in Riga, Latvia (1st day plus each next day, counted in calendar days: the pickup day counts, the return day up to 12:00 does not; all prices exclude VAT), alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).\n",
+        "> IVANCOVS (SIA \"Delumix\") rents professional measuring instruments and task-specific kits in Riga, Latvia (1st day plus each next day in calendar days: pickup day counts, return by 12:00 does not, return 12:00–18:00 counts as an extra day; prices shown both excl. and incl. 21% VAT; online payment via Klix), alongside HVAC ventilation balancing, energy audits, and expert assessments led by Mg.sc.ing. Dmitrijs Ivancovs (25 years of experience).\n",
         "## About & Trust Credentials\n",
         "- **Operator:** SIA \"Delumix\" (Reg. No. LV40203480127; Construction company reg. no. 18743).",
-        "- **Lead Specialist:** Mg.sc.ing. Dmitrijs Ivancovs — 25 years of practical experience in ventilation balancing, HVAC audits, expert assessments, and training; Latvian representative of a textile air diffuser manufacturer.",
+        "- **Lead Specialist:** Mg.sc.ing. Dmitrijs Ivancovs — 25 years of practical experience in ventilation balancing, HVAC audits, expert assessments, and training.",
         "- **Official Certificates (Latvia):** Construction expert certificate no. 6-00205; Construction supervision certificate no. 4-06068.",
         "- **Reference Projects (2024–2025):** Art Museum \"RĪGAS BIRŽA\" (cooling supply audit), Riga East Clinical University Hospital (ventilation balancing), Riga Central Market pavilions (technical & energy survey), T/C Origo & Origo One (ventilation audit), Olaine Training Centre and Vidzeme Hospital Rehabilitation Centre (ventilation commissioning & balancing).",
         "- **Client Endorsements:** Recommended by Riga City Council Provision Department (G. Kukuts), SIA BIANT (Technical Director Ē. Ģelzis), and SIA AUKSTUMA SERVISS (Board Member E. Bricis).",
         "",
         "## Rental Terms & Contacts\n",
-        "- **Pick-up & Return:** Lastādijas iela 32, Rīga, LV-1050; pick-up 09:00–18:00, return by 12:00, working days (weekends by arrangement).",
+        "- **Pick-up & Return:** Lastādijas iela 32, Rīga, LV-1050; **every day 09:00–18:00** (including weekends). Return by 12:00 does not count as an extra day; return between 12:00 and 18:00 counts as an extra day.",
         "- **Contact:** Phone / WhatsApp / Telegram: +371 25553244 | E-mail: dmitrijs@ivancovs.com.",
-        "- **Booking & Invoicing:** Online date/time reservation per unit without double bookings; invoices issued with 21% VAT (company details autofill via Latvian Enterprise Register).",
-        "- **Deposit Policy:** Instruments with a purchase value from 500 EUR require a 15% deposit (capped at 200 EUR); lower-value instruments require no deposit. Deposit is paid and returned in cash at pick-up/return after inspection.",
+        "- **Online Booking & Payment:** Instant date/time reservation per unit without double bookings; **online payment via Klix** (AS Citadele banka: Visa/Mastercard, Apple Pay, Google Pay, LV/LT/EE internet banks) or on-site by card (phone POS terminal) or bank transfer. **Cash is not accepted.** Invoices include 21% VAT (company details autofill via Latvian Enterprise Register).",
+        "- **Pricing Model:** Calendar days (1st day + lower rate for each next day; no weekly or monthly bundles). Every price is displayed both excl. VAT and incl. 21% VAT.",
+        "- **Deposit Policy:** Instruments with a purchase value from 500 EUR require a 15% security deposit (capped at 200 EUR); lower-value instruments require no deposit. The deposit is paid **by card** at pick-up and refunded to the card after return and inspection.",
         "- **ID Requirement:** Passport, driving licence, or national ID card at pick-up.",
         "",
         "## Main Catalog & Knowledge Base\n",
-        f"- [Catalog, English]({BASE}/en/rent/): All {n} instruments and {len(kits)} kits with first-day and next-day rates (excl. VAT).",
+        f"- [Catalog, English]({BASE}/en/rent/): All {n} instruments and {len(kits)} kits with first-day and next-day rates (excl. and incl. 21% VAT).",
         f"- [Katalogs, latviešu]({BASE}/noma/): Visi mērinstrumenti un komplekti ar cenām Rīgā.",
         f"- [Каталог, русский]({BASE}/ru/arenda/): Аренда измерительных приборов и комплектов в Риге.",
         f"- [Full Technical Specs & FAQ (llms-full.txt)]({BASE}/llms-full.txt): Complete technical data, rental set contents, usage scenarios, and FAQs.",

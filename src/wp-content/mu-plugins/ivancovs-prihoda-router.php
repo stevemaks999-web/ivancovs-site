@@ -13,6 +13,20 @@ const PRIHODA_THEME = 'prihoda';
 /** Главный выключатель витрины на ivancovs.com: false = на боевом сайте витрины нет, true = открыта посетителям и Google. */
 const PRIHODA_PRODUCTION = true;
 
+/** 301-редирект домена prihoda.lv / www.prihoda.lv напрямую на витрину /auduma-gaisa-vadi/ (до WordPress/Polylang). */
+function prihoda_maybe_redirect_domain() {
+	if ( defined( 'WP_ADMIN' ) || defined( 'DOING_AJAX' ) || defined( 'DOING_CRON' ) || defined( 'WP_CLI' ) || ! PRIHODA_PRODUCTION ) {
+		return;
+	}
+	$host = strtolower( preg_replace( '/:\d+$/', '', (string) ( $_SERVER['HTTP_HOST'] ?? '' ) ) ); // phpcs:ignore
+	if ( 'prihoda.lv' !== $host && 'www.prihoda.lv' !== $host ) {
+		return;
+	}
+	header( 'Location: https://ivancovs.com/auduma-gaisa-vadi/', true, 301 );
+	exit;
+}
+prihoda_maybe_redirect_domain();
+
 /** Только тестовая установка: узнаём по папке, как в ivancovs-dev-activate-theme.php. */
 function prihoda_is_staging() {
 	return false !== strpos( wp_normalize_path( ABSPATH ), '/dev.ivancovs.com/' );
@@ -110,6 +124,8 @@ function prihoda_maybe_serve_meta_file() {
 	status_header( 200 );
 	if ( prihoda_is_staging() ) {
 		header( 'X-Robots-Tag: noindex, nofollow' );
+	} else {
+		header( 'Cache-Control: public, max-age=3600' );
 	}
 	header( 'Content-Type: ' . $map[ $path ][1] );
 	echo $body; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -213,15 +229,41 @@ function prihoda_hazel_nav_item() {
 add_filter( 'wp_nav_menu_items', static function ( $items, $args ) {
 	return 'PrimaryNavigation' === ( $args->theme_location ?? '' ) ? $items . prihoda_hazel_nav_item() : $items;
 }, 20, 2 );
-// На RU и EN меню в прежней теме не назначено, и шапка пустая: показываем там хотя бы этот пункт.
+// На RU и EN меню в прежней теме не назначено: выводим полноценное локализованное меню (аренда, полезное, обучение, блог, Prihoda).
 add_filter( 'pre_wp_nav_menu', static function ( $out, $args ) {
 	if ( null !== $out || 'PrimaryNavigation' !== ( $args->theme_location ?? '' ) ) {
 		return $out;
 	}
-	$loc  = get_nav_menu_locations();
-	$item = empty( $loc['PrimaryNavigation'] ) || ! wp_get_nav_menu_object( $loc['PrimaryNavigation'] ) ? prihoda_hazel_nav_item() : '';
-	if ( '' === $item ) {
+	$loc = get_nav_menu_locations();
+	if ( ! empty( $loc['PrimaryNavigation'] ) && wp_get_nav_menu_object( $loc['PrimaryNavigation'] ) ) {
 		return $out;
 	}
-	return '<ul class="' . esc_attr( $args->menu_class ) . '">' . $item . '</ul>'; // WordPress сам выведет эту строку
+	$lang = function_exists( 'ivs_lang' ) ? ivs_lang() : 'lv';
+	$orig = prihoda_origin();
+	$defs = array(
+		'ru' => array(
+			array( 'Аренда приборов', '/ru/arenda/' ),
+			array( 'Полезная информация', '/ru/poleznaya-informaciya/' ),
+			array( 'Обучение', '/ru/obuchenie/' ),
+			array( 'Блог', '/ru/blog/' ),
+		),
+		'en' => array(
+			array( 'Instrument rental', '/en/rent/' ),
+			array( 'Useful information', '/en/useful-information/' ),
+			array( 'Training', '/en/training/' ),
+			array( 'Blog', '/en/the-blog/' ),
+		),
+		'lv' => array(
+			array( 'Mērinstrumentu noma', '/noma/' ),
+			array( 'Noderīga informācija', '/noderigi/' ),
+			array( 'Apmācības', '/apmacibas/' ),
+			array( 'Blog', '/blog-2/' ),
+		),
+	);
+	$items = '';
+	foreach ( $defs[ $lang ] ?? $defs['lv'] as $pair ) {
+		$items .= '<li class="main-menu-item menu-item-even menu-item-depth-0 menu-item menu-item-type-custom"><a href="' . esc_url( $orig . $pair[1] ) . '" class="menu-link main-menu-link">' . esc_html( $pair[0] ) . '</a></li>';
+	}
+	$items .= prihoda_hazel_nav_item();
+	return '<ul class="' . esc_attr( $args->menu_class ) . '">' . $items . '</ul>'; // WordPress сам выведет эту строку
 }, 20, 2 );

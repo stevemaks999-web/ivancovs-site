@@ -91,6 +91,10 @@ $cat_terms = is_wp_error( $cat_terms ) ? array() : $cat_terms;
 	<?php else : ?>
 		<p class="mut"><?php ivs_e( 'Nekas netika atrasts.', 'Ничего не найдено.', 'Nothing found.' ); ?></p>
 	<?php endif; ?>
+
+	<?php if ( $current instanceof WP_Term && function_exists( 'ivs_render_category_seo' ) ) : ?>
+		<?php ivs_render_category_seo( $current ); ?>
+	<?php endif; ?>
 </div>
 <?php
 get_footer();
