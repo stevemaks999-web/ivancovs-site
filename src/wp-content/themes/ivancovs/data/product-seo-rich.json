@@ -180,7 +180,7 @@
   "testo-535": {
     "lv": {
       "label": "CO₂ mērītājs Testo 535",
-      "meta_desc": "CO₂ mērītāja Testo 535 noma Rīgā no {price} €/dienā. Precīzs 2-kanālu NDIR sensors gaisa kvalitātes un ventilācijas pārbaudei birojos.",
+      "meta_desc": "CO₂ (CO2) un gaisa kvalitātes mērītāja Testo 535 noma Rīgā no {price} €/dienā. Precīzs 2-kanālu NDIR sensors biroju un skolu ventilācijai.",
       "overview": "Testo 535 ir profesionāls digitālais CO₂ mērītājs ar augstas precizitātes 2-kanālu NDIR infrasarkano sensoru ilgstošai un uzticamai iekštelpu gaisa kvalitātes pārbaudei. Tas parāda, vai esošā ventilācija spēj nodrošināt svaigu gaisu atbilstoši cilvēku skaitam telpā.",
       "usage_intro": "Mērījumus izmanto, lai objektīvi novērtētu gaisa svaigumu un ventilācijas efektivitāti:",
       "usage_points": [
@@ -203,7 +203,7 @@
     },
     "ru": {
       "label": "Измеритель CO₂ Testo 535",
-      "meta_desc": "Аренда измерителя CO₂ Testo 535 в Риге от {price} €/сутки. Точный 2-канальный NDIR-сенсор углекислого газа для проверки вентиляции в офисах и квартирах.",
+      "meta_desc": "Аренда измерителя CO₂ (CO2) Testo 535 в Риге от {price} €/сутки. Точный NDIR-сенсор углекислого газа для проверки вентиляции в офисах и квартирах.",
       "overview": "Testo 535 — профессиональный анализатор углекислого газа с двухканальным инфракрасным NDIR-сенсором для точного контроля качества воздуха в помещениях. Прибор наглядно показывает, справляется ли вентиляция с количеством людей в офисе, классе или квартире.",
       "specs": [
         "Диапазон CO₂: 0…10 000 ppm, разрешение 1 ppm",
@@ -534,7 +534,7 @@
   "testo-605i": {
     "lv": {
       "label": "Termohigrometrs testo 605i",
-      "meta_desc": "Termohigrometra testo 605i noma Rīgā no {price} €/dienā. Temperatūras (−20…+60 °C), mitruma un rasas punkta mērīšana kanālos. Bez drošības naudas.",
+      "meta_desc": "Gaisa mitruma mērītājs un termohigrometrs testo 605i noma Rīgā no {price} €/dienā. Temperatūra, %RH un rasas punkts kanālos. Bez drošības naudas.",
       "overview": "testo 605i ir bezvadu termohigrometra viedzonde ar par 90° lokāmu zondes galvu ērtai ievietošanai ventilācijas kanālos. Papildus gaisa temperatūrai un relatīvajam mitrumam ierīce lietotnē automātiski aprēķina rasas punktu un mitrā termometra temperatūru.",
       "usage_intro": "Precīzs instruments mikroklimata, kondensāta riska un gaisa apstrādes iekārtu pārbaudei:",
       "usage_points": [
@@ -1149,8 +1149,8 @@
   },
   "pce-318": {
     "lv": {
-      "label": "Trokšņu mērītājs PCE 318",
-      "meta_desc": "Trokšņu mērītāja PCE 318 noma Rīgā no {price} €/dienā. 2. klases skaņas līmenis (26–130 dB) ar A/C filtriem un datu ierakstu līdz 128 000 punktiem.",
+      "label": "Trokšņu un decibelu mērītājs PCE 318",
+      "meta_desc": "Trokšņu un decibelu mērītāja PCE 318 noma Rīgā no {price} €/dienā. 2. klase (26–130 dB), A/C filtri, datu ieraksts līdz 128 000 punktiem.",
       "overview": "PCE 318 ir 2. klases skaņas līmeņa mērītājs (IEC 61672-1) ar lielu iekšējo atmiņu ilgtermiņa trokšņu monitoringam no 26 līdz 130 dB. Tas piemērots gan darba vides akustikas pārbaudei, gan ventilācijas iekārtu, siltumsūkņu un kaimiņu trokšņa reģistrēšanai.",
       "usage_intro": "Skaņas līmeņa un fona trokšņa mērījumi ar dokumentētu laika līkni:",
       "usage_points": [
@@ -1261,7 +1261,7 @@
     },
     "ru": {
       "label": "Дым-генератор NSF-150ADMX",
-      "meta_desc": "Аренда мощного дым-генератора Eurolite NSF-150ADMX в Риге от {price} €/сутки. 1500 Вт, выброс 4–5 м, радиопульт и DMX для проверки воздуховодов и вытяжек.",
+      "meta_desc": "Аренда генератора дыма (дым-машина) Eurolite NSF-150ADMX в Риге от {price} €/сутки. 1500 Вт, выброс 4–5 м, радиопульт и DMX для проверки вентиляции.",
       "overview": "Eurolite NSF-150ADMX — мощный промышленный дым-генератор (1500 Вт) с баком 2,5 л для визуализации воздушных потоков на больших объектах. Он быстро заполняет воздуховоды или крупные помещения плотным дымом, делая заметными малейшие неплотности, перетоки и работу систем дымоудаления.",
       "specs": [
         "Мощность нагревателя: 1500 Вт, питание 230 В",
@@ -1325,8 +1325,8 @@
   },
   "holdpeak": {
     "lv": {
-      "label": "Stroboskopiskais tahometrs HoldPeak",
-      "meta_desc": "Stroboskopiskā tahometra HoldPeak noma Rīgā no {price} €/dienā. Bezkontakta apgriezienu mērīšana (60–99 999 RPM) ventilatoriem. Bez drošības naudas.",
+      "label": "Stroboskops un tahometrs HoldPeak",
+      "meta_desc": "Stroboskops un tahometrs HoldPeak noma Rīgā no {price} €/dienā. Bezkontakta apgriezienu mērīšana (60–99 999 RPM) ventilatoriem. Bez drošības naudas.",
       "overview": "HoldPeak HP-DT-10S ir stroboskopiskais LED tahometrs bezkontakta apgriezienu mērīšanai no 60 līdz 99 999 RPM. Sinhronizējot gaismas zibšņu frekvenci ar rotējošo daļu, tā vizuāli «sastingst», ļaujot vienlaikus noteikt apgriezienus un pārbaudīt siksnu vai lāpstiņu stāvokli bez iekārtas apturēšanas.",
       "usage_intro": "Drošs veids rotējošu iekārtu pārbaudei darbības laikā bez atstarojošo uzlīmju līmēšanas:",
       "usage_points": [
@@ -2291,274 +2291,10 @@
     },
     "sku": "IVS-26"
   },
-  "dm502": {
-    "lv": {
-      "label": "Gaisa kvalitātes monitors DM502",
-      "meta_desc": "Gaisa kvalitātes monitora DM502-O3 noma Rīgā no {price} €/dienā. Ozons (0–5 ppm), putekļi PM2.5/PM10, t° un mitrums uz 2,8\" ekrāna. Bez drošības naudas.",
-      "overview": "Langder DM502-O3 ir gaisa kvalitātes analizators ar elektroķīmisko ozona (O₃) sensoru (0,000–5,000 ppm) un lāzera putekļu daļiņu sensoru (PM2.5 un PM10). Tas ļauj droši pārbaudīt telpu pēc ozonēšanas vai dezinfekcijas, kā arī kontrolēt putekļus, temperatūru un mitrumu.",
-      "usage_intro": "Īpaši noderīgs pēc telpu un auto ozonēšanas, kā arī pie elektrostatiskajiem filtriem:",
-      "usage_points": [
-        "Atlikušā ozona (O₃) koncentrācijas pārbaude pēc telpu un salonu ozonēšanas pirms ieiešanas",
-        "Ozona noplūžu meklēšana pie rūpnieciskajiem elektrostatiskajiem filtriem un UV lampām",
-        "Smalko putekļu PM2.5 un PM10 (0–999 µg/m³) līmeņa kontrole birojos un mājokļos",
-        "Automātiskā gaisa kvalitātes indeksa (AQI), temperatūras un mitruma uzraudzība"
-      ],
-      "field_notes": "2000 mAh litija akumulators ļauj strādāt bez vada, bet 0,001 ppm ozona izšķirtspēja uzrāda pat nelielas atlikušā O₃ pēdas pēc vēdināšanas. Bez drošības naudas.",
-      "faqs": [
-        [
-          "Kāpēc pēc ozonēšanas jāmēra ozons ar DM502?",
-          "Ozons lielā koncentrācijā ir bīstams elpceļiem — monitors ar 0,001 ppm izšķirtspēju parāda, kad telpa pēc vēdināšanas ir droša."
-        ],
-        [
-          "Kādus parametrus vēl mēra DM502?",
-          "Vienlaikus uz ekrāna rāda PM2.5, PM10, AQI indeksu, temperatūru un mitrumu."
-        ]
-      ]
-    },
-    "ru": {
-      "label": "Монитор воздуха и озона DM502",
-      "meta_desc": "Аренда анализатора озона и воздуха DM502-O3 в Риге от {price} €/сутки. Измерение озона (0–5 ppm), пыли PM2.5/PM10, температуры и влажности. Без залога.",
-      "overview": "Langder DM502-O3 — анализатор качества воздуха с электрохимическим датчиком озона (O₃, 0,000…5,000 ppm) и лазерным сенсором пыли PM2.5/PM10. Прибор незаменим для проверки безопасности помещения после озонирования, контроля электростатических фильтров и оценки запылённости воздуха.",
-      "specs": [
-        "Озон (O₃): 0,000…5,000 ppm, разрешение 0,001 ppm (электрохимический сенсор)",
-        "Мелкая пыль PM2.5 / PM10: 0…999 мкг/м³ (лазерное рассеяние)",
-        "Температура: −10…+50 °C, влажность: 20…85 %RH",
-        "Автоматический расчёт индекса качества воздуха (AQI) с цветовой шкалой",
-        "Цветной дисплей 2,8\", аккумулятор 2000 мА·ч с зарядкой micro-USB"
-      ],
-      "kit": "Анализатор воздуха DM502-O3, USB-кабель, инструкция пользователя",
-      "usage_intro": "Применяется в клининге, на производствах и при контроле микроклимата:",
-      "usage_points": [
-        "Контроль остаточного озона после озонирования квартир, офисов, складов и авто",
-        "Поиск утечек озона около УФ-облучателей, ионизаторов и электрофильтров вентиляции",
-        "Замер концентрации пыли PM2.5/PM10 в жилых и рабочих помещениях",
-        "Оценка общего индекса AQI, температуры и влажности на цветном экране"
-      ],
-      "field_notes": "Высокое разрешение 0,001 ppm позволяет уловить даже минимальный остаток озона, когда запах уже почти не ощущается. Встроенный аккумулятор 2000 мА·ч, сдаётся без залога.",
-      "faqs": [
-        [
-          "Зачем проверять воздух после озонирования прибором?",
-          "Даже при проветривании озон может задерживаться в углах и текстиле; сенсор с шагом 0,001 ppm покажет, когда концентрация упала до безопасной."
-        ],
-        [
-          "Работает ли DM502 от аккумулятора?",
-          "Да, встроенная батарея 2000 мА·ч позволяет свободно переносить прибор по всем комнатам."
-        ]
-      ]
-    },
-    "en": {
-      "label": "Ozone & air quality monitor DM502",
-      "meta_desc": "DM502-O3 ozone & air quality monitor rental in Riga from €{price}/day. Electrochemical O₃ (0–5 ppm), laser PM2.5/PM10 dust, temp & humidity on 2.8\" screen.",
-      "overview": "The Langder DM502-O3 is a handheld air quality monitor combining an electrochemical ozone (O₃) sensor (0.000–5.000 ppm) with a laser PM2.5/PM10 particle detector. It lets you verify safe re-entry after ozone disinfection, check electrostatic air cleaners, and track fine dust indoors.",
-      "specs": [
-        "Ozone (O₃): 0.000 to 5.000 ppm, 0.001 ppm resolution (electrochemical sensor)",
-        "Particulate matter PM2.5 / PM10: 0 to 999 µg/m³ (laser scattering)",
-        "Temperature: −10 to +50 °C; relative humidity: 20 to 85 %RH",
-        "Automatic Air Quality Index (AQI) colour-bar indicator",
-        "2.8\" colour LCD screen, 2,000 mAh rechargeable battery (micro-USB)"
-      ],
-      "kit": "DM502-O3 air analyser, USB cable, user manual",
-      "usage_intro": "Valuable after ozone treatments, around industrial air cleaners, and for dust checks:",
-      "usage_points": [
-        "Verifying residual ozone clearance after room, warehouse, or vehicle ozone treatment",
-        "Checking ozone leakage near UV lamps, ionisers, and electrostatic precipitators",
-        "Monitoring PM2.5 and PM10 dust levels in offices, apartments, and workshops",
-        "Tracking overall AQI, temperature, and humidity on one colour screen"
-      ],
-      "field_notes": "With 0.001 ppm resolution, it detects trace residual ozone reliably. Powered by a 2,000 mAh rechargeable battery with no deposit required.",
-      "faqs": [
-        [
-          "Why measure ozone levels after an ozone generator treatment?",
-          "High ozone concentrations irritate lungs; a 0.001 ppm sensor confirms ventilation has cleared residual O₃ safely."
-        ],
-        [
-          "Does DM502 also measure fine dust?",
-          "Yes, it reads both PM2.5 and PM10 particulate concentrations simultaneously."
-        ]
-      ]
-    },
-    "sku": "IVS-27"
-  },
-  "st-b168dl": {
-    "lv": {
-      "label": "Digitālais manometrs ST-B168DL",
-      "meta_desc": "Digitālā manometra ST-B168DL noma Rīgā no {price} €/dienā. 90 aukstuma aģenti (R32, R410A, R134a), vakuuma un noplūžu testi. Bez drošības naudas.",
-      "overview": "Super Stars ST-B168DL ir digitāls manometru bloks ar lodveida vārstu un iebūvētu 90 aukstuma aģentu datubāzi (R32, R410A, R134a, R1234yf u.c.). Trīs darba režīmi ļauj gan kontrolēt darba spiedienu un temperatūru, gan veikt sistēmas vakuumēšanu un hermētiskuma pārbaudi ar slāpekli.",
-      "usage_intro": "Praktisks serviss instruments saldēšanas tehniķiem, siltumsūkņu un auto kondicionieru meistariem:",
-      "usage_points": [
-        "Siltumsūkņu, gaisa kondicionieru un saldēšanas kontūru spiediena un piesātinājuma kontrole",
-        "Cauruļu un iekārtu spiedpārbaude (noplūžu tests) ar slāpekli līdz 60 bar",
-        "Sistēmas vakuuma procentuālā kontrole pirms aukstuma aģenta uzpildes",
-        "F-gāzu noplūžu un spiediena testu komplekts kopā ar refraktometru"
-      ],
-      "field_notes": "Izturīgs alumīnija sakausējuma korpuss ar gumijas aizsargu iztur pārslodzi līdz 100 bar. Darbojas ar vienu 9 V bateriju; drošības nauda nav nepieciešama.",
-      "faqs": [
-        [
-          "Kādi aukstuma aģenti ir iekļauti ierīces atmiņā?",
-          "Iebūvēti aptuveni 90 aukstuma aģenti, tostarp R32, R410A, R134a, R1234yf, R22 un R404A."
-        ],
-        [
-          "Kādi režīmi pieejami bez parastā spiediena mērījuma?",
-          "Bez spiediena/temperatūras režīma ir vakuuma procentuālais režīms un spiediena noplūdes tests."
-        ]
-      ]
-    },
-    "ru": {
-      "label": "Цифровой манометр ST-B168DL",
-      "meta_desc": "Аренда цифрового манометра ST-B168DL в Риге от {price} €/сутки. База из 90 хладагентов (R32, R410A, R134a), вакуум и тест герметичности до 60 бар. Без залога.",
-      "overview": "Super Stars ST-B168DL — цифровой манометрический блок с шаровым краном и встроенной базой на 90 хладагентов (R32, R410A, R134a, R1234yf и др.). Работает в трёх режимах: давление/температура кипения, процентный контроль вакуума и тест падения давления при опрессовке азотом.",
-      "specs": [
-        "Рабочий диапазон давления: 0…6000 кПа (0…60 бар / 0…870 psi), перегрузка до 100 бар",
-        "Точность: ±0,5 % от полной шкалы",
-        "База хладагентов: 90 марок (R32, R410A, R134a, R1234yf, R22, R404A и др.)",
-        "3 режима: давление/температура, вакуум (%), тест герметичности",
-        "Алюминиевый корпус с резиновым бампером и шаровым вентилем, питание 9 В"
-      ],
-      "kit": "Цифровой манометр ST-B168DL с шаровым краном, батарея 9 В, упаковка",
-      "usage_intro": "Используется при монтаже и ремонте систем кондиционирования, тепловых насосов и чиллеров:",
-      "usage_points": [
-        "Опрессовка и проверка герметичности фреоновых трасс азотом на утечки",
-        "Контроль вакуумирования контура перед заправкой хладагентом",
-        "Диагностика давления и температуры насыщения для R32, R410A, R134a, R1234yf",
-        "Комплексная проверка холодильных установок в паре с рефрактометром"
-      ],
-      "field_notes": "Прочный корпус с резиновой защитой выдерживает перегрузку до 100 бар и оснащён удобным шаровым краном. Входит в комплект для тестов F-газов. Без залога.",
-      "faqs": [
-        [
-          "Какие хладагенты поддерживаются в базе ST-B168DL?",
-          "В памяти зашито 90 хладагентов, включая популярные R32, R410A, R134a, R1234yf, R404A и R22."
-        ],
-        [
-          "Есть ли встроенный тест утечки давления?",
-          "Да, один из трёх режимов специально предназначен для фиксации падения давления при проверке на утечки."
-        ]
-      ]
-    },
-    "en": {
-      "label": "Digital manifold gauge ST-B168DL",
-      "meta_desc": "ST-B168DL digital manifold gauge rental in Riga from €{price}/day. 0–60 bar, 90 refrigerants (R32, R410A), vacuum & leak test modes. No deposit.",
-      "overview": "The Super Stars ST-B168DL is a rugged digital manifold gauge with a ball valve and a built-in database of 90 refrigerants including R32, R410A, R134a, and R1234yf. Its three modes cover pressure/saturation temperature, vacuum percentage, and nitrogen pressure-decay leak testing.",
-      "specs": [
-        "Pressure range: 0 to 6,000 kPa (0 to 60 bar / 0 to 870 psi), 100 bar overload",
-        "Accuracy: ±0.5% of full scale",
-        "Built-in database: 90 refrigerants (R32, R410A, R134a, R1234yf, R22, R404A, etc.)",
-        "3 operating modes: pressure/temperature, vacuum percentage, pressure-leak test",
-        "Aluminium alloy body with ball valve and rubber boot, 9 V battery"
-      ],
-      "kit": "ST-B168DL digital gauge with ball valve, 9 V battery, packaging",
-      "usage_intro": "Built for HVAC/R technicians installing or servicing heat pumps, chillers, and A/C systems:",
-      "usage_points": [
-        "Nitrogen pressure-decay tightness testing on refrigeration lines",
-        "Checking vacuum levels prior to charging refrigerant",
-        "Reading pressure and saturation temperatures for 90 refrigerants",
-        "F-gas leak and system checks alongside a glycol/electrolyte refractometer"
-      ],
-      "field_notes": "Rated up to 100 bar overload in a rubber-armoured aluminium body with an integrated ball valve. No deposit required.",
-      "faqs": [
-        [
-          "Which refrigerants are stored in ST-B168DL?",
-          "Approximately 90 refrigerants including R32, R410A, R134a, R1234yf, R22, and R404A."
-        ],
-        [
-          "Does it include a pressure-decay leak test mode?",
-          "Yes, it has dedicated pressure/temperature, vacuum percentage, and leak-test modes."
-        ]
-      ]
-    },
-    "sku": "IVS-28"
-  },
-  "xiaomi": {
-    "lv": {
-      "label": "Temperatūras un mitruma sensors XIAOMI",
-      "meta_desc": "Xiaomi LYWSD03MMC temperatūras un mitruma sensora noma Rīgā no {price} €/dienā. Sensirion sensors, Mi Home lietotne (6 gab. bāzē). Bez drošības naudas.",
-      "overview": "Xiaomi Mi Temperature and Humidity Monitor 2 (LYWSD03MMC) ir īpaši kompakts bezvadu mikroklimata sensors ar Šveices Sensirion digitālo devēju un dzidru 1,5\" LCD ekrānu. Bāzē pieejamas 6 vienības, tāpēc vienlaikus var uzraudzīt temperatūru un mitrumu vairākās telpās vai zonās.",
-      "usage_intro": "Praktisks un viegli izvietojams sensors ilgtermiņa telpu un noliktavu mikroklimata kontrolei:",
-      "usage_points": [
-        "Vairāku istabu, biroja zonu vai laboratorijas stendu vienlaicīgs monitorings",
-        "Temperatūras (0–60 °C, 0,1 °C solis) un mitruma (0–99% RH) salīdzināšana telpās",
-        "Vēstures datu pārskatīšana viedtālrunī caur Bluetooth (Mi Home / Xiaomi Home)",
-        "Noliktavu temperatūras kartēšana lielā objektā kopā ar 20× Freshliance reģistratoriem"
-      ],
-      "field_notes": "Svars tikai 18 g (43×43×12,5 mm), pie sienas vai plaukta stiprināms ar līmlenti. Viena CR2032 baterija nodrošina darbību līdz pat gadam; bez drošības naudas.",
-      "faqs": [
-        [
-          "Cik sensoru var iznomāt uzreiz?",
-          "Noliktavā ir 6 gab. Xiaomi LYWSD03MMC vienības, un tās ir iekļautas arī noliktavu kartēšanas komplektā."
-        ],
-        [
-          "Vai rādījumus var skatīt bez tālruņa?",
-          "Jā, pašam sensoram ir skaidrs 1,5\" LCD ekrāns, bet vēsture un grafiki pieejami Mi Home lietotnē."
-        ]
-      ]
-    },
-    "ru": {
-      "label": "Датчик температуры и влажности XIAOMI",
-      "meta_desc": "Аренда датчика Xiaomi LYWSD03MMC в Риге от {price} €/сутки. Сенсор Sensirion, экран и Bluetooth Mi Home для контроля комнат (6 шт.). Без залога.",
-      "overview": "Xiaomi LYWSD03MMC — миниатюрный цифровой термогигрометр с швейцарским сенсором Sensirion и контрастным 1,5\" ЖК-экраном. В наличии сразу 6 штук, что позволяет недорого расставить датчики по разным комнатам, зонам склада или шкафам и отслеживать историю через Bluetooth в Mi Home.",
-      "specs": [
-        "Температура: 0…60 °C (разрешение 0,1 °C), влажность: 0…99 %RH (разрешение 1 %)",
-        "Сенсор: высокочувствительный цифровой датчик Sensirion (Швейцария)",
-        "Дисплей: 1,5\" ЖК-экран с индикацией уровня комфорта",
-        "Связь: Bluetooth Low Energy 4.2 в приложение Mi Home / Xiaomi Home",
-        "Питание: 1× CR2032 (до 1 года работы), габариты 43×43×12,5 мм, вес 18 г"
-      ],
-      "kit": "Датчик LYWSD03MMC, настенный стикер, инструкция",
-      "usage_intro": "Удобен, когда нужно одновременно наблюдать за микроклиматом в нескольких точках:",
-      "usage_points": [
-        "Одновременный контроль температуры и влажности в нескольких комнатах квартиры или офиса",
-        "Картирование температурных зон на складах вместе с логгерами Freshliance (набор 26 датчиков)",
-        "Наблюдение за сушкой стен/стяжек или работой увлажнителей и осушителей",
-        "Проверка стабильности микроклимата в серверных, архивах и витринах"
-      ],
-      "field_notes": "Весит всего 18 г и крепится на любую гладкую поверхность. Можно взять от 1 до 6 штук или готовый комплект «Noliktavu Temperatūras Kartēšana». Без залога.",
-      "faqs": [
-        [
-          "Сколько датчиков Xiaomi есть в наличии?",
-          "На складе 6 штук, их можно забронировать поштучно или в комплекте для картирования складов."
-        ],
-        [
-          "Показывает ли датчик значения без подключения к интернету?",
-          "Да, текущая температура и влажность всегда видны на экране, а история синхронизируется по Bluetooth на смартфон."
-        ]
-      ]
-    },
-    "en": {
-      "label": "Temp & humidity sensor XIAOMI",
-      "meta_desc": "Xiaomi LYWSD03MMC Bluetooth temp & humidity sensor rental in Riga from €{price}/day. Swiss Sensirion sensor, 1.5\" LCD, Mi Home app, 6 units in stock. No deposit.",
-      "overview": "The Xiaomi LYWSD03MMC is a pocket-sized indoor climate sensor built around a Swiss Sensirion digital element and a crisp 1.5\" LCD display. With six units in stock, you can easily monitor multiple rooms, cabinets, or warehouse zones simultaneously via the Mi Home Bluetooth app.",
-      "specs": [
-        "Temperature: 0 to 60 °C (0.1 °C resolution); humidity: 0 to 99 %RH (1 % resolution)",
-        "Sensor: high-sensitivity Swiss Sensirion digital sensor",
-        "Display: 1.5\" LCD with comfort indicator",
-        "Connectivity: Bluetooth Low Energy 4.2 to Mi Home / Xiaomi Home app",
-        "Dimensions: 43 × 43 × 12.5 mm, weight 18 g, CR2032 battery (up to 1 year)"
-      ],
-      "kit": "LYWSD03MMC sensor, adhesive wall mount pad, user manual",
-      "usage_intro": "Practical for multi-room indoor climate comparisons and temporary monitoring:",
-      "usage_points": [
-        "Comparing temperature and humidity across multiple rooms or office zones",
-        "Warehouse temperature mapping alongside 20× Freshliance loggers",
-        "Tracking room drying progress after plastering or flooding",
-        "Monitoring server racks, archives, and storage cabinets"
-      ],
-      "field_notes": "Six units are available individually or bundled in the Warehouse Temperature Mapping Kit. Weighs just 18 g with no deposit required.",
-      "faqs": [
-        [
-          "How many Xiaomi sensors can I rent at once?",
-          "Six units are stocked and can be booked per unit or as part of the 26-sensor Warehouse Mapping Kit."
-        ],
-        [
-          "Can I read it without opening the phone app?",
-          "Yes, live temperature and humidity are always visible on the 1.5\" LCD display."
-        ]
-      ]
-    },
-    "sku": "IVS-29"
-  },
   "holdpeak-hp-5000t": {
     "lv": {
       "label": "Mitruma mērītājs HOLDPEAK HP-5000T",
-      "meta_desc": "Bezkontakta mitruma mērītāja HOLDPEAK HP-5000T noma Rīgā no {price} €/dienā. Slēptā mitruma meklēšana kokā, betonā, ģipsī un zem flīzēm (20–40 mm dziļumā).",
+      "meta_desc": "Koksnes un betona mitruma mērītāja HOLDPEAK HP-5000T noma Rīgā no {price} €/dienā. Bezkontakta skenēšana 20–40 mm bez bojājumiem. Bez depozīta.",
       "overview": "HOLDPEAK HP-5000T ir bezkontakta induktīvais mitruma mērītājs ar sfērisku metāla zondi slēptā mitruma atrašanai 20–40 mm dziļumā bez virsmas urbšanas vai bojāšanas. Krāsains LCD ekrāns ar skalu un DRY / RISK / WET indikāciju uzreiz parāda mitrās zonas koksnē, betonā, apmetumā un mūra sienās.",
       "usage_intro": "Ātra un tīra slēptā mitruma diagnostika bez naglu vai adatu dzīšanas apdarē:",
       "usage_points": [
@@ -2732,94 +2468,6 @@
     },
     "sku": "IVS-31"
   },
-  "cgp22c": {
-    "lv": {
-      "label": "CO₂ monitors CGP22C",
-      "meta_desc": "Qingping CGP22C CO₂, t° un mitruma monitora noma Rīgā no {price} €/dienā. NDIR sensors (400–9999 ppm), Wi-Fi, Bluetooth eksports. Bez drošības naudas.",
-      "overview": "Qingping CGP22C ir viedais iekštelpu gaisa kvalitātes monitors ar Sensirion NDIR CO₂ sensoru (400–9999 ppm), temperatūru, mitrumu un lielu 61×49 mm ekrānu ar krāsu indikatoru. Atšķirībā no vienkāršiem skaitītājiem, tas sinhronizē datus caur Wi-Fi mākonī, ļaujot analizēt ventilāciju attālināti.",
-      "usage_intro": "Piemērots ilgtermiņa CO₂ līmeņa un mikroklimata novērošanai mājās un birojos:",
-      "usage_points": [
-        "Nepārtraukta CO₂ (ppm), temperatūras un mitruma uzraudzība ar Wi-Fi pieslēgumu",
-        "Vēstures grafiku un datu eksports no Qingping IoT lietotnes pēc vairāku dienu testa",
-        "Ātra telpas gaisa stāvokļa nolasīšana no lielā 61×49 mm ekrāna ar krāsu joslu",
-        "Ventilācijas grafiku un rekuperatora darbības pārbaude (bāzē 3 gab.)"
-      ],
-      "field_notes": "Iebūvētais 2600 mAh akumulators ļauj strādāt arī bez rozetes, bet uzlāde notiek caur USB-C. Pieejamas 3 vienības, drošības nauda nav nepieciešama.",
-      "faqs": [
-        [
-          "Vai CGP22C darbojas caur Wi-Fi attālināti?",
-          "Jā, pievienojot 2,4 GHz Wi-Fi tīklam, mērījumu vēsture saglabājas Qingping IoT lietotnē un ir eksportējama."
-        ],
-        [
-          "Kāds sensors mēra CO₂?",
-          "Precīzs Šveices ražotāja Sensirion NDIR optiskais sensors (400–9999 ppm)."
-        ]
-      ]
-    },
-    "ru": {
-      "label": "Монитор CO₂ с Wi-Fi CGP22C",
-      "meta_desc": "Аренда монитора CO₂ Qingping CGP22C в Риге от {price} €/сутки. Сенсор Sensirion (400–9999 ppm), Wi-Fi, Bluetooth, экспорт, 3 шт. Без залога.",
-      "overview": "Qingping CGP22C — настенно-настольный монитор качества воздуха со швейцарским NDIR-сенсором CO₂ (400…9999 ppm), датчиками температуры и влажности. Благодаря Wi-Fi и Bluetooth прибор автоматически ведёт архив показаний в приложении Qingping IoT и позволяет выгружать графики за несколько дней.",
-      "specs": [
-        "CO₂: 400…9999 ppm (оптический NDIR-сенсор Sensirion)",
-        "Температура: −20…+50 °C; влажность: 0…99,9 %RH",
-        "Экран: крупный сегментный ЖК 61×49 мм с многоцветной полосой индикации CO₂",
-        "Связь: Wi-Fi 2,4 ГГц и Bluetooth BLE 5.0 (приложение Qingping IoT, экспорт истории)",
-        "Аккумулятор 2600 мА·ч с зарядкой USB Type-C"
-      ],
-      "kit": "Монитор качества воздуха CGP22C, кабель USB Type-C, настенное крепление, инструкция",
-      "usage_intro": "Удобен для суточного и недельного мониторинга вентиляции в жилых и рабочих помещениях:",
-      "usage_points": [
-        "Удалённый контроль CO₂, температуры и влажности в офисах, классах и спальнях по Wi-Fi",
-        "Проверка работы ночного проветривания и рекуперации по суточным графикам",
-        "Одновременное сравнение нескольких комнат (в наличии 3 экземпляра)",
-        "Визуальная индикация качества воздуха цветной полосой на большом экране"
-      ],
-      "field_notes": "Можно поставить на стол, повесить на стену или оставить от встроенного аккумулятора 2600 мА·ч. Сдаётся без залога.",
-      "faqs": [
-        [
-          "В чём отличие CGP22C от Testo 535?",
-          "Testo 535 — ручной инженерный прибор для быстрых обходов от 0 ppm, а CGP22C удобен как стационарный монитор с большим экраном и Wi-Fi архивом."
-        ],
-        [
-          "Можно ли выгрузить историю CO₂ за несколько дней?",
-          "Да, через приложение Qingping IoT данные за период сохраняются в облаке и доступны для экспорта."
-        ]
-      ]
-    },
-    "en": {
-      "label": "Wi-Fi CO₂ monitor CGP22C",
-      "meta_desc": "Qingping CGP22C Wi-Fi CO₂, temp & humidity monitor rental in Riga from €{price}/day. Sensirion NDIR (400–9,999 ppm), data export. No deposit.",
-      "overview": "The Qingping CGP22C is a smart indoor air quality monitor built around a Sensirion NDIR CO₂ sensor (400–9,999 ppm) with temperature and humidity tracking. With built-in 2.4 GHz Wi-Fi and Bluetooth, it logs continuous multi-day trends to the Qingping IoT app for remote review and export.",
-      "specs": [
-        "CO₂ range: 400 to 9,999 ppm (Sensirion optical NDIR sensor)",
-        "Temperature: −20 to +50 °C; relative humidity: 0 to 99.9 %RH",
-        "Display: large 61×49 mm high-contrast LCD with colour CO₂ indicator bar",
-        "Connectivity: Wi-Fi 2.4 GHz & Bluetooth BLE 5.0 (Qingping IoT app + export)",
-        "Power: 2,600 mAh rechargeable battery with USB Type-C charging"
-      ],
-      "kit": "CGP22C air quality monitor, USB Type-C cable, wall-mount plate, manual",
-      "usage_intro": "Ideal for multi-day indoor air quality logging in homes, classrooms, and offices:",
-      "usage_points": [
-        "Continuous CO₂, temperature, and humidity tracking via 2.4 GHz Wi-Fi",
-        "Reviewing overnight bedroom or workday meeting-room CO₂ curves",
-        "Comparing ventilation performance across up to 3 rooms (3 units stocked)",
-        "Clear wall or desk display with instant colour-coded air quality feedback"
-      ],
-      "field_notes": "Three units are available in stock. Runs on a 2,600 mAh USB-C battery or continuous USB power with zero deposit required.",
-      "faqs": [
-        [
-          "Does CGP22C store historical CO₂ data?",
-          "Yes, when connected to 2.4 GHz Wi-Fi or Bluetooth, it logs history in the Qingping IoT app with export support."
-        ],
-        [
-          "How does it differ from Testo 535?",
-          "Testo 535 is a handheld HVAC survey meter, while CGP22C shines as a stationary room monitor with a large screen and Wi-Fi cloud history."
-        ]
-      ]
-    },
-    "sku": "IVS-32"
-  },
   "telesin": {
     "lv": {
       "label": "Dūmu ģenerators TELESIN",
@@ -2846,7 +2494,7 @@
     },
     "ru": {
       "label": "Портативный дым-генератор TELESIN",
-      "meta_desc": "Аренда портативного дым-генератора TELESIN C40 в Риге от {price} €/сутки. Аккумуляторный, 40 Вт, пульт 20 м, 4 насадки, безопасный глицерин. Без залога.",
+      "meta_desc": "Аренда генератора дыма (дым-машина) TELESIN C40 в Риге от {price} €/сутки. 40 Вт, пульт 20 м, 4 насадки, безопасный глицерин. Без залога.",
       "overview": "TELESIN C40 — карманный аккумуляторный дым-генератор мощностью 40 Вт с радиопультом 2,4 ГГц для наглядной проверки потоков воздуха и утечек. Весит менее 300 г, не привязан к розетке 230 В и комплектуется набором насадок для точечной подачи дыма в решётки, стыки окон и воздуховоды.",
       "specs": [
         "Мощность: 40 Вт, автономная работа от аккумулятора, зарядка USB Type-C",
@@ -2910,7 +2558,7 @@
   },
   "sk8202": {
     "lv": {
-      "label": "Luksmērs SK8202",
+      "label": "Luksmetrs SK8202",
       "meta_desc": "Apgaismojuma mērītāja SK8202 noma Rīgā no {price} €/dienā. Luksi (0,5–300 000 Lux), krāsu temperatūra CCT (2500–8000 K) un CRI (Ra).",
       "overview": "SNAKOL SK8202 ir spektrālais apgaismojuma mērītājs ar kosinusa leņķa korekciju, kas vienlaikus mēra gaismas intensitāti (0,5–300 000 Lux), krāsu temperatūru (2500–8000 K) un krāsu atveides indeksu CRI (20–100 Ra). Sverot tikai 70 g, tas pārbauda darba vietu atbilstību darba aizsardzības prasībām.",
       "usage_intro": "Paredzēts biroju, ražotņu, skolu un LED apgaismojuma projektu kvalitātes kontrolei:",
@@ -2999,7 +2647,7 @@
   "tooltop": {
     "lv": {
       "label": "Termokamera TOOLTOP",
-      "meta_desc": "Termokameras TOOLTOP noma Rīgā no {price} €/dienā. Android USB-C termovizors siltuma zudumiem, grīdām un sadaļām (−20…+550 °C). Bez drošības naudas.",
+      "meta_desc": "Termokamera (termovizors) TOOLTOP noma Rīgā no {price} €/dienā. Termogrāfija siltuma zudumiem, grīdas apkurei un elektroskāpjiem. Bez drošības naudas.",
       "overview": "TOOLTOP ir kompakta mobilā termokamera ar USB Type-C pieslēgvietu Android viedtālrunim vai planšetei (−20…+550 °C, 25 Hz video). Ar augstu termisko jutību (<50 mK) tā uz ekrāna uzreiz iekrāso siltuma zudumus ēku konstrukcijās, siltās grīdas cauruļu kontūras un pārkarsētus savienojumus elektrosadalēs.",
       "usage_intro": "Viens no pieprasītākajiem rīkiem ātrai ēku, cauruļu un elektroiekārtu termogrāfijai:",
       "usage_points": [
@@ -3089,7 +2737,7 @@
   "endoskops": {
     "lv": {
       "label": "Grozāms endoskops Anesok",
-      "meta_desc": "Grozāmā 180° endoskopa noma Rīgā no {price} €/dienā. 1080P Full HD kamera (IP67) dzinējiem, caurulēm, ventilācijai un šahtām. Bez drošības naudas.",
+      "meta_desc": "Grozāms endoskops (inspekcijas kamera) Anesok noma Rīgā no {price} €/dienā. 1080P kamera (IP67) dzinējiem, caurulēm un šahtām. Bez drošības naudas.",
       "overview": "Anesok artikulējošais endoskops ar divos virzienos par 180° mehāniski grozāmu 1080P kameras galvu ļauj ieskatīties tur, kur parasts endoskops atduras pret sienu. Ūdens un eļļas izturīga IP67 zonde ar regulējamu LED apgaismojumu ir ideāla dzinēju cilindru, cauruļu un rekuperatoru apskatei.",
       "usage_intro": "Paredzēts vizuālai diagnostikai bez dārgas izjaukšanas vai sienu laušanas:",
       "usage_points": [
@@ -3529,7 +3177,7 @@
   "portable-4-gas-detector": {
     "lv": {
       "label": "4 gāzu detektors Bosean BH-4S",
-      "meta_desc": "4 gāzu detektora (O₂, CO, H₂S, LEL) noma Rīgā no {price} €/dienā. Ex ib sprādziendrošs korpuss IP65, skaņas un vibrācijas trauksme. Bez drošības naudas.",
+      "meta_desc": "Tvana gāzes (CO) un 4 gāzu detektora Bosean BH-4S noma Rīgā no {price} €/dienā. O₂, CO, H₂S, LEL, Ex ib IP65 korpuss. Bez drošības naudas.",
       "overview": "Bosean BH-4S ir pārnēsājams 4 gāzu drošības detektors, kas vienlaikus nepārtraukti mēra sprādzienbīstamās deggāzes (0–100% LEL), skābekli (O₂ 0–30%), oglekļa monoksīdu jeb tvana gāzi (CO 0–1000 ppm) un sērūdeņradi (H₂S 0–100 ppm). Sprādziendrošs IP65 korpuss un trīskārša trauksme (skaņa 85 dB, LED, vibrācija).",
       "usage_intro": "Obligāts individuālās drošības aprīkojums pirms nolaišanās slēgtās vietās un darbam ar gāzi:",
       "usage_points": [
@@ -3552,7 +3200,7 @@
     },
     "ru": {
       "label": "4-газовый анализатор Bosean BH-4S",
-      "meta_desc": "Аренда 4-газового детектора Bosean BH-4S в Риге от {price} €/сутки. Кислород O₂, угарный газ CO, H₂S и горючие газы LEL. Взрывозащита Ex ib, IP65. Без залога.",
+      "meta_desc": "Аренда газоанализатора и датчика угарного газа (CO, O₂, H₂S, LEL) Bosean BH-4S в Риге от {price} €/сутки. Ex ib, IP65. Без залога.",
       "overview": "Bosean BH-4S — промышленный 4-компонентный газоанализатор для контроля кислорода (O₂), угарного газа (CO), сероводорода (H₂S) и взрывоопасных горючих газов (LEL) в реальном времени. Взрывозащищённый корпус IP65 с тройной сигнализацией (85 дБ, свет, вибрация) защищает персонал в колодцах, котельных и резервуарах.",
       "specs": [
         "Горючие газы (EX/LEL): 0…100 % НКПР (каталитический сенсор)",
@@ -3705,7 +3353,7 @@
   "tuf-3000l-heat-water-flowmeter": {
     "lv": {
       "label": "Ultraskaņas plūsmas mērītājs TUF-3000L",
-      "meta_desc": "Portatīvā ultraskaņas plūsmas mērītāja TUF-3000L (TUF-2000H) noma Rīgā no {price} €/dienā. Cauruļu DN15–DN6000 mm bezkontakta mērīšana bez iegriešanas.",
+      "meta_desc": "Ultraskaņas ūdens plūsmas mērītāja TUF-3000L noma Rīgā no {price} €/dienā. Cauruļu DN15–DN6000 mm mērīšana bez iegriešanas un apturēšanas.",
       "overview": "TUF-3000L (TUF-2000H) ir portatīvs ultraskaņas cauruļvadu plūsmas mērītājs ar pieliekamajiem clamp-on devējiem, kas mēra šķidruma plūsmu caur caurules ārējo sienu bez iegriešanas un sistēmas apturēšanas. Piemērots caurulēm no DN15 līdz DN6000 mm (tērauds, varš, čuguns, PVC) ar iebūvētu 24 h akumulatoru un datu ierakstu.",
       "usage_intro": "Ātra un nesagraujoša apkures, dzesēšanas un ūdensapgādes cauruļvadu balansēšana:",
       "usage_points": [
@@ -3793,7 +3441,7 @@
   "ultrasonic-transducer": {
     "lv": {
       "label": "Ultraskaņas siltuma skaitītājs TUF-2000B",
-      "meta_desc": "Ultraskaņas plūsmas un siltuma skaitītāja (TUF-2000B) noma Rīgā no {price} €/dienā. Uzliekami devēji + 2× PT100 turpgaitai/atpakaļgaitai, EN 1434, Modbus.",
+      "meta_desc": "Ultraskaņas siltuma un siltumenerģijas skaitītāja TUF-2000B noma Rīgā no {price} €/dienā. Uzliekami devēji + 2× PT100, EN 1434, Modbus.",
       "overview": "TUF-2000B (Ultrasonic Transducer) ir pārnēsājams/sienas montāžas ultraskaņas plūsmas un siltumenerģijas (BTU/MWh) skaitītājs ar 2× PT100 temperatūras devējiem. Atbilst EN 1434 standartam un ļauj uzskaitīt patērēto siltuma vai dzesēšanas jaudu cauruļvados (DN15–DN6000 mm), tos nepārgriežot.",
       "usage_intro": "Ilgtermiņa uzskaitei un precīzam siltuma/aukstuma jaudas auditam siltummezglos:",
       "usage_points": [
@@ -4399,75 +4047,6 @@
       ]
     },
     "sku": "KIT-05"
-  },
-  "f-gazu-nopluzu-spiediena-tests": {
-    "lv": {
-      "meta_desc": "F-gāzu noplūžu un spiediena testa komplekta noma Rīgā no {price} €/dienā: digitālais manometrs ST-B168DL (0–60 bar) un antifrīza refraktometrs RHA-503ATC.",
-      "overview": "Komplekts «F-Gāzu Noplūžu & Spiediena Tests» apvieno digitālo manometru bloku SuperStars ST-B168DL (90 aukstuma aģenti, vakuums, spiediena krituma tests līdz 60 bar) ar optisko refraktometru RHA-503ATC glikola kontūra pārbaudei. Viss vajadzīgais čilleru un siltumsūkņu spiedpārbaudei.",
-      "usage_intro": "Praktisks komplekts gaisa kondicionieru, siltumsūkņu un dzesēšanas sistēmu pārbaudei:",
-      "usage_points": [
-        "Cauruļvadu spiedpārbaude (opresēšana) ar slāpekli un noplūdes tests ar ST-B168DL",
-        "Vakuumēšanas dziļuma un R32/R410A/R134a piesātinājuma kontrole",
-        "Čillera vai siltumsūkņa glikola šķidruma sasalšanas punkta pārbaude ar refraktometru",
-        "1 € dienas atlaide un bez drošības naudas"
-      ],
-      "field_notes": "ST-B168DL ir lodveida vārsts un 100 bar pārslodzes izturība, bet refraktometrs darbojas pilnīgi bez baterijām.",
-      "faqs": [
-        [
-          "Kāpēc pie F-gāzu testa komplektā pievienots refraktometrs?",
-          "Čilleros un zemes/ūdens siltumsūkņos papildus freona kontūram ir glikola kontūrs — refraktometrs ļauj uzreiz pārbaudīt arī tā aizsalšanas aizsardzību."
-        ],
-        [
-          "Cik aukstuma aģentu ir ST-B168DL atmiņā?",
-          "Iebūvēti aptuveni 90 aukstuma aģenti, tai skaitā R32, R410A, R134a un R1234yf."
-        ]
-      ]
-    },
-    "ru": {
-      "meta_desc": "Аренда комплекта «Тест утечек F-газов и давления» в Риге от {price} €/сутки: манометр ST-B168DL (60 бар, 90 фреонов) и рефрактометр.",
-      "overview": "Комплект объединяет цифровой манометрический блок SuperStars ST-B168DL (0…60 бар, база 90 хладагентов, вакуум и тест утечек) и оптический рефрактометр RHA-503ATC. Позволяет выполнить опрессовку азотом фреоновых трасс и сразу проверить концентрацию гликоля в контуре чиллера или теплового насоса.",
-      "usage_intro": "Востребован монтажниками холодильных установок, кондиционеров и геотермальных систем:",
-      "usage_points": [
-        "Опрессовка трубопроводов азотом и контроль падения давления в режиме Leak Test",
-        "Проверка глубины вакуумирования и параметров насыщения для R32, R410A, R134a",
-        "Экспресс-тест температуры замерзания этилен- и пропиленгликоля (до −50 °C)",
-        "Скидка 1 € в сутки и оформление без залога"
-      ],
-      "field_notes": "Манометр выдерживает перегрузку до 100 бар и оснащён шаровым вентилем, а рефрактометр не требует батареек и даёт результат по 2–3 каплям.",
-      "faqs": [
-        [
-          "Зачем в наборе для F-газов рефрактометр?",
-          "При обслуживании чиллеров и грунтовых тепловых насосов часто нужно проверить не только фреоновую трассу (ST-B168DL), но и концентрацию гликоля во вторичном контуре."
-        ],
-        [
-          "Поддерживает ли манометр современный фреон R32?",
-          "Да, R32 входит в число 90 встроенных хладагентов."
-        ]
-      ]
-    },
-    "en": {
-      "meta_desc": "F-Gas Leak & Pressure Test kit rental in Riga from €{price}/day: ST-B168DL digital gauge (60 bar, 90 gases) & RHA-503ATC refractometer. No deposit.",
-      "overview": "The F-Gas Leak & Pressure Test kit pairs the SuperStars ST-B168DL digital gauge (0–60 bar, 90 refrigerants, vacuum & decay-test modes) with the RHA-503ATC optical refractometer. Ideal for nitrogen pressure testing on refrigeration piping plus freeze-point verification of secondary glycol loops.",
-      "usage_intro": "Practical combo for A/C, chiller, and ground-source heat-pump contractors:",
-      "usage_points": [
-        "Nitrogen pressure-decay leak testing and vacuum checks on refrigerant circuits",
-        "Monitoring saturation pressure/temperature across 90 gases (R32, R410A, R134a)",
-        "Verifying ethylene/propylene glycol freeze protection down to −50 °C",
-        "Saves €1/day with no deposit required"
-      ],
-      "field_notes": "The ST-B168DL handles up to 100 bar overload with an integrated ball valve, while the optical refractometer works without batteries.",
-      "faqs": [
-        [
-          "Why bundle a refractometer with the manifold gauge?",
-          "Chillers and brine heat pumps combine refrigerant lines with glycol loops—this kit checks both circuits in one visit."
-        ],
-        [
-          "Is R32 supported in the digital gauge?",
-          "Yes, R32 is included among the 90 stored refrigerants."
-        ]
-      ]
-    },
-    "sku": "KIT-06"
   },
   "caurulu-ultraskanas-plusmas-siltuma-audits": {
     "lv": {
@@ -5365,74 +4944,5 @@
       ]
     },
     "sku": "KIT-19"
-  },
-  "noliktavu-temperaturas-kartesana": {
-    "lv": {
-      "meta_desc": "Noliktavu kartēšanas komplekta noma Rīgā — 70 €/nedēļā: 20× Freshliance TH20 un 6× Xiaomi (26 sensori) ar PDF/CSV atskaitēm.",
-      "overview": "«Noliktavu Temperatūras Kartēšana» ir gatavs 26 sensoru komplekts farmācijas un pārtikas noliktavu GDP temperatūras un mitruma kartēšanai: 20 gab. kalibrēti Bluetooth reģistratori Freshliance BlueTag TH20 (65 000 ieraksti, šifrēts PDF/CSV) un 6 gab. Xiaomi LYWSD03MMC sensori papildu kontroles zonām.",
-      "usage_intro": "Paredzēts farmācijas, loģistikas un pārtikas noliktavu vasaras/ziemas kartēšanai (GDP):",
-      "usage_points": [
-        "Daudzlīmeņu temperatūras un mitruma kartēšana plauktos, vārtu zonās un aukstumkamerās",
-        "Automātisku šifrētu PDF un CSV pārskatu izveide no 20× Freshliance T-keeper lietotnē",
-        "6× Xiaomi sensoru izmantošana pie durvīm, koridoros un biroja zonās (ar ekrānu)",
-        "Īpašs nedēļas tarifs — tikai 70 € par 7 dienām visam 26 sensoru komplektam"
-      ],
-      "field_notes": "Visiem 20 Freshliance TH20 reģistratoriem līdzi ir kalibrēšanas sertifikāti un divpusējā līmlente ātrai piestiprināšanai pie plauktiem. Komplekts tiek izīrēts bez drošības naudas.",
-      "faqs": [
-        [
-          "Cik maksā viss 26 sensoru komplekts uz nedēļu?",
-          "Nedēļas (7 dienu) nomas maksa visam komplektam kopā ir 70 € (+ PVN rēķins)."
-        ],
-        [
-          "Vai Freshliance reģistratoriem ir kalibrēšanas sertifikāti GDP auditam?",
-          "Jā, katram BlueTag TH20 reģistratoram komplektā ir kalibrēšanas sertifikāts, un T-keeper lietotne ģenerē šifrētus PDF un CSV pārskatus."
-        ]
-      ]
-    },
-    "ru": {
-      "meta_desc": "Аренда комплекта «Картирование складов GDP» в Риге — 70 €/неделя: 20× Freshliance TH20 и 6× Xiaomi (26 датчиков) с отчётами PDF/CSV.",
-      "overview": "«Температурное картирование складов» — готовый набор из 26 беспроводных датчиков для валидации и картирования фармацевтических и продовольственных складов по требованиям GDP: 20 калиброванных Bluetooth-логгеров Freshliance BlueTag TH20 (память 65 000 точек, защищённый PDF/CSV) и 6 датчиков Xiaomi LYWSD03MMC с экраном.",
-      "usage_intro": "Закрывает летнее, зимнее или первичное картирование склада одним бронированием:",
-      "usage_points": [
-        "Многоуровневая расстановка на верхних и нижних ярусах стеллажей, у ворот и в камерах",
-        "Автоматическая генерация зашифрованных PDF и CSV отчётов в приложении T-keeper (Freshliance)",
-        "Дополнительный визуальный контроль у дверей, рамп и буферных зон (6× Xiaomi с LCD)",
-        "Специальная цена комплекта — 70 € за полную неделю (7 суток) на все 26 датчиков"
-      ],
-      "field_notes": "В комплекте ко всем 20 регистраторам Freshliance прилагаются сертификаты калибровки и клейкие крепления. Выгружать данные можно по Bluetooth прямо с прохода между стеллажами. Без залога.",
-      "faqs": [
-        [
-          "Сколько стоит аренда всего набора из 26 датчиков на неделю?",
-          "Полная неделя (7 суток) аренды комплекта стоит 70 € (выставляется счёт с PVN 21%), без залога."
-        ],
-        [
-          "Подходят ли отчёты Freshliance для аудита GDP?",
-          "Да, логгеры Freshliance BlueTag TH20 идут с сертификатами калибровки и формируют защищённые PDF и CSV файлы в приложении T-keeper."
-        ]
-      ]
-    },
-    "en": {
-      "meta_desc": "Warehouse Temperature Mapping kit rental in Riga — €70/week: 20× Freshliance TH20 & 6× Xiaomi sensors (26 units) with PDF/CSV reports.",
-      "overview": "The Warehouse Temperature Mapping kit provides 26 wireless sensors ready for summer or winter GDP thermal mapping of pharmaceutical and food warehouses: 20 calibrated Freshliance BlueTag TH20 Bluetooth loggers (65,000 points, encrypted PDF/CSV reports) plus 6 Xiaomi LYWSD03MMC LCD sensors for auxiliary zones.",
-      "usage_intro": "Purpose-built for GDP warehouse validation, cold stores, and logistics hubs:",
-      "usage_points": [
-        "3D multi-height mapping across high/low racking, loading bays, and cold rooms",
-        "Wireless encrypted PDF and CSV report export via the T-keeper app (20× Freshliance)",
-        "Visual spot monitoring near doors and staging areas (6× Xiaomi LCD sensors)",
-        "Special flat weekly rate: €70 for 7 days for all 26 sensors combined"
-      ],
-      "field_notes": "All 20 Freshliance TH20 loggers include calibration certificates and adhesive mounting pads for quick racking deployment. Rented with zero security deposit.",
-      "faqs": [
-        [
-          "What is the weekly price for all 26 sensors?",
-          "The 7-day rental rate for the entire 26-sensor kit is €70 (+ 21% VAT invoice), with no deposit required."
-        ],
-        [
-          "Do the Freshliance loggers include calibration certificates for GDP audits?",
-          "Yes, every Freshliance BlueTag TH20 includes a calibration certificate and outputs encrypted PDF and CSV reports."
-        ]
-      ]
-    },
-    "sku": "KIT-20"
   }
 }

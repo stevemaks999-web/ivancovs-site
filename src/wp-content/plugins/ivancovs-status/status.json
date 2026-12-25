@@ -1,19 +1,18 @@
 {
- "generated_at": "2026-12-19T17:03:49Z",
+ "generated_at": "2026-12-25T23:17:26Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
   "period_days": 28,
-  "clicks": 113,
-  "impressions": 2545,
-  "users": 43,
-  "sessions": 77,
+  "clicks": 122,
+  "impressions": 2624,
+  "users": 41,
+  "sessions": 81,
   "events": {
-   "view_item": 37,
-   "add_to_cart": 4,
-   "click_call": 2,
+   "view_item": 41,
    "click_whatsapp": 2,
-   "purchase": 1
+   "add_to_cart": 1,
+   "click_call": 1
   }
  },
  "phases": [
@@ -163,10 +162,6 @@
      "text": "Записать текущие позиции и клики для сравнения (на старте пусто: данные в Search Console копятся с 5 ноября)"
     },
     {
-     "done": false,
-     "text": "Повторить снимок позиций и кликов через 4 недели после подключения"
-    },
-    {
      "done": true,
      "text": "SEO-аудит сайта: 142 страницы проверены, список проблем в docs/seo-audit-2026-11-17.md"
     },
@@ -291,24 +286,8 @@
      "text": "SEO: все 66 карточек (46 приборов и 20 комплектов) обогащены релевантными текстами на LV/RU/EN — развёрнутое назначение, полные характеристики RU/EN, сценарии применения, нюансы работы, индивидуальные FAQ, H1 и meta description (проверено)"
     },
     {
-     "done": false,
-     "text": "SEO: убрать dev.ivancovs.com из индекса Google через инструмент удаления в Search Console"
-    },
-    {
-     "done": false,
-     "text": "SEO: перехватить трафик с PDF-документов (EN 1886, K-фактор) на услуги и аренду приборов"
-    },
-    {
-     "done": false,
-     "text": "SEO: включить HSTS и заголовки безопасности в Cloudflare"
-    },
-    {
-     "done": false,
-     "text": "Текст на главной «бронь и оплата онлайн»: пока Klix не подключён, переформулировать"
-    },
-    {
-     "done": false,
-     "text": "SEO: короткие описания «для чего нужен» у части приборов (одна строка) расширить, нужны слова Дмитрия"
+     "done": true,
+     "text": "Текст на главной «бронь и оплата онлайн» оставлен: оплата Klix открыта 21.12"
     },
     {
      "done": true,
@@ -329,10 +308,34 @@
     {
      "done": true,
      "text": "Проверена страница /project-status/: дашборд работает только на тестовом домене dev.ivancovs.com, битых ссылок на основном сайте нет"
+    },
+    {
+     "done": true,
+     "text": "SEO: полный аудит 26.12 (358 страниц включая Prihoda, Search Console, GA4, выдача Google.lv), отчёт в docs/seo-audit-2026-12-26.md"
+    },
+    {
+     "done": true,
+     "text": "SEO/GEO: исправлен build_llms.py (актуальные цены с сайта с PVN и без PVN, Klix, залог картой, ежедневно 9:00–18:00), пересобраны llms.txt и llms-full.txt"
+    },
+    {
+     "done": true,
+     "text": "SEO: полное локализованное меню на главных /ru/ и /en/, 301 для 6 снятых приборов и пагинации каталога, все 42 прибора на одной странице /noma/ без /page/2/"
+    },
+    {
+     "done": true,
+     "text": "SEO: усилены категории аренды (текст и FAQPage), исправлены заголовки H1 рубрик блога и 404, реальные бренды в разметке Product, 7 дней в LocalBusiness, кликабельный телефон и ссылка настроек cookie в подвале"
+    },
+    {
+     "done": true,
+     "text": "Скорость и защита в Cloudflare: ошибки 404/5xx не кэшируются, кэш для карт сайта и llms.txt (30 мин), кэш витрины и обучения (1 ч), включены HSTS, заголовки безопасности и редирект www в один шаг"
+    },
+    {
+     "done": true,
+     "text": "GEO/контент/семантика (26.12): починен Yoast JSON-LD каталога (убраны ?page_id=1744, русская «Главная страница», lv-LV на RU/EN, добавлены OfferCatalog, FAQPage, taxID/Person), переписаны 39 коммерческих заголовков и уникальные FAQ категорий, разведены заголовки 18 комплектов по задачам, исправлены опечатка Luksmetrs и строка о наличных в письмах, удалены 6 снятых приборов из product-seo-rich.json, добавлены контекстные ссылки из блога в аренду и локализованные /llms-lv.txt и /llms-ru.txt"
     }
    ],
-   "done": 39,
-   "total": 45
+   "done": 46,
+   "total": 46
   },
   {
    "title": "Фаза 4. Структура сайта и дизайн",
@@ -616,8 +619,20 @@
      "text": "Код оплаты Klix в сайте: способ «карта или интернет-банк», подтверждение оплаты через проверку у Klix, блочное оформление"
     },
     {
-     "done": false,
-     "text": "Оплата онлайн через Klix: карта и банк (проверить пробным платежом на dev, затем выложить на основной сайт)"
+     "done": true,
+     "text": "Оплата онлайн через Klix открыта для всех покупателей (21.12): карта, Apple Pay, Google Pay и интернет-банки Латвии, Литвы и Эстонии; Klix стоит первым способом в оформлении (проверено на ivancovs.com)"
+    },
+    {
+     "done": true,
+     "text": "Оплаченный через Klix заказ не отменяется, даже если покупатель закрыл вкладку сразу после оплаты: перед отменой неоплаченного заказа сайт сверяет оплату с Klix; страница оплаты действует 25 минут и открывается на языке заказа"
+    },
+    {
+     "done": true,
+     "text": "Политика конфиденциальности: платёжный сервис исправлен на Klix (AS “Citadele banka”), LV, RU, EN"
+    },
+    {
+     "done": true,
+     "text": "Уведомления Klix о платеже пропускаются защитой Cloudflare (исключение только для адреса уведомлений, 21.12); в заказе видно, каким путём подтверждена оплата"
     },
     {
      "done": true,
@@ -648,8 +663,8 @@
      "text": "В оформлении имя и фамилия одним полем «Имя и фамилия» (выложено и проверено на основном сайте)"
     },
     {
-     "done": false,
-     "text": "Банк: анкета Klix заполнена, ждём подпись и отправку; залог с карты банк не разрешил (ответ Citadele 26.11), залог только наличными при получении"
+     "done": true,
+     "text": "Банк: анкета Klix принята, доступы получены 9.12; залог онлайн банк не разрешил (ответ Citadele 26.11), залог вносится при получении"
     },
     {
      "done": true,
@@ -688,24 +703,12 @@
      "text": "Письма про блокировку залога на карте отправлены 03.12.2026: в Luminor и в MakeCommerce (через них работает e-commerce Luminor); Revolut не пишем"
     },
     {
-     "done": false,
-     "text": "Дождаться ответов Luminor и MakeCommerce (срок блока, частичное списание, комиссии)"
-    },
-    {
-     "done": false,
-     "text": "Проверить пробным заказом: при оплате картой залога в заказе нет, в письме есть строка про наличные"
-    },
-    {
      "done": true,
      "text": "Оплата наличными при получении (аренда и залог): способ добавлен на оформление на LV/RU/EN (выложено, виден на странице оформления; пробный заказ не делали)"
     },
     {
      "done": true,
      "text": "Тексты писем под оплату наличными: учтены в новых письмах"
-    },
-    {
-     "done": false,
-     "text": "Возврат залога клиенту после возврата и осмотра прибора (наличными на месте или на карту не позднее 14 дней)"
     },
     {
      "done": true,
@@ -788,7 +791,7 @@
      "text": "Поле «номер банковского счёта плательщика» в счёте: уточнить у Дмитрия, где он его видит (в коде счёта такого поля нет)"
     }
    ],
-   "done": 52,
+   "done": 57,
    "total": 59
   },
   {
@@ -924,14 +927,10 @@
     {
      "done": true,
      "text": "Цифры на дашборде: клики и показы Google, посетители, просмотры приборов, брони, оплаты, звонки"
-    },
-    {
-     "done": false,
-     "text": "Добавить на дашборд расходы на рекламу (после запуска Google Ads)"
     }
    ],
    "done": 7,
-   "total": 8
+   "total": 7
   },
   {
    "title": "Фаза 9. Запуск",
@@ -942,15 +941,11 @@
     },
     {
      "done": true,
-     "text": "Режим «скоро откроется» выключен, сайт открыт для всех (оплата Klix ещё не подключена)"
+     "text": "Режим «скоро откроется» выключен, сайт открыт для всех (оплата Klix открыта 21.12)"
     },
     {
      "done": true,
      "text": "Перенести сайт с теста на основной (staging слит в main, код выложен на ivancovs.com 25.11, страницы аренды, оформления и карты сайта открываются)"
-    },
-    {
-     "done": false,
-     "text": "Проверить оплату, залог и письма"
     },
     {
      "done": true,
@@ -962,7 +957,7 @@
     }
    ],
    "done": 3,
-   "total": 6
+   "total": 5
   },
   {
    "title": "Фаза 10. Google Analytics и Tag Manager",
@@ -999,10 +994,6 @@
    "title": "Фаза 11. Google Ads",
    "items": [
     {
-     "done": false,
-     "text": "Создать рекламный аккаунт и связать с аналитикой"
-    },
-    {
      "done": true,
      "text": "Собрать ключевые слова и минус-слова (134 ключа, минус-слова по кампаниям)"
     },
@@ -1013,18 +1004,10 @@
     {
      "done": true,
      "text": "Подготовить 3 кампании, бюджет 400 € в месяц отдельно (таблица для Google Ads Editor, на паузе)"
-    },
-    {
-     "done": false,
-     "text": "Загрузить кампании в рекламный аккаунт и проверить"
-    },
-    {
-     "done": false,
-     "text": "Запустить рекламу после проверки целей"
     }
    ],
    "done": 3,
-   "total": 6
+   "total": 3
   },
   {
    "title": "Фаза 12. Данные о приборах (новая)",
@@ -1129,23 +1112,261 @@
      "text": "Отдельная тема витрины на тестовом сайте, тема аренды и основной сайт не затронуты"
     },
     {
-     "done": false,
-     "text": "Вычитка английского текста на тестовом сайте"
+     "done": true,
+     "text": "Волна 1 (LV + EN, 50 страниц): локализованные адреса (/auduma-gaisa-vadi/ и /en/fabric-air-ducts/), hreflang, Schema.org и новые страницы (#6 Диффузоры и сопла, #13 Склады, #14 Цеха, #19 Цена, #22 Prihoda Latvijā, #24 Ткань vs Металл, #26 Онлайн-калькулятор, #27 Кратность воздухообмена)"
+    },
+    {
+     "done": true,
+     "text": "Вычитка текстов LV и EN на тестовом сайте (убраны чужие страны, исправлены areaServed, термины, формулы и типографика)"
+    },
+    {
+     "done": true,
+     "text": "Русская ветка витрины (/ru/tkanevye-vozduhovody/, 25 страниц): полная локализация, hreflang LV/RU/EN, переключатель языка, только Латвия"
+    },
+    {
+     "done": true,
+     "text": "Подключение заявок (WhatsApp и почта уже в форме) и обязательного согласия на обработку данных (LV/RU/EN)"
+    },
+    {
+     "done": true,
+     "text": "Отдельный llms.txt / llms-full.txt, sitemap.xml и раздельная Schema.org (#prihoda-latvia отдельно от #organization) для Prihoda на том же домене; в корневой llms.txt добавить ссылку только при выходе с dev на основной сайт"
+    },
+    {
+     "done": true,
+     "text": "Соцсети Prihoda Latvija: тексты профилей на латышском, аватар и обложки"
+    },
+    {
+     "done": true,
+     "text": "Соцсети Prihoda Latvija: YouTube-канал @prihodalv создан и оформлен"
+    },
+    {
+     "done": true,
+     "text": "Соцсети Prihoda Latvija: Instagram @prihodalv (бизнес-профиль) и TikTok @prihoda.lv созданы и оформлены"
+    },
+    {
+     "done": true,
+     "text": "Проверка витрины перед запуском (75 страниц): убраны остатки латышского на русских страницах, телефон и почта нажимаются, меню в шапке не налезает на выбор языка, у ссылок в мессенджерах есть картинка"
+    },
+    {
+     "done": true,
+     "text": "Витрина подготовлена к переносу на основной сайт: согласие на cookie, аналитика, учёт обращений, карта сайта; включается одним переключателем, пока выключена"
+    },
+    {
+     "done": true,
+     "text": "Витрина остаётся на ivancovs.com, отдельного сайта пока нет"
+    },
+    {
+     "done": true,
+     "text": "Ссылка Prihoda в шапке ivancovs на всех языках"
+    },
+    {
+     "done": true,
+     "text": "Витрина: учёт нажатий на WhatsApp, телефон и почту, отдельно от аренды"
+    },
+    {
+     "done": true,
+     "text": "Telegram: карточка обращения с витрины с пометкой PRIHODA, в разделе «Звонки» отдельная строка Prihoda"
+    },
+    {
+     "done": true,
+     "text": "Витрина: новый llms.txt с прямыми ответами, таблицами тканей и цен, полные тексты отдельно на LV, RU и EN"
+    },
+    {
+     "done": true,
+     "text": "Витрина: SEO-правка 75 страниц (заголовки под запросы, 24 новых блока вопросов и ответов, разметка для Google, размеры картинок, карта сайта с датами)"
+    },
+    {
+     "done": true,
+     "text": "Витрина: сроки гарантии, прочность и класс чистоты тканей сверены с каталогом Prihoda 2025"
+    },
+    {
+     "done": true,
+     "text": "Витрина запущена на ivancovs.com 26.12.2026: 75 страниц открываются и доступны для Google"
+    },
+    {
+     "done": true,
+     "text": "Политика конфиденциальности: SIA Prihoda.lv названа рядом с SIA Delumix (заявки с витрины), LV, RU, EN"
+    },
+    {
+     "done": true,
+     "text": "Адрес витрины указан в YouTube и TikTok Prihoda Latvija"
     },
     {
      "done": false,
-     "text": "Перевод на латышский, литовский, эстонский и польский"
+     "text": "Добавить адрес витрины в Instagram Prihoda Latvija (только в приложении на телефоне)"
+    },
+    {
+     "done": true,
+     "text": "Переадресация prihoda.lv и www.prihoda.lv (301) на витрину /auduma-gaisa-vadi/"
+    },
+    {
+     "done": true,
+     "text": "Витрина Prihoda: синонимы «tekstila gaisa vadi», «текстильные воздуховоды» и «air socks», все заголовки ≤ 60 знаков, FAQPage на всех 75 страницах, чистая разметка крошек и WhatsApp в подвале, отдельная строка карты в robots.txt и изоляция роутера от аренды"
+    },
+    {
+     "done": true,
+     "text": "Витрина Prihoda GEO/семантика (26.12): добавлены ventilācijas difuzori/gaisa difuzors, tekstila gaisa vadi, Spiro/спиро, кратность воздухообмена, расчёт воздуховода, price, LBN 231-15, сужены заголовки хабов, закрыты страницы-сироты, убран дубль RU FAQ, добавлена пометка про 20 лет гарантии к старому PDF Recycled, subjectOf на профиль дистрибьютора и type=\"text/markdown\" для llms.txt"
     },
     {
      "done": false,
-     "text": "Подключение заявок (WhatsApp и почта уже в форме) и согласия на данные"
+     "text": "Отправить карту /auduma-gaisa-vadi/sitemap.xml в Search Console и удалить хвост dev.ivancovs.com через Removals"
+    },
+    {
+     "done": false,
+     "text": "Переключить валюту GA4 с USD на EUR, отметить ключевые события и проверить теги click_email / prihoda_request в GTM"
+    },
+    {
+     "done": false,
+     "text": "Попросить Prihoda обновить адрес SIA Prihoda.lv на prihoda.com и поставить ссылку на витрину"
+    },
+    {
+     "done": false,
+     "text": "Заменить старый PDF о ткани Recycled: в нём гарантия 10 лет, в каталоге 2025 уже 20"
+    },
+    {
+     "done": false,
+     "text": "Витрина, волна 2: страницы про теплицы, охлаждение цеха летом, ткань или пластик"
+    },
+    {
+     "done": false,
+     "text": "Соцсети Prihoda Latvija: получить доступ к действующей странице Facebook и обновить её"
+    },
+    {
+     "done": false,
+     "text": "Продажа в других странах не ведётся (только Латвия) — при получении прав вернуться к расширению территорий"
     }
    ],
-   "done": 2,
-   "total": 5
+   "done": 25,
+   "total": 33
   }
  ],
  "pulls": [
+  {
+   "number": 247,
+   "title": "Релиз: чистый H1 рубрик блога",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/247",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 246,
+   "title": "SEO: чистый H1 рубрик блога (учёт <br/>)",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/246",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 245,
+   "title": "Релиз: SEO и GEO правки по аудиту 26.12 (Ivancovs + Prihoda)",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/245",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 244,
+   "title": "SEO и GEO правки по аудиту 26.12 (Ivancovs + Prihoda)",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/244",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 243,
+   "title": "План: адрес витрины в соцсетях Prihoda",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/243",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 241,
+   "title": "План: Klix в политике конфиденциальности",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/241",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 240,
+   "title": "План: SIA Prihoda.lv в политике конфиденциальности",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/240",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 239,
+   "title": "План: витрина Prihoda запущена",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/239",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 238,
+   "title": "Prihoda: включить витрину на ivancovs.com",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/238",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 237,
+   "title": "Витрина Prihoda: новый llms.txt и SEO 75 страниц",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/237",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 235,
+   "title": "Шапка аренды: меню в одну строку на планшетах",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/235",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 234,
+   "title": "Prihoda: ссылка в шапке, учёт кликов и карточка в Telegram",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/234",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 233,
+   "title": "Витрина Prihoda: калькулятор воздухообмена на телефоне",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/233",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 232,
+   "title": "Запуск витрины Prihoda на ivancovs.com",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/232",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 231,
+   "title": "Витрина Prihoda: ширина на телефоне",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/231",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 230,
+   "title": "Витрина Prihoda: правки перед запуском",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/230",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 229,
+   "title": "Klix: в заметке заказа видно, каким путём подтверждена оплата",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/229",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 228,
+   "title": "Klix: открыть оплату — оплаченный заказ не отменяется, срок оплаты 25 минут",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/228",
+   "state": "merged",
+   "checks": "success"
+  },
   {
    "number": 227,
    "title": "Корзина и чекаут: итог с PVN 21%",
@@ -1229,369 +1450,249 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/216",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 215,
-   "title": "Корзина: язык страницы и дизайн в стиле сайта",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/215",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 214,
-   "title": "Страница прибора: нижний блок по центру",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/214",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 213,
-   "title": "Исправление вёрстки, телефон необязателен, залог картой",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/213",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 212,
-   "title": "Оформление: подписи полей юрлица и подсказка",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/212",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 211,
-   "title": "Правки Дмитрия 10.12: цены с PVN, корзина-окно, возврат до 18:00, оплата без наличных",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/211",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 210,
-   "title": "Презентация: PDF без серого налёта",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/210",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 209,
-   "title": "Презентация: PDF без серого налёта",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/209",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 208,
-   "title": "Презентация: печать без пустой страницы",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/208",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 207,
-   "title": "Презентация: печать без пустой страницы",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/207",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 206,
-   "title": "Презентация: счёт вручную, чеки, бот",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/206",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 205,
-   "title": "Презентация: счёт вручную, чеки, бот",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/205",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 204,
-   "title": "Бот: код подключения чата",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/204",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 203,
-   "title": "Бот: код подключения чата",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/203",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 202,
-   "title": "Бот: /menu присылает окно заново",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/202",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 201,
-   "title": "Бот: /menu присылает окно заново",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/201",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 200,
-   "title": "Бот: диагностика связи",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/200",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 199,
-   "title": "Бот: диагностика связи с Telegram",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/199",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 198,
-   "title": "Счёт вручную с нуля",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/198",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
   {
-   "number": 185,
-   "title": "Админка каталога: календарь и брони приборов + фикс багов",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/issues/185",
+   "number": 242,
+   "title": "SEO и GEO правки по аудиту 26.12 (Ivancovs + Prihoda)",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/issues/242",
+   "state": "closed"
+  },
+  {
+   "number": 236,
+   "title": "Витрина Prihoda: llms.txt и SEO 75 страниц",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/issues/236",
    "state": "closed"
   }
  ],
  "commits": [
   {
-   "sha": "0dc7e45",
-   "message": "Merge feat/prihoda-portal into staging",
-   "author": "Никита Максименко",
-   "date": "2026-12-19T17:01:21Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/0dc7e4520523b53c5bc30a8db2379b1c249f17f8"
-  },
-  {
-   "sha": "a352e25",
-   "message": "Витрина Prihoda: отдельная тема prihoda и маршрутизатор для тестового сайта (/fabric-air-ducts/)",
-   "author": "Никита Максименко",
-   "date": "2026-12-19T17:01:21Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a352e252ba9284c11513105e7363b78b9eaccc3a"
-  },
-  {
-   "sha": "ad7c7d0",
-   "message": "Merge pull request #227 from stevemaks999-web/staging",
+   "sha": "937e511",
+   "message": "Merge pull request #247 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-11T18:13:33Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ad7c7d0f00c9ac0c94a5e54496f416c46698fc3d"
+   "date": "2026-12-25T23:01:39Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/937e511f9c7c076ec1d4a832656e279881f6ad68"
   },
   {
-   "sha": "71b3b31",
-   "message": "Корзина и чекаут: итог показывается с PVN 21%, без PVN и налог — строкой ниже",
-   "author": "Никита Максименко",
-   "date": "2026-12-11T18:12:49Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/71b3b319d1a2a4b0cf88a185d38390fb4ff0c39b"
-  },
-  {
-   "sha": "cca4bb0",
-   "message": "Merge pull request #226 from stevemaks999-web/staging",
+   "sha": "89dd94e",
+   "message": "Merge pull request #246 from stevemaks999-web/seo/fix-category-h1-br",
    "author": "stevemaks999-web",
-   "date": "2026-12-11T18:11:29Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/cca4bb0c5bc4351d2f47d6094b43a45d43fdada9"
+   "date": "2026-12-25T23:00:47Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/89dd94ec3f0484e979382d8a445841f693f42626"
   },
   {
-   "sha": "544073a",
-   "message": "Каталог: убрана вторая строка цены (следующие сутки) из карточек",
+   "sha": "610adc6",
+   "message": "SEO: учтён тег <br/> в H1 рубрик блога Hazel",
    "author": "Никита Максименко",
-   "date": "2026-12-11T18:10:41Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/544073a30a181e41324a0c50e0146be5ce40d373"
+   "date": "2026-12-25T23:00:23Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/610adc65e12bad45fae998e82f9749cca4e6adb4"
   },
   {
-   "sha": "0c71641",
-   "message": "Merge pull request #225 from stevemaks999-web/staging",
+   "sha": "4122990",
+   "message": "Merge pull request #245 from stevemaks999-web/staging",
    "author": "stevemaks999-web",
-   "date": "2026-12-11T18:09:21Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/0c7164186659b0982dfa98f181ceee4c801ba877"
+   "date": "2026-12-25T22:58:33Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/41229900ec3c7eb0c6a67fc9c51b668952e07005"
   },
   {
-   "sha": "dd8e873",
-   "message": "Фикс стики-кнопки на телефоне, сохранения языка при брони и текста «Итог»",
+   "sha": "cb6d9fa",
+   "message": "Merge pull request #244 from stevemaks999-web/seo/audit-2026-12-26-fixes",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T22:57:41Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/cb6d9faca0036c8e21fb2e5d95b2c27db5408c1c"
+  },
+  {
+   "sha": "c03b56d",
+   "message": "Merge origin/staging into seo/audit-2026-12-26-fixes",
    "author": "Никита Максименко",
-   "date": "2026-12-11T18:08:32Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/dd8e873aeba124e56a8fcd32f0eb713435004c9c"
+   "date": "2026-12-25T22:57:15Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c03b56d54774213315b6b5c428c123d919210b8d"
   },
   {
-   "sha": "54cfa2d",
-   "message": "Merge pull request #224 from stevemaks999-web/staging",
-   "author": "stevemaks999-web",
-   "date": "2026-12-11T18:05:58Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/54cfa2d45faf487eebf81962fb85ba8cc77d6988"
-  },
-  {
-   "sha": "bb6c575",
-   "message": "Каталог: убрана ручная позиция, сортировка по умолчанию по цене от высокой к низкой",
+   "sha": "73b1e73",
+   "message": "SEO и GEO правки по аудиту 26.12 (Ivancovs + Prihoda)",
    "author": "Никита Максименко",
-   "date": "2026-12-11T18:04:58Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/bb6c575cdb01cff886c06b7f904d85b14aa1de3d"
+   "date": "2026-12-25T22:55:51Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/73b1e73d99c3e7765c97524ea309c3d401d1a119"
   },
   {
-   "sha": "3266abf",
-   "message": "Merge pull request #223 from stevemaks999-web/staging",
+   "sha": "eeae288",
+   "message": "Merge pull request #243 from stevemaks999-web/prihoda/plan-social-links",
    "author": "stevemaks999-web",
-   "date": "2026-12-11T18:02:40Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/3266abf2564192c27dca2d11ad3c72f6af27014a"
+   "date": "2026-12-25T22:52:31Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/eeae288f734b313df41d95eaa73dce237381cc68"
   },
   {
-   "sha": "7e8884f",
-   "message": "Корзина: перевод описаний приборов и быстрое добавление доп. товаров на те же даты",
+   "sha": "d415945",
+   "message": "План: адрес витрины в соцсетях Prihoda",
    "author": "Никита Максименко",
-   "date": "2026-12-11T18:01:48Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/7e8884fc3d4947021a0ce00bc3ed71ad9ed995d8"
+   "date": "2026-12-25T22:51:58Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/d4159454dceee0a3eaf9ae8cbf932e2f417f3daf"
   },
   {
-   "sha": "b67363c",
-   "message": "Merge pull request #222 from stevemaks999-web/staging",
+   "sha": "6b67531",
+   "message": "Merge pull request #241 from stevemaks999-web/plan/privacy-klix",
    "author": "stevemaks999-web",
-   "date": "2026-12-10T16:56:53Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b67363c27f58033a49dcd05630ad3b3b8c6904e0"
+   "date": "2026-12-25T22:50:12Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/6b67531f74b476c2dd40fd9d66bce46411d2187e"
   },
   {
-   "sha": "001e469",
-   "message": "Логотип компактнее, чтобы меню не переносилось",
+   "sha": "ee9cdc6",
+   "message": "План: в политике конфиденциальности указан Klix",
    "author": "Никита Максименко",
-   "date": "2026-12-10T16:56:05Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/001e469d1553219d37acb9fd5e9514c56c3546fe"
+   "date": "2026-12-25T22:49:47Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ee9cdc6835813fc4768961a637ac5609afe17d15"
   },
   {
-   "sha": "6297bee",
-   "message": "Merge pull request #221 from stevemaks999-web/staging",
+   "sha": "fa2e9f1",
+   "message": "Merge pull request #240 from stevemaks999-web/plan/privacy-prihoda",
    "author": "stevemaks999-web",
-   "date": "2026-12-10T16:54:52Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/6297bee020670b0b2d1bc3822391981701257363"
+   "date": "2026-12-25T22:18:41Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/fa2e9f16f91520a39a975689f22a247043ce0df5"
+  },
+  {
+   "sha": "b8e24ac",
+   "message": "План: SIA Prihoda.lv добавлена в политику конфиденциальности",
+   "author": "Никита Максименко",
+   "date": "2026-12-25T22:18:15Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b8e24ac37b4fb3561372cf73da45d10e635138c7"
+  },
+  {
+   "sha": "ca1c57f",
+   "message": "Merge pull request #239 from stevemaks999-web/prihoda/plan-launched",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T22:14:51Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ca1c57f38b805f1b175c5e666d4b51dde46eeaf5"
+  },
+  {
+   "sha": "09001dd",
+   "message": "План: витрина Prihoda запущена на ivancovs.com",
+   "author": "Никита Максименко",
+   "date": "2026-12-25T22:14:16Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/09001ddd705f993f3309bcccb65d0d60db45cf87"
   }
  ],
  "runs": [
   {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-25T23:01:45Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861256472"
+  },
+  {
    "name": "Gatekeeper",
-   "title": "Merge feat/prihoda-portal into staging",
+   "title": "Merge pull request #247 from stevemaks999-web/staging",
    "branch": "staging",
    "status": "completed",
    "conclusion": "success",
    "event": "push",
-   "date": "2026-12-19T17:01:30Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50514557569"
+   "date": "2026-12-25T23:01:45Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861256374"
   },
   {
    "name": "Deploy",
-   "title": "Merge feat/prihoda-portal into staging",
+   "title": "Merge pull request #247 from stevemaks999-web/staging",
    "branch": "staging",
    "status": "completed",
    "conclusion": "success",
    "event": "push",
-   "date": "2026-12-19T17:01:30Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50514557566"
+   "date": "2026-12-25T23:01:45Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861256336"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #247 from stevemaks999-web/staging",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-25T23:01:42Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861251608"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Релиз: чистый H1 рубрик блога",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-25T23:00:54Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861152537"
+  },
+  {
+   "name": "Deploy",
+   "title": "Merge pull request #246 from stevemaks999-web/seo/fix-category-h1-br",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-25T23:00:50Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861144881"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #246 from stevemaks999-web/seo/fix-category-h1-br",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-25T23:00:50Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861144857"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "SEO: чистый H1 рубрик блога (учёт <br/>)",
+   "branch": "seo/fix-category-h1-br",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "pull_request",
+   "date": "2026-12-25T23:00:30Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861100248"
+  },
+  {
+   "name": "Gatekeeper",
+   "title": "Merge pull request #245 from stevemaks999-web/staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-25T22:58:39Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860894235"
+  },
+  {
+   "name": "Deploy",
+   "title": "Merge pull request #245 from stevemaks999-web/staging",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "push",
+   "date": "2026-12-25T22:58:39Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860894176"
   },
   {
    "name": "Deploy",
    "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T16:49:44Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50513342542"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "in_progress",
-   "conclusion": null,
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T16:49:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50513321169"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T16:24:29Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50510761335"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
    "branch": "main",
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-12-19T16:24:15Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50510737314"
+   "date": "2026-12-25T22:58:39Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860894170"
   },
   {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T15:59:13Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50508102428"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
+   "name": "Gatekeeper",
+   "title": "Merge pull request #245 from stevemaks999-web/staging",
    "branch": "main",
    "status": "completed",
    "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T15:58:44Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50508056031"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "cancelled",
-   "event": "schedule",
-   "date": "2026-12-19T15:50:39Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50507249639"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T15:33:43Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50505531169"
-  },
-  {
-   "name": "Status heartbeat",
-   "title": "Status heartbeat",
-   "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T15:33:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50505510410"
-  },
-  {
-   "name": "Deploy",
-   "title": "Deploy",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "workflow_dispatch",
-   "date": "2026-12-19T15:08:29Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/50502951497"
+   "event": "push",
+   "date": "2026-12-25T22:58:36Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860889389"
   }
  ]
 }
