@@ -220,12 +220,12 @@ function ivs_seo_filter_html( $html ) {
 		$html = preg_replace( '#(<p[^>]*>\s*(?:Tel\.nr\.|Тел\.|Tel\.)\s*:\s*)(\+371\s*25553244)(\s*</p>)#iu', '$1<a href="tel:+37125553244">$2</a>$3', $html );
 		$html = preg_replace( '#https?://ivancovs\.com/\?page_id=2869(?:&amp;|&\#038;|&)preview=true#i', 'https://ivancovs.com/eksperta-tehniskais-atbalsts-hvac-sistemu-ekspluatacijai/', $html );
 	}
-	// Рубрики блога в теме Hazel: заменяем английский «Archive for the‘…’ Category» на чистый латышский H1.
+	// Рубрики блога в теме Hazel: заменяем английский «Archive for the<br/>‘…’ Category» на чистый латышский H1.
 	if ( is_category() ) {
 		$cat_name = trim( wp_strip_all_tags( single_cat_title( '', false ) ) );
 		if ( '' !== $cat_name ) {
 			$clean_h1 = $cat_name . ' — raksti par ventilāciju';
-			$html     = preg_replace( '#<h1\b([^>]*)>\s*Archive for the[^<]*Category\s*</h1>#iu', '<h1$1>' . esc_html( $clean_h1 ) . '</h1>', $html, 1 );
+			$html     = preg_replace( '#<h1\b([^>]*)>\s*Archive for the.*?Category\s*</h1>#isu', '<h1$1>' . esc_html( $clean_h1 ) . '</h1>', $html, 1 );
 		}
 	}
 	// Подвал старой темы Hazel: локализуем ссылку на политику конфиденциальности и добавляем «Настройки cookie» (GDPR).
