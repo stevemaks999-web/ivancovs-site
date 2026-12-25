@@ -64,20 +64,20 @@
   "hash": "745ace933befd78c"
  },
  "en__materials__prihoda-recycled": {
-  "date": "2026-12-25",
-  "hash": "813b3b6cebdc8580"
+  "date": "2026-12-26",
+  "hash": "9c739b39f3972df6"
  },
  "en__order": {
   "date": "2026-12-25",
   "hash": "80efd3b1766f7596"
  },
  "en__price": {
-  "date": "2026-12-23",
-  "hash": "4ffd8a39ce1aa2f8"
+  "date": "2026-12-26",
+  "hash": "cba1ddd4c6db13a1"
  },
  "en__prihoda-distributor": {
-  "date": "2026-12-25",
-  "hash": "67b54d454035fd56"
+  "date": "2026-12-26",
+  "hash": "6927d23d7467d2b7"
  },
  "en__products": {
   "date": "2026-12-25",
@@ -96,20 +96,20 @@
   "hash": "f8769ef7229611ef"
  },
  "en__products__supply-ducts": {
-  "date": "2026-12-23",
-  "hash": "89636ea6f10729cc"
+  "date": "2026-12-26",
+  "hash": "0211074f942c17ed"
  },
  "lv__audums-vai-metals": {
-  "date": "2026-12-23",
-  "hash": "cb90744f3a53ee99"
+  "date": "2026-12-26",
+  "hash": "859752d3270856c3"
  },
  "lv__cena": {
   "date": "2026-12-23",
   "hash": "ecbd975405328af0"
  },
  "lv__gaisa-apmaina-telpa": {
-  "date": "2026-12-23",
-  "hash": "781920547026abfb"
+  "date": "2026-12-26",
+  "hash": "a5f2d98e865c91d7"
  },
  "lv__gaisa-vadu-kalkulators": {
   "date": "2026-12-23",
@@ -136,8 +136,8 @@
   "hash": "46a1e81955e54549"
  },
  "lv__materiali__prihoda-recycled": {
-  "date": "2026-12-25",
-  "hash": "8c521ee9686a65a1"
+  "date": "2026-12-26",
+  "hash": "5684d9693d7380b3"
  },
  "lv__materiali__sertifikati": {
   "date": "2026-12-25",
@@ -148,16 +148,16 @@
   "hash": "ded6a6dee5cc8689"
  },
  "lv__pielietojums": {
-  "date": "2026-12-25",
-  "hash": "47efc4df2a45b92e"
+  "date": "2026-12-26",
+  "hash": "41b52af20e56f92b"
  },
  "lv__pielietojums__biroji-horeca-tiras-telpas": {
   "date": "2026-12-25",
   "hash": "32ddb00f583a80c7"
  },
  "lv__pielietojums__noliktavu-ventilacija": {
-  "date": "2026-12-25",
-  "hash": "727023cd664959a8"
+  "date": "2026-12-26",
+  "hash": "da82ed0f152bb0ba"
  },
  "lv__pielietojums__partika-un-saldetavas": {
   "date": "2026-12-25",
@@ -172,24 +172,24 @@
   "hash": "7b58495283b2fc67"
  },
  "lv__prihoda-latvija": {
-  "date": "2026-12-25",
-  "hash": "03653e296f1a9a36"
+  "date": "2026-12-26",
+  "hash": "7376106b93458f9a"
  },
  "lv__produkti": {
   "date": "2026-12-25",
   "hash": "2dc5b5066e526920"
  },
  "lv__produkti__auduma-difuzori-un-sprauslas": {
-  "date": "2026-12-23",
-  "hash": "8ded1e0a6106e05a"
+  "date": "2026-12-26",
+  "hash": "dd83757ddb26978f"
  },
  "lv__produkti__nosuces-un-siltinatie": {
   "date": "2026-12-25",
   "hash": "7a3231ba06055664"
  },
  "lv__produkti__piepludes-gaisa-vadi": {
-  "date": "2026-12-23",
-  "hash": "5b82ae21ce9f3ac2"
+  "date": "2026-12-26",
+  "hash": "885858e5858b14b9"
  },
  "lv__produkti__specialie-moduli": {
   "date": "2026-12-25",
@@ -200,16 +200,16 @@
   "hash": "2fdf471bc4c10552"
  },
  "ru__cena": {
-  "date": "2026-12-23",
-  "hash": "fedb29640ed7a08d"
+  "date": "2026-12-26",
+  "hash": "d139532f1c075b53"
  },
  "ru__home": {
-  "date": "2026-12-25",
-  "hash": "06cbb0331ad066a6"
+  "date": "2026-12-26",
+  "hash": "247d95f7fd578d2c"
  },
  "ru__kalkulyator-vozduhovodov": {
-  "date": "2026-12-23",
-  "hash": "c17ba6d4e3e7cf28"
+  "date": "2026-12-26",
+  "hash": "2d1eedcee873c3bc"
  },
  "ru__materialy": {
   "date": "2026-12-25",
@@ -220,8 +220,8 @@
   "hash": "19bb5dc52fb3a036"
  },
  "ru__materialy__prihoda-recycled": {
-  "date": "2026-12-25",
-  "hash": "274f46b9d9dfa311"
+  "date": "2026-12-26",
+  "hash": "ae25f77315ef4a44"
  },
  "ru__materialy__sertifikaty": {
   "date": "2026-12-25",
@@ -232,12 +232,12 @@
   "hash": "8a87edf9115b9c3c"
  },
  "ru__prihoda-latviya": {
-  "date": "2026-12-25",
-  "hash": "28e168d177928ffc"
+  "date": "2026-12-26",
+  "hash": "f26549b522e474b5"
  },
  "ru__primenenie": {
-  "date": "2026-12-25",
-  "hash": "7236799f3424a913"
+  "date": "2026-12-26",
+  "hash": "f1d1c46481832ed2"
  },
  "ru__primenenie__ofisy-horeca-chistye-pomeshcheniya": {
   "date": "2026-12-25",
@@ -256,8 +256,8 @@
   "hash": "075f72dfa6c795c8"
  },
  "ru__primenenie__ventilyaciya-skladov": {
-  "date": "2026-12-25",
-  "hash": "e88f1b0163d346a8"
+  "date": "2026-12-26",
+  "hash": "7fdd047528455407"
  },
  "ru__produkciya": {
   "date": "2026-12-25",
@@ -280,20 +280,20 @@
   "hash": "84876759b36f33fe"
  },
  "ru__proektirovshchikam": {
-  "date": "2026-12-25",
-  "hash": "1156c0543f137935"
+  "date": "2026-12-26",
+  "hash": "0f1432ce870c0d96"
  },
  "ru__tkan-ili-metall": {
-  "date": "2026-12-23",
-  "hash": "34485f5d331b0e83"
+  "date": "2026-12-26",
+  "hash": "b08741dd6ddc2631"
  },
  "ru__voprosy": {
   "date": "2026-12-25",
   "hash": "f225b50514287c23"
  },
  "ru__vozduhoobmen-pomeshcheniya": {
-  "date": "2026-12-23",
-  "hash": "9a0d5fed7b0eb231"
+  "date": "2026-12-26",
+  "hash": "a6855e50e903a86c"
  },
  "ru__zakazat": {
   "date": "2026-12-25",

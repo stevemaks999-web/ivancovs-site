@@ -806,7 +806,7 @@ Woven from 100% post-consumer recycled PET (REPREVE®). Every square metre reuse
 Modern Grade-A logistics centres, offices, retail and public buildings pursuing BREEAM, LEED or corporate ESG carbon reductions. Available as permeable PMSre (215 g/m²) and non-permeable NMSre (236 g/m²), fire class EN 13501-1 B-s1, d0.
 
 ### Official documents
-- [Prihoda Recycled brochure PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Prihoda-Recycled-EN.pdf)
+- [Prihoda Recycled brochure (prev. ed., warranty is now 20 yrs — see 2025 brochure) PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Prihoda-Recycled-EN.pdf)
 - [EPD 2026 Declaration PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/certificates/EPD-2026.pdf)
 
 ### Complete the system
@@ -1158,7 +1158,7 @@ Swirl, one-way, two-way, corner and perforated. The diffusers fit into suspended
 
 ---
 
-## Supply fabric air ducts: 7 profiles, throw up to 30 m
+## Supply fabric & textile air ducts: throw up to 30 m
 
 URL: __ORIGIN__/en/fabric-air-ducts/products/supply-ducts/
 

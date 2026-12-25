@@ -18,16 +18,21 @@ while ( have_posts() ) :
 	$cats = get_the_terms( get_the_ID(), 'product_cat' );
 	$cat  = ( $cats && ! is_wp_error( $cats ) ) ? $cats[0] : null;
 	$wa_text = sprintf( ivs_t( 'Sveiki! Interesē noma: %s', 'Здравствуйте! Интересует аренда: %s', 'Hello! I am interested in renting: %s' ), get_the_title() );
-	$slug     = get_post_field( 'post_name', get_the_ID() );
-	$rich     = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
-	$h1_name  = function_exists( 'ivs_seo_product_label' ) ? ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) ) : get_the_title();
-	$overview = ! empty( $rich['overview'] ) ? $rich['overview'] : ( has_excerpt() ? get_the_excerpt() : '' );
+	$slug       = get_post_field( 'post_name', get_the_ID() );
+	$rich       = function_exists( 'ivs_product_rich' ) ? ivs_product_rich( $slug ) : array();
+	$kit_task   = function_exists( 'ivs_seo_kit_task_title' ) ? ivs_seo_kit_task_title( get_the_ID() ) : '';
+	$h1_name    = '' !== $kit_task ? $kit_task : ( function_exists( 'ivs_seo_product_label' ) ? ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) ) : get_the_title() );
+	$kit_devs   = '' !== $kit_task ? trim( ivs_seo_name( get_the_title() ) ) : '';
+	$overview   = ! empty( $rich['overview'] ) ? $rich['overview'] : ( has_excerpt() ? get_the_excerpt() : '' );
 	?>
 <div class="wrap">
-	<div class="crumbs"><a href="<?php echo esc_url( home_url( 'lv' === ivs_lang() ? '/' : '/' . ivs_lang() . '/' ) ); ?>"><?php ivs_e( 'Sākums', 'Главная', 'Home' ); ?></a> › <a href="<?php echo esc_url( ivs_lang_url( $shop ) ); ?>"><?php ivs_e( 'Noma', 'Аренда', 'Rental' ); ?></a><?php if ( $cat ) : ?> › <a href="<?php echo esc_url( ivs_lang_url( get_term_link( $cat ) ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?> › <?php the_title(); ?></div>
+	<div class="crumbs"><a href="<?php echo esc_url( home_url( 'lv' === ivs_lang() ? '/' : '/' . ivs_lang() . '/' ) ); ?>"><?php ivs_e( 'Sākums', 'Главная', 'Home' ); ?></a> › <a href="<?php echo esc_url( ivs_lang_url( $shop ) ); ?>"><?php ivs_e( 'Noma', 'Аренда', 'Rental' ); ?></a><?php if ( $cat ) : ?> › <a href="<?php echo esc_url( ivs_lang_url( get_term_link( $cat ) ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?> › <?php echo esc_html( $h1_name ); ?></div>
 	<div class="prod">
 		<div class="ptitle">
 			<h1 style="margin:0"><?php echo esc_html( $h1_name ); ?> <?php ivs_e( 'noma Rīgā', 'аренда в Риге', 'rental in Riga' ); ?></h1>
+			<?php if ( '' !== $kit_devs && $kit_devs !== $h1_name ) : ?>
+				<p class="mut" style="margin:6px 0 0;font-size:15px"><?php ivs_e( 'Komplektā:', 'В комплекте:', 'Included:' ); ?> <?php echo esc_html( $kit_devs ); ?></p>
+			<?php endif; ?>
 		</div>
 		<div class="gal">
 			<div class="ph" style="aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line)"><?php echo $ids ? wp_get_attachment_image( $ids[0], 'large' ) : esc_html( ivs_t( 'foto', 'фото', 'photo' ) ); // phpcs:ignore ?></div>

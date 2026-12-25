@@ -345,6 +345,8 @@ add_action( 'parse_request', function () {
 	$map  = array(
 		'/llms.txt'      => '/assets/llms.txt',
 		'/llms-full.txt' => '/assets/llms-full.txt',
+		'/llms-lv.txt'   => '/assets/llms-lv.txt',
+		'/llms-ru.txt'   => '/assets/llms-ru.txt',
 	);
 	if ( ! isset( $map[ $path ] ) ) {
 		return;
@@ -362,7 +364,106 @@ add_action( 'parse_request', function () {
 	readfile( $file ); // собирается scripts/build_llms.py
 	if ( function_exists( 'prihoda_is_enabled' ) && prihoda_is_enabled() ) {
 		// Витрина Prihoda: отдельное направление и отдельная компания, здесь только указатель на её файл.
-		echo "\n## Separate business direction\n\n- [Prihoda fabric air ducts, Latvia (SIA Prihoda.lv)](" . esc_url_raw( prihoda_origin() . '/auduma-gaisa-vadi/llms.txt' ) . "): Calculation and supply of textile air ducts. Separate company and offer, not part of the instrument rental above.\n";
+		if ( '/llms-lv.txt' === $path ) {
+			echo "\n## Atsevišķs darbības virziens\n\n- [Prihoda auduma gaisa vadi Latvijā (SIA Prihoda.lv)](" . esc_url_raw( prihoda_origin() . '/auduma-gaisa-vadi/llms.txt' ) . "): Tekstila gaisa vadu aprēķins un piegāde. Atsevišķs uzņēmums un piedāvājums, nav daļa no instrumentu nomas.\n";
+		} elseif ( '/llms-ru.txt' === $path ) {
+			echo "\n## Отдельное направление\n\n- [Тканевые воздуховоды Prihoda в Латвии (SIA Prihoda.lv)](" . esc_url_raw( prihoda_origin() . '/auduma-gaisa-vadi/llms.txt' ) . "): Расчёт и поставка текстильных воздуховодов. Отдельная компания и услуга, не входит в аренду приборов.\n";
+		} else {
+			echo "\n## Separate business direction\n\n- [Prihoda fabric air ducts, Latvia (SIA Prihoda.lv)](" . esc_url_raw( prihoda_origin() . '/auduma-gaisa-vadi/llms.txt' ) . "): Calculation and supply of textile air ducts. Separate company and offer, not part of the instrument rental above.\n";
+		}
 	}
 	exit;
 }, 0 );
+
+/* ---------- 11. Контекстная перелинковка из статей блога в каталог аренды и Prihoda ---------- */
+add_filter( 'the_content', function ( $content ) {
+	if ( is_admin() || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$post = get_post();
+	if ( ! $post ) {
+		return $content;
+	}
+	$orig = rtrim( function_exists( 'ivs_seo_fix_host' ) ? ivs_seo_fix_host( home_url( '/' ) ) : home_url( '/' ), '/' );
+	$map  = array(
+		'ieregulesanas-programma'      => array(
+			'title' => 'Noderīgie mērinstrumenti ieregulēšanai (noma Rīgā)',
+			'links' => array(
+				array( 'Balometrs Testo 420 (65 € / 40 € bez PVN)', '/product/testo-420/' ),
+				array( 'Spārnu anemometrs Testo 417 (25 € / 20 €)', '/product/testo-417/' ),
+				array( 'Mikromanometrs Fluke 922 (32 € / 20 €)', '/product/fluke922/' ),
+				array( 'Komplekts «Ventilācijas nodošana PRO»', '/product/ventilacijas-nodosana-ekspluatacija-pro/' ),
+			),
+		),
+		'hermetiskuma-parbaude'        => array(
+			'title' => 'Instrumenti gaisa vadu hermētiskuma testam',
+			'links' => array(
+				array( 'Komplekts «Gaisa vadu noplūžu un spiediena tests»', '/product/gaisa-vadu-nopluzu-un-spiediena-tests/' ),
+				array( 'Dūmu ģenerators TELESIN C40 (12 € / 6 €)', '/product/telesin/' ),
+				array( 'Difspiediena mērītājs testo 510i (12 € / 7 €)', '/product/testo-510i/' ),
+			),
+		),
+		'kanalu-tirisana'              => array(
+			'title' => 'Pārbaude pēc kanālu tīrīšanas un alternatīva',
+			'links' => array(
+				array( 'Grozāmais endoskops Anesok (10 € / 5 € bez PVN)', '/product/endoskops/' ),
+				array( 'Mazgājami auduma gaisa vadi Prihoda', '/auduma-gaisa-vadi/' ),
+			),
+		),
+		'ieregulesanas-metodes-izvele' => array(
+			'title' => 'Anemometri un spiediena mērītāji nomā',
+			'links' => array(
+				array( 'Visi anemometri un gaisa plūsmas mērītāji', '/product-category/gaisa-plusma-un-ventilacija/' ),
+				array( 'Testo 440 dP daudzfunkciju mērītājs', '/product/testo-440-dp/' ),
+			),
+		),
+		'logu-insolacijas-piemers'     => array(
+			'title' => 'Pārbaudiet siltuma zudumus ar termokameru',
+			'links' => array(
+				array( 'Termokamera TOOLTOP (15 € / 9 € bez PVN, bez depozīta)', '/product/tooltop/' ),
+				array( 'Termohigrometrs testo 605i (12 € / 7 €)', '/product/testo-605i/' ),
+			),
+		),
+		'izmereniya-po-iso-7730'       => array(
+			'title' => 'Приборы для замеров микроклимата по ISO 7730 (аренда в Риге)',
+			'links' => array(
+				array( 'Зонд сквозняков Swema 03+ (50 € / 30 € без PVN)', '/ru/pribor/swema-03/' ),
+				array( 'Комплект «Комфортный микроклимат и сквозняки»', '/ru/pribor/komforta-mikroklimats-un-caurvejs/' ),
+				array( 'Измеритель CO₂ Testo 535 (22 € / 14 €)', '/ru/pribor/testo-535/' ),
+			),
+		),
+		'izmerenie-metodom-k-faktor'   => array(
+			'title' => 'Приборы для замеров расхода методом K-фактора',
+			'links' => array(
+				array( 'Микроманометр Fluke 922 с трубкой Пито (32 € / 20 €)', '/ru/pribor/fluke922/' ),
+				array( 'Дифманометр testo 510i (12 € / 7 €)', '/ru/pribor/testo-510i/' ),
+				array( 'Анемометры и балометры в Риге', '/ru/kategoriya/gaisa-plusma-un-ventilacija/' ),
+			),
+		),
+		'nosuce-dzivokli'              => array(
+			'title' => 'Приборы для проверки вытяжки и тяги в квартире',
+			'links' => array(
+				array( 'Термоанемометр testo 405i (14 € / 8 € без PVN)', '/ru/pribor/testo-405i/' ),
+				array( 'Генератор дыма TELESIN C40 (12 € / 6 €)', '/ru/pribor/telesin/' ),
+			),
+		),
+		'aeracija'                     => array(
+			'title' => 'Приборы для замера перепада давления в зданиях',
+			'links' => array(
+				array( 'Все манометры и дифманометры в аренду', '/ru/kategoriya/spiediens/' ),
+				array( 'Тканевые воздуховоды Prihoda для складов и цехов', '/ru/tkanevye-vozduhovody/' ),
+			),
+		),
+	);
+	if ( ! isset( $map[ $post->post_name ] ) ) {
+		return $content;
+	}
+	$cfg = $map[ $post->post_name ];
+	$box = '<aside class="ivs-post-cta" style="margin:28px 0;padding:18px 20px;border:1px solid #d7e2ee;border-left:4px solid #0b6bcb;border-radius:8px;background:#f5f9fd">';
+	$box .= '<p style="margin:0 0 10px;font-weight:700;color:#0f1b2d">' . esc_html( $cfg['title'] ) . '</p><ul style="margin:0;padding-left:18px">';
+	foreach ( $cfg['links'] as $lk ) {
+		$box .= '<li style="margin:4px 0"><a href="' . esc_url( $orig . $lk[1] ) . '">' . esc_html( $lk[0] ) . '</a></li>';
+	}
+	$box .= '</ul></aside>';
+	return $content . $box;
+}, 20 );

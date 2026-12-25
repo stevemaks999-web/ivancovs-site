@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_COMPACT = ROOT / "src/wp-content/themes/ivancovs/assets/llms.txt"
 OUT_FULL = ROOT / "src/wp-content/themes/ivancovs/assets/llms-full.txt"
+OUT_LV = ROOT / "src/wp-content/themes/ivancovs/assets/llms-lv.txt"
+OUT_RU = ROOT / "src/wp-content/themes/ivancovs/assets/llms-ru.txt"
 BASE = "https://ivancovs.com"
 
 
@@ -150,20 +152,38 @@ def parse_product_sections(page: str):
     return what_for, tech_data, where_used, faqs
 
 
-def pricing_line(day: str, nxt: str, week: str, month: str, deposit: str) -> str:
+def pricing_line(day: str, nxt: str, week: str, month: str, deposit: str, lang: str = "en") -> str:
     """Цены без PVN и с PVN 21%: первый день, каждый следующий, залог. Сутки календарные."""
+    def fmt_eur(v: str) -> str:
+        try:
+            f = float(v)
+            return str(int(f)) if f.is_integer() else f"{f:.2f}"
+        except Exception:
+            return v
+
     def with_vat(v: str) -> str:
         try:
             f = round(float(v) * 1.21, 2)
-            return f"{f:.2f}".rstrip("0").rstrip(".")
+            return str(int(f)) if f.is_integer() else f"{f:.2f}"
         except Exception:
             return ""
+
+    d_ex, d_in = fmt_eur(day), with_vat(day)
+    n_ex, n_in = fmt_eur(nxt), with_vat(nxt)
+    if lang == "lv":
+        head = f"{d_ex} € 1. diena ({d_in} € ar PVN), tālāk {n_ex} €/diena ({n_in} € ar PVN)" if nxt and nxt != day else f"{d_ex} €/diena ({d_in} € ar PVN)"
+        dep = f"kartes depozīts {fmt_eur(deposit)} €" if deposit and deposit != "0" else "bez depozīta"
+        return f"{head}; {dep}."
+    if lang == "ru":
+        head = f"{d_ex} € 1-е сутки ({d_in} € с PVN), далее {n_ex} €/сутки ({n_in} € с PVN)" if nxt and nxt != day else f"{d_ex} €/сутки ({d_in} € с PVN)"
+        dep = f"залог картой {fmt_eur(deposit)} €" if deposit and deposit != "0" else "без залога"
+        return f"{head}; {dep}."
     if nxt and nxt != day:
-        head = f"{day} EUR 1st day ({with_vat(day)} EUR incl. VAT), then {nxt} EUR each next day ({with_vat(nxt)} EUR incl. VAT)"
+        head = f"{d_ex} EUR 1st day ({d_in} EUR incl. VAT), then {n_ex} EUR each next day ({n_in} EUR incl. VAT)"
     else:
-        head = f"{day} EUR/day ({with_vat(day)} EUR incl. VAT)"
+        head = f"{d_ex} EUR/day ({d_in} EUR incl. VAT)"
     if deposit and deposit != "0":
-        dep_str = f"card deposit {deposit} EUR"
+        dep_str = f"card deposit {fmt_eur(deposit)} EUR"
     else:
         dep_str = "no deposit"
     return f"{head}; {dep_str}. Prices shown excl. and incl. 21% VAT."
@@ -190,6 +210,7 @@ def main():
     cats = {}
     kits = []
 
+    rich_all = json.loads((ROOT / "src/wp-content/themes/ivancovs/data/product-seo-rich.json").read_text(encoding="utf-8"))
     for lv_u in lv_urls:
         slug = lv_u.rstrip("/").split("/")[-1]
         en_u = f"{BASE}/en/instrument/{slug}/"
@@ -208,6 +229,7 @@ def main():
             kit_title = kit_en.get(slug, en_devs)
             cap = kit_cap.get(slug, "") or what_for
             kits.append({
+                "slug": slug,
                 "title": kit_title,
                 "devices": en_devs,
                 "url": en_u,
@@ -234,6 +256,7 @@ def main():
         dep_val = book["deposit"] if book["deposit"] != "" else (fmt_num(row.get("Meta: _ivs_deposit", "")) or "0")
 
         cats.setdefault(cat, []).append({
+            "slug": slug,
             "sku": row.get("SKU", ""),
             "name": row["Name"],
             "url": en_u,
@@ -312,6 +335,26 @@ def main():
         f"- [Katalogs, latviešu]({BASE}/noma/): Visi mērinstrumenti un komplekti ar cenām Rīgā.",
         f"- [Каталог, русский]({BASE}/ru/arenda/): Аренда измерительных приборов и комплектов в Риге.",
         f"- [Full Technical Specs & FAQ (llms-full.txt)]({BASE}/llms-full.txt): Complete technical data, rental set contents, usage scenarios, and FAQs.",
+        f"- [Latvian version (llms-lv.txt)]({BASE}/llms-lv.txt): Mērinstrumentu noma Rīgā — cenas, kategorijas un biežākie jautājumi latviski.",
+        f"- [Russian version (llms-ru.txt)]({BASE}/llms-ru.txt): Аренда и прокат приборов в Риге — цены, категории и ответы по-русски.",
+        "",
+        "## Quick Answers & Multilingual Terms (EN / LV / RU)\n",
+        "- **How much is thermal camera rental in Riga?** TOOLTOP thermal camera: 15 EUR 1st day (18.15 EUR incl. VAT), 9 EUR each next day (10.89 EUR incl. VAT), no deposit. Pick-up: Lastādijas iela 32, Rīga, daily 09:00–18:00.",
+        "- **How much is anemometer / airflow hood rental in Riga?** From 8 EUR / 5 EUR (BTMETER BT-8806) and 12 EUR / 7 EUR (testo 410i); Testo 417: 25 EUR / 20 EUR; Fluke 922: 32 EUR / 20 EUR; Testo 420 flow hood: 65 EUR / 40 EUR excl. VAT.",
+        "- **How much is CO₂ meter rental in Riga?** Testo 535: 22 EUR 1st day (26.62 EUR incl. VAT), 14 EUR each next day (16.94 EUR incl. VAT), refundable card deposit 75 EUR.",
+        "- **How to book and pay?** Instant online booking without double bookings; online payment via Klix (card, Apple Pay, Google Pay, LV/LT/EE banks) or card/transfer at pick-up. Cash is not accepted.",
+        "",
+        "| English | Latviešu | Русский |",
+        "|---|---|---|",
+        "| measuring instrument rental | mērinstrumentu noma, instrumentu īre | аренда и прокат измерительных приборов |",
+        "| thermal camera | termokamera, termovizors | тепловизор |",
+        "| anemometer, flow hood | anemometrs, balometrs | анемометр, балометр |",
+        "| CO₂ meter | CO₂ (CO2) mērītājs, gaisa kvalitātes mērītājs | измеритель CO₂, анализатор воздуха |",
+        "| borescope, inspection camera | endoskops, inspekcijas kamera | видеоэндоскоп, эндоскоп |",
+        "| moisture meter | mitruma mērītājs, termohigrometrs | влагомер, термогигрометр |",
+        "| gas detector, smoke machine | gāzes detektors, dūmu ģenerators | газоанализатор, генератор дыма / дым-машина |",
+        "| sound level meter, lux meter | trokšņu / decibelu mērītājs, luksmetrs | шумомер, люксметр |",
+        "| paint thickness gauge, vibrometer | krāsas biezuma mērītājs, vibrometrs | толщиномер краски, виброметр |",
         "",
         "## Categories\n",
     ]
@@ -420,7 +463,83 @@ def main():
 
     F += L[L.index("## Training & Technical Articles\n") :]
     OUT_FULL.write_text("\n".join(F) + "\n", encoding="utf-8")
-    print(f"wrote {OUT_COMPACT} ({OUT_COMPACT.stat().st_size} bytes) and {OUT_FULL} ({OUT_FULL.stat().st_size} bytes): {n} instruments, {len(kits)} kits, {len(cat_pages)} categories, {len(training_pages)} training, {len(blog_posts)} blog posts")
+
+    # 6. Build concise localized LV and RU llms files (same live prices, zero fabricated claims)
+    def build_local(lang: str) -> str:
+        kit_php = (ROOT / "src/wp-content/themes/ivancovs/inc/kit-titles.php").read_text(encoding="utf-8")
+        titles_blk = kit_php.split("function ivs_kit_device_titles()")[0]
+        kit_map = {}
+        for lv_t, ru_t, en_t in re.findall(r"'([^']+)'\s*=>\s*array\(\s*'([^']+)',\s*'([^']+)'\s*\)", titles_blk):
+            kit_map[norm_lv_slug(lv_t)] = {"lv": lv_t, "ru": ru_t, "en": en_t}
+        cap_blk = kit_php.split("function ivs_kit_captions()")[1].split("function ivs_kit_key(")[0]
+        cap_map = {}
+        for lv_t, ru_c, en_c, lv_c in re.findall(r"'([^']+)'\s*=>\s*array\(\s*'([^']+)',\s*'([^']+)',\s*'([^']+)'\s*\)", cap_blk):
+            cap_map[norm_lv_slug(lv_t)] = {"ru": ru_c, "en": en_c, "lv": lv_c}
+
+        prod_pfx = "/product/" if lang == "lv" else "/ru/pribor/"
+        cat_url = f"{BASE}/noma/" if lang == "lv" else f"{BASE}/ru/arenda/"
+        if lang == "lv":
+            out = [
+                "# IVANCOVS: mērinstrumentu noma un instrumentu īre Rīgā, Latvijā\n",
+                "> IVANCOVS (SIA \"Delumix\", reģ. nr. LV40203480127) iznomā profesionālus mērinstrumentus un gatavus komplektus Rīgā, Lastādijas ielā 32 — katru dienu 9:00–18:00 (ieskaitot brīvdienas). Cenas redzamas bez PVN un ar PVN 21 %, tiešsaistes rezervācija un apmaksa ar Klix.\n",
+                "## Galvenie nosacījumi un kontakti\n",
+                "- **Saņemšana un atgriešana:** Lastādijas iela 32, Rīga, LV-1050, katru dienu 09:00–18:00. Atgriežot līdz 12:00, atgriešanas diena netiek skaitīta; 12:00–18:00 skaitās papildu diena.",
+                "- **Kontakti:** +371 25553244 (tālrunis, WhatsApp, Telegram) | dmitrijs@ivancovs.com.",
+                "- **Apmaksa:** tiešsaistē ar Klix (AS Citadele banka: karte, Apple Pay, Google Pay, LV/LT/EE internetbankas) vai uz vietas ar karti / pārskaitījumu. **Skaidrā naudā nepieņemam.**",
+                "- **Drošības nauda:** 15 % (maks. 200 €) tikai instrumentiem no 500 € iegādes vērtības; maksā ar karti saņemot, atmaksā uz karti pēc atgriešanas.",
+                "- **Speciālists:** Mg.sc.ing. Dmitrijs Ivancovs — 25 gadu pieredze ventilācijas ieregulēšanā, auditos un ekspertīzēs (būveksperta sertifikāts Nr. 6-00205, būvuzraudzības Nr. 4-06068).",
+                f"- **Katalogs:** [Visi {n} instrumenti un {len(kits)} komplekti]({cat_url}) | [Angļu pilnā versija (llms-full.txt)]({BASE}/llms-full.txt)",
+                "",
+                "## Ātrās atbildes\n",
+                "- **Cik maksā termokameras (termovizora) noma Rīgā?** TOOLTOP: 15 € 1. diena (18.15 € ar PVN), 9 € katra nākamā diena (10.89 € ar PVN), bez depozīta.",
+                "- **Cik maksā anemometra vai balometra noma?** No 8 € / 5 € (BTMETER BT-8806) un 12 € / 7 € (testo 410i); Testo 417 — 25 € / 20 €; Fluke 922 — 32 € / 20 €; Testo 420 — 65 € / 40 € bez PVN.",
+                "- **Cik maksā CO₂ (CO2) mērītāja noma?** Testo 535: 22 € / 14 € bez PVN (26.62 € / 16.94 € ar PVN), kartes depozīts 75 €.",
+                "",
+                "## Instrumenti pēc kategorijas\n",
+            ]
+        else:
+            out = [
+                "# IVANCOVS: аренда и прокат измерительных приборов в Риге, Латвия\n",
+                "> IVANCOVS (SIA \"Delumix\", рег. № LV40203480127) сдаёт в аренду профессиональные измерительные приборы и готовые комплекты в Риге (Lastādijas iela 32) ежедневно с 9:00 до 18:00. Цены указаны без PVN и с PVN 21 %, онлайн-бронь и оплата через Klix.\n",
+                "## Основные условия и контакты\n",
+                "- **Выдача и возврат:** Lastādijas iela 32, Рига, LV-1050, ежедневно 09:00–18:00. Возврат до 12:00 не считается дополнительными сутками; с 12:00 до 18:00 — дополнительные сутки.",
+                "- **Контакты:** +371 25553244 (телефон, WhatsApp, Telegram) | dmitrijs@ivancovs.com.",
+                "- **Оплата:** онлайн через Klix (AS Citadele banka: карта, Apple Pay, Google Pay, интернет-банки Балтии) или картой / переводом при выдаче. **Наличные не принимаются.**",
+                "- **Залог:** 15 % (макс. 200 €) только для приборов стоимостью от 500 €; вносится картой при выдаче и возвращается на карту после осмотра.",
+                "- **Специалист:** Mg.sc.ing. Дмитрий Иванцов — 25 лет опыта в наладке, аудите и экспертизе вентиляции (сертификат стройэксперта № 6-00205, стройнадзора № 4-06068).",
+                f"- **Каталог:** [Все {n} приборов и {len(kits)} комплектов]({cat_url}) | [Полная база EN (llms-full.txt)]({BASE}/llms-full.txt)",
+                "",
+                "## Быстрые ответы\n",
+                "- **Сколько стоит аренда тепловизора в Риге?** TOOLTOP: 15 € 1-е сутки (18.15 € с PVN), далее 9 €/сутки (10.89 € с PVN), без залога.",
+                "- **Сколько стоит аренда анемометра и балометра?** От 8 € / 5 € (BTMETER BT-8806) и 12 € / 7 € (testo 410i); Testo 417 — 25 € / 20 €; Fluke 922 — 32 € / 20 €; Testo 420 — 65 € / 40 € без PVN.",
+                "- **Сколько стоит аренда измерителя CO₂?** Testo 535: 22 € / 14 € без PVN (26.62 € / 16.94 € с PVN), залог картой 75 €.",
+                "",
+                "## Приборы по категориям\n",
+            ]
+        for cat in sorted(cats):
+            out.append(f"### {cat}\n")
+            for it in sorted(cats[cat], key=lambda x: x["name"].lower()):
+                rd = rich_all.get(it["slug"], {}).get(lang, {})
+                label = rd.get("label") or it["name"]
+                overview = rd.get("overview") or it["short"]
+                short_txt = overview.split(". ")[0].rstrip(".") + "." if overview else ""
+                p_str = pricing_line(it["day"], it["next"], "", "", it["deposit"], lang=lang)
+                out.append(f"- [{label}]({BASE}{prod_pfx}{it['slug']}/): {short_txt} {p_str}")
+            out.append("")
+        out.append("## Komplekti\n" if lang == "lv" else "## Готовые комплекты\n")
+        for k in sorted(kits, key=lambda x: x["title"].lower()):
+            kt = kit_map.get(k["slug"], {}).get(lang, k["title"])
+            kc = cap_map.get(k["slug"], {}).get(lang, k["caption"])
+            p_str = pricing_line(k["day"], k["next"], "", "", k["deposit"], lang=lang)
+            out.append(f"- [{kt}]({BASE}{prod_pfx}{k['slug']}/): {kc} {p_str}")
+        out.append("")
+        out.append("## Papildus\n" if lang == "lv" else "## Дополнительно\n")
+        out.append(f"- [EN llms.txt]({BASE}/llms.txt) | [EN llms-full.txt]({BASE}/llms-full.txt) | [Sitemap]({BASE}/sitemap_index.xml)")
+        return "\n".join(out) + "\n"
+
+    OUT_LV.write_text(build_local("lv"), encoding="utf-8")
+    OUT_RU.write_text(build_local("ru"), encoding="utf-8")
+    print(f"wrote {OUT_COMPACT} ({OUT_COMPACT.stat().st_size} bytes), {OUT_LV} ({OUT_LV.stat().st_size} bytes), {OUT_RU} ({OUT_RU.stat().st_size} bytes), and {OUT_FULL} ({OUT_FULL.stat().st_size} bytes): {n} instruments, {len(kits)} kits, {len(cat_pages)} categories, {len(training_pages)} training, {len(blog_posts)} blog posts")
 
 
 if __name__ == "__main__":

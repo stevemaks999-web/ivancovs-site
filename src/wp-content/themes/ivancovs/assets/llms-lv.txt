@@ -1,0 +1,111 @@
+# IVANCOVS: mērinstrumentu noma un instrumentu īre Rīgā, Latvijā
+
+> IVANCOVS (SIA "Delumix", reģ. nr. LV40203480127) iznomā profesionālus mērinstrumentus un gatavus komplektus Rīgā, Lastādijas ielā 32 — katru dienu 9:00–18:00 (ieskaitot brīvdienas). Cenas redzamas bez PVN un ar PVN 21 %, tiešsaistes rezervācija un apmaksa ar Klix.
+
+## Galvenie nosacījumi un kontakti
+
+- **Saņemšana un atgriešana:** Lastādijas iela 32, Rīga, LV-1050, katru dienu 09:00–18:00. Atgriežot līdz 12:00, atgriešanas diena netiek skaitīta; 12:00–18:00 skaitās papildu diena.
+- **Kontakti:** +371 25553244 (tālrunis, WhatsApp, Telegram) | dmitrijs@ivancovs.com.
+- **Apmaksa:** tiešsaistē ar Klix (AS Citadele banka: karte, Apple Pay, Google Pay, LV/LT/EE internetbankas) vai uz vietas ar karti / pārskaitījumu. **Skaidrā naudā nepieņemam.**
+- **Drošības nauda:** 15 % (maks. 200 €) tikai instrumentiem no 500 € iegādes vērtības; maksā ar karti saņemot, atmaksā uz karti pēc atgriešanas.
+- **Speciālists:** Mg.sc.ing. Dmitrijs Ivancovs — 25 gadu pieredze ventilācijas ieregulēšanā, auditos un ekspertīzēs (būveksperta sertifikāts Nr. 6-00205, būvuzraudzības Nr. 4-06068).
+- **Katalogs:** [Visi 42 instrumenti un 18 komplekti](https://ivancovs.com/noma/) | [Angļu pilnā versija (llms-full.txt)](https://ivancovs.com/llms-full.txt)
+
+## Ātrās atbildes
+
+- **Cik maksā termokameras (termovizora) noma Rīgā?** TOOLTOP: 15 € 1. diena (18.15 € ar PVN), 9 € katra nākamā diena (10.89 € ar PVN), bez depozīta.
+- **Cik maksā anemometra vai balometra noma?** No 8 € / 5 € (BTMETER BT-8806) un 12 € / 7 € (testo 410i); Testo 417 — 25 € / 20 €; Fluke 922 — 32 € / 20 €; Testo 420 — 65 € / 40 € bez PVN.
+- **Cik maksā CO₂ (CO2) mērītāja noma?** Testo 535: 22 € / 14 € bez PVN (26.62 € / 16.94 € ar PVN), kartes depozīts 75 €.
+
+## Instrumenti pēc kategorijas
+
+### Airflow and ventilation
+
+- [Kausiņu anemometrs BTMETER BT-8806](https://ivancovs.com/product/btmeter-bt-8806-wm-app/): BTMETER BT-8806-WM-APP ir 360° daudzvirzienu kausiņu anemometrs ar Bluetooth savienojumu vēja ātruma, temperatūras, mitruma, rasas punkta un barometriskā spiediena mērīšanai. 8 € 1. diena (9.68 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [Mikromanometrs Fluke 922](https://ivancovs.com/product/fluke922/): Fluke 922 ir industriāls mikromanometrs un gaisa plūsmas mērītājs ar Pito cauruli darbam lielos ātrumos (1–80 m/s) un putekļainos gaisa vados. 32 € 1. diena (38.72 € ar PVN), tālāk 20 €/diena (24.20 € ar PVN); kartes depozīts 165 €.
+- [Caurvēja zonde Swema 03+](https://ivancovs.com/product/swema-03/): Swema 03+ ir Zviedrijā ražota izotropā (daudzvirzienu) sfēriskā termoanemometra zonde zema gaisa ātruma (0,05–3,00 m/s) un caurvēja riska (Draught Rate) mērīšanai. 50 € 1. diena (60.50 € ar PVN), tālāk 30 €/diena (36.30 € ar PVN); kartes depozīts 120 €.
+- [Termoanemometrs testo 405i](https://ivancovs.com/product/testo-405i/): testo 405i ir bezvadu termoanemometrs (karstās stieples sensors) ar līdz 400 mm izbīdāmu teleskopisku kātu un iegravētu dziļuma skalu. 14 € 1. diena (16.94 € ar PVN), tālāk 8 €/diena (9.68 € ar PVN); bez depozīta.
+- [Viedais anemometrs testo 410i](https://ivancovs.com/product/testo-410i/): testo 410i ir kompakts bezvadu viedais spārnu anemometrs (40 mm spārniņš), kas visus rādījumus pārraida uz viedtālruni vai planšeti caur Bluetooth. 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+- [Spārnu anemometrs Testo 417](https://ivancovs.com/product/testo-417/): Testo 417 ir precīzs 100 mm spārnu anemometrs ātrai gaisa ātruma, tilpuma plūsmas un temperatūras pārbaudei uz pieplūdes un nosūces restēm. 25 € 1. diena (30.25 € ar PVN), tālāk 20 €/diena (24.20 € ar PVN); bez depozīta.
+- [Balometrs Testo 420](https://ivancovs.com/product/testo-420/): Testo 420 ir profesionāls balometrs jeb gaisa tilpuma plūsmas mērīšanas komplekts ar 610×610 mm piltuvi lielām griestu un sienu restēm. 65 € 1. diena (78.65 € ar PVN), tālāk 40 €/diena (48.40 € ar PVN); kartes depozīts 200 €.
+
+### CO₂ and air quality
+
+- [Daļiņu skaitītājs Nohawk NK800](https://ivancovs.com/product/nohawk-nk800/): Nohawk NK800 ir 6 kanālu lāzera putekļu daļiņu skaitītājs (0,3 līdz 10,0 µm) ar iebūvētu sūkni (2,83 l/min) gaisa tīrības un HEPA filtru efektivitātes novērtēšanai. 10 € 1. diena (12.10 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); kartes depozīts 150 €.
+- [Daļiņu skaitītājs ar printeri HZ-011-C](https://ivancovs.com/product/quality-monitor-hz-011-c/): Quality Monitor HZ-011-C (SISCO PC-HZ011C) ir 6 kanālu lāzera putekļu daļiņu skaitītājs (0,3–10 µm) ar iebūvētu termoprinteri un automātisku ISO 14644 un GMP tīrības klašu aprēķinu. 35 € 1. diena (42.35 € ar PVN), tālāk 22 €/diena (26.62 € ar PVN); kartes depozīts 195 €.
+- [CO₂ mērītājs Testo 535](https://ivancovs.com/product/testo-535/): Testo 535 ir profesionāls digitālais CO₂ mērītājs ar augstas precizitātes 2-kanālu NDIR infrasarkano sensoru ilgstošai un uzticamai iekštelpu gaisa kvalitātes pārbaudei. 22 € 1. diena (26.62 € ar PVN), tālāk 14 €/diena (16.94 € ar PVN); kartes depozīts 75 €.
+
+### Gases and smoke
+
+- [Dūmu ģenerators NSF-150ADMX](https://ivancovs.com/product/nsf-150admx/): Eurolite NSF-150ADMX ir jaudīgs 1500 W dūmu ģenerators ar 2,5 litru tvertni un 4–5 metru dūmu strūklu. 18 € 1. diena (21.78 € ar PVN), tālāk 10 €/diena (12.10 € ar PVN); bez depozīta.
+- [4 gāzu detektors Bosean BH-4S](https://ivancovs.com/product/portable-4-gas-detector/): Bosean BH-4S ir pārnēsājams 4 gāzu drošības detektors, kas vienlaikus nepārtraukti mēra sprādzienbīstamās deggāzes (0–100% LEL), skābekli (O₂ 0–30%), oglekļa monoksīdu jeb tvana gāzi (CO 0–1000 ppm) un sērūdeņradi (H₂S 0–100 ppm). 12 € 1. diena (14.52 € ar PVN), tālāk 6 €/diena (7.26 € ar PVN); bez depozīta.
+- [Dūmu ģenerators TELESIN](https://ivancovs.com/product/telesin/): TELESIN C40 ir kompakts bezvadu 40 W dūmu ģenerators gaisa plūsmas virziena, vilkmes un spraugu noplūžu vizualizēšanai. 12 € 1. diena (14.52 € ar PVN), tālāk 6 €/diena (7.26 € ar PVN); bez depozīta.
+
+### Pressure
+
+- [Difmanometrs DR-S220](https://ivancovs.com/product/dr-s220/): Meokon DR-S220 (MD-S220) ir digitāls mikrodiferenciālā spiediena mērītājs ar lielu 4-ciparu LCD ekrānu un IP65 putekļu un mitruma aizsardzību. 10 € 1. diena (12.10 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [Mikromanometrs Manometer GT5101](https://ivancovs.com/product/manometer-gt5101/): Benetech GT5101 ir īpaši jutīgs mikromanometrs šaurā diapazonā (±500 Pa) ar augstu 0,1 Pa izšķirtspēju. 9 € 1. diena (10.89 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [Spiediena mērītājs Testo 440 dP](https://ivancovs.com/product/testo-440-dp/): Testo 440 dP ir universāls daudzfunkcionālais mērinstruments HVAC speciālistiem ar iebūvētu diferenciālā spiediena sensoru (-150…+150 hPa). 35 € 1. diena (42.35 € ar PVN), tālāk 20 €/diena (24.20 € ar PVN); kartes depozīts 90 €.
+- [Difspiediena mērītājs testo 510i](https://ivancovs.com/product/testo-510i/): testo 510i ir precīzs bezvadu diferenciālā spiediena mērītājs ar magnētu uz korpusa fiksēšanai pie metāla iekārtām un gaisa vadiem. 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+- [Absolūtais barometrs testo 511](https://ivancovs.com/product/testo-511/): testo 511 ir kabatas izmēra absolūtā spiediena mērītājs un precīzs barometrs (300–1200 hPa). 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+- [Augstspiediena mērītājs testo 549i](https://ivancovs.com/product/testo-549i/): testo 549i ir bezvadu augstspiediena mērītājs (−1…+60 bar), kas pieskrūvējas tieši pie aukstumsistēmas vai siltumsūkņa servisa vārsta bez šļūtenēm. 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+
+### Sound, light, electricity
+
+- [Spēka mērītājs AL-NK-200](https://ivancovs.com/product/al-nk-200/): AL-NK-200 ir izturīgs mehāniskais spēka mērītājs (dinamometrs) līdz 200 N (apm. 10 € 1. diena (12.10 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [EMF starojuma detektors FNIRSI ERD-10](https://ivancovs.com/product/fnirsi-erd-10/): FNIRSI ERD-10 ir kompakts trīs joslu elektromagnētiskā starojuma (EMF) detektors elektriskā lauka (1–1999 V/m), magnētiskā lauka (0,01–99,99 µT) un radiofrekvenču jaudas (50 Hz–3,5 GHz) indikācijai. 10 € 1. diena (12.10 € ar PVN), tālāk 6 €/diena (7.26 € ar PVN); bez depozīta.
+- [Strāvas spailes ar osciloskopu Hanmatek CO601](https://ivancovs.com/product/hanmatek-co601/): Hanmatek CO601 apvieno True RMS strāvas spailes (līdz 600 A AC/DC) ar iebūvētu digitālo osciloskopu (1 MHz spriegumam, 1 kHz strāvai) un krāsainu 2,8" ekrānu. 15 € 1. diena (18.15 € ar PVN), tālāk 8 €/diena (9.68 € ar PVN); bez depozīta.
+- [Stroboskops un tahometrs HoldPeak](https://ivancovs.com/product/holdpeak/): HoldPeak HP-DT-10S ir stroboskopiskais LED tahometrs bezkontakta apgriezienu mērīšanai no 60 līdz 99 999 RPM. 10 € 1. diena (12.10 € ar PVN), tālāk 6 €/diena (7.26 € ar PVN); bez depozīta.
+- [Lāzera tālmērs Nohawk NP](https://ivancovs.com/product/nohawk-np/): Nohawk NP ir tālas darbības lāzera tālmērs ar 6× optisko palielinājumu un krāsainu skārienekrānu uz korpusa sāniem. 7 € 1. diena (8.47 € ar PVN), tālāk 3 €/diena (3.63 € ar PVN); bez depozīta.
+- [Trokšņu un decibelu mērītājs PCE 318](https://ivancovs.com/product/pce-318/): PCE 318 ir 2. 18 € 1. diena (21.78 € ar PVN), tālāk 10 €/diena (12.10 € ar PVN); bez depozīta.
+- [Strāvas spailes PEAKMETER PM2019A](https://ivancovs.com/product/peakmeter-pm2019a/): PEAKMETER PM2019A ir maiņstrāvas mērītājs ar elastīgu 75 mm Rogovska spoli mērīšanai līdz 3000 A vietās, kur cietās strāvas spailes nevar uzlikt. 7 € 1. diena (8.47 € ar PVN), tālāk 3 €/diena (3.63 € ar PVN); bez depozīta.
+- [Antifrīza refraktometrs RHA-503ATC](https://ivancovs.com/product/refraktometrs/): RHA-503ATC ir optisks refraktometrs ar automātisko temperatūras kompensāciju (ATC) etilēnglikola un propilēnglikola sasalšanas punkta (−50…0 °C), vējstiklu šķidruma un akumulatora elektrolīta blīvuma pārbaudei. 7 € 1. diena (8.47 € ar PVN), tālāk 3 €/diena (3.63 € ar PVN); bez depozīta.
+- [Luksmetrs SK8202](https://ivancovs.com/product/sk8202/): SNAKOL SK8202 ir spektrālais apgaismojuma mērītājs ar kosinusa leņķa korekciju, kas vienlaikus mēra gaismas intensitāti (0,5–300 000 Lux), krāsu temperatūru (2500–8000 K) un krāsu atveides indeksu CRI (20–100 Ra). 7 € 1. diena (8.47 € ar PVN), tālāk 4 €/diena (4.84 € ar PVN); bez depozīta.
+
+### Temperature and humidity
+
+- [Bluetooth reģistrators Freshliance](https://ivancovs.com/product/freshliance/): Freshliance BlueTag TH20 ir profesionāls Bluetooth temperatūras (−30…+70 °C) un mitruma (0–100% RH) datu reģistrators ar atmiņu līdz 65 000 punktiem. 7 € 1. diena (8.47 € ar PVN), tālāk 3 €/diena (3.63 € ar PVN); bez depozīta.
+- [Mitruma mērītājs HOLDPEAK HP-5000T](https://ivancovs.com/product/holdpeak-hp-5000t/): HOLDPEAK HP-5000T ir bezkontakta induktīvais mitruma mērītājs ar sfērisku metāla zondi slēptā mitruma atrašanai 20–40 mm dziļumā bez virsmas urbšanas vai bojāšanas. 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+- [8 kanālu reģistrators HTM208](https://ivancovs.com/product/htm208/): Hantek HTM208 ir 8 kanālu izolēts temperatūras reģistrators ar krāsainu 2,8" ekrānu, kas vienlaikus uzrāda un ieraksta temperatūras līknes astoņos punktos. 14 € 1. diena (16.94 € ar PVN), tālāk 8 €/diena (9.68 € ar PVN); bez depozīta.
+- [4 kanālu termometrs TASI TA612A](https://ivancovs.com/product/tasi-ta612a/): TASI TA612A ir 4 kanālu termopāru termometrs ar datu reģistrāciju līdz 5000 punktiem un tiešu temperatūras starpības (T1−T2, T3−T4) aprēķinu. 10 € 1. diena (12.10 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [Skavu termometrs testo 115i](https://ivancovs.com/product/testo-115i/): testo 115i ir bezvadu skavu termometrs cauruļvadu virsmas temperatūras mērīšanai (Ø 6–35 mm), neatverot sistēmu. 10 € 1. diena (12.10 € ar PVN), tālāk 6 €/diena (7.26 € ar PVN); bez depozīta.
+- [Termohigrometrs testo 605i](https://ivancovs.com/product/testo-605i/): testo 605i ir bezvadu termohigrometra viedzonde ar par 90° lokāmu zondes galvu ērtai ievietošanai ventilācijas kanālos. 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+- [Bezvadu termometrs Testo 915i](https://ivancovs.com/product/testo-915i/): Testo 915i ir bezvadu termometrs ar K-tipa termopāra zondi temperatūras mērīšanai gaisā, šķidrumos un grūti pieejamās vietās no −50 līdz +400 °C. 10 € 1. diena (12.10 € ar PVN), tālāk 6 €/diena (7.26 € ar PVN); bez depozīta.
+
+### Thermal cameras and endoscopes
+
+- [Grozāms endoskops Anesok](https://ivancovs.com/product/endoskops/): Anesok artikulējošais endoskops ar divos virzienos par 180° mehāniski grozāmu 1080P kameras galvu ļauj ieskatīties tur, kur parasts endoskops atduras pret sienu. 10 € 1. diena (12.10 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [Termokamera TOOLTOP](https://ivancovs.com/product/tooltop/): TOOLTOP ir kompakta mobilā termokamera ar USB Type-C pieslēgvietu Android viedtālrunim vai planšetei (−20…+550 °C, 25 Hz video). 15 € 1. diena (18.15 € ar PVN), tālāk 9 €/diena (10.89 € ar PVN); bez depozīta.
+
+### Thickness, vibration, ultrasound
+
+- [Ultraskaņas biezuma mērītājs GM100](https://ivancovs.com/product/gm100-thickness-gauge-ultrasonic/): Benetech GM100 ir ultraskaņas materiālu biezuma mērītājs tērauda, vara, alumīnija, čuguna, stikla un PVC sieniņu mērīšanai (1,2–225 mm tēraudam) no vienas puses. 12 € 1. diena (14.52 € ar PVN), tālāk 7 €/diena (8.47 € ar PVN); bez depozīta.
+- [Krāsas biezuma mērītājs NK-200](https://ivancovs.com/product/nk-200/): Nohawk NK-200 ir digitālais krāsas un aizsargpārklājuma biezuma mērītājs (0–2000 µm) ar automātisku metāla pamatnes atpazīšanu — gan tēraudam (Fe), gan alumīnijam (NFe). 10 € 1. diena (12.10 € ar PVN), tālāk 5 €/diena (6.05 € ar PVN); bez depozīta.
+- [Ultraskaņas plūsmas mērītājs TUF-3000L](https://ivancovs.com/product/tuf-3000l-heat-water-flowmeter/): TUF-3000L (TUF-2000H) ir portatīvs ultraskaņas cauruļvadu plūsmas mērītājs ar pieliekamajiem clamp-on devējiem, kas mēra šķidruma plūsmu caur caurules ārējo sienu bez iegriešanas un sistēmas apturēšanas. 20 € 1. diena (24.20 € ar PVN), tālāk 10 €/diena (12.10 € ar PVN); kartes depozīts 75 €.
+- [Ultraskaņas siltuma skaitītājs TUF-2000B](https://ivancovs.com/product/ultrasonic-transducer/): TUF-2000B (Ultrasonic Transducer) ir pārnēsājams/sienas montāžas ultraskaņas plūsmas un siltumenerģijas (BTU/MWh) skaitītājs ar 2× PT100 temperatūras devējiem. 20 € 1. diena (24.20 € ar PVN), tālāk 10 €/diena (12.10 € ar PVN); kartes depozīts 75 €.
+- [Vibrometrs VM6370](https://ivancovs.com/product/vm6370-vibrometer/): Landtek VM6370 ir pjezoelektriskais vibrācijas mērītājs, kas vienlaikus uz ekrāna parāda visus trīs galvenos vibrācijas parametrus: paātrinājumu (0,1–400 m/s²), svārstību ātrumu True RMS (0,01–400 mm/s) un nobīdi (0,001–4 mm). 15 € 1. diena (18.15 € ar PVN), tālāk 9 €/diena (10.89 € ar PVN); bez depozīta.
+
+## Komplekti
+
+- [Katlu Mājas Hidrauliskā Balansēšana](https://ivancovs.com/product/katlu-majas-hidrauliska-balansesana/): Spiediena starpība, temperatūra, antifrīza pārbaude. 49.50 € 1. diena (59.89 € ar PVN), tālāk 29 €/diena (35.09 € ar PVN); bez depozīta.
+- [Auto Pircēja Super-Check](https://ivancovs.com/product/auto-pirceja-super-check/): Krāsas biezums, apskate ar endoskopu, antifrīza pārbaude. 36 € 1. diena (43.56 € ar PVN), tālāk 22.50 €/diena (27.22 € ar PVN); bez depozīta.
+- [Tīrtelpu & Cleanroom Daļiņu Audits](https://ivancovs.com/product/tirtelpu-cleanroom-dalinu-audits/): Daļiņas gaisā, spiediens un gaisa ātrums. 135 € 1. diena (163.35 € ar PVN), tālāk 81 €/diena (98.01 € ar PVN); kartes depozīts 200 €.
+- [Komforta Mikroklimats un Caurvējš](https://ivancovs.com/product/komforta-mikroklimats-un-caurvejs/): Gaisa ātrums, CO₂, temperatūra un mitrums. 135 € 1. diena (163.35 € ar PVN), tālāk 76.50 €/diena (92.56 € ar PVN); kartes depozīts 195 €.
+- [Gaisa Vadu Noplūžu un Spiediena Tests](https://ivancovs.com/product/gaisa-vadu-nopluzu-un-spiediena-tests/): Spiediens gaisa vados un dūmi noplūžu meklēšanai. 81 € 1. diena (98.01 € ar PVN), tālāk 45 €/diena (54.45 € ar PVN); kartes depozīts 165 €.
+- [Elektromotoru & Gultņu Veselības Tests](https://ivancovs.com/product/elektromotoru-gultnu-veselibas-tests/): Vibrācija, griešanās ātrums un uzsilšana. 76.50 € 1. diena (92.56 € ar PVN), tālāk 45 €/diena (54.45 € ar PVN); bez depozīta.
+- [Dzinēja & Turbīnas Padziļinātā Diagnostika](https://ivancovs.com/product/dzineja-turbinas-padzilinata-diagnostika/): Apskate ar endoskopu, uzsilšana un strāva. 45 € 1. diena (54.45 € ar PVN), tālāk 22.50 €/diena (27.22 € ar PVN); bez depozīta.
+- [Grīdas Ieklāšanas & Mitruma Drošība](https://ivancovs.com/product/gridas-ieklasanas-mitruma-drosiba/): Materiālu mitrums, gaisa temperatūra un mitrums. 31.50 € 1. diena (38.12 € ar PVN), tālāk 18 €/diena (21.78 € ar PVN); bez depozīta.
+- [Mājas Siltuma Zudumu Pilnais Audits](https://ivancovs.com/product/majas-siltuma-zudumu-pilnais-audits/): Termokamera, materiālu mitrums, temperatūra un gaisa mitrums. 58.50 € 1. diena (70.78 € ar PVN), tālāk 31.50 €/diena (38.12 € ar PVN); bez depozīta.
+- [Darba Vides Pilnā Sertifikācija](https://ivancovs.com/product/darba-vides-pilna-sertifikacija/): Apgaismojums, troksnis, CO₂, temperatūra un mitrums. 99 € 1. diena (119.79 € ar PVN), tālāk 54 €/diena (65.34 € ar PVN); kartes depozīts 75 €.
+- [Siltumsūkņu & Chiller Master Kit](https://ivancovs.com/product/siltumsuknu-chiller-master-kit/): Spiediens un temperatūra apkures un aukstuma sistēmās. 72 € 1. diena (87.12 € ar PVN), tālāk 39.50 €/diena (47.80 € ar PVN); bez depozīta.
+- [Cauruļu Noplūžu & Aizsērējumu Detektīvs](https://ivancovs.com/product/caurulu-nopluzu-aizserejumu-detektivs/): Apskate ar endoskopu un termokameru. 36 € 1. diena (43.56 € ar PVN), tālāk 18 €/diena (21.78 € ar PVN); bez depozīta.
+- [Cauruļu Ultraskaņas Plūsmas & Siltuma Audits](https://ivancovs.com/product/caurulu-ultraskanas-plusmas-siltuma-audits/): Plūsma caurulēs bez iegriešanās un sieniņu biezums. 49.50 € 1. diena (59.89 € ar PVN), tālāk 24.50 €/diena (29.64 € ar PVN); kartes depozīts 75 €.
+- [Ventilācijas Ātrā Pārbaude DUO](https://ivancovs.com/product/ventilacijas-atra-parbaude-duo/): Gaisa ātrums un temperatūra. 31.50 € 1. diena (38.12 € ar PVN), tālāk 18 €/diena (21.78 € ar PVN); bez depozīta.
+- [Dūmu Pārbaude & Blower Door Trace](https://ivancovs.com/product/dumu-parbaude-blower-door-trace/): Dūmi un spiediens: telpu un kanālu hermētiskums. 36 € 1. diena (43.56 € ar PVN), tālāk 22.50 €/diena (27.22 € ar PVN); bez depozīta.
+- [Elektrosadales & Jaudas Parametru Audits](https://ivancovs.com/product/elektrosadales-jaudas-parametru-audits/): Strāva, signāla forma un uzsilšana. 40.50 € 1. diena (49 € ar PVN), tālāk 20 €/diena (24.20 € ar PVN); bez depozīta.
+- [Ventilācijas Nodošana Ekspluatācijā PRO](https://ivancovs.com/product/ventilacijas-nodosana-ekspluatacija-pro/): Gaisa plūsma un ātrums, dūmi gaisa kustības redzamībai. 112.50 € 1. diena (136.12 € ar PVN), tālāk 65 €/diena (78.65 € ar PVN); kartes depozīts 200 €.
+- [Aku, Tvertņu un Šahtu Drošības Komplekts](https://ivancovs.com/product/aku-tvertnu-un-sahtu-drosibas-komplekts/): Gāzes (skābeklis, CO, H₂S, degošās) un elektromagnētiskie lauki. 27 € 1. diena (32.67 € ar PVN), tālāk 15.50 €/diena (18.75 € ar PVN); bez depozīta.
+
+## Papildus
+
+- [EN llms.txt](https://ivancovs.com/llms.txt) | [EN llms-full.txt](https://ivancovs.com/llms-full.txt) | [Sitemap](https://ivancovs.com/sitemap_index.xml)

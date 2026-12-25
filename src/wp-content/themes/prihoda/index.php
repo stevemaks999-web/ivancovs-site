@@ -50,7 +50,11 @@ foreach ( $og as $k => $v ) {
 	$head .= '<meta property="' . $k . '" content="' . $v . '">' . "\n"; // значения уже экранированы в самих страницах
 }
 $head .= '<meta name="twitter:card" content="summary_large_image">' . "\n";
-$head .= '<link rel="alternate" type="text/plain" href="' . $origin . '/auduma-gaisa-vadi/llms.txt" title="LLM Context: Prihoda">' . "\n";
+$head .= '<link rel="alternate" type="text/markdown" href="' . $origin . '/auduma-gaisa-vadi/llms.txt" title="LLM Context: Prihoda">' . "\n";
+$llms_full_map = array( 'lv' => 'llms-full-lv.txt', 'ru' => 'llms-full-ru.txt', 'en' => 'llms-full.txt' );
+if ( isset( $llms_full_map[ $lang ] ) ) {
+	$head .= '<link rel="alternate" type="text/markdown" hreflang="' . $lang . '" href="' . $origin . '/auduma-gaisa-vadi/' . $llms_full_map[ $lang ] . '" title="LLM Full Context: Prihoda (' . strtoupper( $lang ) . ')">' . "\n";
+}
 $icon  = get_site_icon_url( 192 );
 if ( $icon ) {
 	$head .= '<link rel="icon" href="' . esc_url( $icon ) . '">' . "\n";

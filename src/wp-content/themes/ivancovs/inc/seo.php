@@ -121,7 +121,10 @@ add_filter( 'pll_rel_hreflang_attributes', function ( $urls ) {
 
 /** Ссылка на машиночитаемый контекст /llms.txt для ИИ-поисковиков (llmstxt.org). */
 add_action( 'wp_head', function () {
-	echo '<link rel="alternate" type="text/markdown" href="' . esc_url( ivs_seo_fix_host( home_url( '/llms.txt' ) ) ) . '" title="LLM Context" />' . "\n";
+	$orig = rtrim( ivs_seo_fix_host( home_url( '/' ) ), '/' );
+	echo '<link rel="alternate" type="text/markdown" href="' . esc_url( $orig . '/llms.txt' ) . '" title="LLM Context (EN)" />' . "\n";
+	echo '<link rel="alternate" type="text/markdown" hreflang="lv" href="' . esc_url( $orig . '/llms-lv.txt' ) . '" title="LLM Context (LV)" />' . "\n";
+	echo '<link rel="alternate" type="text/markdown" hreflang="ru" href="' . esc_url( $orig . '/llms-ru.txt' ) . '" title="LLM Context (RU)" />' . "\n";
 }, 4 );
 
 /** hreflang для каталога: Polylang его не знает, версии лежат на адресах /ru/... и /en/.... */
@@ -169,6 +172,111 @@ function ivs_seo_price( $product ) {
 	return ( '' === $p || (float) $p <= 0 ) ? '' : rtrim( rtrim( number_format( (float) $p, 2, '.', '' ), '0' ), '.' );
 }
 
+/** Локализованные коммерческие заголовки (<title> и <h1>) для всех 13 категорий аренды. */
+function ivs_category_seo_titles() {
+	return array(
+		'gaisa-plusma-un-ventilacija'            => array(
+			'lv' => array( 'Anemometru un gaisa plūsmas mērītāju noma Rīgā', 'Anemometru un gaisa plūsmas mērītāju noma Rīgā' ),
+			'ru' => array( 'Аренда анемометров и балометров в Риге', 'Аренда анемометров и балометров в Риге' ),
+			'en' => array( 'Anemometer & airflow meter rental in Riga', 'Anemometer & airflow meter rental in Riga' ),
+		),
+		'spiediens'                              => array(
+			'lv' => array( 'Manometru un spiediena mērītāju noma Rīgā', 'Manometru un spiediena mērītāju noma Rīgā' ),
+			'ru' => array( 'Аренда манометров и дифманометров в Риге', 'Аренда манометров и дифманометров в Риге' ),
+			'en' => array( 'Manometer & pressure meter rental in Riga', 'Manometer & pressure meter rental in Riga' ),
+		),
+		'temperatura-un-mitrums'                 => array(
+			'lv' => array( 'Mitruma un temperatūras mērītāju noma Rīgā', 'Mitruma un temperatūras mērītāju noma Rīgā' ),
+			'ru' => array( 'Аренда влагомеров и термогигрометров в Риге', 'Аренда влагомеров и термогигрометров в Риге' ),
+			'en' => array( 'Moisture & temperature meter rental in Riga', 'Moisture & temperature meter rental in Riga' ),
+		),
+		'co2-un-gaisa-kvalitate'                 => array(
+			'lv' => array( 'CO₂ un gaisa kvalitātes mērītāju noma Rīgā', 'CO₂ un gaisa kvalitātes mērītāju noma Rīgā' ),
+			'ru' => array( 'Аренда CO₂-метров и счётчиков частиц в Риге', 'Аренда измерителей CO₂ и счётчиков частиц в Риге' ),
+			'en' => array( 'CO₂ & air quality meter rental in Riga', 'CO₂ & air quality meter rental in Riga' ),
+		),
+		'gazes-un-dumi'                          => array(
+			'lv' => array( 'Gāzes detektoru un dūmu ģeneratoru noma Rīgā', 'Gāzes detektoru un dūmu ģeneratoru noma Rīgā' ),
+			'ru' => array( 'Аренда газоанализаторов и дым-машин в Риге', 'Аренда газоанализаторов и генераторов дыма в Риге' ),
+			'en' => array( 'Gas detector & smoke machine rental in Riga', 'Gas detector & smoke machine rental in Riga' ),
+		),
+		'termokameras-un-endoskopi'              => array(
+			'lv' => array( 'Termokameru un endoskopu noma Rīgā', 'Termokameru un endoskopu noma Rīgā' ),
+			'ru' => array( 'Аренда тепловизоров и эндоскопов в Риге', 'Аренда тепловизоров и видеоэндоскопов в Риге' ),
+			'en' => array( 'Thermal camera & borescope rental in Riga', 'Thermal camera & borescope rental in Riga' ),
+		),
+		'biezums-vibracija-ultraskana'           => array(
+			'lv' => array( 'Biezuma, vibrācijas un ultraskaņas mērītāju noma', 'Biezuma, vibrācijas un ultraskaņas mērītāju noma Rīgā' ),
+			'ru' => array( 'Аренда толщиномеров и виброметров в Риге', 'Аренда толщиномеров, виброметров и расходомеров в Риге' ),
+			'en' => array( 'Thickness, vibration & flow meter rental in Riga', 'Thickness, vibration & ultrasonic flow meter rental in Riga' ),
+		),
+		'skana-gaisma-elektriba'                 => array(
+			'lv' => array( 'Trokšņu, gaismas un elektrības mērītāju noma', 'Trokšņu, gaismas un elektrības mērītāju noma Rīgā' ),
+			'ru' => array( 'Аренда шумомеров, люксметров и клещей в Риге', 'Аренда шумомеров, люксметров и электроприборов в Риге' ),
+			'en' => array( 'Sound, lux & electrical meter rental in Riga', 'Sound, lux & electrical meter rental in Riga' ),
+		),
+		'komplekti'                              => array(
+			'lv' => array( 'Mērinstrumentu komplektu noma Rīgā', 'Mērinstrumentu komplektu noma Rīgā' ),
+			'ru' => array( 'Аренда комплектов приборов в Риге', 'Аренда комплектов измерительных приборов в Риге' ),
+			'en' => array( 'Instrument kit rental in Riga', 'Ready-made instrument kit rental in Riga' ),
+		),
+		'ventilacija-un-gaiss'                   => array(
+			'lv' => array( 'Ventilācijas mērījumu komplektu noma Rīgā', 'Ventilācijas un gaisa mērījumu komplektu noma Rīgā' ),
+			'ru' => array( 'Комплекты для проверки вентиляции: аренда в Риге', 'Комплекты для проверки вентиляции и воздуха — аренда в Риге' ),
+			'en' => array( 'Ventilation test kit rental in Riga', 'Ventilation & airflow test kit rental in Riga' ),
+		),
+		'apkure-aukstums-un-siltums'             => array(
+			'lv' => array( 'Apkures un siltuma audita komplektu noma Rīgā', 'Apkures, aukstuma un siltuma komplektu noma Rīgā' ),
+			'ru' => array( 'Комплекты для отопления и тепла: аренда в Риге', 'Комплекты для аудита отопления, холода и тепла — аренда в Риге' ),
+			'en' => array( 'HVAC & heat audit kit rental in Riga', 'Heating, cooling & heat audit kit rental in Riga' ),
+		),
+		'auto-gridas-santehnika-drosiba'         => array(
+			'lv' => array( 'Auto, grīdu un drošības komplektu noma Rīgā', 'Auto, grīdu, santehnikas un drošības komplekti Rīgā' ),
+			'ru' => array( 'Комплекты для авто, полов и труб: аренда в Риге', 'Комплекты для авто, полов, сантехники и безопасности' ),
+			'en' => array( 'Auto, floor & leak test kit rental in Riga', 'Auto, floor, plumbing & safety kit rental in Riga' ),
+		),
+		'sertifikacija-elektriba-un-noliktavas'  => array(
+			'lv' => array( 'Darba vides un elektrosadales komplekti Rīgā', 'Darba vides, elektrības un tīrtelpu komplekti Rīgā' ),
+			'ru' => array( 'Комплекты для аттестации и электрики в Риге', 'Комплекты для аттестации рабочих мест и электрики в Риге' ),
+			'en' => array( 'Workplace, electrical & cleanroom kits in Riga', 'Workplace, electrical & cleanroom test kits in Riga' ),
+		),
+	);
+}
+
+function ivs_category_h1( $term ) {
+	if ( $term instanceof WP_Term ) {
+		$map = ivs_category_seo_titles();
+		$l   = ivs_lang();
+		if ( isset( $map[ $term->slug ][ $l ][1] ) ) {
+			return $map[ $term->slug ][ $l ][1];
+		}
+		return $term->name . ' ' . ivs_t( 'noma Rīgā', 'аренда в Риге', 'rental in Riga' );
+	}
+	return '';
+}
+
+/** Задачное название комплекта (для <title> и <h1> без каннибализации одиночных приборов). */
+function ivs_seo_kit_task_title( $post_id ) {
+	if ( ! $post_id ) {
+		return '';
+	}
+	$is_kit = has_term( 'komplekti', 'product_cat', $post_id ) || ( function_exists( 'ivs_kits_term' ) && ivs_kits_term() && has_term( get_term_children( ivs_kits_term()->term_id, 'product_cat' ), 'product_cat', $post_id ) );
+	if ( ! $is_kit || ! function_exists( 'ivs_kit_titles' ) || ! function_exists( 'ivs_kit_key' ) ) {
+		return '';
+	}
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+	$kmap = ivs_kit_titles();
+	$kkey = ivs_kit_key( $post->post_title );
+	$l    = ivs_lang();
+	if ( isset( $kmap[ $kkey ] ) ) {
+		return ( 'lv' === $l ) ? $kkey : $kmap[ $kkey ][ 'en' === $l ? 1 : 0 ];
+	}
+	return $kkey;
+}
+
 /** Для моделей без родового слова в названии добавляем тип прибора в <title>, <h1> и JSON-LD Product. */
 function ivs_seo_product_label( $slug, $name ) {
 	if ( function_exists( 'ivs_product_rich' ) ) {
@@ -179,15 +287,13 @@ function ivs_seo_product_label( $slug, $name ) {
 	}
 	$map = array(
 		'tooltop'            => array( 'Termokamera TOOLTOP', 'Тепловизор TOOLTOP', 'Thermal camera TOOLTOP' ),
-		'holdpeak'           => array( 'Tahometrs HoldPeak', 'Тахометр HoldPeak', 'Strobe tachometer HoldPeak' ),
+		'holdpeak'           => array( 'Stroboskops un tahometrs HoldPeak', 'Тахометр HoldPeak', 'Strobe tachometer HoldPeak' ),
 		'holdpeak-hp-5000t'  => array( 'Mitruma mērītājs HP-5000T', 'Влагомер HP-5000T', 'Moisture meter HP-5000T' ),
 		'nk-200'             => array( 'Krāsas biezuma mērītājs NK-200', 'Толщиномер краски NK-200', 'Paint thickness gauge NK-200' ),
 		'al-nk-200'          => array( 'Spēka mērītājs AL-NK-200', 'Динамометр AL-NK-200', 'Force gauge AL-NK-200' ),
-		'cgp22c'             => array( 'CO₂ monitors CGP22C', 'Монитор CO₂ CGP22C', 'CO₂ monitor CGP22C' ),
-		'dm502'              => array( 'Gaisa monitors DM502', 'Монитор воздуха DM502', 'Air quality monitor DM502' ),
-		'sk8202'             => array( 'Luksmērs SK8202', 'Люксметр SK8202', 'Lux meter SK8202' ),
-		'pce-318'            => array( 'Trokšņu mērītājs PCE 318', 'Шумомер PCE 318', 'Sound level meter PCE 318' ),
-		'telesin'            => array( 'Dūmu ģenerators TELESIN', 'Дым-генератор TELESIN', 'Smoke machine TELESIN' ),
+		'sk8202'             => array( 'Luksmetrs SK8202', 'Люксметр SK8202', 'Lux meter SK8202' ),
+		'pce-318'            => array( 'Trokšņu un decibelu mērītājs PCE 318', 'Шумомер PCE 318', 'Sound level meter PCE 318' ),
+		'telesin'            => array( 'Dūmu ģenerators TELESIN', 'Генератор дыма TELESIN', 'Smoke machine TELESIN' ),
 		'freshliance'        => array( 'Temperatūras reģistrators Freshliance', 'Логгер Freshliance', 'Temp logger Freshliance' ),
 	);
 	if ( isset( $map[ $slug ] ) ) {
@@ -238,26 +344,26 @@ add_filter( 'wpseo_title', function ( $title ) {
 		return ivs_home_title();
 	}
 	if ( is_singular( 'product' ) ) {
-		$post  = get_post( get_the_ID() );
-		$slug  = $post ? $post->post_name : '';
-		$name  = ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) );
-		$alt   = '';
-		if ( $post && function_exists( 'ivs_kit_titles' ) && function_exists( 'ivs_kit_key' ) ) {
-			$kmap = ivs_kit_titles();
-			$kkey = ivs_kit_key( $post->post_title );
-			if ( isset( $kmap[ $kkey ] ) ) {
-				$alt = ( 'lv' === $l ) ? $kkey : $kmap[ $kkey ][ 'en' === $l ? 1 : 0 ];
-			}
-		}
-		$p     = ivs_seo_price( wc_get_product( get_the_ID() ) );
-		$tail  = ivs_t( ' noma Rīgā', ' аренда в Риге', ' rental in Riga' );
-		$price = $p ? ivs_t( ' no ' . $p . ' €/dienā', ' от ' . $p . ' €/сутки', ' from €' . $p . '/day' ) : '';
+		$post     = get_post( get_the_ID() );
+		$slug     = $post ? $post->post_name : '';
+		$kit_task = ivs_seo_kit_task_title( get_the_ID() );
+		$name     = '' !== $kit_task ? $kit_task : ivs_seo_product_label( $slug, ivs_seo_name( get_the_title() ) );
+		$alt      = $kit_task;
+		$p        = ivs_seo_price( wc_get_product( get_the_ID() ) );
+		$tail     = ivs_t( ' noma Rīgā', ' аренда в Риге', ' rental in Riga' );
+		$price    = $p ? ivs_t( ' no ' . $p . ' €/dienā', ' от ' . $p . ' €/сутки', ' from €' . $p . '/day' ) : '';
 		return ivs_seo_fit_title( $name, $tail, $price, $brand, $alt );
 	}
 	if ( is_post_type_archive( 'product' ) && ! is_tax() ) {
 		return ivs_t( 'Mērinstrumentu noma Rīgā: 42 instrumenti', 'Аренда измерительных приборов в Риге: 42 прибора', 'Measuring instrument rental in Riga: 42 tools' ) . $brand;
 	}
 	if ( is_tax( 'product_cat' ) ) {
+		$term = get_queried_object();
+		$tmap = ivs_category_seo_titles();
+		if ( $term instanceof WP_Term && isset( $tmap[ $term->slug ][ $l ][0] ) ) {
+			$base = $tmap[ $term->slug ][ $l ][0];
+			return mb_strlen( $base . $brand ) <= 60 ? $base . $brand : ivs_seo_cut( $base, 60 );
+		}
 		$cat = ivs_seo_name( single_term_title( '', false ) );
 		return ivs_seo_fit_title( $cat, ivs_t( ' noma Rīgā', ': аренда в Риге', ' rental in Riga' ), '', $brand );
 	}
@@ -312,9 +418,9 @@ add_filter( 'wpseo_metadesc', function ( $desc ) {
 	}
 	if ( is_post_type_archive( 'product' ) && ! is_tax() ) {
 		return ivs_t(
-			'Mērinstrumentu noma Rīgā: termokameras, anemometri, manometri, CO₂ un gāzes detektori. Cena par dienu, rezervācija tiešsaistē.',
-			'Аренда измерительных приборов в Риге: тепловизоры, анемометры, манометры, CO₂ и газоанализаторы. Цена за сутки, бронь онлайн.',
-			'Measuring instrument rental in Riga: thermal cameras, anemometers, manometers, CO₂ and gas detectors. Daily prices, online booking.'
+			'Mērinstrumentu noma un instrumentu īre Rīgā: termokameras, anemometri, manometri, CO₂ un gāzes detektori. Cena bez/ar PVN, broņošana tiešsaistē.',
+			'Аренда и прокат измерительных приборов и инструмента в Риге: тепловизоры, анемометры, манометры, CO₂ и газоанализаторы. Онлайн-бронь, Klix.',
+			'Measuring instrument rental in Riga: thermal cameras, anemometers, manometers, CO₂ and gas detectors. Daily prices, online booking via Klix.'
 		);
 	}
 	if ( is_tax( 'product_cat' ) ) {
@@ -396,20 +502,78 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 	return array_values( array_unique( $ids ) );
 } );
 
-/** Убираем русское «Архивы …» из JSON-LD Yoast на категориях и ставим нормальное фото главной в графе. */
+/** Чистим JSON-LD Yoast: убираем русское «Главная страница», ?page_id=1744, кривой inLanguage и одноэлементные крошки. */
 add_filter( 'wpseo_schema_graph', function ( $graph ) {
 	if ( ! is_array( $graph ) ) {
 		return $graph;
 	}
-	$home_img = content_url( '/themes/ivancovs/assets/dmitrijs.jpg' );
-	foreach ( $graph as &$piece ) {
+	$home_img   = content_url( '/themes/ivancovs/assets/dmitrijs.jpg' );
+	$l          = ivs_lang();
+	$lang_tag   = array( 'lv' => 'lv-LV', 'ru' => 'ru-RU', 'en' => 'en-GB' )[ $l ] ?? 'lv-LV';
+	$home_label = ivs_t( 'Sākums', 'Главная', 'Home' );
+	$shop_label = ivs_t( 'Mērinstrumentu noma', 'Аренда приборов', 'Instrument rental' );
+	$shop_url   = ivs_seo_fix_host( ivs_lang_url( ivs_shop_url(), $l ) );
+	$is_shop    = function_exists( 'is_post_type_archive' ) && is_post_type_archive( 'product' ) && ! is_tax();
+	$is_home    = ivs_is_any_home();
+	$clean_url  = $is_shop ? $shop_url : ( ivs_is_catalog_page() ? ivs_seo_fix_host( ivs_catalog_lang_url( $l ) ) : '' );
+	$shop_id    = 'https://ivancovs.com/?page_id=1744';
+
+	$out = array();
+	foreach ( $graph as $piece ) {
 		if ( ! is_array( $piece ) ) {
+			$out[] = $piece;
 			continue;
+		}
+		$type = $piece['@type'] ?? '';
+		if ( 'BreadcrumbList' === $type ) {
+			if ( $is_home && count( $piece['itemListElement'] ?? array() ) < 2 ) {
+				continue;
+			}
+			if ( ! empty( $piece['itemListElement'] ) && is_array( $piece['itemListElement'] ) ) {
+				foreach ( $piece['itemListElement'] as &$li ) {
+					if ( ! is_array( $li ) ) {
+						continue;
+					}
+					if ( isset( $li['name'] ) && 'Главная страница' === $li['name'] ) {
+						$li['name'] = $home_label;
+					}
+					if ( isset( $li['item'] ) && is_string( $li['item'] ) && false !== strpos( $li['item'], '?page_id=1744' ) ) {
+						$li['item'] = $shop_url;
+						$li['name'] = $shop_label;
+					}
+				}
+				unset( $li );
+			}
+			if ( ! empty( $piece['@id'] ) && is_string( $piece['@id'] ) && false !== strpos( $piece['@id'], $shop_id ) ) {
+				$piece['@id'] = $shop_url . '#breadcrumb';
+			}
 		}
 		if ( isset( $piece['name'] ) && is_string( $piece['name'] ) ) {
 			$piece['name'] = preg_replace( '/^(Архивы|Archives)\s+/iu', '', $piece['name'] );
+			if ( $is_shop && 'WebPage' === $type ) {
+				$piece['name'] = ivs_t( 'Mērinstrumentu noma Rīgā', 'Аренда измерительных приборов в Риге', 'Measuring instrument rental in Riga' ) . ' | IVANCOVS';
+			}
 		}
-		if ( is_front_page() ) {
+		if ( $is_home && 'WebPage' === $type ) {
+			unset( $piece['breadcrumb'] );
+			$piece['inLanguage'] = $lang_tag;
+		}
+		if ( ivs_is_catalog_page() && in_array( $type, array( 'WebPage', 'CollectionPage', 'ImageObject' ), true ) ) {
+			$piece['inLanguage'] = $lang_tag;
+		}
+		if ( $is_shop && 'WebPage' === $type ) {
+			$piece['dateModified'] = gmdate( 'Y-m-d' ) . 'T00:00:00+00:00';
+			$piece['about']        = array( '@id' => 'https://ivancovs.com/#business' );
+		}
+		// Заменяем все ссылки вида ?page_id=1744 на актуальный локализованный URL каталога.
+		if ( $clean_url && is_string( $shop_id ) ) {
+			array_walk_recursive( $piece, function ( &$val ) use ( $shop_id, $shop_url, $clean_url ) {
+				if ( is_string( $val ) && false !== strpos( $val, '?page_id=1744' ) ) {
+					$val = str_replace( $shop_id, $clean_url ? $clean_url : $shop_url, $val );
+				}
+			} );
+		}
+		if ( $is_home ) {
 			if ( isset( $piece['thumbnailUrl'] ) && false !== strpos( (string) $piece['thumbnailUrl'], 'CT-300x131' ) ) {
 				$piece['thumbnailUrl'] = $home_img;
 			}
@@ -418,9 +582,9 @@ add_filter( 'wpseo_schema_graph', function ( $graph ) {
 				$piece['contentUrl'] = $home_img;
 			}
 		}
+		$out[] = $piece;
 	}
-	unset( $piece );
-	return $graph;
+	return $out;
 }, 99 );
 
 /** Реальный бренд производителя прибора для Schema.org Product (для комплектов — IVANCOVS). */
@@ -525,36 +689,93 @@ add_action( 'wp_head', function () {
 		}
 	} elseif ( ivs_is_any_home() ) {
 		$data = array(
-			'@context'                  => 'https://schema.org',
-			'@type'                     => 'LocalBusiness',
-			'@id'                       => 'https://ivancovs.com/#business',
-			'name'                      => 'IVANCOVS',
-			'legalName'                 => 'SIA Delumix',
-			'url'                       => 'https://ivancovs.com/',
-			'telephone'                 => '+37125553244',
-			'email'                     => 'dmitrijs@ivancovs.com',
-			'priceRange'                => '€€',
-			'image'                     => content_url( '/themes/ivancovs/assets/dmitrijs.jpg' ),
-			'address'                   => array(
-				'@type'           => 'PostalAddress',
-				'streetAddress'   => 'Lastādijas iela 32',
-				'addressLocality' => 'Rīga',
-				'postalCode'      => 'LV-1050',
-				'addressCountry'  => 'LV',
+			'@context' => 'https://schema.org',
+			'@graph'   => array(
+				array(
+					'@type'                     => 'LocalBusiness',
+					'@id'                       => 'https://ivancovs.com/#business',
+					'name'                      => 'IVANCOVS',
+					'legalName'                 => 'SIA Delumix',
+					'taxID'                     => 'LV40203480127',
+					'url'                       => 'https://ivancovs.com/',
+					'telephone'                 => '+37125553244',
+					'email'                     => 'dmitrijs@ivancovs.com',
+					'priceRange'                => '€€',
+					'image'                     => content_url( '/themes/ivancovs/assets/dmitrijs.jpg' ),
+					'founder'                   => array( '@id' => 'https://ivancovs.com/#dmitrijs-ivancovs' ),
+					'address'                   => array(
+						'@type'           => 'PostalAddress',
+						'streetAddress'   => 'Lastādijas iela 32',
+						'addressLocality' => 'Rīga',
+						'postalCode'      => 'LV-1050',
+						'addressCountry'  => 'LV',
+					),
+					'openingHoursSpecification' => array(
+						'@type'     => 'OpeningHoursSpecification',
+						'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+						'opens'     => '09:00',
+						'closes'    => '18:00',
+					),
+					'sameAs'                    => array(
+						'https://www.facebook.com/d.ivancovs/',
+						'https://www.instagram.com/d.ivancovs/',
+						'https://www.linkedin.com/in/dmitrijs-ivancovs-099863181/',
+						'https://www.youtube.com/@dmitrijsivancovs7397',
+					),
+					'areaServed'                => array(
+						array( '@type' => 'City', 'name' => 'Rīga' ),
+						array( '@type' => 'Country', 'name' => 'Latvia' ),
+					),
+				),
+				array(
+					'@type'           => 'Person',
+					'@id'             => 'https://ivancovs.com/#dmitrijs-ivancovs',
+					'name'            => 'Dmitrijs Ivancovs',
+					'honorificPrefix' => 'Mg.sc.ing.',
+					'jobTitle'        => ivs_t( 'Ventilācijas inženieris, sertificēts būveksperts (Nr. 6-00205)', 'Инженер по вентиляции, сертифицированный строительный эксперт (№ 6-00205)', 'Ventilation Engineer, Certified Construction Expert (No. 6-00205)' ),
+					'url'             => 'https://ivancovs.com/',
+					'image'           => content_url( '/themes/ivancovs/assets/dmitrijs.jpg' ),
+					'email'           => 'dmitrijs@ivancovs.com',
+					'telephone'       => '+37125553244',
+					'worksFor'        => array( '@id' => 'https://ivancovs.com/#business' ),
+					'sameAs'          => array(
+						'https://www.linkedin.com/in/dmitrijs-ivancovs-099863181/',
+						'https://www.youtube.com/@dmitrijsivancovs7397',
+					),
+					'hasCredential'   => array(
+						array( '@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'certificate', 'name' => 'Latvian construction expert certificate', 'identifier' => '6-00205' ),
+						array( '@type' => 'EducationalOccupationalCredential', 'credentialCategory' => 'certificate', 'name' => 'Construction supervision certificate', 'identifier' => '4-06068' ),
+					),
+				),
 			),
-			'openingHoursSpecification' => array(
-				'@type'     => 'OpeningHoursSpecification',
-				'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
-				'opens'     => '09:00',
-				'closes'    => '18:00',
-			),
-			'sameAs'                    => array(
-				'https://www.facebook.com/d.ivancovs/',
-				'https://www.instagram.com/d.ivancovs/',
-				'https://www.linkedin.com/in/dmitrijs-ivancovs-099863181/',
-				'https://www.youtube.com/@dmitrijsivancovs7397',
-			),
-			'areaServed'                => 'Rīga',
+		);
+	} elseif ( function_exists( 'is_post_type_archive' ) && is_post_type_archive( 'product' ) && ! is_tax() ) {
+		$l        = ivs_lang();
+		$shop_url = ivs_seo_fix_host( ivs_lang_url( ivs_shop_url(), $l ) );
+		$kits     = function_exists( 'ivs_kits_term' ) ? ivs_kits_term() : null;
+		$cats     = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'exclude' => array_filter( array( (int) get_option( 'default_product_cat' ), $kits ? $kits->term_id : 0 ) ) ) );
+		$items    = array();
+		if ( ! is_wp_error( $cats ) ) {
+			foreach ( $cats as $c ) {
+				$tlink = get_term_link( $c );
+				if ( is_wp_error( $tlink ) ) {
+					continue;
+				}
+				$items[] = array(
+					'@type' => 'OfferCatalog',
+					'name'  => $c->name,
+					'url'   => ivs_seo_fix_host( ivs_lang_url( $tlink, $l ) ),
+				);
+			}
+		}
+		$data = array(
+			'@context'        => 'https://schema.org',
+			'@type'           => 'OfferCatalog',
+			'@id'             => $shop_url . '#catalog',
+			'name'            => ivs_t( 'Mērinstrumentu noma Rīgā — katalogs', 'Аренда измерительных приборов в Риге — каталог', 'Measuring instrument rental in Riga — catalog' ),
+			'url'             => $shop_url,
+			'provider'        => array( '@id' => 'https://ivancovs.com/#business' ),
+			'itemListElement' => $items,
 		);
 	}
 	if ( $data ) {
