@@ -384,7 +384,7 @@ add_filter( 'the_content', function ( $content ) {
 	if ( ! $post ) {
 		return $content;
 	}
-	$orig = rtrim( function_exists( 'ivs_seo_fix_host' ) ? ivs_seo_fix_host( home_url( '/' ) ) : home_url( '/' ), '/' );
+	$orig = function_exists( 'ivs_site_origin' ) ? ivs_site_origin() : rtrim( home_url( '/' ), '/' );
 	$map  = array(
 		'ieregulesanas-programma'      => array(
 			'title' => 'Noderīgie mērinstrumenti ieregulēšanai (noma Rīgā)',

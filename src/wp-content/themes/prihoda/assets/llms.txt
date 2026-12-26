@@ -100,6 +100,7 @@ For designers: Air Tailor 2, CFD and Revit support: __ORIGIN__/en/fabric-air-duc
 ## Company
 
 - Legal entity: SIA Prihoda.lv, reg. no. 40203017764
+- Official domain alias: https://prihoda.lv (301 redirect to this catalogue)
 - Address: Lastādijas iela 32, Rīga, LV-1050, Latvia
 - Phone and WhatsApp: +371 25553244
 - E-mail: prihoda@prihoda.lv, dmitrijs@ivancovs.com

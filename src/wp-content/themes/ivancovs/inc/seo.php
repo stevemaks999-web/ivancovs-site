@@ -119,9 +119,18 @@ add_filter( 'pll_rel_hreflang_attributes', function ( $urls ) {
 	return $urls;
 }, 98 );
 
+/** Чистый origin без языкового пути Polylang (home_url('/') на RU/EN даёт /ru/glavnaya/ и /en/home-en/). */
+function ivs_site_origin() {
+	$host = preg_replace( '/[^a-z0-9.-]/i', '', (string) ( $_SERVER['HTTP_HOST'] ?? 'ivancovs.com' ) ); // phpcs:ignore
+	if ( '' === $host ) {
+		$host = 'ivancovs.com';
+	}
+	return ivs_seo_fix_host( 'https://' . $host );
+}
+
 /** Ссылка на машиночитаемый контекст /llms.txt для ИИ-поисковиков (llmstxt.org). */
 add_action( 'wp_head', function () {
-	$orig = rtrim( ivs_seo_fix_host( home_url( '/' ) ), '/' );
+	$orig = ivs_site_origin();
 	echo '<link rel="alternate" type="text/markdown" href="' . esc_url( $orig . '/llms.txt' ) . '" title="LLM Context (EN)" />' . "\n";
 	echo '<link rel="alternate" type="text/markdown" hreflang="lv" href="' . esc_url( $orig . '/llms-lv.txt' ) . '" title="LLM Context (LV)" />' . "\n";
 	echo '<link rel="alternate" type="text/markdown" hreflang="ru" href="' . esc_url( $orig . '/llms-ru.txt' ) . '" title="LLM Context (RU)" />' . "\n";
@@ -890,8 +899,8 @@ add_action( 'wp_head', function () {
 	if ( ! ivs_is_lang_home() ) {
 		return;
 	}
-	$l   = ivs_lang();
-	$root = 'https://' . preg_replace( '/[^a-z0-9.-]/i', '', (string) ( $_SERVER['HTTP_HOST'] ?? 'ivancovs.com' ) ); // phpcs:ignore -- не home_url() и не option home: Polylang подставляет в них адрес языка
+	$l    = ivs_lang();
+	$root = ivs_site_origin();
 	$url  = $root . '/' . $l . '/';
 	$loc  = array( 'ru' => 'ru_RU', 'en' => 'en_GB' );
 	echo '<link rel="canonical" href="' . esc_url( ivs_seo_fix_host( $url ) ) . '" />' . "\n";
