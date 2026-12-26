@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-25T23:17:26Z",
+ "generated_at": "2026-12-26T17:43:28Z",
  "commit": "",
  "branch": "staging",
  "metrics": {
   "period_days": 28,
-  "clicks": 122,
-  "impressions": 2624,
+  "clicks": 121,
+  "impressions": 2622,
   "users": 41,
   "sessions": 81,
   "events": {
@@ -979,15 +979,15 @@
      "text": "В Tag Manager созданы тег Google и 6 тегов событий GA4, контейнер опубликован (версия 2)"
     },
     {
-     "done": false,
-     "text": "Отметить ключевые события в GA4 (бронь, оплата, звонок, WhatsApp) после первых срабатываний"
+     "done": true,
+     "text": "Отметить ключевые события в GA4 (бронь, оплата, звонок, WhatsApp, почта, заявка Prihoda — отмечены 6 из 6)"
     },
     {
      "done": false,
      "text": "Проверить, что цели считаются правильно"
     }
    ],
-   "done": 4,
+   "done": 5,
    "total": 6
   },
   {
@@ -1208,12 +1208,28 @@
      "text": "Витрина Prihoda GEO/семантика (26.12): добавлены ventilācijas difuzori/gaisa difuzors, tekstila gaisa vadi, Spiro/спиро, кратность воздухообмена, расчёт воздуховода, price, LBN 231-15, сужены заголовки хабов, закрыты страницы-сироты, убран дубль RU FAQ, добавлена пометка про 20 лет гарантии к старому PDF Recycled, subjectOf на профиль дистрибьютора и type=\"text/markdown\" для llms.txt"
     },
     {
-     "done": false,
-     "text": "Отправить карту /auduma-gaisa-vadi/sitemap.xml в Search Console и удалить хвост dev.ivancovs.com через Removals"
+     "done": true,
+     "text": "Карта витрины /auduma-gaisa-vadi/sitemap.xml отправлена в Search Console 26.12: Google прочитал 75 страниц, ошибок 0"
+    },
+    {
+     "done": true,
+     "text": "Запрошена индексация 11 главных страниц витрины (LV, RU, EN), дневной лимит Google исчерпан"
     },
     {
      "done": false,
-     "text": "Переключить валюту GA4 с USD на EUR, отметить ключевые события и проверить теги click_email / prihoda_request в GTM"
+     "text": "Проверить, что страницы витрины появились в Google, и запросить индексацию оставшихся важных страниц"
+    },
+    {
+     "done": true,
+     "text": "Удалить хвост dev.ivancovs.com из Google через Removals (запрос на удаление префикса отправлен 26.12.2026)"
+    },
+    {
+     "done": true,
+     "text": "Переключить валюту GA4 с USD на EUR, отметить 6 ключевых событий и опубликовать теги click_email / prihoda_request в GTM (версия 3, 26.12.2026)"
+    },
+    {
+     "done": true,
+     "text": "Подготовлен пакет для внешнего GEO-контура (письмо в Prihoda CZ, Google Business Profile, каталоги building.lv/1188.lv/zl.lv и объявления ss.com) в docs/external-geo-pack.md"
     },
     {
      "done": false,
@@ -1236,11 +1252,46 @@
      "text": "Продажа в других странах не ведётся (только Латвия) — при получении прав вернуться к расширению территорий"
     }
    ],
-   "done": 25,
-   "total": 33
+   "done": 30,
+   "total": 37
   }
  ],
  "pulls": [
+  {
+   "number": 252,
+   "title": "Hotfix: guard ivs_lang_url() на старой теме Hazel",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/252",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 251,
+   "title": "Hotfix: guard ivs_lang_url() на старой теме Hazel",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/251",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 250,
+   "title": "Релиз: GEO, контент и семантика (Спринт 1) — Ivancovs + Prihoda",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/250",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 249,
+   "title": "GEO, контент и семантика (Спринт 1): Ivancovs + Prihoda",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/249",
+   "state": "merged",
+   "checks": "success"
+  },
+  {
+   "number": 248,
+   "title": "План: карта витрины Prihoda отправлена в Search Console",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/248",
+   "state": "merged",
+   "checks": "success"
+  },
   {
    "number": 247,
    "title": "Релиз: чистый H1 рубрик блога",
@@ -1415,41 +1466,6 @@
    "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/221",
    "state": "merged",
    "checks": "success"
-  },
-  {
-   "number": 220,
-   "title": "Телефон: блок правил брони и склонение суток",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/220",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 219,
-   "title": "Телефон: нижняя панель брони",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/219",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 218,
-   "title": "Страница прибора: «Часто берут вместе» под фото",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/218",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 217,
-   "title": "Корзина: ссылка на оформление сохраняет язык",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/217",
-   "state": "merged",
-   "checks": "success"
-  },
-  {
-   "number": 216,
-   "title": "Корзина: название страницы и ссылка оформления на языке сайта",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/pull/216",
-   "state": "merged",
-   "checks": "success"
   }
  ],
  "issues": [
@@ -1467,6 +1483,69 @@
   }
  ],
  "commits": [
+  {
+   "sha": "eae2ee4",
+   "message": "Merge pull request #252 from stevemaks999-web/staging",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T23:23:29Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/eae2ee49bf92999fcd6df4d84608045c30e6ea85"
+  },
+  {
+   "sha": "f15d370",
+   "message": "Merge pull request #251 from stevemaks999-web/fix/seo-guard-ivs-lang-url",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T23:22:41Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/f15d37068f3c7fd07e969021d272b4ca2626d1fe"
+  },
+  {
+   "sha": "25fd25e",
+   "message": "fix: guard ivs_lang_url() in wpseo_schema_graph on legacy Hazel pages",
+   "author": "Никита Максименко",
+   "date": "2026-12-25T23:22:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/25fd25e8eb156bc79c6ebcdec8018199927dfdf3"
+  },
+  {
+   "sha": "a10ae28",
+   "message": "Merge pull request #250 from stevemaks999-web/staging",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T23:21:07Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/a10ae28253b490493a76ac730f916a2b1cdae8db"
+  },
+  {
+   "sha": "33768ef",
+   "message": "Merge pull request #249 from stevemaks999-web/seo/sprint1-geo-content-keywords",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T23:20:16Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/33768ef81b1f3ad1bfc7984dd38bd8056a3f705f"
+  },
+  {
+   "sha": "b1cd83d",
+   "message": "Merge origin/staging into seo/sprint1-geo-content-keywords",
+   "author": "Никита Максименко",
+   "date": "2026-12-25T23:19:39Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b1cd83d2ab66138963325ae04a4e8fa3e3b62e32"
+  },
+  {
+   "sha": "4b03015",
+   "message": "Merge pull request #248 from stevemaks999-web/prihoda/plan-gsc-sitemap",
+   "author": "stevemaks999-web",
+   "date": "2026-12-25T23:19:06Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/4b030158bfed9da98c53f2fbce1c0b551f631b99"
+  },
+  {
+   "sha": "ed13f4e",
+   "message": "GEO, контент и семантика (Спринт 1): Ivancovs + Prihoda",
+   "author": "Никита Максименко",
+   "date": "2026-12-25T23:18:42Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ed13f4e6dcb74a3be5582f408dc66015e26473c1"
+  },
+  {
+   "sha": "8432a5d",
+   "message": "План: карта витрины Prihoda отправлена в Search Console",
+   "author": "Никита Максименко",
+   "date": "2026-12-25T23:18:23Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/8432a5d50b18650acc8aaf0dde72b9c434653edf"
+  },
   {
    "sha": "937e511",
    "message": "Merge pull request #247 from stevemaks999-web/staging",
@@ -1508,191 +1587,128 @@
    "author": "Никита Максименко",
    "date": "2026-12-25T22:57:15Z",
    "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/c03b56d54774213315b6b5c428c123d919210b8d"
-  },
-  {
-   "sha": "73b1e73",
-   "message": "SEO и GEO правки по аудиту 26.12 (Ivancovs + Prihoda)",
-   "author": "Никита Максименко",
-   "date": "2026-12-25T22:55:51Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/73b1e73d99c3e7765c97524ea309c3d401d1a119"
-  },
-  {
-   "sha": "eeae288",
-   "message": "Merge pull request #243 from stevemaks999-web/prihoda/plan-social-links",
-   "author": "stevemaks999-web",
-   "date": "2026-12-25T22:52:31Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/eeae288f734b313df41d95eaa73dce237381cc68"
-  },
-  {
-   "sha": "d415945",
-   "message": "План: адрес витрины в соцсетях Prihoda",
-   "author": "Никита Максименко",
-   "date": "2026-12-25T22:51:58Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/d4159454dceee0a3eaf9ae8cbf932e2f417f3daf"
-  },
-  {
-   "sha": "6b67531",
-   "message": "Merge pull request #241 from stevemaks999-web/plan/privacy-klix",
-   "author": "stevemaks999-web",
-   "date": "2026-12-25T22:50:12Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/6b67531f74b476c2dd40fd9d66bce46411d2187e"
-  },
-  {
-   "sha": "ee9cdc6",
-   "message": "План: в политике конфиденциальности указан Klix",
-   "author": "Никита Максименко",
-   "date": "2026-12-25T22:49:47Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ee9cdc6835813fc4768961a637ac5609afe17d15"
-  },
-  {
-   "sha": "fa2e9f1",
-   "message": "Merge pull request #240 from stevemaks999-web/plan/privacy-prihoda",
-   "author": "stevemaks999-web",
-   "date": "2026-12-25T22:18:41Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/fa2e9f16f91520a39a975689f22a247043ce0df5"
-  },
-  {
-   "sha": "b8e24ac",
-   "message": "План: SIA Prihoda.lv добавлена в политику конфиденциальности",
-   "author": "Никита Максименко",
-   "date": "2026-12-25T22:18:15Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/b8e24ac37b4fb3561372cf73da45d10e635138c7"
-  },
-  {
-   "sha": "ca1c57f",
-   "message": "Merge pull request #239 from stevemaks999-web/prihoda/plan-launched",
-   "author": "stevemaks999-web",
-   "date": "2026-12-25T22:14:51Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/ca1c57f38b805f1b175c5e666d4b51dde46eeaf5"
-  },
-  {
-   "sha": "09001dd",
-   "message": "План: витрина Prihoda запущена на ivancovs.com",
-   "author": "Никита Максименко",
-   "date": "2026-12-25T22:14:16Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/commit/09001ddd705f993f3309bcccb65d0d60db45cf87"
   }
  ],
  "runs": [
   {
    "name": "Deploy",
    "title": "Deploy",
-   "branch": "main",
+   "branch": "staging",
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-12-25T23:01:45Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861256472"
+   "date": "2026-12-26T17:25:54Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51982341289"
   },
   {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #247 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T23:01:45Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861256374"
-  },
-  {
-   "name": "Deploy",
-   "title": "Merge pull request #247 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T23:01:45Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861256336"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #247 from stevemaks999-web/staging",
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
    "branch": "main",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T23:01:42Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861251608"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Релиз: чистый H1 рубрик блога",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-12-25T23:00:54Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861152537"
-  },
-  {
-   "name": "Deploy",
-   "title": "Merge pull request #246 from stevemaks999-web/seo/fix-category-h1-br",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T23:00:50Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861144881"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #246 from stevemaks999-web/seo/fix-category-h1-br",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T23:00:50Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861144857"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "SEO: чистый H1 рубрик блога (учёт <br/>)",
-   "branch": "seo/fix-category-h1-br",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "pull_request",
-   "date": "2026-12-25T23:00:30Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51861100248"
-  },
-  {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #245 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T22:58:39Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860894235"
-  },
-  {
-   "name": "Deploy",
-   "title": "Merge pull request #245 from stevemaks999-web/staging",
-   "branch": "staging",
-   "status": "completed",
-   "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T22:58:39Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860894176"
+   "status": "in_progress",
+   "conclusion": null,
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T17:25:30Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51982294354"
   },
   {
    "name": "Deploy",
    "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T17:00:29Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51979233904"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
    "branch": "main",
    "status": "completed",
    "conclusion": "success",
    "event": "workflow_dispatch",
-   "date": "2026-12-25T22:58:39Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860894170"
+   "date": "2026-12-26T16:59:58Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51979160979"
   },
   {
-   "name": "Gatekeeper",
-   "title": "Merge pull request #245 from stevemaks999-web/staging",
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T16:34:56Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51976188036"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
    "branch": "main",
    "status": "completed",
    "conclusion": "success",
-   "event": "push",
-   "date": "2026-12-25T22:58:36Z",
-   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51860889389"
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T16:34:46Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51976167277"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T16:09:44Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51973109627"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T16:09:32Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51973085513"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T15:44:30Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51970117623"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T15:44:17Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51970093185"
+  },
+  {
+   "name": "Deploy",
+   "title": "Deploy",
+   "branch": "staging",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T15:19:16Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51967150622"
+  },
+  {
+   "name": "Status heartbeat",
+   "title": "Status heartbeat",
+   "branch": "main",
+   "status": "completed",
+   "conclusion": "success",
+   "event": "workflow_dispatch",
+   "date": "2026-12-26T15:19:03Z",
+   "url": "https://github.com/stevemaks999-web/ivancovs-site/actions/runs/51967125645"
   }
  ]
 }
