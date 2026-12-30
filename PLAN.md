@@ -302,6 +302,7 @@
 - [x] Витрина запущена на ivancovs.com 26.12.2026: 75 страниц открываются и доступны для Google
 - [x] Политика конфиденциальности: SIA Prihoda.lv названа рядом с SIA Delumix (заявки с витрины), LV, RU, EN
 - [x] Адрес витрины указан в YouTube и TikTok Prihoda Latvija
+- [x] YouTube Prihoda Latvija: опубликован первый длинный ролик «Ткань или металл» (19:48, латышский, 8 глав), 30.12.2026: https://youtu.be/4ISlLfI02_8
 - [ ] Добавить адрес витрины в Instagram Prihoda Latvija (только в приложении на телефоне)
 - [x] Переадресация prihoda.lv и www.prihoda.lv (301) на витрину /auduma-gaisa-vadi/
 - [x] Витрина Prihoda: синонимы «tekstila gaisa vadi», «текстильные воздуховоды» и «air socks», все заголовки ≤ 60 знаков, FAQPage на всех 75 страницах, чистая разметка крошек и WhatsApp в подвале, отдельная строка карты в robots.txt и изоляция роутера от аренды
