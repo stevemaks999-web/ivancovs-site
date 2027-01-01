@@ -508,6 +508,7 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 			}
 		}
 	}
+	$ids[] = 2085; // /merinstrumenti/ (301 → /noma/)
 	return array_values( array_unique( $ids ) );
 } );
 
@@ -803,6 +804,8 @@ add_action( 'template_redirect', function () {
 		'%d0%b8%d0%b7%d0%bc%d0%b5%d1%80%d0%b5%d0%bd%d0%b8%d1%8f-%d0%bf%d0%be-iso-7730' => '/ru/izmereniya-po-iso-7730/',
 		'%d0%b8%d0%b7%d0%bc%d0%b5%d1%80%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bc%d0%b5%d1%82%d0%be%d0%b4%d0%be%d0%bc-%d0%ba-%d1%84%d0%b0%d0%ba%d1%82%d0%be%d1%80' => '/ru/izmerenie-metodom-k-faktor/',
 		'product-category/co%e2%82%82-un-gaisa-kvalitate' => '/product-category/co2-un-gaisa-kvalitate/',
+		'merinstrumenti'                                  => '/noma/',
+		'product-category/merinstrumenti'                 => '/noma/',
 	);
 	$path = strtolower( trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ) ); // phpcs:ignore
 	if ( isset( $map[ $path ] ) ) {

@@ -385,7 +385,8 @@ def build_graph(p: dict, date: str, about_urls: dict) -> list[dict]:
         page["mainEntity"] = {"@id": ORG_ID}
     graph = [organization(), person(p["lang"], about_urls), page]
     if has_crumbs:
-        graph.append({**old["BreadcrumbList"], "@id": url + "#breadcrumb"})
+        fixed_crumbs = [{**it, "position": i} for i, it in enumerate(crumbs_items, 1)]
+        graph.append({**old["BreadcrumbList"], "@id": url + "#breadcrumb", "itemListElement": fixed_crumbs})
     graph.extend(entities)
     if p["faqs"]:
         graph.append(
@@ -518,7 +519,7 @@ For designers: Air Tailor 2, CFD and Revit support: {u('engineering')}
         f"- [Full text, English]({BASE}/llms-full.txt): every English page in Markdown",
         f"- [Full text, Latvian]({BASE}/llms-full-lv.txt): every Latvian page in Markdown",
         f"- [Full text, Russian]({BASE}/llms-full-ru.txt): every Russian page in Markdown",
-        f"- [Sitemap]({BASE}/sitemap.xml): 75 pages with language versions and dates",
+        f"- [Sitemap]({BASE}/sitemap.xml): {len(by)} pages with language versions and dates",
     ]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(parts)).strip() + "\n"
 

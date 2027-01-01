@@ -162,6 +162,64 @@ Pie pareiza gaisa ātruma (4–6 m/s) auduma vadi bieži ir klusāki, jo tekstil
 - [Auduma gaisa vadu cena](__ORIGIN__/auduma-gaisa-vadi/cena/) 6 cenas faktori un 24 h budžets
 - [Gaisa vadu kalkulators](__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/) Salīdziniet tērauda un auduma svaru saviem m²
 - [Pieplūdes gaisa vadi](__ORIGIN__/auduma-gaisa-vadi/produkti/piepludes-gaisa-vadi/) 7 profili un 5 sadales metodes
+- [Audums vai plastmasa (PVC)](__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/) Salīdzinājums ar PVC un lokanajiem gofrētajiem vadiem
+
+---
+
+## Auduma vai plastmasas (PVC) un lokanie gaisa vadi: salīdzinājums
+
+URL: __ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/
+
+Kad hallē, ražotnē vai siltumnīcā labāk izvēlēties Prihoda tekstila (auduma) gaisa vadus, un kad praktiskākas ir plastmasas (PVC) caurules vai īsi lokanie (gofrētie) pieslēgumi.
+
+### Īss salīdzinājums pa inženiertehniskajiem kritērijiem
+Galvenais secinājums: Plastmasas (PVC) caurules un lokanās gofrētās caurules labi der īsiem pieslēgumiem, maziem diametriem un lokālai nosūcei. Tiklīdz vajag vienmērīgi sadalīt gaisu garā zālē, noliktavā, darbnīcā vai mitrā telpā (Ø 100–2000 mm), Prihoda auduma gaisa vadi nodrošina zemāku slodzi, vienmērīgu plūsmu bez kondensāta un skaidri sertificētu ugunsdrošību EN 13501-1 B-s1, d0.
+
+| Kritērijs | Plastmasas (PVC) caurules | Lokanie gofrētie vadi | Prihoda auduma gaisa vadi |
+|---|---|---|---|
+| Pamatfunkcija | Gaisa transports līdz restēm | Īss pieslēgums pie difuzora | Transports + vienmērīga sadale visā garumā |
+| Diametru diapazons | Parasti mazie un vidējie Ø | Parasti līdz Ø 200–450 mm | 19 standarta diametri Ø 100–2000 mm (līdz 200 m) |
+| Aerodinamiskā pretestība | Gluda siena, laba maziem garumiem | Augsta rievojuma berze garos posmos | Taisnas līnijas, aprēķins Air Tailor 2 (50–150 Pa) |
+| Kondensāts un mitrums | Nepieciešama ārēja izolācija | Bieži krājas mitrums ieliekumos | Caurlaidīgs audums (P kods) bez kondensāta |
+| Ugunsdrošība EN 13501-1 | Atkarīga no PVC markas (jāpārbauda sertifikātā) | Ļoti atšķirīga pa materiāliem | B-s1, d0 (PES audumi) vai A klase (Glass NHE) |
+| Higiēna un tīrās telpas | Statiskā elektrība var pievilkt putekļus | Rievās uzkrājas putekļi un netīrumi | ISO 14644-1 Class 4 (PMS, PMI, PMC, PMSre, PMR) |
+| Forma un izmaksas lielos Ø | Stingri, apjomīgi piegādē un stiprinājumos | Zema mehāniskā izturība | 215 g/m² (PMS), kompaktas kastes, 7 šķērsgriezuma formas |
+
+Salīdzinājums bez nepārbaudītām citu materiālu cenām — plastmasas un gofrēto vadu īpašības atkarīgas no konkrētā ražotāja un sērijas.
+
+### Kā ir ar paša Prihoda PVC pārklātajiem audumiem?
+Dažiem specifiskiem objektiem arī Prihoda sortimentā ir materiāli ar PVC pārklājumu, tomēr ikdienas ventilācijas projektos tos neizvēlamies pēc noklusējuma:
+- Prihoda Plastic ( NMF): 300 g/m², 100 % poliesters + 2× PVC pārklājums, ugunsreakcija B-s2, d0, ražotāja garantija 5 gadi.
+- Prihoda Translucent ( NMT): 385 g/m², 90 % PVC / 10 % poliesters, puscaurspīdīgs, ugunsreakcija C, garantija 2 gadi.
+- Salīdzinājumam — standarta poliestera audumi: Classic PMS (215 g/m²), Premium PMI (229 g/m²), Recycled PMSre (215 g/m²) — ugunsreakcija B-s1, d0, ISO 14644-1 Class 4 un 20 gadu garantija.
+[Atvērt pilnu 10 Prihoda audumu tabulu →](__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/)
+
+### Kad plastmasa (PVC) vai lokanie vadi IR pareizā izvēle
+
+#### Četri gadījumi, kad auduma gaisa vadus neiesakām
+- Īsi slēgtie pieslēgumi (< 1–2 m): Savienojums no metāla maģistrāles līdz griestu difuzoram vai nosūces vārstam.
+- Mazi dzīvojamo telpu diametri (< Ø 100 mm): Vannasistabas, mazas tehniskās telpas un lokāla izvade.
+- Agresīva ķīmiskā nosūce: Kur projekts tieši prasa speciālu PP/PVC ķīmiski noturīgu cauruli.
+- Āra un pazemes trases vai negatīvais spiediens virs normas: Kur nepieciešama stingra cauruļveida siena bez iekšējās formas balsta.
+
+### Biežāk uzdotie jautājumi
+
+**Kāpēc lielās zālēs auduma gaisa vadi bieži ir labāki par plastmasas (PVC) vai lokanajiem vadiem?**
+Plastmasas un lokanie gofrētie vadi galvenokārt kalpo gaisa transportēšanai līdz atsevišķām restēm, un lielos diametros (Ø 300–2000 mm) tie kļūst smagi, grūti nostiprināmi un uzņēmīgi pret kondensātu. Prihoda auduma vads apvieno gaisa transportu un vienmērīgu sadali visā garumā, sverot 215 g/m² (Classic PMS).
+
+**Kāda ir atšķirība starp gofrētu lokano vadu un auduma gaisa vadu spiediena zudumu ziņā?**
+Gofrēta lokanā caurule ar rievojumu iekšpusē rada ievērojamu berzes pretestību, tāpēc to parasti lieto tikai īsiem pieslēgumiem līdz difuzoram. Auduma gaisa vads tiek izstiepts taisnā līnijā un aprēķināts Air Tailor 2 pie tipiska darba spiediena 50–150 Pa.
+
+**Kā atšķiras ugunsdrošības klase EN 13501-1?**
+Standarta Prihoda poliestera audumiem (Classic PMS, Premium PMI, Economy PMC, Recycled PMSre) ir EN 13501-1 B-s1, d0 klase, bet stikla audumam Prihoda Glass (NHE) — A klase. Plastmasas un lokano vadu ugunsreakcijas klase ļoti atšķiras pa ražotājiem un obligāti jāpārbauda konkrētā produkta sertifikātā.
+
+**Vai Prihoda piedāvā arī PVC pārklātu audumu?**
+Jā — speciāliem gadījumiem pieejams Prihoda Plastic (NMF, 300 g/m², 100 % PES + 2× PVC, ugunsreakcija B-s2, d0, 5 gadu garantija) un puscaurspīdīgais Translucent (NMT, 385 g/m², C klase, 2 gadu garantija). Standarta projektos priekšroku dodam B-s1, d0 poliestera audumiem ar 20 gadu garantiju.
+
+### Papildiniet salīdzinājumu
+- [Audums vai metāls (Spiro)](__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/) 8 m ceha izmaksu piemērs (−68 %) un svara formula
+- [Gaisa vadu kalkulators](__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/) Aprēķiniet savu diametru Ø un laukumu m²
+- [Auduma gaisa vadu cena](__ORIGIN__/auduma-gaisa-vadi/cena/) 6 cenas faktori un 24 h budžets
 
 ---
 
@@ -613,6 +671,14 @@ __ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/
 SquAireTex kasešu griestiem, klusa mikroperforācija un ISO Class 4.
 __ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/
 
+#### Siltumnīcas un vertikālās fermas
+Bez kondensāta un rūsas: vienmērīga mikroperforēta gaisa sadale starp augu rindām.
+__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/
+
+#### Cehu dzesēšana vasarā
+Siltuma novadīšana bez caurvēja, formula Q = P / (0,34 × ΔT) un membrānas difuzori.
+__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/
+
 ### Biežāk uzdotie jautājumi
 
 **Kurām ēkām auduma gaisa vadi dod vislielāko ieguvumu?**
@@ -667,6 +733,66 @@ Jā — SquAireTex tekstila griestu difuzori der standarta 600 × 600 mm piekār
 
 **Kā izvairīties no caurvēja restorānā vai birojā ar zemiem griestiem?**
 Izmanto 200/400 µm mikroperforāciju ar 0–1,5 m strūklas tālumu un pusapaļus vai ceturtdaļapaļus profilus pie griestiem un sienām.
+
+---
+
+## Ražošanas cehu dzesēšana vasarā bez caurvēja
+
+URL: __ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/
+
+Vasarā iekārtu siltums plus saules uzkaršana padara cehu smacīgu, bet auksta strūkla no dažām metāla restēm uzreiz izraisa sūdzības par caurvēju. Prihoda auduma (tekstila) gaisa vadi vienmērīgi sadala dzesēto vai svaigo gaisu pa visu līniju — darba zonā līdz 0,25 m/s.
+
+### Godīgi par to, kā darbojas dzesēšana cehā
+Godīgs precizējums: Auduma gaisa vads pats par sevi neražo aukstumu. Tas ir precīzi aprēķināts gaisa sadales elements, ko pievieno čilleram, AHU, rooftop iekārtai vai intensīvai āra gaisa padevei (arī nakts vēdināšanai). Rezultāts: vienmērīga temperatūra pie visām darba vietām bez auksta gaisa „dušas” uz darbiniekiem un bez kondensāta uz caurulēm.
+Q = P / (0,34 × ΔT). Siltuma novadīšanas formula: Q = nepieciešamā gaisa plūsma (m³/h), P = kopējā siltuma slodze (W — iekārtas, apgaismojums, saule, cilvēki), ΔT = temperatūras starpība starp nosūci un pieplūdi (K), 0,34 = gaisa tilpuma siltumietilpība (Wh/m³·K).
+
+| Risinājums ceha dzesēšanai | Strūklas attālums | Kur darbojas vislabāk |
+|---|---|---|
+| Mikroperforācija (200 / 400 µm) | 0–1,5 m (Bevel 0–3 m) | Fiksētas darba vietas, CNC, montāža, zemāki griesti (3–5 m) |
+| Perforācija + Pockets kabatas | 3–12 m | Vidēji augsti cehi (5–8 m), vienmērīga sajaukšanās |
+| Membrānas difuzors (Belimo pievads) | Ziemā 3–12 m / Vasarā 0–1,5 m | Viena sistēma gan apkurei ziemā, gan dzesēšanai vasarā |
+| Mazās / regulējamās sprauslas | 4–30 m | Augstas ražošanas halles (8–12 m) ar lielo gaisa apmaiņu |
+
+### Kā strādā ziemas / vasaras membrānas difuzors
+
+#### 1. režīms: Apkure (ziema)
+Membrāna piespiežas augšai. Siltais gaiss caur apakšējām sprauslām/atverēm tiek virzīts uz leju līdz darba zonai (3–12 m).
+- Novērš siltuma uzkrāšanos zem jumta (destratifikācija)
+- Zemāki apkures zudumi augstos cehos
+
+#### 2. režīms: Dzesēšana (vasara)
+Belimo pievads pārslēdz membrānu uz leju. Vēsais gaiss izplūst caur augšējo vai sānu mikroperforāciju (0–1,5 m) bez auksta caurvēja.
+- Maiga aukstā gaisa sajaukšanās virs darbiniekiem
+- Viena sistēma divu atsevišķu tīklu vietā
+Sīkāk par moduļiem: [Membrānas difuzors ar Belimo pievadu →](__ORIGIN__/auduma-gaisa-vadi/produkti/specialie-moduli/#membrane)
+
+### Kondensāts, troksnis un izmaksas salīdzinājumā ar metālu
+- Bez kondensāta pie vēsa pieplūdes gaisa: Caurlaidīgais poliestera audums ( Classic PMS 215 g/m², Premium PMI 229 g/m²) novērš rasas veidošanos uz vada virsmas bez dārgas ārējās izolācijas.
+- Dokumentēts 8 m ceha piemērs: 487 m maģistrāle + 732 m sadale — 100 % metāla Spiro izmaksāja €102 129 pret €32 061 par 100 % Prihoda (−68 %, avots: Prihoda Economic Comparison).
+- Klusa darbība: Pie 4–6 m/s tekstils negrab; ja vajadzīga papildu skaņas slāpēšana, līnijā iebūvē QuieTex (Ø 400 mm: 23 dB pie 500 Hz, 29 dB pie 1 kHz).
+- Ugunsdrošība: EN 13501-1 B-s1, d0 poliestera audumiem; ja vajag nedegošu A klasi — Prihoda Glass (NHE).
+- [Ražošanas telpu brošūra PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Manufacturing-Facilities-EN.pdf)
+- [Pockets kabatas PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Pockets-EN.pdf)
+- [QuieTex slāpētājs PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/QuieTex-EN.pdf)
+
+### Biežāk uzdotie jautājumi
+
+**Vai auduma gaisa vads pats par sevi atdzesē cehu vasarā?**
+Nē. Auduma gaisa vads neražo aukstumu — tas bez caurvēja sadala gaisu no esošās dzesēšanas iekārtas, gaisa apstrādes agregāta (AHU), rooftop iekārtas vai āra gaisa padeves. Galvenā priekšrocība ir vienmērīga izplūde virs darba vietām bez aukstas strūklas uz darbiniekiem.
+
+**Kā aprēķināt gaisa plūsmu siltuma novadīšanai cehā?**
+Pēc formulas Q = P / (0,34 × ΔT), kur Q ir gaisa plūsma (m³/h), P ir siltuma slodze no iekārtām, apgaismojuma un saules (W), ΔT ir temperatūras starpība (K), bet 0,34 ir gaisa tilpuma siltumietilpība (Wh/m³·K).
+
+**Kā vienu sistēmu pielāgot gan vasaras dzesēšanai, gan ziemas apkurei?**
+Izmantojot Prihoda membrānas difuzoru ar Belimo pievadu: ziemā membrāna novirza silto gaisu lejup pa sprauslām (3–12 m), bet vasarā pārslēdzas uz augšējo vai sānu mikroperforāciju (0–1,5 m) maigai dzesēšanai bez caurvēja.
+
+**Vai auduma vadi cehā izturēs nepārtrauktu vasaras slodzi un vai jūs tos uzstādāt?**
+Prihoda Classic PMS (215 g/m²) un Premium PMI (229 g/m²) audumiem ražotājs dod 20 gadu garantiju un EN 13501-1 B-s1, d0 ugunsdrošības klasi. Mēs neveicam montāžu — aprēķinām sistēmu 24 h un piegādājam pilnā komplektā ar stiprinājumiem.
+
+### Papildiniet aprēķinu
+- [Ražotņu ventilācija](__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/) Vispārīgs rūpnieciskā ceha ceļvedis (−68 %)
+- [Gaisa apmaiņas kalkulators](__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/) Formula Q = V × n un EN 16798-1 tabula
+- [Gaisa vadu kalkulators](__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/) Diametrs Ø, ātrums m/s un auduma svars
 
 ---
 
@@ -803,6 +929,67 @@ Jā. Poliestera audumiem ir EN 13501-1 B-s1, d0 sertifikāti, bet telpām ar ned
 - [Audums vai metāls (Spiro)](__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/) Detalizēts salīdzinājums + kad metāls labāks
 - [Auduma gaisa vadu cena](__ORIGIN__/auduma-gaisa-vadi/cena/) 6 cenas faktori un 24 h budžets
 - [Gaisa apmaiņas normas](__ORIGIN__/auduma-gaisa-vadi/gaisa-apmaina-telpa/) EN 16798-1 un aprēķina piemērs
+
+---
+
+## Siltumnīcu un vertikālo fermu ventilācija ar auduma gaisa vadiem
+
+URL: __ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/
+
+Vienmērīga temperatūra, mitrums un gaisa kustība visos augu līmeņos — bez kondensāta pilieniem, bez korozijas un ar vieglu troses piekari, kas nenoslogo siltumnīcas konstrukcijas.
+
+### Kāpēc parastie metāla vadi siltumnīcā nestrādā labi
+Īss kopsavilkums: Siltumnīcās, ziemas dārzos un vertikālajās fermās galvenās problēmas ir augsts mitrums, nevienmērīgs mikroklimats starp augu līmeņiem un kondensāts. Smagas cinkotā skārda caurules rūsē, pilina kondensātu un ir grūti tīrāmas. Prihoda tekstila (auduma) gaisa vadi sver tikai 170–229 g/m², nerūsē un ar caurlaidīgu audumu un mikroperforāciju izlīdzina klimatu visā garumā.
+
+| Kritērijs | Metāla gaisa vadi | Prihoda auduma gaisa vadi |
+|---|---|---|
+| Slodze uz konstrukcijām | Smags skārds un kronšteini | Viegli (Classic PMS 215 g/m², Premium PMI 229 g/m²) |
+| Korozija mitrumā | Augsts rūsas risks pie augsta gaisa mitruma | 100 % bez korozijas |
+| Kondensāts | Bieži pil uz augiem un plauktiem bez izolācijas | Caurlaidīgais audums (P kods) novērš kondensātu |
+| Gaisa plūsma pie augiem | Nevienmērīga, caurvējš pie restēm | Līdzsvarota, maiga pa visu rindas garumu (0–3 m) |
+| Higiēna | Šuvēs krājas putekļi, grūti iztīrīt iekšpusi | Mazgājams audums; pieejama antibakteriāla apdare (PMI) |
+| Troksnis | Turbulents, metāls rezonē | Tekstils slāpē troksni, klusa darbība |
+
+Salīdzinājuma parametri pēc Prihoda nozares materiāliem: Indoor Farming & Agriculture.
+
+### Kā komplektējam sistēmu siltumnīcai un vertikālajai fermai
+- Gaisa sadales veids: Mikroperforācija 200 / 400 µm (0–1,5 m) vai virzītā Bevel mikroperforācija (0–3 m) — gaisa apmaiņa starp rindām un plauktu stāviem bez lokāla caurvēja.
+- Auduma izvēle: Classic PMS (215 g/m², 20 gadu garantija), Premium PMI (229 g/m², antistatisks un antibakteriāls, ISO Class 4) vai Recycled PMSre (100 % REPREVE®, EPD 2026).
+- Diametri un garumi: 19 standarta diametri no Ø 100 līdz Ø 2000 mm, viena sekcija līdz 200 m ar ātriem rāvējslēdzēja (Zip) savienojumiem.
+- Formas noturēšana: Iešūta Helix spirāle (5 m posmos) ļauj gaisa vadam saglabāt apaļu formu arī tad, kad ventilators apstājas vai darbojas zemā režīmā.
+- Siltuma un mitruma sadale ziemā/vasarā: Membrānas difuzors ar Belimo pievadu vai gaisu caurlaidīga līnija ar Air Tailor 2 aprēķinu.
+
+### Godīgs ierobežojums un mūsu piegādes modelis
+
+#### Ko ņemt vērā pirms pasūtījuma
+- Āra un UV zonas: Prihoda auduma gaisa vadi ir paredzēti iekštelpu siltumnīcām un audzēšanas telpām. Āra trasēm zem tiešiem nokrišņiem un vēja izmantojiet metāla vai izolētus ārējos vadus.
+- Tikai aprēķins un piegāde: SIA Prihoda.lv neveic montāžu un nepiedāvā mazgāšanas servisu. Jūs saņemat bezmaksas Air Tailor 2 shēmu 24 h un gatavu sistēmu ar stiprinājumiem un dokumentāciju jūsu montāžas komandai.
+- Cenas aprēķins individuāli: Siltumnīcu garums, mitruma slodze un plūsmas ļoti atšķiras — precīzu tāmi aprēķinām pēc izmēriem, nevis pēc universāla €/m².
+
+### Tehniskā dokumentācija
+- [Uzņēmuma brošūra 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+- [Bevel mikroperforācija PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/BevelM-EN.pdf)
+- [Helix spirāle PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Helix-EN.pdf)
+- [EPD 2026 (Prihoda Recycled) PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/certificates/EPD-2026.pdf)
+
+### Biežāk uzdotie jautājumi
+
+**Kāpēc siltumnīcā un vertikālajā fermā rodas kondensāts un kā to novērst?**
+Gaisa mitrums un temperatūras svārstības veido kondensātu uz aukstām metāla caurulēm, sienām un plauktiem. Gaisu caurlaidīgs Prihoda audums (koda pirmais burts P) laiž cauri nelielu gaisa plūsmu pa visu virsmu, tāpēc uz gaisa vada neveidojas kondensāts.
+
+**Kuru Prihoda audumu izvēlēties siltumnīcai ar augstu mitrumu?**
+Standarta siltumnīcām izmanto Prihoda Classic PMS (215 g/m², 20 gadu garantija), paaugstinātām higiēnas prasībām — Prihoda Premium PMI (229 g/m², antistatisks un antibakteriāls, ISO 14644-1 Class 4), bet ilgtspējības projektiem — Prihoda Recycled PMSre (100 % REPREVE®, EPD 2026).
+
+**Kā izvairīties no caurvēja uz augiem siltumnīcas rindās?**
+Mikroperforācija (200 / 400 µm, strūklas attālums 0–1,5 m) un virzītā Bevel mikroperforācija (0–3 m) vienmērīgi sadala gaisu pa visu rindas garumu bez spēcīgām lokālām strūklām. Katru projektu aprēķinām programmā Air Tailor 2.
+
+**Vai jūs veicat arī montāžu vai gaisa vadu mazgāšanu?**
+Nē. SIA Prihoda.lv nodrošina bezmaksas inženieraprēķinu 24 stundās un piegādā gatavu sistēmu ar stiprinājumiem un dokumentāciju. Audums pēc ražotāja kataloga ir mazgājams materiāls, bet montāžu un apkopi veic pasūtītāja izvēlēts izpildītājs.
+
+### Saistītās lapas un rīki
+- [Gaisa vadu kalkulators](__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/) Pārbaudiet Ø diametru un auduma pret tērauda svaru
+- [Auduma gaisa vadu cena](__ORIGIN__/auduma-gaisa-vadi/cena/) 6 cenas faktori un 24 h budžets
+- [10 audumu markas](__ORIGIN__/auduma-gaisa-vadi/materiali/audumi/) Salīdziniet Classic PMS, Premium PMI un Recycled
 
 ---
 
