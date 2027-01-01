@@ -20,12 +20,21 @@
   </url>
   <url>
     <loc>__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/"/>
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-54.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-plastik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-plastic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-31.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/auduma-gaisa-vadi/cena/</loc>
@@ -124,7 +133,7 @@
   </url>
   <url>
     <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/"/>
@@ -134,6 +143,8 @@
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-57.webp</image:loc></image:image>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-59.webp</image:loc></image:image>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-55.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-16.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-07.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/</loc>
@@ -143,6 +154,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-55.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ohlazhdenie-ceha-letom/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/workshop-summer-cooling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-07.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/</loc>
@@ -170,6 +190,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/razotnu-ventilacija/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-teplic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/greenhouse-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-16.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-37.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/auduma-gaisa-vadi/pielietojums/sports-baseini-tirdznieciba/</loc>
@@ -349,7 +379,7 @@
   </url>
   <url>
     <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/"/>
@@ -359,6 +389,8 @@
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-57.webp</image:loc></image:image>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-59.webp</image:loc></image:image>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-55.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-16.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-07.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ofisy-horeca-chistye-pomeshcheniya/</loc>
@@ -368,6 +400,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/biroji-horeca-tiras-telpas/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-55.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ohlazhdenie-ceha-letom/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ohlazhdenie-ceha-letom/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/workshop-summer-cooling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-07.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/pishcheprom-i-holod/</loc>
@@ -404,6 +445,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/warehouse-ventilation/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/noliktavu-ventilacija/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-52.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-teplic/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-teplic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/greenhouse-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-16.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-37.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/ru/tkanevye-vozduhovody/produkciya/</loc>
@@ -470,12 +521,21 @@
   </url>
   <url>
     <loc>__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/"/>
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-54.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-plastik/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-plastik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-plastic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-31.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/ru/tkanevye-vozduhovody/voprosy/</loc>
@@ -531,7 +591,7 @@
   </url>
   <url>
     <loc>__ORIGIN__/en/fabric-air-ducts/applications/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/"/>
@@ -541,6 +601,8 @@
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-57.webp</image:loc></image:image>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-59.webp</image:loc></image:image>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-55.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-16.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-07.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/</loc>
@@ -559,6 +621,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/food-cold/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/partika-un-saldetavas/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-57.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/greenhouse-ventilation/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ventilyaciya-teplic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/greenhouse-ventilation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/siltumnicu-ventilacija/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-16.webp</image:loc></image:image>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-37.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/</loc>
@@ -588,6 +660,15 @@
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-52.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/applications/workshop-summer-cooling/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/primenenie/ohlazhdenie-ceha-letom/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/applications/workshop-summer-cooling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/pielietojums/cehu-dzesesana-vasara/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-07.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/gaisa-vadu-kalkulators/"/>
@@ -607,12 +688,21 @@
   </url>
   <url>
     <loc>__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-metall/"/>
     <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-metals/"/>
     <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-54.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>__ORIGIN__/en/fabric-air-ducts/fabric-vs-plastic/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="lv" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="__ORIGIN__/ru/tkanevye-vozduhovody/tkan-ili-plastik/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__ORIGIN__/en/fabric-air-ducts/fabric-vs-plastic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="__ORIGIN__/auduma-gaisa-vadi/audums-vai-plastmasa/"/>
+    <image:image><image:loc>__ORIGIN__/wp-content/themes/prihoda/assets/img/prihoda-catalog-31.webp</image:loc></image:image>
   </url>
   <url>
     <loc>__ORIGIN__/en/fabric-air-ducts/faq/</loc>
