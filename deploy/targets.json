@@ -20,6 +20,10 @@
       {
         "from": "src/wp-content/mu-plugins/ivancovs-prihoda-router.php",
         "to": "../../mu-plugins"
+      },
+      {
+        "from": "src/wp-content/mu-plugins/ivancovs-pdf-guides.php",
+        "to": "../../mu-plugins"
       }
     ],
     "dirs": [
