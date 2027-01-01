@@ -4,8 +4,8 @@
   "hash": "ccec4aed4e19e97e"
  },
  "en__applications": {
-  "date": "2026-12-25",
-  "hash": "bb22b9ce8a336984"
+  "date": "2027-01-01",
+  "hash": "f77c51760e64c346"
  },
  "en__applications__commercial-clean": {
   "date": "2026-12-25",
@@ -14,6 +14,10 @@
  "en__applications__food-cold": {
   "date": "2026-12-25",
   "hash": "ee1fcd0c927d7b58"
+ },
+ "en__applications__greenhouse-ventilation": {
+  "date": "2027-01-01",
+  "hash": "786ea83cf10103ac"
  },
  "en__applications__industrial-ventilation": {
   "date": "2026-12-23",
@@ -27,6 +31,10 @@
   "date": "2026-12-25",
   "hash": "0a1d945e5c6d1fda"
  },
+ "en__applications__workshop-summer-cooling": {
+  "date": "2027-01-01",
+  "hash": "d0f7bc16aacc87d3"
+ },
  "en__duct-size-calculator": {
   "date": "2026-12-23",
   "hash": "528d707e08f72450"
@@ -36,8 +44,12 @@
   "hash": "af2d11c5109513bf"
  },
  "en__fabric-vs-metal": {
-  "date": "2026-12-25",
-  "hash": "52fe2cdc61aa30ef"
+  "date": "2027-01-01",
+  "hash": "36271189695f57da"
+ },
+ "en__fabric-vs-plastic": {
+  "date": "2027-01-01",
+  "hash": "1957a56f49725a37"
  },
  "en__faq": {
   "date": "2026-12-25",
@@ -100,8 +112,12 @@
   "hash": "0211074f942c17ed"
  },
  "lv__audums-vai-metals": {
-  "date": "2026-12-26",
-  "hash": "859752d3270856c3"
+  "date": "2027-01-01",
+  "hash": "dd0bcb4528442232"
+ },
+ "lv__audums-vai-plastmasa": {
+  "date": "2027-01-01",
+  "hash": "2285d5209186d879"
  },
  "lv__cena": {
   "date": "2026-12-23",
@@ -148,12 +164,16 @@
   "hash": "ded6a6dee5cc8689"
  },
  "lv__pielietojums": {
-  "date": "2026-12-26",
-  "hash": "41b52af20e56f92b"
+  "date": "2027-01-01",
+  "hash": "010392f4415075e9"
  },
  "lv__pielietojums__biroji-horeca-tiras-telpas": {
   "date": "2026-12-25",
   "hash": "32ddb00f583a80c7"
+ },
+ "lv__pielietojums__cehu-dzesesana-vasara": {
+  "date": "2027-01-01",
+  "hash": "4df98dc0db1080b0"
  },
  "lv__pielietojums__noliktavu-ventilacija": {
   "date": "2026-12-26",
@@ -166,6 +186,10 @@
  "lv__pielietojums__razotnu-ventilacija": {
   "date": "2026-12-23",
   "hash": "6b77cf75f983f071"
+ },
+ "lv__pielietojums__siltumnicu-ventilacija": {
+  "date": "2027-01-01",
+  "hash": "0da2913982fae827"
  },
  "lv__pielietojums__sports-baseini-tirdznieciba": {
   "date": "2026-12-25",
@@ -236,12 +260,16 @@
   "hash": "f26549b522e474b5"
  },
  "ru__primenenie": {
-  "date": "2026-12-26",
-  "hash": "f1d1c46481832ed2"
+  "date": "2027-01-01",
+  "hash": "b825641f043dd9f1"
  },
  "ru__primenenie__ofisy-horeca-chistye-pomeshcheniya": {
   "date": "2026-12-25",
   "hash": "6c34e8936ea15136"
+ },
+ "ru__primenenie__ohlazhdenie-ceha-letom": {
+  "date": "2027-01-01",
+  "hash": "08f134cd62f21784"
  },
  "ru__primenenie__pishcheprom-i-holod": {
   "date": "2026-12-25",
@@ -258,6 +286,10 @@
  "ru__primenenie__ventilyaciya-skladov": {
   "date": "2026-12-26",
   "hash": "7fdd047528455407"
+ },
+ "ru__primenenie__ventilyaciya-teplic": {
+  "date": "2027-01-01",
+  "hash": "9c80e31550020da3"
  },
  "ru__produkciya": {
   "date": "2026-12-25",
@@ -284,8 +316,12 @@
   "hash": "0f1432ce870c0d96"
  },
  "ru__tkan-ili-metall": {
-  "date": "2026-12-26",
-  "hash": "b08741dd6ddc2631"
+  "date": "2027-01-01",
+  "hash": "8bdf2787b2a6ac57"
+ },
+ "ru__tkan-ili-plastik": {
+  "date": "2027-01-01",
+  "hash": "c202918cf083fd46"
  },
  "ru__voprosy": {
   "date": "2026-12-25",

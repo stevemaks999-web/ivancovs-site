@@ -174,6 +174,14 @@ __ORIGIN__/en/fabric-air-ducts/applications/sport-retail/
 SquAireTex ceiling diffusers, quiet microperforation and ISO Class 4 fabrics.
 __ORIGIN__/en/fabric-air-ducts/applications/commercial-clean/
 
+#### Greenhouses & vertical farms
+Zero condensation and no corrosion: gentle microperforated airflow along crop rows.
+__ORIGIN__/en/fabric-air-ducts/applications/greenhouse-ventilation/
+
+#### Workshop summer cooling
+Draught-free heat removal, Q = P / (0.34 × ΔT) sizing and membrane diffusers.
+__ORIGIN__/en/fabric-air-ducts/applications/workshop-summer-cooling/
+
 ### Frequently asked questions
 
 **Which buildings benefit most from fabric air ducts?**
@@ -263,6 +271,67 @@ Yes. Prihoda Premium (PMI / NMI) is woven from continuous non-shedding filaments
 - [Supply fabric ducts](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/) Microperforation 200/400 µm details
 - [Insulated ducts](__ORIGIN__/en/fabric-air-ducts/products/extract-and-insulated/) Condensation-free cold routes
 - [Hygiene & fire certificates](__ORIGIN__/en/fabric-air-ducts/materials/certificates/) ISO Class 4, OEKO-TEX, EN 13501-1
+
+---
+
+## Greenhouse and vertical farm ventilation with fabric air ducts
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/greenhouse-ventilation/
+
+Stable temperature, humidity and gentle air movement across every crop level — without condensation drips, without corrosion, and with lightweight cable suspension that spares your greenhouse structure.
+
+### Why conventional metal ducts struggle in greenhouses
+Short answer: Greenhouses, winter gardens and vertical farms face high humidity, heat stacking under the roof, uneven climates across tiers and condensation risks. Heavy galvanised metal ducts corrode, drip condensation and are hard to clean inside. Prihoda fabric (textile) air ducts weigh only 170–229 g/m², never rust and use permeable weaves plus microperforation to balance growing conditions along every row.
+
+| Criterion | Metal ducts | Prihoda fabric air ducts |
+|---|---|---|
+| Structural load | Heavy sheet steel & rigid brackets | Lightweight (Classic PMS 215 g/m², Premium PMI 229 g/m²) |
+| Corrosion in humidity | High risk of rust | 100% corrosion-free |
+| Condensation | Frequent dripping without external insulation | Permeable weave (code P) prevents surface condensation |
+| Airflow at crop level | Uneven, draughts near grilles | Balanced, gentle along the full row (0–3 m) |
+| Hygiene | Seams trap dust; hard to clean inside | Washable material; optional antibacterial finish (PMI) |
+| Noise | Turbulent, resonant sheet metal | Textile absorbs noise, quiet operation |
+
+Comparison based on Prihoda industry brochures: Indoor Farming & Agriculture.
+
+### Typical configuration for greenhouses & indoor farms
+- Dispersion method: Microperforation 200 / 400 µm (0–1.5 m) or directional Bevel microperforation (0–3 m) delivers uniform air across aisles and stacked racks without harsh jets.
+- Fabric choice: Classic PMS (215 g/m², 20-year warranty), Premium PMI (229 g/m², antistatic & antibacterial, ISO Class 4) or Recycled PMSre (100% REPREVE®, EPD 2026).
+- Diameters & lengths: 19 standard diameters from Ø 100 to Ø 2000 mm, single runs up to 200 m joined with quick zippers.
+- Shape retention: Stitched Helix spiral (5 m pitch) keeps the duct round even when fans stop or modulate down.
+- Seasonal flexibility: Membrane diffuser with Belimo actuator or permeable run modelled in Air Tailor 2 before manufacturing.
+
+### Honest limits & supply model
+
+#### What to check before ordering
+- Outdoor & UV runs: Prihoda fabric air ducts are engineered for indoor greenhouses and controlled growing rooms. Use rigid weatherproof metal or insulated outdoor ducts outside the building envelope.
+- Calculation & supply only: SIA Prihoda.lv does not provide installation or duct-washing services. You receive a free Air Tailor 2 layout in 24 hours and a ready-to-hang kit with fasteners and documentation for your contractor.
+- Project-based pricing: Greenhouse spans, humidity loads and airflow vary widely — we price from your room geometry and airflow, not a generic €/m² rate.
+
+### Technical documentation
+- [Company brochure 2025 PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/brochures/Company-brochure-EN.pdf)
+- [Bevel microperforation PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/BevelM-EN.pdf)
+- [Helix spiral PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Helix-EN.pdf)
+- [EPD 2026 (Prihoda Recycled) PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/certificates/EPD-2026.pdf)
+
+### Frequently asked questions
+
+**Why does condensation form in greenhouses and vertical farms, and how do you prevent it?**
+High humidity and temperature swings cause condensation on cold metal ducts, walls and growing racks. Permeable Prihoda fabrics (code starting with P) allow a gentle air bleed across the entire surface, preventing condensation from forming on the duct itself.
+
+**Which Prihoda fabric suits humid greenhouse environments?**
+Standard projects typically use Prihoda Classic PMS (215 g/m², 20-year warranty). Where enhanced hygiene is needed, Prihoda Premium PMI (229 g/m², antistatic and antibacterial, ISO 14644-1 Class 4) is available. For sustainability-led facilities, Prihoda Recycled PMSre uses 100% REPREVE® PET with EPD 2026.
+
+**How do you distribute air along crop rows without harsh draughts?**
+Laser-cut microperforation (200 / 400 µm, 0–1.5 m throw) and angled Bevel microperforation (0–3 m) deliver gentle, uniform airflow along the entire growing row. Every layout is sized in Air Tailor 2 before manufacturing.
+
+**Do you provide installation or duct washing services?**
+No. SIA Prihoda.lv provides a free engineering calculation within 24 hours and supplies the ready-to-install system with suspension hardware and documentation. While Prihoda fabrics are washable as a material, installation and cleaning are carried out by your own contractor.
+
+### Related pages & tools
+- [Duct size calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Check Ø diameter and fabric vs steel weight
+- [Fabric duct pricing](__ORIGIN__/en/fabric-air-ducts/price/) 6 cost drivers and 24h budget estimate
+- [10 fabric grades](__ORIGIN__/en/fabric-air-ducts/materials/fabrics/) Compare Classic PMS, Premium PMI & Recycled
 
 ---
 
@@ -403,6 +472,66 @@ Prihoda Classic PMS weighs 215 g/m² versus roughly 4.0–6.3 kg/m² for 0.5–0
 - [Air change rate guide](__ORIGIN__/en/fabric-air-ducts/air-change-rate/) Worked 60 × 30 × 10 m warehouse example
 - [Online duct calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Size diameter, m² area and weight
 - [Long-throw nozzles (0–30 m)](__ORIGIN__/en/fabric-air-ducts/products/fabric-diffusers-and-nozzles/) Nozzles & destratification details
+
+---
+
+## Workshop summer cooling without cold draughts
+
+URL: __ORIGIN__/en/fabric-air-ducts/applications/workshop-summer-cooling/
+
+Summer machinery heat and solar roof gain turn workshops stuffy, while cold air dumped from a few metal grilles creates immediate draught complaints. Prihoda fabric air ducts spread cooled or outside air evenly along the entire line — keeping workstation velocity comfortable (≤ 0.25 m/s).
+
+### Honest engineering: how workshop cooling works
+Straight answer: A fabric air duct does not generate cooling itself. It is an air-distribution terminal connected to your chiller, AHU, rooftop unit, or high-flow outside-air ventilation. The payoff is uniform temperature across every workstation without cold air dumping onto staff and without condensation dripping from uninsulated pipes.
+Q = P / (0.34 × ΔT). Heat-removal formula: Q = airflow (m³/h), P = total sensible heat gain (W — machines, lighting, solar gain, people), ΔT = exhaust-to-supply temperature difference (K), 0.34 = volumetric heat capacity of air (Wh/m³·K).
+
+| Fabric distribution option | Throw distance | Best workshop fit |
+|---|---|---|
+| Microperforation (200 / 400 µm) | 0–1.5 m (Bevel 0–3 m) | Fixed workstations, CNC, assembly, lower ceilings (3–5 m) |
+| Perforation + Fabric Pockets | 3–12 m | Mid-height workshops (5–8 m), uniform mixing |
+| Membrane diffuser (Belimo actuator) | Winter 3–12 m / Summer 0–1.5 m | One duct system for both winter heating and summer cooling |
+| Small / adjustable nozzles | 4–30 m | High-bay factories (8–12 m) with high airflows |
+
+### How a winter / summer membrane diffuser switches modes
+
+#### Mode 1: Heating (winter)
+The internal membrane seals the top half. Warm air exits downwards via lower nozzles or perforations directly toward the occupied zone (3–12 m).
+- Prevents heat stratification beneath the roof
+- Lower heating loss in tall industrial bays
+
+#### Mode 2: Cooling (summer)
+The Belimo actuator shifts the membrane downwards. Cooled air exits upward/sideways through microperforation (0–1.5 m) with zero cold draught on staff.
+- Gentle cooled-air mixing above workers
+- One ductwork network instead of two separate systems
+More module details: [Membrane diffuser with Belimo actuator →](__ORIGIN__/en/fabric-air-ducts/products/special-modules/#membrane)
+
+### Condensation, acoustics and cost vs spiral metal
+- Zero condensation on chilled supply runs: Permeable polyester weaves ( Classic PMS 215 g/m², Premium PMI 229 g/m²) prevent surface condensation without bulky external insulation.
+- Documented 8 m workshop cost case: 487 m main + 732 m distribution — 100% metal spiral totalled €102,129 vs €32,061 for 100% Prihoda (−68%, source: Prihoda Economic Comparison).
+- Low noise: At 4–6 m/s textile walls do not rattle; inline QuieTex silencers can be added (Ø 400 mm: 23 dB at 500 Hz, 29 dB at 1 kHz).
+- Fire safety: EN 13501-1 B-s1, d0 on polyester fabrics, or non-combustible Class A with Prihoda Glass (NHE).
+- [Manufacturing facilities brochure PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/applications/AL_Manufacturing-Facilities-EN.pdf)
+- [Pockets catalogue PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/Pockets-EN.pdf)
+- [QuieTex silencer PDF](__ORIGIN__/wp-content/themes/prihoda/assets/docs/catalogs/products/QuieTex-EN.pdf)
+
+### Frequently asked questions
+
+**Does a fabric air duct cool a workshop by itself?**
+No. A textile duct does not generate cooling — it distributes air evenly without draughts from your chiller, AHU, rooftop unit, or outside-air ventilation. Its job is to spread cooled or fresh air along the entire workshop without dumping cold jets onto workers.
+
+**How do you calculate airflow for summer heat removal in a workshop?**
+Use Q = P / (0.34 × ΔT), where Q is airflow (m³/h), P is total sensible heat load from machinery, lighting and solar gain (W), ΔT is temperature rise between supply and exhaust (K), and 0.34 is the volumetric heat capacity of air (Wh/m³·K).
+
+**Can one duct system handle both summer cooling and winter heating?**
+Yes. A Prihoda membrane diffuser with a Belimo actuator directs warm air downwards through nozzles in winter (3–12 m throw) and switches to microperforation in summer (0–1.5 m) for draught-free cooling.
+
+**Do you handle installation, and what warranty applies to the fabric?**
+We do not install systems — SIA Prihoda.lv delivers the free Air Tailor 2 calculation within 24 hours and supplies the complete ready-to-hang kit with documentation. Prihoda Classic PMS (215 g/m²) and Premium PMI (229 g/m²) carry a 20-year manufacturer warranty and EN 13501-1 B-s1, d0 rating.
+
+### Related engineering tools
+- [Production hall ventilation](__ORIGIN__/en/fabric-air-ducts/applications/industrial-ventilation/) Full industrial hall guide (−68% case)
+- [Air change rate calculator](__ORIGIN__/en/fabric-air-ducts/air-change-rate/) Q = V × n and EN 16798-1 table
+- [Duct size calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Ø diameter, m/s velocity & fabric weight
 
 ---
 
@@ -565,6 +694,64 @@ Properly sized at 4–6 m/s, fabric ducts are often quieter because textile wall
 - [Pricing & cost drivers](__ORIGIN__/en/fabric-air-ducts/price/) All 6 price drivers and 24h budget
 - [Online duct calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Compare steel vs fabric weight on your m²
 - [Prihoda supply ducts](__ORIGIN__/en/fabric-air-ducts/products/supply-ducts/) 7 profiles & 5 dispersion methods
+- [Fabric vs plastic (PVC)](__ORIGIN__/en/fabric-air-ducts/fabric-vs-plastic/) Comparison with PVC and corrugated flexible ducts
+
+---
+
+## Fabric vs plastic (PVC) and flexible ducts: an honest comparison
+
+URL: __ORIGIN__/en/fabric-air-ducts/fabric-vs-plastic/
+
+When Prihoda textile air ducts outperform rigid PVC plastic pipes and corrugated flexible ducting — and the specific short-run cases where plastic or flex hose is still the simpler choice.
+
+### Engineering comparison across key criteria
+Bottom line: Rigid plastic (PVC) pipes and corrugated flexible ducts work well for short final connections, small diameters and local exhaust. Once you need uniform air distribution along a hall, workshop or humid growing space (Ø 100–2000 mm), Prihoda fabric ducts offer lower weight, zero condensation, ISO Class 4 hygiene and certified EN 13501-1 B-s1, d0 fire ratings.
+
+| Criterion | Plastic (PVC) rigid pipes | Flexible / corrugated duct | Prihoda fabric air ducts |
+|---|---|---|---|
+| Primary role | Air transport to discrete grilles | Short connection to diffuser | Transport + even dispersion along full length |
+| Diameter range | Mostly small & medium Ø | Typically up to Ø 200–450 mm | 19 standard sizes Ø 100–2000 mm (up to 200 m) |
+| Pressure loss | Smooth wall on short runs | High friction loss on corrugated length | Straight tensioned runs, Air Tailor 2 (50–150 Pa) |
+| Condensation & moisture | Needs external insulation | Moisture can pool in sagging bends | Permeable weave (code P) stops condensation |
+| Fire safety EN 13501-1 | Depends on PVC grade (check datasheet) | Varies widely by construction | B-s1, d0 (polyester) or Class A (Glass NHE) |
+| Hygiene & cleanrooms | Static charge can attract dust | Corrugations trap dust & dirt | ISO 14644-1 Class 4 (PMS, PMI, PMC, PMSre, PMR) |
+| Weight & shipping at large Ø | Bulky to ship and hang | Low mechanical durability | 215 g/m² (PMS), compact boxes, 7 cross-sections |
+
+Qualitative engineering comparison with no unverified competitor prices — PVC and flex-duct ratings vary by manufacturer and series.
+
+### What about Prihoda’s own PVC-coated fabrics?
+Prihoda also manufactures two PVC-containing fabrics for niche requirements, though core projects normally specify pure polyester:
+- Prihoda Plastic ( NMF): 300 g/m², 100% polyester + 2× PVC coating, fire class B-s2, d0, 5-year warranty.
+- Prihoda Translucent ( NMT): 385 g/m², 90% PVC / 10% polyester, semi-transparent, fire class C, 2-year warranty.
+- By comparison — core polyester weaves: Classic PMS (215 g/m²), Premium PMI (229 g/m²), Recycled PMSre (215 g/m²) — fire class B-s1, d0, ISO 14644-1 Class 4 and a 20-year warranty.
+[See the full table of all 10 Prihoda fabrics →](__ORIGIN__/en/fabric-air-ducts/materials/fabrics/)
+
+### When plastic (PVC) or flexible duct IS the better choice
+
+#### Four cases where we do not recommend fabric ducts
+- Short concealed connections (< 1–2 m): Final drop from a rigid main to a ceiling diffuser or exhaust valve.
+- Small residential diameters (< Ø 100 mm): Bathrooms, utility closets and compact domestic runs.
+- Aggressive chemical fume exhaust: Where specifications call for chemically resistant rigid PP/PVC ductwork.
+- Outdoor/underground routes or high negative pressure: Where a rigid pipe wall is required without internal tensioning.
+
+### Frequently asked questions
+
+**Why are fabric air ducts often preferable to plastic (PVC) or flexible ducts in large halls?**
+Rigid PVC pipes and corrugated flexible ducts mainly transport air to discrete grilles; at larger diameters (Ø 300–2000 mm) they become bulky, harder to suspend and prone to surface condensation. A Prihoda textile duct combines air transport and even dispersion along its full length at just 215 g/m² (Classic PMS).
+
+**How does a corrugated flexible duct compare to a fabric duct on pressure loss?**
+Corrugated flex hose walls create significant friction loss, making them suitable mainly for short final connections to ceiling diffusers. Straight tensioned fabric runs are engineered in Air Tailor 2, typically operating at 50–150 Pa static pressure.
+
+**How do EN 13501-1 fire classes compare?**
+Core Prihoda polyester fabrics (Classic PMS, Premium PMI, Economy PMC, Recycled PMSre) are certified EN 13501-1 B-s1, d0, and Prihoda Glass (NHE) achieves Class A. Fire ratings of rigid plastic and flexible ducts vary widely by product and must always be checked on the specific datasheet.
+
+**Does Prihoda offer a PVC-coated fabric option?**
+Yes — Prihoda Plastic (NMF, 300 g/m², 100% PES + 2× PVC, B-s2, d0, 5-year warranty) and Translucent (NMT, 385 g/m², Class C, 2-year warranty) exist for niche cases. Most projects choose B-s1, d0 polyester fabrics with a 20-year warranty.
+
+### Continue comparing
+- [Fabric vs Metal (Spiro)](__ORIGIN__/en/fabric-air-ducts/fabric-vs-metal/) 8 m hall cost case (−68%) and weight math
+- [Duct size calculator](__ORIGIN__/en/fabric-air-ducts/duct-size-calculator/) Check Ø diameter and surface area m²
+- [Fabric duct pricing](__ORIGIN__/en/fabric-air-ducts/price/) 6 cost drivers and 24h budget
 
 ---
 

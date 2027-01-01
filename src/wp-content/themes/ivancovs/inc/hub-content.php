@@ -1,6 +1,6 @@
 <?php
 /**
- * Контентное обогащение хабов (блог, обучение) и H1 + CTA для /merinstrumenti/.
+ * Контентное обогащение хабов (блог, обучение).
  * Подключается из seo.php, поэтому работает в обеих темах (hazel и ivancovs).
  */
 
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Идентифицирует тип целевой страницы: 'merinstrumenti', 'blog', 'training' или ''. */
+/** Идентифицирует тип целевой страницы: 'blog', 'training' или ''. */
 function ivs_hub_kind() {
 	if ( is_admin() || ! is_page() ) {
 		return '';
@@ -19,9 +19,6 @@ function ivs_hub_kind() {
 	}
 	$slug = (string) $post->post_name;
 	$id   = (int) $post->ID;
-	if ( 'merinstrumenti' === $slug || 2085 === $id ) {
-		return 'merinstrumenti';
-	}
 	if ( in_array( $slug, array( 'blog-2', 'blog', 'the-blog' ), true ) || in_array( $id, array( 1814, 3094, 3095 ), true ) ) {
 		return 'blog';
 	}
@@ -85,30 +82,13 @@ add_action( 'wp_head', function () {
 .ivs-btn-primary:hover{background:#1e40af}
 .ivs-btn-ghost{display:inline-block;padding:10px 16px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;color:#111827 !important;font-weight:600;text-decoration:none !important;font-size:14px}
 .ivs-btn-ghost:hover{border-color:#1d4ed8;color:#1d4ed8 !important}
-.ivs-mer-head{max-width:900px;margin:26px auto 4px;padding:22px 24px;text-align:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;box-sizing:border-box}
-.ivs-mer-head h1{margin:0 0 10px !important;font-size:30px !important;line-height:1.25 !important;font-weight:700 !important;letter-spacing:normal !important;text-transform:none !important;color:#111827 !important;overflow-wrap:anywhere}
-.ivs-mer-head p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#374151}
 @media(max-width:600px){
 .ivs-hub{padding:18px 0 28px}
-.ivs-hub-lead,.ivs-hub-cta,.ivs-mer-head{padding:16px}
-.ivs-mer-head h1{font-size:22px !important;line-height:1.3 !important}
+.ivs-hub-lead,.ivs-hub-cta{padding:16px}
 }
 </style>
 	<?php
 }, 30 );
-
-/** Шапка с уникальным H1 и переходом в актуальный каталог аренды для /merinstrumenti/. */
-function ivs_hub_merinstrumenti_html() {
-	$shop = ivs_hub_shop_url( 'lv' );
-	$kits = ivs_hub_cat_url( 'komplekti', 'lv' );
-	return '<div class="ivs-mer-head">'
-		. '<h1>Mērinstrumenti — profesionālais darba aprīkojums</h1>'
-		. '<p>Šeit apkopoti profesionālie mērinstrumenti (Testo, Fluke, Swema, PCE, Tooltop u.c.), ko ikdienā izmantojam ventilācijas regulēšanā, energoauditos un ēku diagnostikā. Tagad visi 42 instrumenti un 18 gatavi komplekti uzdevumiem ir pieejami tiešsaistes rezervācijai Rīgā ar skaidru cenu par pirmo un katru nākamo dienu (bez PVN un ar PVN) un tiešsaistes apmaksu caur Klix.</p>'
-		. '<div class="ivs-hub-actions" style="justify-content:center">'
-		. '<a class="ivs-btn-primary" href="' . esc_url( $shop ) . '">Atvērt nomas katalogu un rezervēt →</a>'
-		. '<a class="ivs-btn-ghost" href="' . esc_url( $kits ) . '">Gatavi komplekti uzdevumiem</a>'
-		. '</div></div>';
-}
 
 /** Локализованные метаданные 6 рубрик блога. */
 function ivs_hub_blog_categories_meta() {
@@ -494,7 +474,7 @@ function ivs_hub_training_html() {
 	return $out;
 }
 
-/** Подставляет контент хабов и H1 для /merinstrumenti/ прямо в контейнер страницы (устойчиво к особенностям шаблона Hazel). */
+/** Подставляет контент хабов (блог, обучение) прямо в контейнер страницы (устойчиво к особенностям шаблона Hazel). */
 function ivs_hub_filter_html( $html ) {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return $html;
@@ -503,7 +483,7 @@ function ivs_hub_filter_html( $html ) {
 	if ( '' === $kind ) {
 		return $html;
 	}
-	if ( false !== strpos( $html, 'class="ivs-hub"' ) || false !== strpos( $html, 'class="ivs-mer-head"' ) ) {
+	if ( false !== strpos( $html, 'class="ivs-hub"' ) ) {
 		return $html;
 	}
 	$qid = (int) get_queried_object_id();
@@ -512,12 +492,6 @@ function ivs_hub_filter_html( $html ) {
 	}
 	$open_pat = '/(<section\b[^>]*\bid=["\']section-' . $qid . '["\'][^>]*>\s*<div\b[^>]*\bclass=["\'][^"\']*\bcontainer\b[^"\']*["\'][^>]*>)/is';
 
-	if ( 'merinstrumenti' === $kind ) {
-		$ins = "\n" . ivs_hub_merinstrumenti_html();
-		return (string) preg_replace_callback( $open_pat, static function ( $m ) use ( $ins ) {
-			return $m[1] . $ins;
-		}, $html, 1 );
-	}
 	if ( 'blog' === $kind ) {
 		$ins = "\n" . ivs_hub_blog_html();
 		return (string) preg_replace_callback( $open_pat, static function ( $m ) use ( $ins ) {
